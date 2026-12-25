@@ -5,15 +5,15 @@ on:
       artifact_id:
         description: Verified raw train-validation artifact ID
         type: string
-        default: '17850668112'
+        default: '17861503313'
       sha256:
         description: Exact input artifact ZIP SHA256
         type: string
-        default: 'db2140a1a61ac787109a8db88a1b255c2e6339ee7c92cd2abde1a03d247c890d'
+        default: '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc'
       cohort_path:
         description: Versioned cohort relative to experiments/morphism_pilot
         type: string
-        default: real_mathlib/trace-corpus-v2/cohort.json
+        default: real_mathlib/trace-corpus-v3/cohort.json
   push:
     branches: [main]
     paths:
@@ -35,9 +35,9 @@ jobs:
       - name: Fetch verified train-validation artifact only and make fixed graph features
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ inputs.artifact_id || '17850668112' }}
-          ARTIFACT_SHA: ${{ inputs.sha256 || 'db2140a1a61ac787109a8db88a1b255c2e6339ee7c92cd2abde1a03d247c890d' }}
-          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v2/cohort.json' }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '17861503313' }}
+          ARTIFACT_SHA: ${{ inputs.sha256 || '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc' }}
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
         run: |
           set -euo pipefail
           D=/tmp/ordered-composition
@@ -61,7 +61,7 @@ jobs:
         env:
           OMP_NUM_THREADS: 1
           OPENBLAS_NUM_THREADS: 1
-          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v2/cohort.json' }}
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
         run: |
           set -euo pipefail
           D=/tmp/ordered-composition
