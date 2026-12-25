@@ -90,8 +90,8 @@ private def exportSlate (query : Name) (limit depth : Nat) (path : String) : Met
         graphs := graphs.push (obligationJson env s roots depth)
         candidateMetadata := candidateMetadata.push (Json.mkObj [("position",toJson i),("candidate",toJson (toString name)),
           ("orientation",toJson (orientationCode orient))])
-    liftIO <| IO.FS.writeFile path (String.intercalate "\n" (graphs.toList.map Json.compress) ++ "\n")
-    liftIO <| IO.FS.writeFile (path ++ ".metadata.json")
+    IO.FS.writeFile path (String.intercalate "\n" (graphs.toList.map Json.compress) ++ "\n")
+    IO.FS.writeFile (path ++ ".metadata.json")
       ((Json.mkObj [("query",toJson (toString query)),("labelFree",toJson true),
         ("candidates",toJson candidateMetadata)]).compress ++ "\n")
     logInfo m!"Graph-only old slate {query}: {graphs.size} rows, no candidate executed"
