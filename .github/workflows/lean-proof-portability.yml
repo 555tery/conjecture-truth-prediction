@@ -55,6 +55,15 @@ jobs:
           node proof_transport/dfa_rewrite/solve.mjs /tmp/dfa-rewrite
           lake env lean /tmp/dfa-rewrite/GeneratedTransport.lean | tee /tmp/transport-dfa.log
           ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-dfa.log
+      - name: Anchored split-epimorphism certificates
+        if: always()
+        working-directory: experiments/morphism_pilot
+        run: |
+          node proof_transport/anchored/anchored_split_epi.mjs proof_transport/anchored/anchored-cases.json /tmp/anchored
+          mkdir -p .lake/build/lib/lean
+          lake env lean --root=proof_transport/anchored -o .lake/build/lib/lean/AnchoredSplitEpi.olean proof_transport/anchored/AnchoredSplitEpi.lean
+          lake env lean /tmp/anchored/AnchoredSplitEpiCertificates.lean | tee /tmp/transport-anchored.log
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-anchored.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
