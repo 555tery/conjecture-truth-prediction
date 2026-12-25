@@ -145,11 +145,11 @@ unsafe def main (args : List String) : IO UInt32 := do
   unsafe Lean.enableInitializersExecution
   let input ← IO.FS.readFile source
   let inputCtx := Parser.mkInputContext input source
-  let opts := ({} : Options).setBool `Elab.async false
+  let opts := (({} : Options).setBool `Elab.async false).setBool `autoImplicit false
   let snap ← Lean.Language.Lean.process
     (fun stx => pure (.ok {
       imports := stx.imports, isModule := stx.isModule,
-      mainModuleName := MorphismGraph.parseName moduleName, opts := opts })) none inputCtx
+      mainModuleName := MorphismGraph.parseName moduleName, opts := opts })) none { inputCtx with }
   let all := (Lean.Language.toSnapshotTree snap).getAll
   if all.any (fun s => s.diagnostics.msgLog.hasErrors) then
     for s in all do
