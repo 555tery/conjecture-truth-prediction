@@ -1,0 +1,664 @@
+{
+  "trainGroups": 93,
+  "trainRows": 3732,
+  "trainPositives": 1408,
+  "trainPairs": 40648,
+  "testCases": [
+    {
+      "id": "ternary-u1:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-u1:3",
+      "solutions": 48
+    },
+    {
+      "id": "ternary-u1:4",
+      "solutions": 480
+    },
+    {
+      "id": "ternary-u1:5",
+      "solutions": 3408
+    },
+    {
+      "id": "ternary-u1:6",
+      "solutions": 19456
+    },
+    {
+      "id": "ternary-u12:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-u12:3",
+      "solutions": 48
+    },
+    {
+      "id": "ternary-u12:4",
+      "solutions": 480
+    },
+    {
+      "id": "ternary-u12:5",
+      "solutions": 3264
+    },
+    {
+      "id": "ternary-u12:6",
+      "solutions": 19104
+    },
+    {
+      "id": "ternary-diag-u:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-diag-u:3",
+      "solutions": 288
+    },
+    {
+      "id": "ternary-diag-u:4",
+      "solutions": 3840
+    },
+    {
+      "id": "ternary-diag-u:5",
+      "solutions": 32640
+    },
+    {
+      "id": "ternary-diag-u:6",
+      "solutions": 229248
+    },
+    {
+      "id": "ternary-cycle:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle:3",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle:4",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle:5",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle:6",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cross:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cross:3",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cross:4",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cross:5",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cross:6",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle2:2",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle2:3",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle2:4",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle2:5",
+      "solutions": 0
+    },
+    {
+      "id": "ternary-cycle2:6",
+      "solutions": 0
+    }
+  ],
+  "results": [
+    {
+      "seed": 17,
+      "fitMs": {
+        "bce": 652.9476020000002,
+        "pair": 663.3431889999993,
+        "list": 645.4153289999995
+      },
+      "summaries": {
+        "short": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10298,
+          "checks": 10258,
+          "scoreCalls": 159852,
+          "pruned": 102460,
+          "ms": 3045.241208999996,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.5,
+            "microAUC": 0.5,
+            "MRR": 0.7456140350877194,
+            "top1": 0.7105263157894737
+          }
+        },
+        "symbolic": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 2497.5433500000036,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6392045454545454,
+            "microAUC": 0.678405540072629,
+            "MRR": 0.7587719298245614,
+            "top1": 0.7368421052631579
+          }
+        },
+        "model-bce": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 9092.051177999994,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.8356800426136366,
+            "microAUC": 0.8704247952031079,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-pair": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 7725.015339000009,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.9078591086647727,
+            "microAUC": 0.9191368972215185,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-list": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 8298.09489200002,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6673339843749999,
+            "microAUC": 0.6455915885482645,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "oracle": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 80332,
+          "ms": 3160.572032,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 1,
+            "microAUC": 1,
+            "MRR": 1,
+            "top1": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "fitMs": {
+        "bce": 1041.8898619999964,
+        "pair": 857.4352140000046,
+        "list": 1269.430840999994
+      },
+      "summaries": {
+        "short": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10298,
+          "checks": 10258,
+          "scoreCalls": 159852,
+          "pruned": 102460,
+          "ms": 1750.1294840000191,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.5,
+            "microAUC": 0.5,
+            "MRR": 0.7456140350877194,
+            "top1": 0.7105263157894737
+          }
+        },
+        "symbolic": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 2179.1808480000036,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6392045454545454,
+            "microAUC": 0.678405540072629,
+            "MRR": 0.7587719298245614,
+            "top1": 0.7368421052631579
+          }
+        },
+        "model-bce": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 4400.964979000011,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.8633034446022727,
+            "microAUC": 0.8946034963263237,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-pair": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 4852.873725000012,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.966428444602273,
+            "microAUC": 0.967101596148974,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-list": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 4842.994012999989,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6698708274147727,
+            "microAUC": 0.6704965796807703,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "oracle": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 80332,
+          "ms": 1732.6935460000532,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 1,
+            "microAUC": 1,
+            "MRR": 1,
+            "top1": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 271,
+      "fitMs": {
+        "bce": 784.1626959999994,
+        "pair": 612.7224209999986,
+        "list": 557.6808140000066
+      },
+      "summaries": {
+        "short": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10298,
+          "checks": 10258,
+          "scoreCalls": 159852,
+          "pruned": 102460,
+          "ms": 2076.1022109999612,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.5,
+            "microAUC": 0.5,
+            "MRR": 0.7456140350877194,
+            "top1": 0.7105263157894737
+          }
+        },
+        "symbolic": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 1849.9731839999731,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6392045454545454,
+            "microAUC": 0.678405540072629,
+            "MRR": 0.7587719298245614,
+            "top1": 0.7368421052631579
+          }
+        },
+        "model-bce": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 6662.467934,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.9135786576704544,
+            "microAUC": 0.9272316527320328,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-pair": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 6039.136567999987,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.9213911576704544,
+            "microAUC": 0.934051178109957,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "model-list": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 58732,
+          "ms": 5161.954166999974,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 0.6966153231534092,
+            "microAUC": 0.6921797145511359,
+            "MRR": 1,
+            "top1": 1
+          }
+        },
+        "oracle": {
+          "found": 12,
+          "exhausted": 18,
+          "unknown": 0,
+          "nodes": 10034,
+          "checks": 9996,
+          "scoreCalls": 137484,
+          "pruned": 80332,
+          "ms": 2470.1854690000036,
+          "validation": {
+            "mixedGroups": 0,
+            "pairs": 0,
+            "positiveGroups": 0,
+            "macroAUC": null,
+            "microAUC": null,
+            "MRR": null,
+            "top1": null
+          },
+          "test": {
+            "mixedGroups": 22,
+            "pairs": 236820,
+            "positiveGroups": 76,
+            "macroAUC": 1,
+            "microAUC": 1,
+            "MRR": 1,
+            "top1": 1
+          }
+        }
+      }
+    }
+  ]
+}
