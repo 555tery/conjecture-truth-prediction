@@ -1,0 +1,165 @@
+{
+  "schema": "actual-mathlib-trace-cohort-v4",
+  "mathlibCommit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "selection": "Prospectively committed before extraction. Select source modules by mathematical family and source length only; no V4 traces or outcomes inspected. Fresh category, measure, ordered field and p-adic valuation training; heldout normed, derivative, field theory and localization. Exclude prior V1–V3 modules and unchanged reserve.",
+  "reserveNotExecuted": [
+    "Mathlib.Order.Interval.Set.Basic",
+    "Mathlib.Analysis.Convex.Basic"
+  ],
+  "excludedDependencyPrefixes": [
+    "Mathlib.Order.Interval",
+    "Mathlib.Analysis.Convex"
+  ],
+  "excludeValidationFamiliesFromTrain": [
+    "Mathlib.Analysis.Normed",
+    "Mathlib.Analysis.Calculus",
+    "Mathlib.FieldTheory",
+    "Mathlib.RingTheory.Localization"
+  ],
+  "modules": [
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Shapes.Products",
+      "split": "train",
+      "family": "category",
+      "sourceLines": 731,
+      "blob": "e1cee05c6a6b3fa337851c7ac42653554f4111bd"
+    },
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Shapes.Equalizers",
+      "split": "train",
+      "family": "category",
+      "sourceLines": 1060,
+      "blob": "0eaff1e6b30689a15f1af6d5b8976b573e3a5249"
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Field.Basic",
+      "split": "train",
+      "family": "ordered_field",
+      "sourceLines": 704,
+      "blob": "1b185b750fcd1d2b3b17d503c639b10fbaac517c"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Basic",
+      "split": "validation",
+      "family": "normed",
+      "sourceLines": 1312,
+      "blob": "212d348e660848652b63a93cb2c18206ad9a503b"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.Basic",
+      "split": "validation",
+      "family": "normed",
+      "sourceLines": 525,
+      "blob": "5bac0e9546a943e66befbdc9939fd9d643977971"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "split": "validation",
+      "family": "derivative",
+      "sourceLines": 996,
+      "blob": "b12298414936b7fd6f4b02b76df4d011bb35b114"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "split": "validation",
+      "family": "derivative",
+      "sourceLines": 559,
+      "blob": "beac430f0a262c1ca439f73f994a52fe20eac25d"
+    },
+    {
+      "module": "Mathlib.FieldTheory.Galois.Basic",
+      "split": "validation",
+      "family": "galois",
+      "sourceLines": 813,
+      "blob": "30be0ccb6f3baec1ef8fa046e675b42509bd8ac7"
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.Basic",
+      "split": "validation",
+      "family": "localization",
+      "sourceLines": 727,
+      "blob": "901814f64802e42b2efe47c726f981ed714b18d0"
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.FractionRing",
+      "split": "validation",
+      "family": "localization",
+      "sourceLines": 835,
+      "blob": "07dcb1bfedba14059533380dbdd3e2e2d1d0e546"
+    },
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback",
+      "split": "train",
+      "family": "category",
+      "sourceLines": 498,
+      "blob": "9800a355183e8d6f45d799ba92d8137cbe281658"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Typeclasses.Finite",
+      "split": "train",
+      "family": "measure",
+      "sourceLines": 667,
+      "blob": "e66be22545ad6cb9050eec0779076e79452906c4"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Restrict",
+      "split": "train",
+      "family": "measure",
+      "sourceLines": 1178,
+      "blob": "6d90458f73a8160645fa360e63a19e861129a8b0"
+    },
+    {
+      "module": "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+      "split": "train",
+      "family": "padic",
+      "sourceLines": 816,
+      "blob": "7678668463f01f80a720769670b962fdee9189e0"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.Basic",
+      "split": "validation",
+      "family": "derivative",
+      "sourceLines": 983,
+      "blob": "b917d66357e208bc5368ca00d617ea8e9a938138"
+    },
+    {
+      "module": "Mathlib.FieldTheory.IntermediateField.Basic",
+      "split": "validation",
+      "family": "galois",
+      "sourceLines": 996,
+      "blob": "fee8f343acc860ee35b17daf27724799af49a7aa"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Hom",
+      "split": "validation",
+      "family": "normed",
+      "sourceLines": 870,
+      "blob": "f411bf91448c6a7a300b626a5d9ca54d1bfae2ea"
+    }
+  ],
+  "priorExcludedModules": [
+    "Mathlib.Data.Option.Basic",
+    "Mathlib.Data.List.Rotate",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Data.Nat.GCD.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Order.Filter.Basic",
+    "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+    "Mathlib.GroupTheory.Coset.Basic",
+    "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+    "Mathlib.LinearAlgebra.Dimension.Finite",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+    "Mathlib.Algebra.Polynomial.Eval.Defs",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+    "Mathlib.Combinatorics.SimpleGraph.Maps",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations",
+    "Mathlib.Topology.Connected.Basic",
+    "Mathlib.Topology.Connected.PathConnected"
+  ]
+}
