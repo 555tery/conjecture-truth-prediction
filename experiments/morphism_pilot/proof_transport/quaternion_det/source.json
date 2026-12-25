@@ -1,0 +1,1 @@
+{"sort":"Matrix (Fin 2) (Fin 2) Complex","operations":["matrix multiplication","determinant"],"theorem":"Matrix.det_mul","mathlib":"b19a33db3379b26e9dd8e640ee93c4f0548fca0a","candidateGrammar":"Each of four complex matrix entries has real and imaginary parts each a signed target coordinate, using distinct coordinate indices."}

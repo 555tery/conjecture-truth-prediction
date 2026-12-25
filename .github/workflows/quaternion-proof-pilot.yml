@@ -1,0 +1,47 @@
+name: Quaternion determinant symbolic proof transport
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/proof_transport/quaternion_det/**'
+      - '.github/workflows/quaternion-proof-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Generate exact polynomial search candidates and evaluator certificates
+        working-directory: experiments/morphism_pilot
+        run: node proof_transport/quaternion_det/solve.mjs /tmp/quaternion-det
+      - name: Check positive negative and stock Lean controls
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          for filename in certificates/Positive01.lean certificates/Negative01.lean StockBaseline.lean; do
+            lake env lean "/tmp/quaternion-det/$filename" | tee "/tmp/quaternion-$(basename "$filename").log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/quaternion-$(basename "$filename").log"
+          done
+      - name: Independently verify all 48 candidate certificates and stock baseline
+        working-directory: experiments/morphism_pilot
+        run: node proof_transport/quaternion_det/verify.mjs /tmp/quaternion-det
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: quaternion-proof-diagnostics
+          path: |
+            /tmp/quaternion-det/report.json
+            /tmp/quaternion-det/lean-report.json
+            /tmp/quaternion-det/lean-logs
+            /tmp/quaternion-*.log
