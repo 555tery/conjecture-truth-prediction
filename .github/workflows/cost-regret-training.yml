@@ -1,0 +1,77 @@
+name: Complete-frontier cost-regret rankers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/gnn/cost_regret_ranker.py'
+      - 'experiments/morphism_pilot/gnn/test_cost_regret_ranker.py'
+      - 'experiments/morphism_pilot/gnn/baseline-cost-regret.py'
+      - '.github/workflows/cost-regret-training.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Generate exact graph and fixed-policy cost sidecars
+        working-directory: experiments/morphism_pilot/gnn
+        run: |
+          mkdir -p /tmp/graph-data /tmp/costs
+          node equational-graphs.mjs /tmp/graph-data family
+          node category-graphs.mjs /tmp/graph-data
+          node constructor-graphs.mjs /tmp/graph-data
+          python sibling-frontiers.py /tmp/graph-data /tmp/costs
+          python symbolic-priorities.py /tmp/graph-data /tmp/costs
+          python baseline-cost-regret.py /tmp/graph-data /tmp/costs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cost-regret-data
+          path: |
+            /tmp/graph-data/*-graphs.jsonl.gz
+            /tmp/costs/*.jsonl.gz
+            /tmp/costs/*MANIFEST.json
+  train:
+    needs: dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        policy: [fresh-expanded-strict, fresh-composition-heldout]
+        layers: [0, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cost-regret-data
+          path: /tmp/data
+      - run: python -m pip install --disable-pip-version-check torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Test exact sidecar admission and differentiable losses
+        working-directory: experiments/morphism_pilot/gnn
+        run: python -m unittest -v test_cost_regret_ranker
+      - name: Paired unweighted and cost-regret ranking, full survivor domains
+        working-directory: experiments/morphism_pilot/gnn
+        run: |
+          set -e
+          eq=$(find /tmp/data -name equational-graphs.jsonl.gz -print -quit)
+          cat=$(find /tmp/data -name category-graphs.jsonl.gz -print -quit)
+          prod=$(find /tmp/data -name constructor-graphs.jsonl.gz -print -quit)
+          front=$(find /tmp/data -name sibling-frontiers.jsonl.gz -print -quit)
+          costs=$(find /tmp/data -name state-baseline-costs.jsonl.gz -print -quit)
+          sym=$(find /tmp/data -name symbolic-priorities.jsonl.gz -print -quit)
+          regret=$(find /tmp/data -name "regret-train-${{ matrix.policy }}.jsonl.gz" -print -quit)
+          test -n "$eq" && test -n "$cat" && test -n "$prod" && test -n "$front" && test -n "$costs" && test -n "$regret" && test -n "$sym"
+          python cost_regret_ranker.py --frontiers "$front" --state-costs "$costs" --train-regret "$regret" --symbolic-scores "$sym" --graphs "$eq" --graphs "$cat" --graphs "$prod" --policy "${{ matrix.policy }}" --objective both --require-complete --layers "${{ matrix.layers }}" --hidden 32 --epochs 16 --seed 17 --threads 2 --output /tmp/cost-report
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-cost-${{ matrix.policy }}-${{ matrix.layers }}-17
+          path: /tmp/cost-report
+          if-no-files-found: ignore
