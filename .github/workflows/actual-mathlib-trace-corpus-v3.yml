@@ -1,0 +1,33 @@
+name: Actual Mathlib tactic trace corpus v3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/trace-corpus-v3/**'
+      - '.github/workflows/actual-mathlib-trace-corpus-v3.yml'
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          lint: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - name: Extract and audit preregistered actual tactic trajectories
+        run: bash real_mathlib/trace-corpus-v3/run.sh /tmp/actual-trace-corpus-v3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-mathlib-tactic-traces-v3
+          path: /tmp/actual-trace-corpus-v3/
