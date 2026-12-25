@@ -358,7 +358,7 @@ theorem demoDelayedWitness : ∃ n : Nat, n = 137 := by
   strict_auto_v3 [] terms [] limit 0 depth 3 budget 30
 
 run_cmd do
-  let index ← makeIndex #[] #[`Init.Prelude]
+  let index ← Lean.Elab.Command.liftCoreM (makeIndex #[] #[`Init.Prelude])
   if index.termSize == 0 then throwError "empty data-term index"
   logInfo m!"generic data term index: {index.termSize} declarations"
 
