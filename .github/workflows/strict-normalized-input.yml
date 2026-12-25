@@ -1,0 +1,47 @@
+name: Strict normalized two-input statement
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/heldout_burnside/strict_inputs/**'
+      - '.github/workflows/strict-normalized-input.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  normalized:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Compile endpoints and generic theory normalization
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          mkdir -p .lake/build/lib/lean
+          for mod in BurnsideInput JespersInput StrictBenchmark TheoryWitnessNormalization StrictNormalizedShape StrictSearchAutoV3; do
+            lake env lean --root=heldout_burnside/strict_inputs -o ".lake/build/lib/lean/$mod.olean" "heldout_burnside/strict_inputs/$mod.lean" | tee "/tmp/normalized-$mod.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/normalized-$mod.log"
+          done
+      - name: Attempt normalized equivalent goal without planted interpretation
+        working-directory: experiments/morphism_pilot
+        run: |
+          set +e
+          timeout 180s lake env lean --root=heldout_burnside/strict_inputs heldout_burnside/strict_inputs/StrictAttemptNormalized.lean >/tmp/normalized-attempt.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/normalized-attempt.log
+          if [ "$rc" = 0 ] && grep -q 'strict_auto_v3: success' /tmp/normalized-attempt.log && grep -Eq 'StrictBenchmark.discoveredNormalized.*(depends on axioms|does not depend on any axioms)' /tmp/normalized-attempt.log && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/normalized-attempt.log; then echo NORMALIZED_CERTIFICATE_COMPILED; elif [ "$rc" = 124 ]; then echo NORMALIZED_UNKNOWN_TIMEOUT; elif grep -q 'strict_auto_v3: unknown' /tmp/normalized-attempt.log; then echo NORMALIZED_UNKNOWN_SEARCH_BUDGET; elif grep -Eq 'maximum (number of heartbeats|recursion depth)' /tmp/normalized-attempt.log; then echo NORMALIZED_UNKNOWN_RESOURCE_BOUND; else echo NORMALIZED_ENGINE_ERROR; exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-normalized-diagnostics
+          path: /tmp/normalized-*.log
