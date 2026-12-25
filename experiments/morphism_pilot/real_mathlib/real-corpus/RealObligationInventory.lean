@@ -78,7 +78,7 @@ private partial def shape : Expr → Nat
 
 def inventory : CommandElabM Unit := do
   let env ← getEnv
-  let mut total := 0
+  let mut total : Nat := 0
   for (name, info) in env.constants do
     match info with
     | .thmInfo thm =>
