@@ -1,0 +1,152 @@
+{
+  "method": "S_pair=\u03a3log p_i + \u03a3_{i<j sharing unresolved var}(log p_ij\u2212log p_i\u2212log p_j), exact p_ij by overlap contingency join; p_ij=0 yields finite priority floor. No pruning, labels, global completions, learned fitting, or test tuning in scoring. Correlation corrections heuristic over overlapping loops, not joint probability.",
+  "scope": "same GAC survivors and complete frontiers; timing excludes common GAC, input parsing, direct independent checks, and evaluation; per-state exact support and pair join computation included",
+  "file": "residual-pair-factor-priorities.jsonl.gz",
+  "sha256": "76db032107f5c260a8ff02d21e42b712ca29219b6bf70d656b12880862e39235",
+  "splits": {
+    "train": {
+      "stats": {
+        "states": 649,
+        "overlapPairs": 152768,
+        "zeroJointStates": 0,
+        "directUnionChecks": 120
+      },
+      "timing": {
+        "states": 649,
+        "total_ms": 1890.742427,
+        "median_ms": 2.710143,
+        "p95_ms": 5.354787
+      },
+      "scalar": {
+        "groups": 420,
+        "work": 4044,
+        "failedWork": 2169,
+        "positiveGroups": 207,
+        "firstHit1": 166,
+        "positiveWork": 2493,
+        "mixedGroups": 117,
+        "mixedWork": 1896,
+        "pnPairs": 117,
+        "pnWins": 43,
+        "pnTies": 64,
+        "allFailWork": 1551,
+        "ppPairs": 37,
+        "ppWins": 17,
+        "ppTies": 2
+      },
+      "pair": {
+        "groups": 420,
+        "work": 3720,
+        "failedWork": 1854,
+        "positiveGroups": 207,
+        "firstHit1": 185,
+        "positiveWork": 2169,
+        "mixedGroups": 117,
+        "mixedWork": 1581,
+        "pnPairs": 117,
+        "pnWins": 95,
+        "pnTies": 0,
+        "allFailWork": 1551,
+        "ppPairs": 37,
+        "ppWins": 19,
+        "ppTies": 1
+      }
+    },
+    "validation": {
+      "stats": {
+        "states": 176,
+        "overlapPairs": 3231,
+        "zeroJointStates": 5,
+        "directUnionChecks": 60
+      },
+      "timing": {
+        "states": 176,
+        "total_ms": 148.387791,
+        "median_ms": 0.667637,
+        "p95_ms": 2.241483
+      },
+      "scalar": {
+        "groups": 162,
+        "work": 708,
+        "failedWork": 227,
+        "positiveGroups": 90,
+        "firstHit1": 74,
+        "positiveWork": 597,
+        "mixedGroups": 39,
+        "mixedWork": 432,
+        "pnPairs": 43,
+        "pnWins": 10,
+        "pnTies": 30,
+        "ppPairs": 12,
+        "ppWins": 10,
+        "ppTies": 1,
+        "allFailWork": 111
+      },
+      "pair": {
+        "groups": 162,
+        "work": 657,
+        "failedWork": 176,
+        "positiveGroups": 90,
+        "firstHit1": 81,
+        "positiveWork": 546,
+        "mixedGroups": 39,
+        "mixedWork": 381,
+        "pnPairs": 43,
+        "pnWins": 33,
+        "pnTies": 0,
+        "ppPairs": 12,
+        "ppWins": 10,
+        "ppTies": 1,
+        "allFailWork": 111
+      }
+    },
+    "test": {
+      "stats": {
+        "states": 133,
+        "overlapPairs": 2090,
+        "zeroJointStates": 10,
+        "directUnionChecks": 60
+      },
+      "timing": {
+        "states": 133,
+        "total_ms": 47.832175,
+        "median_ms": 0.2721,
+        "p95_ms": 1.243931
+      },
+      "scalar": {
+        "groups": 136,
+        "work": 505,
+        "failedWork": 171,
+        "positiveGroups": 76,
+        "firstHit1": 61,
+        "positiveWork": 409,
+        "mixedGroups": 33,
+        "mixedWork": 276,
+        "pnPairs": 33,
+        "pnWins": 3,
+        "pnTies": 30,
+        "allFailWork": 96,
+        "ppPairs": 1,
+        "ppWins": 1,
+        "ppTies": 0
+      },
+      "pair": {
+        "groups": 136,
+        "work": 469,
+        "failedWork": 135,
+        "positiveGroups": 76,
+        "firstHit1": 68,
+        "positiveWork": 373,
+        "mixedGroups": 33,
+        "mixedWork": 240,
+        "pnPairs": 33,
+        "pnWins": 25,
+        "pnTies": 0,
+        "allFailWork": 96,
+        "ppPairs": 1,
+        "ppWins": 1,
+        "ppTies": 0
+      }
+    }
+  }
+}

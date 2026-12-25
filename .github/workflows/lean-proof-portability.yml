@@ -79,6 +79,14 @@ jobs:
           node proof_transport/hall_mask/solve.mjs /tmp/hall-mask
           lake env lean /tmp/hall-mask/GeneratedTransport.lean | tee /tmp/transport-hall.log
           ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-hall.log
+      - name: Fixed-point theorem transport through discovered coordinates
+        if: always()
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          node proof_transport/fixedpoint_coordinate/solve.mjs /tmp/fixedpoint-coordinate
+          lake env lean /tmp/fixedpoint-coordinate/GeneratedTransport.lean | tee /tmp/transport-fixedpoint.log
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-fixedpoint.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
