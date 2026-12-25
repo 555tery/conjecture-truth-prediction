@@ -1,0 +1,1 @@
+{"jobs":6,"slots":8,"masks":[244,154,41,76,135,35],"theorem":"For every set of available slots A, an injective assignment of one eligible slot per job within A exists iff every subset of jobs jointly covers at least its cardinality of available eligible slots."}

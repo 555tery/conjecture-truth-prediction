@@ -64,6 +64,14 @@ jobs:
           lake env lean --root=proof_transport/anchored -o .lake/build/lib/lean/AnchoredSplitEpi.olean proof_transport/anchored/AnchoredSplitEpi.lean
           lake env lean /tmp/anchored/AnchoredSplitEpiCertificates.lean | tee /tmp/transport-anchored.log
           ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-anchored.log
+      - name: Hall theorem to bitmask scheduling transport
+        if: always()
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          node proof_transport/hall_mask/solve.mjs /tmp/hall-mask
+          lake env lean /tmp/hall-mask/GeneratedTransport.lean | tee /tmp/transport-hall.log
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-hall.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
