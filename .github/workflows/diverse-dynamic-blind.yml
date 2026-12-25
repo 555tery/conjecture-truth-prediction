@@ -1,0 +1,140 @@
+name: Diverse frozen dynamic blind native evaluation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diverse-dynamic-blind.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dynamic-blind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 539992e9163d1749f6ec96713985dd28d834e8e3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Same frozen CPU model runtime
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Set locked source paths and compile exact solver
+        shell: bash
+        run: |
+          set -euxo pipefail
+          GN="$GITHUB_WORKSPACE/experiments/morphism_pilot/gnn"
+          LM="$GN/linear-balanced-residual"
+          NB="$LM/diverse-native-baseline"
+          DC="$LM/dynamic-callback"
+          echo "GN=$GN" >> "$GITHUB_ENV"
+          echo "LM=$LM" >> "$GITHUB_ENV"
+          echo "NB=$NB" >> "$GITHUB_ENV"
+          echo "DC=$DC" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$LM:$GN:$NB:$LM/cache-reconstructed:$DC" >> "$GITHUB_ENV"
+          cd "$DC"
+          g++ -O3 -std=c++17 -shared -fPIC post_gac_features.cpp -o post_gac_features.so
+          g++ -O3 -std=c++17 -shared -fPIC compiled_pair_factor.cpp -o compiled_pair_factor_native.so
+          g++ -O3 -std=c++17 -shared -fPIC native_gac.cpp -o native_gac_impl.so
+      - name: Synthetic exact callback and receipt parity before any test payload
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$DC"
+          python -m unittest -v test_dynamic_callback test_diverse_dynamic_blind test_dynamic_receipts 2>&1 | tee /tmp/dynamic-synthetic.log
+          ! grep -qi 'skipped' /tmp/dynamic-synthetic.log
+      - name: Download all 21 locked model ZIPs and verify exact archive hashes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/dynamic-archives
+          LOCK="$LM/diverse-finite-residual/FROZEN_MODEL_ARCHIVES.json"
+          VAL="$LM/diverse-finite-residual/FROZEN_VALIDATION_RESULTS.json"
+          echo "24bd44446d2c8a3991584ad25c95c0a835456ae2a0e39b6de6add4ed1efa938c  $LOCK" | sha256sum -c -
+          echo "57ee3a85358d113515f39bb68c3200c35d74eee5f1da7bd9e90df193ce1c4bc0  $VAL" | sha256sum -c -
+          python - "$LOCK" <<'PY' > /tmp/dynamic-model-archives.tsv
+          import json,sys
+          a=json.load(open(sys.argv[1]))['archives'];assert len(a)==21
+          for name,aid,h in a: print(name,int(aid),h,sep='\t')
+          PY
+          while IFS=$'\t' read -r name id sha; do
+            curl --fail --location --retry 4 --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "/tmp/dynamic-archives/$name.zip"
+            echo "$sha  /tmp/dynamic-archives/$name.zip" | sha256sum -c -
+          done < /tmp/dynamic-model-archives.tsv
+      - name: Download and independently hash locked static report and audited test dataset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 4 --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17845787456/zip" -o /tmp/dynamic-static.zip
+          echo '2e25ed2888b7c393a06426d990e2eddaec726fa0a6e9e8058e14b7b2eec8fca5  /tmp/dynamic-static.zip' | sha256sum -c -
+          curl --fail --location --retry 4 --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17844764439/zip" -o /tmp/dynamic-dataset.zip
+          echo '8cfe10b76e5723fd203e2246641ee9e0ef018383e2561d9ded23a10d314159ce  /tmp/dynamic-dataset.zip' | sha256sum -c -
+          python - <<'PY'
+          import hashlib,zipfile,tarfile,pathlib
+          def h(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          def extract_zip(z,d,expected):
+           root=pathlib.Path(d);root.mkdir();
+           with zipfile.ZipFile(z) as f:
+            assert set(f.namelist())==set(expected) and len(f.namelist())==len(expected)
+            for i in f.infolist():
+             p=pathlib.PurePosixPath(i.filename);assert not p.is_absolute() and '..'not in p.parts and not i.is_dir();assert i.external_attr>>28!=0xa
+             target=root/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(f.read(i))
+          extract_zip('/tmp/dynamic-static.zip','/tmp/dynamic-static',['blind-model-proof.json', 'blind-prelabel-proof.json', 'blind-audit-proof.json', 'independent-audit.json', 'blind-static-results.json'])
+          extract_zip('/tmp/dynamic-dataset.zip','/tmp/dynamic-data',['blind-test.tar.gz'])
+          expected={'/tmp/dynamic-static/blind-model-proof.json': '016a1195db0a8c975b2bb287e8a9908719c4b89d2530f0ddcecc9fd9e128aaf5', '/tmp/dynamic-static/blind-prelabel-proof.json': 'b205ce648e13d73ac4015f8fd75b29fb6fbcda71971e1a477fae4c619046405b', '/tmp/dynamic-static/blind-audit-proof.json': '7217ed2f2fb39bedab6b7b01d8bec5ccc9ba2f7b93865549e8158552857ff00b', '/tmp/dynamic-static/independent-audit.json': '3673e75052e7f39fb82ce977f0fd9f18595079848e8f4109ee9c93302ac7c392', '/tmp/dynamic-static/blind-static-results.json': '415680a8494c62ace0a3d039c97b8d940496424b8ec6a343c4a24650d179799b', '/tmp/dynamic-data/blind-test.tar.gz': '9487004b3fe35b9cfb30b855486c28b01c2a412bf6e8573f485dde5b7215d4bb'}
+          for p,v in expected.items():assert h(p)==v,(p,h(p),v)
+          tar=pathlib.Path('/tmp/dynamic-data/blind-test.tar.gz');root=pathlib.Path('/tmp/dynamic-test');root.mkdir()
+          expected_files=['PRELABEL_GLOBAL_AUDIT.json', 'V3_PRELABEL_ALIAS_COUNT_AUDIT.json', 'test-a/LINEAR_PRELABEL.json', 'test-a/PRELABEL_HASHES.json', 'test-a/LINEAR_LABEL_MANIFEST.json', 'test-a/linear-graphs.jsonl.gz', 'test-a/linear-frontiers.jsonl.gz', 'test-a/linear-costs.jsonl.gz', 'test-a/linear-symbolic.jsonl.gz', 'test-a/linear-pair-symbolic.jsonl.gz', 'test-a/linear-train-regret.jsonl.gz', 'test-b/LINEAR_PRELABEL.json', 'test-b/PRELABEL_HASHES.json', 'test-b/LINEAR_LABEL_MANIFEST.json', 'test-b/linear-graphs.jsonl.gz', 'test-b/linear-frontiers.jsonl.gz', 'test-b/linear-costs.jsonl.gz', 'test-b/linear-symbolic.jsonl.gz', 'test-b/linear-pair-symbolic.jsonl.gz', 'test-b/linear-train-regret.jsonl.gz']
+          with tarfile.open(tar,'r:gz')as t:
+           members=t.getmembers();assert len({m.name for m in members})==len(members)
+           assert {m.name for m in members if m.isfile()}==set(expected_files)
+           assert {m.name for m in members if m.isdir()}=={'test-a','test-b'}
+           assert all(m.isfile()or m.isdir()for m in members)
+           for m in members:
+            p=pathlib.PurePosixPath(m.name);assert not p.is_absolute()and '..'not in p.parts
+            final=root/p
+            if m.isdir():final.mkdir(parents=True,exist_ok=True)
+            else:
+             assert m.isfile();final.parent.mkdir(parents=True,exist_ok=True);final.write_bytes(t.extractfile(m).read())
+          assert h(root/'test-a/LINEAR_LABEL_MANIFEST.json')=='7804c7af566167425e7d7e0fa6ec351979f8b7de1f5ce7ef40ad9c5538b01b9c'
+          assert h(root/'test-b/LINEAR_LABEL_MANIFEST.json')=='37eb262b984fcd71e1fc3d871c2ab4dca1aa137288cf13e798d5c30f62ad1cae'
+          PY
+      - name: All 21 locked checkpoints, two policies, 4 exact baselines, 3 fixed shuffles
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$DC"
+          timeout 300m python -u run_diverse_dynamic_blind.py \
+            --root /tmp/dynamic-test/ \
+            --archives /tmp/dynamic-archives \
+            --lock-dir "$LM/diverse-finite-residual" \
+            --model-proof /tmp/dynamic-static/blind-model-proof.json \
+            --prelabel-proof /tmp/dynamic-static/blind-prelabel-proof.json \
+            --audit-proof /tmp/dynamic-static/blind-audit-proof.json \
+            --independent-audit /tmp/dynamic-static/independent-audit.json \
+            --static-report /tmp/dynamic-static/blind-static-results.json \
+            --out /tmp/dynamic-blind-report.json 2>&1 | tee /tmp/dynamic-run.log
+      - name: Preserve complete or partial native evaluation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diverse-dynamic-blind-fixed-evaluation
+          if-no-files-found: warn
+          path: |
+            /tmp/dynamic-blind-report.json
+            /tmp/dynamic-blind-report.partial.jsonl
+            /tmp/dynamic-run.log
+            /tmp/dynamic-synthetic.log

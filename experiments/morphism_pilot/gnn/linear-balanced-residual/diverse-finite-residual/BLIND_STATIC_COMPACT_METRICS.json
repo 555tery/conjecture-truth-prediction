@@ -1,0 +1,188 @@
+{
+  "run": 51777917167,
+  "scope": "blind test64 after all models locked; offline static fixed-subtree work proxy; no tuning",
+  "audit": {
+    "presentations": 64,
+    "states": 138,
+    "groups": 171,
+    "informativeGroups": 16,
+    "pairs": 16,
+    "candidateGacChecks": [
+      182,
+      152
+    ],
+    "verifiedStates": [
+      76,
+      62
+    ],
+    "PN": 9,
+    "PP": 7,
+    "PNweight": 36,
+    "PPweight": 21,
+    "oracle": 507
+  },
+  "metricFields": [
+    "work",
+    "positiveWork",
+    "weightedLogConcordance",
+    "macroWeightedLogConcordance",
+    "PNwins",
+    "PNties",
+    "PNabsoluteWeightedCorrect",
+    "PPwins",
+    "PPties",
+    "PPabsoluteWeightedCorrect"
+  ],
+  "baseline": {
+    "grammar": [
+      534,
+      233,
+      0.5,
+      0.5,
+      0,
+      9,
+      18,
+      0,
+      7,
+      10.5
+    ],
+    "symbolic": [
+      515,
+      214,
+      0.8439091482703566,
+      0.8125,
+      8,
+      0,
+      33,
+      5,
+      0,
+      16
+    ],
+    "pair": [
+      511,
+      210,
+      0.9318984158515529,
+      0.9375,
+      9,
+      0,
+      36,
+      6,
+      0,
+      17
+    ]
+  },
+  "all21ResidualExactlyEqual": "symbolic",
+  "all21TieExactlyEqual": "pair",
+  "rowFields": [
+    "variant",
+    "seed",
+    "inferenceSeconds"
+  ],
+  "rows": [
+    [
+      "mlp",
+      17,
+      0.002235394000024371
+    ],
+    [
+      "mlp",
+      71,
+      0.0016510380000340774
+    ],
+    [
+      "mlp",
+      271,
+      0.001790737000021636
+    ],
+    [
+      "v2",
+      17,
+      1.1439617990000102
+    ],
+    [
+      "v2",
+      71,
+      1.047365453999987
+    ],
+    [
+      "v2",
+      271,
+      1.0527997110000342
+    ],
+    [
+      "v3",
+      17,
+      1.3363167669999712
+    ],
+    [
+      "v3",
+      71,
+      1.2931059740000137
+    ],
+    [
+      "v3",
+      271,
+      1.285653707999984
+    ],
+    [
+      "v3-absolute-batch",
+      17,
+      1.2854022180000015
+    ],
+    [
+      "v3-absolute-batch",
+      71,
+      1.25762959299999
+    ],
+    [
+      "v3-absolute-batch",
+      271,
+      1.263584036999987
+    ],
+    [
+      "v3-absolute-group",
+      17,
+      1.2771217290000436
+    ],
+    [
+      "v3-absolute-group",
+      71,
+      1.2966468559999953
+    ],
+    [
+      "v3-absolute-group",
+      271,
+      1.2964667130000294
+    ],
+    [
+      "v3context",
+      17,
+      1.3095784749999666
+    ],
+    [
+      "v3context",
+      71,
+      1.3161281269999563
+    ],
+    [
+      "v3context",
+      271,
+      1.3124082030000181
+    ],
+    [
+      "v3context-absolute-batch",
+      17,
+      1.2965876760000015
+    ],
+    [
+      "v3context-absolute-batch",
+      71,
+      1.29658882800004
+    ],
+    [
+      "v3context-absolute-batch",
+      271,
+      1.2928128769999603
+    ]
+  ]
+}
