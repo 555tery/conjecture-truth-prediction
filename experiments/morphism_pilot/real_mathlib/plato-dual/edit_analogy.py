@@ -176,8 +176,8 @@ def compare(train,tr,queries,qu):
     null=collections.defaultdict(list)
     queries_out=[]
     ref_reuse={m:collections.Counter() for m in methods}
-    zero={m:{"reference":sum(np.linalg.norm(tr[m][e["index"]])<=1e-12 for e in train),
-             "query":sum(np.linalg.norm(qu[m][e["index"]])<=1e-12 for e in queries)} for m in tr}
+    zero={m:{"reference":int(sum(np.linalg.norm(tr[m][e["index"]])<=1e-12 for e in train)),
+             "query":int(sum(np.linalg.norm(qu[m][e["index"]])<=1e-12 for e in queries))} for m in tr}
     collision={m:{"reference_unique":len({tuple(tr[m][e["index"]]) for e in train}),
                   "query_unique":len({tuple(qu[m][e["index"]]) for e in queries}),
                   "cross_identical":len({tuple(tr[m][e["index"]]) for e in train}&{tuple(qu[m][e["index"]]) for e in queries})} for m in tr}

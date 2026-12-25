@@ -1,4 +1,5 @@
 import unittest
+import json
 import numpy as np
 import edit_analogy as m
 
@@ -42,6 +43,7 @@ class AnalogyTests(unittest.TestCase):
             tr={k:np.array([[1.,0.],[.5,.5],[0.,1.],[-1.,0.]]) for k in ("edit_global","edit_local")}
             qu={k:np.array([[1.,0.]]) for k in tr}
             a=m.compare(t,tr,q,qu)
+            json.dumps(a,allow_nan=False)
             for e in t:
                 e["tacticKind"]="arbitrary.label"
                 e["weakFamily"]="arbitrary"
