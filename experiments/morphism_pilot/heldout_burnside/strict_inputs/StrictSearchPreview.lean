@@ -363,7 +363,7 @@ private partial def dfsWindow (index : Index) (limit depth fuel pathDepth previe
       if remaining == 0 then break
       let i := start + j
       parent.restore true
-      let step := steps[i]!
+      let some step := steps[i]? | throwError "internal preview index out of bounds"
       remaining := remaining - 1
       stats := {stats with stepCounts := bump stats.stepCounts (stepKind step)}
       let t0 ← IO.monoNanosNow
