@@ -33,6 +33,7 @@ jobs:
           set -euxo pipefail
           lean --version
           lake exe cache get Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+          lake build Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
       - name: Build adapter and elaborate target statement
         working-directory: historical-A
         run: |

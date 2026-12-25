@@ -1,0 +1,383 @@
+{
+  "runId": 51774416551,
+  "artifactId": 17843852857,
+  "artifactSha256": "332315ef9e11f34184d5a91c8f340cc64a1867a3582bafa415e2e4dc9698b8fc",
+  "commit": "43edf82fd30b57f071819c57747cdf018103cc03",
+  "status": "success",
+  "evaluation": "validation only; 0 informative groups; equal work cannot establish advantage",
+  "medianInferenceSeconds": {
+    "gnn": 0.008739805000004708,
+    "mlp": 0.00014104600001019207
+  },
+  "validation": {
+    "scope": "validation-only frozen inference; no fitting or test access",
+    "protocolSha256": "47b204afccb7686b4887a2384ce838ff9ab19f71e999d9c04e831e70942d5e25",
+    "validationHashes": {
+      "prelabel": "f20b31f386131f0a5993738175a995660380614b258f2ec7bbd296ac2103f242",
+      "manifest": "1071cf1414d55668692ddd68734283fb14aa028afc622cc44412a41e39db6f7e",
+      "global": "4d0f36f04a3839c5a5ac5ccbec940c6ca0546eb01ab5388315bbd91eafd9a456",
+      "encoding": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6"
+    },
+    "baselines": {
+      "grammar": {
+        "groups": 48,
+        "work": 11,
+        "oracle": 11,
+        "positiveWork": 7,
+        "positiveGroups": 4,
+        "regret": 0,
+        "informativeGroups": 0,
+        "weightedConcordance": null,
+        "macroWeightedConcordance": null
+      },
+      "symbolic": {
+        "groups": 48,
+        "work": 11,
+        "oracle": 11,
+        "positiveWork": 7,
+        "positiveGroups": 4,
+        "regret": 0,
+        "informativeGroups": 0,
+        "weightedConcordance": null,
+        "macroWeightedConcordance": null
+      },
+      "pair": {
+        "groups": 48,
+        "work": 11,
+        "oracle": 11,
+        "positiveWork": 7,
+        "positiveGroups": 4,
+        "regret": 0,
+        "informativeGroups": 0,
+        "weightedConcordance": null,
+        "macroWeightedConcordance": null
+      }
+    },
+    "models": [
+      {
+        "cohort": 30,
+        "arch": "mlp",
+        "seed": 17,
+        "sha256": "48f4831d7580c6a836b833323df8a228a4c45a8dd66b003565b36686227ba24b",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.000591511999971317
+      },
+      {
+        "cohort": 30,
+        "arch": "gnn",
+        "seed": 17,
+        "sha256": "69364f018da29cbc0bd855c3dc6d03fedba33845a14f9535b4c2e95cae9f4b31",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.01193784899999173
+      },
+      {
+        "cohort": 30,
+        "arch": "mlp",
+        "seed": 71,
+        "sha256": "9c90d8bd18f4f53e7c8f0f49ad5f6c3eb014bba1a6908e29a8827a6781fb2db4",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.00016281000000617496
+      },
+      {
+        "cohort": 30,
+        "arch": "gnn",
+        "seed": 71,
+        "sha256": "d360142bdd0ab9d175ac37d0005a2e2f2911fe38478176d8ff33da398158db6d",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.009656587999984367
+      },
+      {
+        "cohort": 30,
+        "arch": "mlp",
+        "seed": 271,
+        "sha256": "e46f005596148921d7c75026149bc8e17f9e477bf324d59be986c95238ecee87",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.00013945200004172875
+      },
+      {
+        "cohort": 30,
+        "arch": "gnn",
+        "seed": 271,
+        "sha256": "981a9db593a72b0d5c60890dfc7939ae229bf89b3fe289a3520aa83f31e2a834",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008556925000050342
+      },
+      {
+        "cohort": 60,
+        "arch": "mlp",
+        "seed": 17,
+        "sha256": "0a328c6d3a21c1873c41388b7026a421a35d8e7a28625ed476c9776ceafa008d",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.00017210699996894618
+      },
+      {
+        "cohort": 60,
+        "arch": "gnn",
+        "seed": 17,
+        "sha256": "6148397da792b0a81e9ba25aae133438647b50211738d21de922a800e4264fb7",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008460945999956948
+      },
+      {
+        "cohort": 60,
+        "arch": "mlp",
+        "seed": 71,
+        "sha256": "386c4a05a5de0d93853170ba0caee631c3fd9faf956c453f38045f0906cd178e",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.00013825300004555174
+      },
+      {
+        "cohort": 60,
+        "arch": "gnn",
+        "seed": 71,
+        "sha256": "64dca211b5a5d02c7263e7c0866cd6fb80ae55b5f49d37b28a63a2eae29289dd",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008828465000021879
+      },
+      {
+        "cohort": 60,
+        "arch": "mlp",
+        "seed": 271,
+        "sha256": "a62162be15bfeb74a0b6366da9377f1c082a6d2203804afce62da80c12cc7831",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.0001381409999794414
+      },
+      {
+        "cohort": 60,
+        "arch": "gnn",
+        "seed": 271,
+        "sha256": "336e2f6000395bddffd987ab9a4e432480498718610d395734230581043878d7",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008739805000004708
+      },
+      {
+        "cohort": 120,
+        "arch": "mlp",
+        "seed": 17,
+        "sha256": "fb8d5fe5bf5adcd4be97308e5c67e2578480d43a050f359724a58dc813650599",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.00014104600001019207
+      },
+      {
+        "cohort": 120,
+        "arch": "gnn",
+        "seed": 17,
+        "sha256": "0c63c9311f9ef88bcfb0895266f91af141e9f29301039a85f04f45cf82f43fe9",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008758040000031997
+      },
+      {
+        "cohort": 120,
+        "arch": "mlp",
+        "seed": 71,
+        "sha256": "b3a7438370476b75f0ae709ca976bf7fe48f68140c6b3e85121b7a721535d51c",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.0001636719999851266
+      },
+      {
+        "cohort": 120,
+        "arch": "gnn",
+        "seed": 71,
+        "sha256": "89fbdfed9047c18b3d800fc6aba32e1fb50e575edef00c7b528c94cf340963e6",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008735660000013468
+      },
+      {
+        "cohort": 120,
+        "arch": "mlp",
+        "seed": 271,
+        "sha256": "1d9ebfd96ceaad60cbc73656505c63d9917cd2391fc8782d83c9b6365ddaabc5",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.0001406659999929616
+      },
+      {
+        "cohort": 120,
+        "arch": "gnn",
+        "seed": 271,
+        "sha256": "7ccf270fd292058ca276127aaec6d7b7c78b00e7bd67cc3d85cc2fc284049adf",
+        "metrics": {
+          "groups": 48,
+          "work": 11,
+          "oracle": 11,
+          "positiveWork": 7,
+          "positiveGroups": 4,
+          "regret": 0,
+          "informativeGroups": 0,
+          "weightedConcordance": null,
+          "macroWeightedConcordance": null
+        },
+        "inferenceSeconds": 0.008496286000024611
+      }
+    ]
+  }
+}
