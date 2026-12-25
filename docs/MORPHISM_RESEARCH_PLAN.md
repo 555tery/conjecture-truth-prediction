@@ -35,6 +35,10 @@ A finite search over a grammar with decidable checks can be exhaustive and retur
 - Use negatives from inconsistent fixed partial maps, typed or semantic obstacles, and small exhaustively eliminated spaces. A counterexample to one candidate does not refute all other candidates. Keep unlabeled/timeout states separate; scarcity of negatives motivates contrastive or positive-unlabeled training and calibrated evaluation, not an easy 'unknown' third truth class.
 - Group all representations, masks, synthetic variants and related maps of the same bridge family in one train/calibration/test group. Hide target-aiding bridge declarations and their aliases, explicit proof of the answer, source names/metadata, and gold target symbol sets. Include typed distractors and entire held-out theory families. Evaluate prospective new pairs separately.
 
+## Flagship held-out benchmark
+
+The [Burnside groups–skew braces–YBE benchmark](BRACE_BURNSIDE_BENCHMARK.md) is a central substantive reconstruction test, distinguishing the elementary conjugation bridge from faithful free-rack and full theorem transport. Keep the exact gold bridge and its variants outside the model-visible training/retrieval split.
+
 ## Minimum experiment
 
 First implement and validate the deterministic baseline in a deliberately small typed grammar; test known-map replay and hidden-map reconstruction separately. Existing [rack enumeration](../experiments/rack_bridge_enumeration.mjs) is a reproducible bounded toy example, not a general theory-morphism solver. Add controls with artificial renaming, argument permutations, incompatible axioms, and transfer requiring composite terms. Do not let all variants of the same operation pattern leak across partitions.

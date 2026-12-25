@@ -17,6 +17,7 @@ Success requires reproducible gains in the number of distinct certified bridges 
 
 ## Plans and evidence
 
+- [Flagship Burnside–brace–YBE benchmark](docs/BRACE_BURNSIDE_BENCHMARK.md) — blind reconstruction of our existing multi-theory transfer, with progressively harder obligations.
 - [Central research plan](docs/MORPHISM_RESEARCH_PLAN.md) — task definition, architecture, training data, bounded guarantees, and Lean proof-utility benchmark.
 - [Focused novelty audit](docs/MORPHISM_NOVELTY_AUDIT.md) — strong precedents that narrow the claim.
 - [Symbolic and learned morphism review](docs/SYMBOLIC_MORPHISMS.md) — prior art, Left to Solve integration, deterministic search and learned ordering.
