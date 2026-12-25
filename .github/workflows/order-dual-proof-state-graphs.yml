@@ -35,6 +35,9 @@ jobs:
           lake env lean "$D/OrderDualProofGraphs.lean" | tee "$D/lean.log"
           ! grep -E 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "$D/lean.log"
           test "$(grep -c 'does not depend on any axioms' "$D/lean.log")" = 4
+          test "$(grep -c 'KEY_STEP ' "$D/lean.log")" = 18
+          test "$(find "$D" -maxdepth 1 -type f -name 'raw.jsonl.*' | wc -l)" = 26
+          cat "$D"/raw.jsonl.* > "$D/raw.jsonl"
           node real_mathlib/plato-dual/encode-proof-states.mjs "$D/raw.jsonl" "$D"
           sha256sum "$D/OrderDualProofGraphs.lean" lake-manifest.json > "$D/provenance.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

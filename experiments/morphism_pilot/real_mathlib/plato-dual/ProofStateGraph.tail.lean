@@ -87,7 +87,6 @@ elab "key_graph" p:str s:str n:num phase:str k:str a:str "(" t:tacticSeq ")" : t
     ("before", before), ("after", after),
     ("beforeScope", beforeScope), ("afterScope", afterScope)]
   let some path ← IO.getEnv "KEY_GRAPH_OUT" | throwError "KEY_GRAPH_OUT required"
-  IO.FS.withFile ⟨path⟩ .append fun f => do
-    f.putStr (row.compress ++ "\n")
-    f.flush
+  let rowPath := path ++ "." ++ p.getString ++ "." ++ s.getString ++ "." ++ toString n.getNat
+  IO.FS.writeFile ⟨rowPath⟩ (row.compress ++ "\n")
 end ProofStateGraph
