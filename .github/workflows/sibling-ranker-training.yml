@@ -1,0 +1,97 @@
+name: Filtered sibling ranking
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/gnn/sibling_ranker.py'
+      - 'experiments/morphism_pilot/gnn/test_sibling_ranker.py'
+      - 'experiments/morphism_pilot/gnn/sibling-frontiers.py'
+      - 'experiments/morphism_pilot/gnn/symbolic-priorities.py'
+      - '.github/workflows/sibling-ranker-training.yml'
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Fixed random seed
+        required: true
+        default: '17'
+        type: choice
+        options:
+          - '17'
+          - '71'
+          - '271'
+permissions:
+  contents: read
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reproduce three independent exact corpora
+        working-directory: experiments/morphism_pilot/gnn
+        run: |
+          mkdir -p /tmp/sibling-data /tmp/merged
+          node equational-graphs.mjs /tmp/sibling-data family
+          node category-graphs.mjs /tmp/sibling-data
+          node constructor-graphs.mjs /tmp/sibling-data
+          python sibling-frontiers.py /tmp/sibling-data /tmp/merged
+          python symbolic-priorities.py /tmp/sibling-data /tmp/merged
+          python - <<'PY'
+          import gzip,json
+          paths=['equational','category','constructor']
+          counts=[sum(1 for _ in gzip.open('/tmp/sibling-data/'+x+'-graphs.jsonl.gz','rt')) for x in paths]
+          print(counts)
+          assert counts==[39102,22072,23651]
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sibling-data
+          path: |
+            /tmp/sibling-data/*-graphs.jsonl.gz
+            /tmp/merged/sibling-frontiers.jsonl.gz
+            /tmp/merged/symbolic-priorities.jsonl.gz
+            /tmp/merged/FRONTIER_MANIFEST.json
+            /tmp/merged/SYMBOLIC_PRIORITY_MANIFEST.json
+  train:
+    needs: dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        policy: [fresh-expanded-strict, fresh-composition-heldout]
+        objective: [bce, pairwise, listwise]
+        layers: [0, 3]
+    env:
+      SEED: ${{ inputs.seed || '17' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sibling-data
+          path: /tmp/data
+      - run: python -m pip install --disable-pip-version-check torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Unit tests
+        working-directory: experiments/morphism_pilot/gnn
+        run: python -m unittest -v test_sibling_ranker.py
+      - name: Train and evaluate fixed split and objective
+        working-directory: experiments/morphism_pilot/gnn
+        run: |
+          set -e
+          eq=$(find /tmp/data -name equational-graphs.jsonl.gz -print -quit)
+          cat=$(find /tmp/data -name category-graphs.jsonl.gz -print -quit)
+          prod=$(find /tmp/data -name constructor-graphs.jsonl.gz -print -quit)
+          fronts=$(find /tmp/data -name sibling-frontiers.jsonl.gz -print -quit)
+          sym=$(find /tmp/data -name symbolic-priorities.jsonl.gz -print -quit)
+          test -n "$eq" && test -n "$cat" && test -n "$prod" && test -n "$fronts" && test -n "$sym"
+          python sibling_ranker.py --frontiers "$fronts" --symbolic-scores "$sym" --graphs "$eq" --graphs "$cat" --graphs "$prod" --policy "${{ matrix.policy }}" --objective "${{ matrix.objective }}" --layers "${{ matrix.layers }}" --hidden 32 --seed "$SEED" --epochs 12 --batch-size 48 --max-nodes 16000 --patience 4 --threads 2 --output /tmp/sibling-report
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sibling-${{ matrix.policy }}-${{ matrix.objective }}-${{ matrix.layers }}-${{ env.SEED }}
+          path: /tmp/sibling-report
+          if-no-files-found: ignore

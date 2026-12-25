@@ -1,0 +1,27 @@
+{
+  "score": "sum over each source-axiom scope of log(number of locally satisfying completions / number of possible local completions under this partial state). Fully assigned satisfied axioms contribute 0. Higher preferred. Independent constraint scopes; not joint completion count or probability. Only sound-filter survivors emitted. No state labels read for score.",
+  "file": "symbolic-priorities.jsonl.gz",
+  "sha256": "9cb74196b6e153ae6584f08f8021d14ca1040ee66665d48dda228d5390cc2d04",
+  "counts": {
+    "equational-order-boolean": {
+      "states": 11018,
+      "survivors": 5242
+    },
+    "equational-word-monoid": {
+      "states": 13903,
+      "survivors": 5654
+    },
+    "equational-commutative-semiring": {
+      "states": 14181,
+      "survivors": 6423
+    },
+    "equational-acyclic-category": {
+      "states": 22072,
+      "survivors": 7292
+    },
+    "equational-free-constructor-products": {
+      "states": 23651,
+      "survivors": 9503
+    }
+  }
+}
