@@ -63,8 +63,7 @@ private def certify (cutoff : ModuleIdx) (info : ConstantInfo) (xs : Array Expr)
   if !(value.getUsedConstants.all (beforeModule env cutoff)) then
     return {status := "dependency_guard_rejected"}
   let name := `TraceKernel.certificate
-  let decl : Declaration := .thmDecl {name := name, levelParams := info.levelParams,
-    type := info.type, value := value}
+  let decl : Declaration := .thmDecl {name := name, levelParams := info.levelParams, type := info.type, value := value}
   match env.addDeclCore (cap*1000).toUSize (2000 : Nat).toUSize decl none true with
   | .error _ => return {status := "kernel_rejected_or_bounded"}
   | .ok checked =>
@@ -85,9 +84,9 @@ private def tryCandidate (cutoff : ModuleIdx) (info : ConstantInfo) (xs : Array 
   let result : Result ← withTheReader Core.Context (fun ctx => {ctx with initHeartbeats := start, maxHeartbeats := localCap}) do
     try
       let goal ← mkFreshExprSyntheticOpaqueMVar target
-      let lemma ← Lean.Meta.LibrarySearch.mkLibrarySearchLemma name orient
+      let ruleExpr ← Lean.Meta.LibrarySearch.mkLibrarySearchLemma name orient
       let applied ← try
-        pure (some (← goal.mvarId!.apply lemma {newGoals := .nonDependentFirst}))
+        pure (some (← goal.mvarId!.apply ruleExpr {newGoals := .nonDependentFirst}))
       catch _ => pure none
       let some pending := applied | return {status := "apply_failed"}
       let residual := pending.length
@@ -142,7 +141,7 @@ private def traceDecl (split family : String) (query : Name) (limit cap : Nat) :
     let summary := Json.mkObj [("split",toJson split),("family",toJson family),("query",toJson (toString query)),
       ("status",toJson "completed_slate"),("rawCandidates",toJson found.size),
       ("eligibleCandidates",toJson filtered.size),("tested",toJson slate.size),("certified",toJson certified),
-      ("truncated",toJson (slate.size < filtered.size)),("candidateCapUserHeartbeats",toJson cap)]
+      ("truncated",toJson (decide (slate.size < filtered.size))),("candidateCapUserHeartbeats",toJson cap)]
     logInfo m!"TRACE_QUERY {summary.compress}"
 
 syntax (name := traceDeclCmd) "#trace_obligation" str str ident "limit" num "cap" num : command
