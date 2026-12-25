@@ -90,21 +90,44 @@ structure Stats where
   rejectedParent : Nat := 0
   rejectedAssignment : Nat := 0
   eligibleAtomic : Nat := 0
+  events : Nat := 0
+  blocks : Nat := 0
+
+def eventMetadata (moduleName split eventKind : String) (ti : TacticInfo) (ctx? : Option ContextInfo)
+    (blockId eventOrdinal : Option Nat) : Json :=
+  Json.mkObj [
+    ("kind", toJson eventKind), ("module", toJson moduleName), ("split", toJson split),
+    ("theorem", toJson ((ctx?.bind (·.parentDecl?)).map toString)),
+    ("tacticKind", toJson ti.stx.getKind.toString),
+    ("sourceStart", toJson (ti.stx.getPos?.map (·.byteIdx))),
+    ("sourceEnd", toJson (ti.stx.getTailPos?.map (·.byteIdx))),
+    ("blockId", toJson blockId), ("eventOrdinal", toJson eventOrdinal),
+    ("beforeGoalIds", toJson (ti.goalsBefore.map (fun g => g.name.toString))),
+    ("afterGoalIds", toJson (ti.goalsAfter.map (fun g => g.name.toString)))]
 
 partial def walk (finalEnv : Environment) (moduleName split : String)
-    (rows : IO.Ref (Array String)) (seen : IO.Ref (Std.HashSet String))
-    (stats : IO.Ref Stats) : InfoTree → Option ContextInfo → IO Unit := go
+    (rows events : IO.Ref (Array String)) (seen : IO.Ref (Std.HashSet String))
+    (stats : IO.Ref Stats) : InfoTree → Option ContextInfo → Option Nat → IO Unit := go
 where
-  go tree ctx? := do
+  go tree ctx? blockId := do
     match tree with
     | .hole _ => pure ()
-    | .context c child => go child (c.mergeIntoOuter? ctx?)
+    | .context c child => go child (c.mergeIntoOuter? ctx?) blockId
     | .node i children =>
       let mut descend := true
+      let mut childBlockId := blockId
       if let .ofTacticInfo ti := i then
         let k := ti.stx.getKind.toString
+        if k == "Lean.Parser.Term.byTactic" || k == "Lean.Parser.Term.byTactic'" then
+          let id := (← stats.get).blocks
+          stats.modify fun s => {s with blocks := s.blocks + 1}
+          childBlockId := some id
+          events.modify fun rs => rs.push (eventMetadata moduleName split "block" ti ctx? childBlockId none).compress
         if originalSyntax ti.stx && !isContainer k then
           descend := false
+          let ordinal := (← stats.get).events
+          stats.modify fun s => {s with events := s.events + 1}
+          events.modify fun rs => rs.push (eventMetadata moduleName split "event" ti ctx? childBlockId (some ordinal)).compress
           if isAtomic k && !ti.goalsBefore.isEmpty then
             stats.modify fun s => {s with eligibleAtomic := s.eligibleAtomic + 1}
             if let some ctx := ctx? then
@@ -125,7 +148,8 @@ where
                           let r := Json.mkObj [
                             ("module", toJson moduleName), ("split", toJson split),
                             ("theorem", toJson parent.toString), ("tacticKind", toJson k),
-                            ("span", toJson span), ("before", before), ("after", after),
+                            ("span", toJson span), ("eventOrdinal", toJson ordinal), ("blockId", toJson childBlockId),
+                            ("before", before), ("after", after),
                             ("focusedGoalsBefore", toJson ti.goalsBefore.length),
                             ("focusedGoalsAfter", toJson ti.goalsAfter.length)]
                           rows.modify fun rs => rs.push r.compress
@@ -135,7 +159,7 @@ where
                 else stats.modify fun s => {s with rejectedParent := s.rejectedParent + 1}
       if descend then
         for child in children do
-          go child (i.updateContext? ctx?)
+          go child (i.updateContext? ctx?) childBlockId
 
 end TraceCorpus
 
@@ -160,10 +184,12 @@ unsafe def main (args : List String) : IO UInt32 := do
   let some trees := Lean.Language.Lean.foldCmdSnaps? snap (#[] : Array InfoTree)
     (fun acc c => match c.elabSnap.infoTreeSnap.get.infoTree? with | some t => acc.push t | none => acc) | return 1
   let rows ← IO.mkRef (#[] : Array String)
+  let events ← IO.mkRef (#[] : Array String)
   let seen ← IO.mkRef ({} : Std.HashSet String)
   let stats ← IO.mkRef ({} : TraceCorpus.Stats)
-  for t in trees do TraceCorpus.walk finalState.env moduleName split rows seen stats t none
+  for t in trees do TraceCorpus.walk finalState.env moduleName split rows events seen stats t none none
   let s ← stats.get
   IO.FS.writeFile output (String.intercalate "\n" (← rows.get).toList ++ "\n")
-  IO.println s!"TRACE_CORPUS {moduleName} eligible={s.eligibleAtomic} emitted={s.emitted} skippedOpenOrExcluded={s.skipped} unchanged={s.unchanged} rejectedParent={s.rejectedParent} rejectedAssignment={s.rejectedAssignment}"
+  IO.FS.writeFile (output ++ ".events") (String.intercalate "\n" (← events.get).toList ++ "\n")
+  IO.println s!"TRACE_CORPUS {moduleName} eligible={s.eligibleAtomic} emitted={s.emitted} skippedOpenOrExcluded={s.skipped} unchanged={s.unchanged} rejectedParent={s.rejectedParent} rejectedAssignment={s.rejectedAssignment} events={s.events} blocks={s.blocks}"
   return if s.emitted > 0 then 0 else 1
