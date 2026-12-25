@@ -36,6 +36,13 @@ jobs:
           PY
           lake env lean /tmp/ActualDualRegistry.lean
           python3 real_mathlib/plato-dual/validate_dual_corpus.py /tmp/plato-dual
+      - name: Fit train-only orthogonal map and evaluate locked validation families
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/plato-dual-venv
+          /tmp/plato-dual-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/plato-dual-venv/bin/python real_mathlib/plato-dual/geometric_dual.py --graphs /tmp/plato-dual/dual-graphs.jsonl --pairs /tmp/plato-dual/dual-pairs.json --split validation | tee /tmp/plato-dual/geometric-validation.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
