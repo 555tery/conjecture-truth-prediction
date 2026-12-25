@@ -21,6 +21,7 @@ The model should obey complementarity under negation: p(¬H) = 1 − p(H). We al
 - [Research plan](docs/RESEARCH_PLAN.md): task definition, architecture, coherence constraints, experimental design and limitations.
 - [Dataset protocol](docs/DATASET.md): labels, sources, provenance and leakage controls.
 - [Related work](docs/RELATED_WORK.md): logical uncertainty, mathematical judgment benchmarks and existing datasets.
+- [Prior-art and implementation review](docs/PRIOR_ART_REVIEW.md): direct existing ETP classifiers, available weights, data audit and concrete first experiments.
 - [Experiment log](experiments/README.md): reproducibility protocol and planned baseline comparisons.
 
 ## Status

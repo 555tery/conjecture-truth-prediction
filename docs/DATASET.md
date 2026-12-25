@@ -10,6 +10,9 @@
 
 Prefer individually verified counterexamples and exact Lean proposition proofs. For real resolved conjectures, confirm the original proposition, resolution date, exact proof/reference, and assumptions. For independence, retain the separate axiom-relative label and proof of independence.
 
+- [Equational Theories Project dashboard](https://teorth.github.io/equational_theories/dashboard/): 22,028,942 nonreflexive implications of 4,694 laws; Apache2. Strongest first pilot corpus. Split entire equivalent/dual/template families and both endpoints, not random edges; hide equation IDs. Distinguish finite and arbitrary magma graphs.
+- [Lean Workbook](https://huggingface.co/datasets/internlm/Lean-Workbook): released proved/disproved trace subset; reconstruct and replay full statement or negation, extract only verified labels. See the [detailed source audit](PRIOR_ART_REVIEW.md#4-data-acquisition-and-leakage) for further sources and caveats.
+
 ## Proposed record (internal data metadata, not model input)
 
 - stable id, statement_family_id, source_document_id, domain;

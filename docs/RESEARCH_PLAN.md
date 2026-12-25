@@ -24,6 +24,8 @@ Assuming consistency of theory T, the metamathematical states are provable in T,
 
 ## 4. Experiments
 
+The [prior-art review](PRIOR_ART_REVIEW.md) identifies ETP and Topaz as direct existing classifiers. The first pilot will reproduce existing results, then test both-endpoint equivalence-class holdouts and higher-order transfer. A separate broad Lean track uses audited natural disproofs and held-out theorem families. Binary conjecture prediction itself is not a novelty claim.
+
 1. Build a small auditable dataset of statement/negation pairs from Lean proofs, explicitly verified false statements and source-linked real conjectures with resolved outcomes. Keep provenance metadata unavailable during prediction.
 2. Establish naive majority and 0.5 baselines; evaluate text n-grams, a frozen encoder, and direct predictions from available pretrained models. Label the model and revision.
 3. Enforce negation complementarity on all supported inputs; add equivalence/implication pairs and report independent ablations, including lexical and canonical-input controls.
