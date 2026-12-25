@@ -1,0 +1,21 @@
+{
+  "manifestSha256": "848e52b89add0a86138010eb4e643ea50122b06846c7fc773bea0a99cd4d920c",
+  "zipSha256": "ecda1a25a610cdf327f2add7781df6b0976b40f475c8a64ea2cce9c547e746be",
+  "inventoryLogSha256": "5da7e4607abed2ad2905878ef44a1bc58307633c6eca8b58c5c3bf81165f5b3e",
+  "eligibleRowsSha256": "ec534bebcc89e3f43481fc9c28c3060a6ef56daed7a639d091bc28fd790bbe1c",
+  "selectorReplayExact": true,
+  "uniqueQueryNames": 292,
+  "uniqueShapeHashes": 292,
+  "selected": {
+    "train": 196,
+    "validation": 48,
+    "reserve": 48
+  },
+  "pilot": {
+    "train": 30,
+    "validation": 7,
+    "reserve": 7
+  },
+  "uniqueModules": 96,
+  "scope": "Type-only inventory artifact, no candidate slate or outcome labels."
+}
