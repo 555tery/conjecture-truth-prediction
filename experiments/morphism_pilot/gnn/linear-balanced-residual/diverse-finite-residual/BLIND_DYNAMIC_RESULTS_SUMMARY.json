@@ -1,0 +1,377 @@
+{
+  "run": 51778584500,
+  "artifact": {
+    "id": 17845862071,
+    "archiveSha256": "97ffbdaebdb47ee7473791cdb73842a4d048e144295565f41815315d46e56703",
+    "reportSha256": "0de328af840cfe89bbecef5dfcaefd8a3ba2343b352c96f9d32986c6e51baacc"
+  },
+  "scope": "All 21 frozen checkpoints ×2 policies and four exact baselines; 3 shuffled repeats, same native GAC and final witness verification; no fitting/model selection.",
+  "verified": {
+    "methodRuns": 138,
+    "roots": 64,
+    "satisfiable": 16
+  },
+  "fields": [
+    "method",
+    "repeats",
+    "exactWork",
+    "medianWallSeconds"
+  ],
+  "methods": [
+    [
+      "v3context-absolute-batch-271/pairTieOnly",
+      3,
+      452,
+      0.44878504899998006
+    ],
+    [
+      "v2-271/full",
+      3,
+      456,
+      0.7640738109999745
+    ],
+    [
+      "v3-absolute-batch-71/pairTieOnly",
+      3,
+      452,
+      0.4585695170001429
+    ],
+    [
+      "v3-absolute-batch-17/full",
+      3,
+      456,
+      1.1095459170000765
+    ],
+    [
+      "v3-absolute-group-271/full",
+      3,
+      456,
+      1.095006754999929
+    ],
+    [
+      "v2-71/full",
+      3,
+      456,
+      0.8086575049997862
+    ],
+    [
+      "probe-pair",
+      3,
+      486,
+      0.04849922900001502
+    ],
+    [
+      "v3-71/full",
+      3,
+      456,
+      1.1070680280000147
+    ],
+    [
+      "v3context-absolute-batch-17/full",
+      3,
+      456,
+      1.0812308709999314
+    ],
+    [
+      "v3context-absolute-batch-271/full",
+      3,
+      456,
+      1.0958993959999646
+    ],
+    [
+      "mlp-271/pairTieOnly",
+      3,
+      452,
+      0.24441810800016128
+    ],
+    [
+      "v3context-absolute-batch-71/pairTieOnly",
+      3,
+      452,
+      0.4500412920000656
+    ],
+    [
+      "v3-271/full",
+      3,
+      456,
+      1.0951292000000734
+    ],
+    [
+      "v3context-absolute-batch-71/full",
+      3,
+      456,
+      1.1057522459999234
+    ],
+    [
+      "v3-17/full",
+      3,
+      456,
+      1.0788358660000341
+    ],
+    [
+      "v3-absolute-group-271/pairTieOnly",
+      3,
+      452,
+      0.44688004900012857
+    ],
+    [
+      "v3context-271/pairTieOnly",
+      3,
+      452,
+      0.4542658629999039
+    ],
+    [
+      "grammar",
+      3,
+      475,
+      0.04383719099999439
+    ],
+    [
+      "v3context-71/full",
+      3,
+      456,
+      1.086622746000046
+    ],
+    [
+      "v3-absolute-group-71/full",
+      3,
+      456,
+      1.0815034700000155
+    ],
+    [
+      "v3context-71/pairTieOnly",
+      3,
+      452,
+      0.4367250009999992
+    ],
+    [
+      "v3context-17/pairTieOnly",
+      3,
+      452,
+      0.5146374819999835
+    ],
+    [
+      "mlp-71/pairTieOnly",
+      3,
+      452,
+      0.244821652999903
+    ],
+    [
+      "mlp-71/full",
+      3,
+      456,
+      0.5939289649999466
+    ],
+    [
+      "v3-absolute-group-17/pairTieOnly",
+      3,
+      452,
+      0.5077053609998927
+    ],
+    [
+      "v3-absolute-batch-271/full",
+      3,
+      456,
+      1.1146296300001666
+    ],
+    [
+      "mlp-17/full",
+      3,
+      456,
+      0.5960480390000242
+    ],
+    [
+      "v3-17/pairTieOnly",
+      3,
+      452,
+      0.4924241499999624
+    ],
+    [
+      "v3context-271/full",
+      3,
+      456,
+      1.0771059080000214
+    ],
+    [
+      "v3-absolute-group-17/full",
+      3,
+      456,
+      1.079967851000049
+    ],
+    [
+      "v2-17/full",
+      3,
+      456,
+      0.8249415919999734
+    ],
+    [
+      "v3context-17/full",
+      3,
+      456,
+      1.0571287130000258
+    ],
+    [
+      "v3context-absolute-batch-17/pairTieOnly",
+      3,
+      452,
+      0.443929130999976
+    ],
+    [
+      "mlp-271/full",
+      3,
+      456,
+      0.5968261510000019
+    ],
+    [
+      "v3-absolute-batch-71/full",
+      3,
+      456,
+      1.0718694939999693
+    ],
+    [
+      "v2-271/pairTieOnly",
+      3,
+      452,
+      0.3804539200000647
+    ],
+    [
+      "v3-absolute-group-71/pairTieOnly",
+      3,
+      452,
+      0.4397225579999855
+    ],
+    [
+      "v3-71/pairTieOnly",
+      3,
+      452,
+      0.5189940920000993
+    ],
+    [
+      "pair",
+      3,
+      452,
+      0.047190591000031645
+    ],
+    [
+      "v2-71/pairTieOnly",
+      3,
+      452,
+      0.31153479399995376
+    ],
+    [
+      "mlp-17/pairTieOnly",
+      3,
+      452,
+      0.24388995799989743
+    ],
+    [
+      "v2-17/pairTieOnly",
+      3,
+      452,
+      0.37932989699994835
+    ],
+    [
+      "v3-271/pairTieOnly",
+      3,
+      452,
+      0.4972184419999621
+    ],
+    [
+      "scalar",
+      3,
+      456,
+      0.045572249000031206
+    ],
+    [
+      "v3-absolute-batch-17/pairTieOnly",
+      3,
+      452,
+      0.5248142299998904
+    ],
+    [
+      "v3-absolute-batch-271/pairTieOnly",
+      3,
+      452,
+      0.5170012760000304
+    ]
+  ],
+  "work": {
+    "grammar": 475,
+    "scalar": 456,
+    "pair": 452,
+    "probePair": 486,
+    "all21Full": 456,
+    "all21TieOnly": 452
+  },
+  "paired": {
+    "fullVsPair": {
+      "wins": 0,
+      "ties": 62,
+      "losses": 2,
+      "totalWorkDelta": 4,
+      "bootstrap95SumScaled": [
+        0,
+        11
+      ]
+    },
+    "tieOnlyVsPair": {
+      "wins": 0,
+      "ties": 64,
+      "losses": 0,
+      "totalWorkDelta": 0
+    },
+    "pairVsGrammar": {
+      "workDelta": -23,
+      "bootstrap95": [
+        -46,
+        -6
+      ],
+      "wallDeltaMs": 3.1,
+      "wallBootstrap95Ms": [
+        1.29,
+        4.95
+      ]
+    },
+    "minimumLearnedWallCILowerMs": {
+      "full": 374,
+      "tieOnly": 105.5
+    }
+  },
+  "threeSeedMeanWallMs": {
+    "mlp": [
+      595.6,
+      244.38
+    ],
+    "v2": [
+      799.22,
+      357.11
+    ],
+    "v3": [
+      1092.62,
+      489.26
+    ],
+    "v3-absolute-batch": [
+      1098.68,
+      500.13
+    ],
+    "v3-absolute-group": [
+      1085.49,
+      464.77
+    ],
+    "v3context": [
+      1083.96,
+      458.06
+    ],
+    "v3context-absolute-batch": [
+      1094.29,
+      447.59
+    ]
+  },
+  "tieOnly": {
+    "skippedInferenceStates": 52,
+    "totalRankedStates": 82,
+    "skippedFrontiers": 25,
+    "totalFrontiers": 40
+  },
+  "conclusion": "No improvement on prospective exact heldout. All learned methods strictly slower than stronger pair baseline by paired intervals; grammar fastest on cheap verifier. Test offers limited headroom; not an impossibility result."
+}
