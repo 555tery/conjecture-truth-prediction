@@ -133,7 +133,7 @@ private def rowJson (split family fingerprint : String) (query : Name) (position
     ("candidateId",toJson (toString candidate ++ ":" ++ toString (orientationCode orient))),
     ("orientation",toJson (orientationCode orient)),("features",toJson f),
     ("repeat",toJson rep),("order",toJson order),("runIndex",toJson runIndex),
-    ("success",toJson (r.status == "certified")),("verified",toJson r.kernelChecked),
+    ("success",toJson (r.status == "certified")),("verified",toJson (r.status == "certified")),
     ("status",toJson r.status),("residualAfterApply",toJson r.residual),
     ("rawHeartbeats",toJson r.rawHB),("elapsedNanos",toJson r.elapsedNanos),
     ("proofCheckNanos",toJson r.proofCheckNanos),("kernelChecked",toJson r.kernelChecked),

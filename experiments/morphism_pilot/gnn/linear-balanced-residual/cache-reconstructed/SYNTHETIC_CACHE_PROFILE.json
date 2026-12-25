@@ -1,0 +1,107 @@
+{
+  "scope": "new deterministic synthetic finite examples only, full exact GAC survivors depth<=2, no labels; NumPy float32 node/int64 edge array materialization; no inference/collation; static graph caches rebuilt once per presentation, parent view once per frontier",
+  "seed": 775104,
+  "counts": {
+    "graph-coloring": 81,
+    "presentations": 26,
+    "states": 545,
+    "v2OrderedParity": 1090,
+    "v2OnlyParity": 545,
+    "v3OrderedParity": 1090,
+    "finite-latin": 34,
+    "boolean-parity": 19,
+    "heterogeneous-relation": 65,
+    "unconstrained": 9,
+    "unary-only": 7
+  },
+  "aliasParity": {
+    "v2": 1090,
+    "v3": 1090
+  },
+  "cacheSetupSeconds": 0.03582527099933941,
+  "v2OnlySetupSeconds": 0.02171779400032392,
+  "graphSourceSha256": {
+    "occurrence_graph.py": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+    "occurrence_pair_graph.py": "3c32953bf5ddc673f60c92043774517d9e0c38bffe165c7428b6b212d96afc69",
+    "occurrence_graph_cache.py": "b897f658f5fe9cf9018dc01db176a3b05330313063c50343bd4e783741935705"
+  },
+  "results": {
+    "v2/reference": {
+      "totalSeconds": [
+        0.39589793300001475,
+        0.38318986400008725,
+        0.3847608749997562
+      ],
+      "medianTotalSeconds": 0.3847608749997562,
+      "medianStateSeconds": 0.0007403350000458886,
+      "p95StateSeconds": 0.0012034675002269067,
+      "amortizedSecondsPerState": 0.0007059832568802866
+    },
+    "v2/static": {
+      "totalSeconds": [
+        0.023903499000425654,
+        0.026982809999935853,
+        0.02473631300017587
+      ],
+      "medianTotalSeconds": 0.02473631300017587,
+      "medianStateSeconds": 3.9957999888429185e-05,
+      "p95StateSeconds": 7.292570026038447e-05,
+      "amortizedSecondsPerState": 0.00011112217247617482
+    },
+    "v2/incremental": {
+      "totalSeconds": [
+        0.03457456200021625,
+        0.034450213000127405,
+        0.03489530400020158
+      ],
+      "medianTotalSeconds": 0.03457456200021625,
+      "medianStateSeconds": 4.7885000185488025e-05,
+      "p95StateSeconds": 7.91175001722877e-05,
+      "amortizedSecondsPerState": 0.00012917400550377186
+    },
+    "v3/reference": {
+      "totalSeconds": [
+        0.6231613769996329,
+        0.6294226850000086,
+        0.6241708610000387
+      ],
+      "medianTotalSeconds": 0.6241708610000387,
+      "medianStateSeconds": 0.001083382000160782,
+      "p95StateSeconds": 0.0020956561001639782,
+      "amortizedSecondsPerState": 0.0011452676348624564
+    },
+    "v3/static": {
+      "totalSeconds": [
+        0.06032256000025882,
+        0.06253149600024699,
+        0.06133800699990388
+      ],
+      "medianTotalSeconds": 0.06133800699990388,
+      "medianStateSeconds": 9.876900003291667e-05,
+      "p95StateSeconds": 0.0001771149998603505,
+      "amortizedSecondsPerState": 0.0001782812440353088
+    },
+    "v3/incremental": {
+      "totalSeconds": [
+        0.06990130899976066,
+        0.07448495000016919,
+        0.08754343999999037
+      ],
+      "medianTotalSeconds": 0.07448495000016919,
+      "medianStateSeconds": 0.00010635599983288557,
+      "p95StateSeconds": 0.00020280599978832466,
+      "amortizedSecondsPerState": 0.00020240407522845614
+    },
+    "v2/only": {
+      "totalSeconds": [
+        0.02293121799993969,
+        0.02403699599972242,
+        0.02343918400038092
+      ],
+      "medianTotalSeconds": 0.02343918400038092,
+      "medianStateSeconds": 3.980700012107263e-05,
+      "p95StateSeconds": 6.313659969237051e-05,
+      "amortizedSecondsPerState": 8.285684036826576e-05
+    }
+  }
+}

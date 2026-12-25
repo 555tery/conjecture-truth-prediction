@@ -1,4 +1,4 @@
-name: Persistent exact proof verifier timing
+name: Persistent actual Lean proof measurements
 on:
   workflow_dispatch:
   push:
@@ -8,9 +8,9 @@ on:
 permissions:
   contents: read
 jobs:
-  trace:
+  current:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
@@ -21,14 +21,57 @@ jobs:
           build: false
           test: false
           lint: false
-      - name: Warmup then independently verify fixed proof candidate slates
+      - name: Warm worker, repeated independent Meta candidate proof attempts
         working-directory: experiments/morphism_pilot
         run: |
-          set -o pipefail
+          set -euxo pipefail
+          mkdir -p /tmp/persistent-current
           export PROOF_TRACE_ENV_FINGERPRINT="$(lean --version) / $(git -C .lake/packages/mathlib rev-parse HEAD)"
-          lake env lean persistent/PersistentProofTrace.lean 2>&1 | tee /tmp/persistent-proof-trace.log
+          timeout 300s lake env lean --root=persistent persistent/PersistentProofTrace.lean 2>&1 | tee /tmp/persistent-current/lean.log
+          python persistent/parse_persistent.py /tmp/persistent-current/lean.log /tmp/persistent-current
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: persistent-proof-trace
-          path: /tmp/persistent-proof-trace.log
+          name: persistent-current-meta-traces
+          path: /tmp/persistent-current
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 196c5943d1af9553dc818e99a03e8e0646b12e32
+          path: historical-A
+          persist-credentials: false
+      - name: Pin historical toolchain and environment
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = '196c5943d1af9553dc818e99a03e8e0646b12e32'
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.37.0-rc1'
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact historical Mathlib dependency cache
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          lake exe cache get Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+          lake build Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+      - name: Warm worker on the historical Galois header only
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/persistent-historical
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/persistent"
+          cp "$lane/PersistentChronologicalProofTrace.lean" "$lane/PersistentGaloisTrace.lean" .
+          lake env lean -o .lake/build/lib/lean/PersistentChronologicalProofTrace.olean PersistentChronologicalProofTrace.lean 2>&1 | tee /tmp/persistent-historical/adapter.log
+          export PROOF_TRACE_ENV_FINGERPRINT="$(lean --version) / $(git rev-parse HEAD)"
+          timeout 300s lake env lean PersistentGaloisTrace.lean 2>&1 | tee /tmp/persistent-historical/lean.log
+          python "$lane/parse_persistent.py" /tmp/persistent-historical/lean.log /tmp/persistent-historical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: persistent-historical-meta-traces
+          path: /tmp/persistent-historical

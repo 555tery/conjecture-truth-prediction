@@ -1,0 +1,167 @@
+name: Temporal type-only replay (train-validation)
+on:
+  push:
+    paths:
+      - "experiments/morphism_pilot/type-codec/**"
+      - ".github/workflows/temporal-type-only.yml"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Full frozen old import or narrow module smoke
+        type: choice
+        options: [module, full]
+        default: module
+permissions:
+  contents: read
+jobs:
+  export-B:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 006c0a5a7c3b3b05f5dd680f
+            b: 6c7f37461480aa55cfba1e74f39dca3224769dcd
+            toolchain: leanprover/lean4:v4.28.0-rc1
+            module: Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+          - id: 0b79bbe9414190b4cc840b28
+            b: baa74fbf3951dc5007d840c201f6f3911a9dbfd5
+            toolchain: leanprover/lean4:v4.34.0-rc2
+            module: Mathlib.Combinatorics.SimpleGraph.LapMatrix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ matrix.b }}
+          path: historical-B
+          persist-credentials: false
+      - name: Pin B (isolated evaluator)
+        working-directory: historical-B
+        env:
+          EXPECTED: ${{ matrix.b }}
+          TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test "$(cat lean-toolchain)" = "$TOOLCHAIN"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact type exporter and imported target module
+        working-directory: historical-B
+        env:
+          MODULE: ${{ matrix.module }}
+          ID: ${{ matrix.id }}
+        run: |
+          set -euxo pipefail
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/type-codec"
+          lean --version
+          lake exe cache get "$MODULE"
+          lake build "$MODULE"
+          cp "$lane/TemporalTypeCodec.lean" .
+          cp "$lane/prepared/$ID/Export.lean" .
+          lake env lean -o .lake/build/lib/lean/TemporalTypeCodec.olean TemporalTypeCodec.lean
+          lake env lean Export.lean
+          test -s packet.json
+          mkdir -p "$GITHUB_WORKSPACE/packet"
+          cp packet.json "$GITHUB_WORKSPACE/packet/"
+          sha256sum "$GITHUB_WORKSPACE/packet/packet.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-packet-${{ matrix.id }}
+          path: packet/packet.json
+          if-no-files-found: error
+  replay-A:
+    needs: export-B
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 006c0a5a7c3b3b05f5dd680f
+            a: 704e19496d40b7c2234985dafaf4c9ac58f3008e
+            toolchain: leanprover/lean4:v4.28.0-rc1
+            module: Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+          - id: 0b79bbe9414190b4cc840b28
+            a: b40b7830487aa1477ecf73a9437c45e613292bae
+            toolchain: leanprover/lean4:v4.34.0-rc2
+            module: Mathlib.Combinatorics.SimpleGraph.LapMatrix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-packet-${{ matrix.id }}
+          path: packet
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ matrix.a }}
+          path: historical-A
+          persist-credentials: false
+      - name: Pin A (no B checkout or OLEAN files)
+        working-directory: historical-A
+        env:
+          EXPECTED: ${{ matrix.a }}
+          TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test "$(cat lean-toolchain)" = "$TOOLCHAIN"
+          test ! -e "$GITHUB_WORKSPACE/historical-B"
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build selected old import and execute exact kernel type check
+        working-directory: historical-A
+        env:
+          MODULE: ${{ matrix.module }}
+          SCOPE: ${{ inputs.scope || 'module' }}
+          ID: ${{ matrix.id }}
+        run: |
+          set -euxo pipefail
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/type-codec"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          lean --version
+          if [ "$SCOPE" = full ]; then module=Mathlib; else module="$MODULE"; fi
+          lake exe cache get "$module"
+          lake build "$module"
+          cp "$lane/TemporalTypeCodec.lean" .
+          cp "$lane/prepared/$ID/Replay-$SCOPE.lean" Replay.lean
+          cp "$GITHUB_WORKSPACE/packet/packet.json" .
+          lake env lean -o .lake/build/lib/lean/TemporalTypeCodec.olean TemporalTypeCodec.lean 2>&1 | tee "$GITHUB_WORKSPACE/results/codec.log"
+          lake env lean Replay.lean 2>&1 | tee "$GITHUB_WORKSPACE/results/replay.log"
+          echo "$SCOPE" > "$GITHUB_WORKSPACE/results/import-scope.txt"
+          sha256sum packet.json > "$GITHUB_WORKSPACE/results/packet.sha256"
+          grep -q 'TEMPORAL_REPLAY_OK' "$GITHUB_WORKSPACE/results/replay.log"
+      - name: Optional bounded stock trace (unsupported API or failure remains unknown)
+        working-directory: historical-A
+        env:
+          ID: ${{ matrix.id }}
+          SCOPE: ${{ inputs.scope || 'module' }}
+        run: |
+          set +e
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/type-codec"
+          cp "$lane/TemporalTrace.lean" .
+          cp "$lane/prepared/$ID/Trace-$SCOPE.lean" Trace.lean
+          lake env lean -o .lake/build/lib/lean/TemporalTrace.olean TemporalTrace.lean > "$GITHUB_WORKSPACE/results/trace-adapter.log" 2>&1
+          rc=$?
+          if [ "$rc" = 0 ]; then
+            timeout 300s lake env lean Trace.lean > "$GITHUB_WORKSPACE/results/trace.log" 2>&1
+            rc=$?
+          fi
+          echo "$rc" > "$GITHUB_WORKSPACE/results/trace-exit.txt"
+          cat "$GITHUB_WORKSPACE/results/trace-adapter.log"
+          if [ -f "$GITHUB_WORKSPACE/results/trace.log" ]; then cat "$GITHUB_WORKSPACE/results/trace.log"; fi
+          exit 0
+      - name: Produce only anonymous type features separately
+        run: |
+          if [ -f results/trace.log ]; then
+            python experiments/morphism_pilot/type-codec/sanitize_trace.py results/trace.log --out results/filtered
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: temporal-replay-${{ matrix.id }}-${{ inputs.scope || 'module' }}
+          path: results

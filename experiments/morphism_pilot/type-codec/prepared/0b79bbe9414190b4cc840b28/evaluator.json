@@ -1,0 +1,18 @@
+{
+  "task_id": "0b79bbe9414190b4cc840b28",
+  "split": "val",
+  "family": "Combinatorics/SimpleGraph",
+  "mathlib_A_sha": "b40b7830487aa1477ecf73a9437c45e613292bae",
+  "mathlib_B_sha": "baa74fbf3951dc5007d840c201f6f3911a9dbfd5",
+  "lean_toolchain_A": "leanprover/lean4:v4.34.0-rc2",
+  "lean_toolchain_B": "leanprover/lean4:v4.34.0-rc2",
+  "kind": "theorem",
+  "target_module": "Mathlib.Combinatorics.SimpleGraph.LapMatrix",
+  "target_decl_lexical": "lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable",
+  "A_import_policy": "import Mathlib at exact historical A",
+  "B_import_policy": "import target module only at exact B, type evaluator only",
+  "A_target_module_source_exists": true,
+  "A_import_verified": false,
+  "B_import_verified": false,
+  "proof_labels": "UNOBSERVED"
+}
