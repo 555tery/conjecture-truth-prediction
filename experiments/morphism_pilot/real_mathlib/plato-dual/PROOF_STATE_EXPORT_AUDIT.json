@@ -1,0 +1,14 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51788435715",
+  "head": "55a0866941cc9721f76c6f31c83e4a8539cd111f",
+  "artifact": 17849618588,
+  "records": 26,
+  "prescribed": 18,
+  "terminal": 8,
+  "paired": 13,
+  "graphs": 52,
+  "nodes": 17872,
+  "scope": "focused tactic states, noncontiguous inspected families, not blind",
+  "kernelAudit": "all four target declarations no axioms",
+  "status": "success"
+}
