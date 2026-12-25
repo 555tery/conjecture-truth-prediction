@@ -194,7 +194,7 @@ private def libraryCandidates (index : Index) (target : Expr) (hints featureHint
   let started ← IO.monoNanosNow
   let mut reranked : Array ReorderedLibrary := #[]
   for i in [:slate.size] do
-    let r := slate[i]!
+    let some r := slate[i]? | throwError "internal library index out of bounds"
     let ci ← getConstInfo r.name
     let f := proofCandidateFeatures target ci.type featureHints r.orient
     let value := if policy == "learned" then StrictLearnedRanker.score f else structuralScore f
