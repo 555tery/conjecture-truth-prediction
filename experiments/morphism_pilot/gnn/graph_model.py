@@ -80,12 +80,18 @@ def load_graphs(path, allow_unlabeled=False):
             graphs = [graph_from_record(json.loads(line), allow_unlabeled)
                       for line in f if line.strip()]
         else:
-            records = json.load(f)
-            if isinstance(records, dict):
-                records = records["records"] if "records" in records else [records]
-            if not isinstance(records, list):
-                raise ValueError("malformed graph dataset")
-            graphs = [graph_from_record(r, allow_unlabeled) for r in records]
+            try:
+                records = json.load(f)
+            except json.JSONDecodeError:
+                f.seek(0)
+                graphs = [graph_from_record(json.loads(line), allow_unlabeled)
+                          for line in f if line.strip()]
+            else:
+                if isinstance(records, dict):
+                    records = records["records"] if "records" in records else [records]
+                if not isinstance(records, list):
+                    raise ValueError("malformed graph dataset")
+                graphs = [graph_from_record(r, allow_unlabeled) for r in records]
     if not graphs:
         raise ValueError("empty graph dataset")
     ids = [g.id for g in graphs]
