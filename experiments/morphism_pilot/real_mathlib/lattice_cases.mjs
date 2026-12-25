@@ -18,6 +18,8 @@ def op : ℕ → ℕ → ℕ := ${expr}
 
 def witness : ${cls} ℕ where
   le := (· ∣ ·)
+  lt := fun a b => a ∣ b ∧ ¬ b ∣ a
+  lt_iff_le_not_ge := by intros; rfl
   le_refl := fun a => dvd_refl a
   le_trans := fun _ _ _ h₁ h₂ => dvd_trans h₁ h₂
   le_antisymm := fun _ _ h₁ h₂ => Nat.dvd_antisymm h₁ h₂
@@ -78,6 +80,8 @@ def op : Bool → Bool → Bool := ${expr}
 
 def witness : ${cls} Bool where
   le := fun a b => a = false ∨ b = true
+  lt := fun a b => (a = false ∨ b = true) ∧ ¬ (b = false ∨ a = true)
+  lt_iff_le_not_ge := by intros; rfl
   le_refl := by intro a; cases a <;> decide
   le_trans := by intro a b c; cases a <;> cases b <;> cases c <;> decide
   le_antisymm := by intro a b; cases a <;> cases b <;> decide
@@ -113,22 +117,83 @@ noncomputable def witness (α : Type) : BooleanRing (Set α) where
   neg := id
   nsmul := letI : Zero (Set α) := ⟨∅⟩; letI : Add (Set α) := ⟨plus⟩; nsmulRec
   zsmul := letI : Zero (Set α) := ⟨∅⟩; letI : Add (Set α) := ⟨plus⟩; letI : Neg (Set α) := ⟨id⟩; zsmulRec
-  add_assoc := by intros; ext x; simp [plus, times] <;> tauto
-  zero_add := by intros; ext x; simp [plus, times] <;> tauto
-  add_zero := by intros; ext x; simp [plus, times] <;> tauto
-  neg_add_cancel := by intros; ext x; simp [plus, times] <;> tauto
-  add_comm := by intros; ext x; simp [plus, times] <;> tauto
-  mul_assoc := by intros; ext x; simp [plus, times] <;> tauto
-  zero_mul := by intros; ext x; simp [plus, times] <;> tauto
-  mul_zero := by intros; ext x; simp [plus, times] <;> tauto
-  one_mul := by intros; ext x; simp [plus, times] <;> tauto
-  mul_one := by intros; ext x; simp [plus, times] <;> tauto
-  left_distrib := by intros; ext x; simp [plus, times] <;> tauto
-  right_distrib := by intros; ext x; simp [plus, times] <;> tauto
+  add_assoc := by
+    intro a b c
+    change plus (plus a b) c = plus a (plus b c)
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  zero_add := by
+    intro a
+    change plus ∅ a = a
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  add_zero := by
+    intro a
+    change plus a ∅ = a
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  neg_add_cancel := by
+    intro a
+    change plus a a = ∅
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  add_comm := by
+    intro a b
+    change plus a b = plus b a
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  mul_assoc := by
+    intro a b c
+    change times (times a b) c = times a (times b c)
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  zero_mul := by
+    intro a
+    change times ∅ a = ∅
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  mul_zero := by
+    intro a
+    change times a ∅ = ∅
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  one_mul := by
+    intro a
+    change times Set.univ a = a
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  mul_one := by
+    intro a
+    change times a Set.univ = a
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  left_distrib := by
+    intro a b c
+    change times a (plus b c) = plus (times a b) (times a c)
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
+  right_distrib := by
+    intro a b c
+    change times (plus a b) c = plus (times a c) (times b c)
+    apply Set.ext
+    intro x
+    simp [plus, times] <;> tauto
   isIdempotentElem := by
     intro a
     change times a a = a
-    ext x
+    apply Set.ext
+    intro x
     simp [plus, times] <;> tauto
 
 theorem certificate {α : Type} (a : Set α) :
