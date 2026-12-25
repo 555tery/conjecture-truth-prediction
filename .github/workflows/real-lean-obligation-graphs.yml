@@ -1,0 +1,52 @@
+name: Real Lean obligation input graph regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/real-lean-obligation-graphs.yml'
+      - 'experiments/morphism_pilot/real_mathlib/graph-v2/**'
+permissions:
+  contents: read
+jobs:
+  graph-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          lint: false
+      - name: Scope-aware synthetic graph regression
+        run: node real_mathlib/graph-v2/test-declaration-dag.mjs
+      - name: Export old unrelated actual lattice declarations
+        run: |
+          mkdir -p /tmp/lean-obligation-graphs
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/lean-obligation-graphs/lattice-graph.json /tmp/lean-obligation-graphs/lattice-metadata.json 1 Mathlib.Order.Defs.Lattice SemilatticeInf SemilatticeInf.mk SemilatticeSup SemilatticeSup.mk
+      - name: Export initial local goal and candidate types before any action
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('real_mathlib/ExtractGraph.lean').read_text()
+          assert src.startswith('import Lean\n')
+          appendix=Path('real_mathlib/graph-v2/OpenObligationExport.append.lean').read_text()
+          queries='''\nset_option maxHeartbeats 5000000\nset_option maxRecDepth 2000\n#export_obligation_slate List.length_pos_iff_ne_nil limit 8 depth 1 to "/tmp/lean-obligation-graphs/list-pos.jsonl"\n#export_obligation_slate Finset.disjoint_union_left limit 8 depth 1 to "/tmp/lean-obligation-graphs/finset-disjoint.jsonl"\n'''
+          Path('/tmp/OpenObligationExport.lean').write_text('import Mathlib\nimport Lean\nimport Lean.Meta.Tactic.LibrarySearch\n'+src[len('import Lean\n'):]+ '\n'+appendix+queries)
+          PY
+          lake env lean /tmp/OpenObligationExport.lean
+      - name: Exact real attributed graph alias checks
+        run: |
+          node real_mathlib/graph-v2/test-real-obligation-graphs.mjs /tmp/lean-obligation-graphs/lattice-graph.json /tmp/lean-obligation-graphs/list-pos.jsonl /tmp/lean-obligation-graphs/finset-disjoint.jsonl | tee /tmp/lean-obligation-graphs/report.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-lean-obligation-graph-inputs
+          path: /tmp/lean-obligation-graphs/
+          if-no-files-found: warn
