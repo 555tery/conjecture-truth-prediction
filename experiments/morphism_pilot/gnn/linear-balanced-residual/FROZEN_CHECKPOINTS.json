@@ -1,0 +1,142 @@
+{
+  "30": {
+    "rows": 314,
+    "pairs": 39,
+    "groups": 200,
+    "trainBaseline": 3434,
+    "modelWork": {
+      "residual-17": 3413,
+      "residual-71": 3413,
+      "residual-271": 3413,
+      "mlp-17": 3428,
+      "mlp-71": 3404,
+      "mlp-271": 3428,
+      "linear-residual-17": 3413,
+      "linear-residual-71": 3413,
+      "linear-residual-271": 3413
+    },
+    "checkpoints": {
+      "mlp-17.npz": "a386f6ff0833f513c2c39a90c416fd32a00f26a483a4a6dca669d160ede1f403",
+      "linear-residual-271.npz": "4851e3aa671be7c9be9286cc460f5737e6f44d8f1489d8bc3a71f1698dc726bd",
+      "residual-271.npz": "228da7215b6509bd581212ff6528bc8b6fb06e2628ba5a8950660b6ea0808c6e",
+      "linear-residual-71.npz": "ba5bd51f5bbf11079fa6a1f2af447e9e6e2c35ce54b135a3bd2e7df1d5940360",
+      "mlp-271.npz": "36fb153211cb85f296e5b773742c4b226f83c567f7d0f1fcd418b75fcf3f23da",
+      "linear-residual-17.npz": "e64d623a0991a0a92b846dd401418cd49c1c23f6563336cb199649c1a4c0c787",
+      "residual-17.npz": "e7a5e93c58e78e1630e091f2120ef35fce581cf93f1728479c540cc97ef57206",
+      "residual-71.npz": "6d5e5be23134e1154b70643bc2a2f3c730d1a1231260d003d5fe7805a091769f",
+      "mlp-71.npz": "93be2cdc06e1133ccbe1b22c39ae7eaf76c78c9b790fdca4ae6558e35155b9cb"
+    }
+  },
+  "60": {
+    "rows": 620,
+    "pairs": 84,
+    "groups": 392,
+    "trainBaseline": 6658,
+    "modelWork": {
+      "residual-17": 6631,
+      "residual-71": 6631,
+      "residual-271": 6631,
+      "mlp-17": 6658,
+      "mlp-71": 6658,
+      "mlp-271": 6658,
+      "linear-residual-17": 6640,
+      "linear-residual-71": 6640,
+      "linear-residual-271": 6640
+    },
+    "checkpoints": {
+      "mlp-17.npz": "15b10d1bfc1238c865e5964f085cf16a11c0f11410dee2605189a87cc1d94a78",
+      "linear-residual-271.npz": "2d250332f734b9fc648f536eb0d37c9400b765ef0d0f1e380c2a8ad8537524ae",
+      "residual-271.npz": "9e780c5bf01893f0778fb2e319b815daaaa4f646265224c7b25b3cd2ee297b4c",
+      "linear-residual-71.npz": "0e73b4c33619875f3c5e6781c247a93ac677a683f9cad433c7d2d33c2c5c0c8a",
+      "mlp-271.npz": "bec93c798c8b824abebcce7bd81a5a38a871eb2d254abd0a15aa6ab7f8e8390f",
+      "linear-residual-17.npz": "565441ad9594a59a5440cd3e6d55420fa3d22f399bd26a656e61a8deceaa8a87",
+      "residual-17.npz": "91f054d0206b9a25bb169dcd29a116eecdabc09c32225f1300fbcdba189e1a32",
+      "residual-71.npz": "718fb5b8787372dc5264aba665f3ee107aaadae4750d715375d60973cffffb55",
+      "mlp-71.npz": "8e2fa0dcececff9386615684faa66988dca7f417af4203ba11c59ebc94a15167"
+    }
+  },
+  "120": {
+    "rows": 1221,
+    "pairs": 142,
+    "groups": 787,
+    "trainBaseline": 13542,
+    "modelWork": {
+      "residual-17": 13473,
+      "residual-71": 13473,
+      "residual-271": 13473,
+      "mlp-17": 13482,
+      "mlp-71": 13482,
+      "mlp-271": 13482,
+      "linear-residual-17": 13494,
+      "linear-residual-71": 13494,
+      "linear-residual-271": 13494
+    },
+    "checkpoints": {
+      "mlp-17.npz": "eda38c51e7569df05dd885a451ffe180e6caa4a02d4f8475131cebf637a313c4",
+      "linear-residual-271.npz": "51bc5b4cc45ee684422d4d1c63540598024e9756a7b723a7371fd2058d18e4b5",
+      "residual-271.npz": "718ec5d07c1b41c9a392a5204bd029b6c84df9a62aa9a951aa8e2ca72e4a5b61",
+      "linear-residual-71.npz": "0e235a02ee9e8e7f1302950b269942ccf586842c6d13176008613e60b6911d06",
+      "mlp-271.npz": "f10e8470e741780c8d662257c29f1547b73874b913f65167d9cb8293d861752d",
+      "linear-residual-17.npz": "818935dea77cac60dc2d22832ff4b3d78a408be98aeb01d83cc38db1acef9c46",
+      "residual-17.npz": "c39f5dc734e0bed4b1c77a17270424ba6782b9d2cf12c5139cf779fb5eff86bb",
+      "residual-71.npz": "904be31c7236d89a9c4c099f6fa59a450bc6510403e32aecf8afbd4d799ac14d",
+      "mlp-71.npz": "d89ffb8bd315e6cdfb2d6473260d2ad6879bf003e872b938ef69e5e71a7c5651"
+    }
+  },
+  "480": {
+    "rows": 4877,
+    "pairs": 502,
+    "groups": 3142,
+    "trainBaseline": 54670,
+    "modelWork": {
+      "residual-17": 54925,
+      "residual-71": 54904,
+      "residual-271": 54904,
+      "mlp-17": 55075,
+      "mlp-71": 55084,
+      "mlp-271": 55084,
+      "linear-residual-17": 54925,
+      "linear-residual-71": 54925,
+      "linear-residual-271": 54925
+    },
+    "checkpoints": {
+      "mlp-17.npz": "af8d075763cd0b0208b16275869adf6c1aa4adf5733aaeb2851801f7b40d1ca4",
+      "linear-residual-271.npz": "394600ce70e0937b84bc3354a798c0c688655eb4e5b4a90cf218a932f94de83c",
+      "residual-271.npz": "aed2ad3cd16d47351207fbd57af734a28dda2def199ea8aeacadad3d3872d40c",
+      "linear-residual-71.npz": "8431e0c1c5fd72ac96613bbaafd3bfe59f657859c50e032a7ca7cc12346d0c6b",
+      "mlp-271.npz": "1b2a4fd579f38f4353d1865219177803602d8d3f0a656cdc855e7f2c13eaebef",
+      "linear-residual-17.npz": "905dc04cb604cd786faed2ba30635853ed95af59875c21acff64925e6e903c4e",
+      "residual-17.npz": "e9155d1b1a71574ffd9d9814f31dc6c52dd8226b265e2b71af9977e0586c3623",
+      "residual-71.npz": "457b530761f3237200d68211a6ecc9e8cc0aae11f8934051cd38632f2cdfd919",
+      "mlp-71.npz": "441b45ede6ba7eb9538ed0b6c9bc2795f4aa18d173cd246f405b34030dfdee28"
+    }
+  },
+  "1200": {
+    "rows": 12272,
+    "pairs": 1241,
+    "groups": 7867,
+    "trainBaseline": 136519,
+    "modelWork": {
+      "residual-17": 137113,
+      "residual-71": 137113,
+      "residual-271": 137113,
+      "mlp-17": 137317,
+      "mlp-71": 137317,
+      "mlp-271": 137317,
+      "linear-residual-17": 137113,
+      "linear-residual-71": 137113,
+      "linear-residual-271": 137113
+    },
+    "checkpoints": {
+      "mlp-17.npz": "bcb06886f81a6a740485cbeb3cfa2aa7d55d39293a892dba30b9b0fb169abedd",
+      "linear-residual-271.npz": "13a0c2fd5bd81ea8211ff1a689a8a15180f2fc872c115c251effec3f9ed901bc",
+      "residual-271.npz": "4739c061aaeee07c6d241767819db394cdc2d82cbe518891c652a327f73a70c5",
+      "linear-residual-71.npz": "e0a48888c803468102ccfcc5d67ea5e090a59a7e1d538fb3090e03775c21769b",
+      "mlp-271.npz": "6fb6b77bb2cd8ca0a9ab12f293c77b16711af3543878d5c5c274cfa7977f1a2c",
+      "linear-residual-17.npz": "0ffe1730c7d55066da3bcd4d6cfc50a329f783e829901f76f8d5559aa150b5b8",
+      "residual-17.npz": "b8d97a049582fc55d4e56843eb569ac75715314fe7b3bb5fc0b33e1a55581cce",
+      "residual-71.npz": "08a7384b304857e3361e41fbc666035702f5d3512e809a71d1dd78bbb8c4e181",
+      "mlp-71.npz": "23a0d874074a4da40515748e562ccf7502bf92cba9013ed3d7d13362e1a6c2bb"
+    }
+  }
+}
