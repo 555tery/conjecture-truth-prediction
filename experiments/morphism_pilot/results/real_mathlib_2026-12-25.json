@@ -1,0 +1,702 @@
+{
+  "run": 51745031839,
+  "commit": "a9c787235df0c2c01c854fabf39d40742ada4608",
+  "toolchain": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "trainingMs": 729.999213,
+  "group": [
+    {
+      "id": "group-action",
+      "expected": 3,
+      "observed": 3,
+      "matches": true,
+      "labels": [
+        {
+          "id": "a0-d0",
+          "status": "success",
+          "exactLabel": 1,
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.recovered": [
+                "propext"
+              ],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "a1-d0",
+          "status": "success",
+          "exactLabel": 1,
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.recovered": [
+                "propext"
+              ],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "a2-d0",
+          "status": "success",
+          "exactLabel": 1,
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.recovered": [
+                "propext"
+              ],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "a3-d0",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        }
+      ],
+      "comparisons": {
+        "plain": {
+          "elapsedMs": 835.173468,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 833.7449139999999
+            }
+          ]
+        },
+        "symbolic": {
+          "elapsedMs": 845.3456040000001,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 842.8128080000006
+            }
+          ]
+        },
+        "neural": {
+          "elapsedMs": 847.875446,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 845.7084610000002
+            }
+          ]
+        },
+        "exact": {
+          "elapsedMs": 845.984919999999,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 844.7804359999991
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-torsor",
+      "expected": 2,
+      "observed": 2,
+      "matches": true,
+      "labels": [
+        {
+          "id": "a0-d0",
+          "status": "success",
+          "exactLabel": 1,
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.recovered": [
+                "propext"
+              ],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "a0-d1",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a0-d2",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a0-d3",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a1-d0",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a1-d1",
+          "status": "success",
+          "exactLabel": 1,
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.recovered": [
+                "propext"
+              ],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "a1-d2",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a1-d3",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a2-d0",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a2-d1",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a2-d2",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a2-d3",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a3-d0",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a3-d1",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a3-d2",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        },
+        {
+          "id": "a3-d3",
+          "status": "unknown",
+          "exactLabel": 0,
+          "audit": null
+        }
+      ],
+      "comparisons": {
+        "plain": {
+          "elapsedMs": 846.0853139999999,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 844.7640119999996
+            }
+          ]
+        },
+        "symbolic": {
+          "elapsedMs": 840.3472160000019,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 836.7403319999976
+            }
+          ]
+        },
+        "neural": {
+          "elapsedMs": 4394.047994999997,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a2-d2",
+              "status": "unknown",
+              "elapsedMs": 885.8655120000003
+            },
+            {
+              "id": "a2-d1",
+              "status": "unknown",
+              "elapsedMs": 882.1047409999992
+            },
+            {
+              "id": "a2-d0",
+              "status": "unknown",
+              "elapsedMs": 880.9455390000003
+            },
+            {
+              "id": "a2-d3",
+              "status": "unknown",
+              "elapsedMs": 882.6963160000014
+            },
+            {
+              "id": "a1-d1",
+              "status": "success",
+              "elapsedMs": 855.4566320000013
+            }
+          ]
+        },
+        "exact": {
+          "elapsedMs": 854.5340230000002,
+          "success": true,
+          "attempts": [
+            {
+              "id": "a0-d0",
+              "status": "success",
+              "elapsedMs": 852.4103399999985
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lattice": [
+    {
+      "id": "bool-implication-inf",
+      "successes": [
+        "and"
+      ],
+      "labels": [
+        {
+          "id": "and",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "implies",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "xor",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "bool-implication-sup",
+      "successes": [
+        "or"
+      ],
+      "labels": [
+        {
+          "id": "and",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "implies",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [],
+              "MorphismPilot.certificate": [
+                "propext"
+              ]
+            }
+          }
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "xor",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "set-inclusion-inf",
+      "successes": [
+        "and"
+      ],
+      "labels": [
+        {
+          "id": "and",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "MorphismPilot.certificate": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        {
+          "id": "difference",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "xor",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "set-inclusion-sup",
+      "successes": [
+        "or"
+      ],
+      "labels": [
+        {
+          "id": "and",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "difference",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "MorphismPilot.certificate": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "xor",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "nat-divisibility-inf",
+      "successes": [
+        "gcd"
+      ],
+      "labels": [
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "gcd",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "MorphismPilot.certificate": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lcm",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "max",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "min",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "mul",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "nat-divisibility-sup",
+      "successes": [
+        "lcm"
+      ],
+      "labels": [
+        {
+          "id": "first",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "gcd",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "lcm",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "MorphismPilot.certificate": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        {
+          "id": "max",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "min",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "mul",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "second",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    },
+    {
+      "id": "set-boolean-ring",
+      "successes": [
+        "xor-and"
+      ],
+      "labels": [
+        {
+          "id": "and-or",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "difference-and",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or-and",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "or-xor",
+          "status": "unknown",
+          "audit": null
+        },
+        {
+          "id": "xor-and",
+          "status": "success",
+          "audit": {
+            "complete": true,
+            "forbidden": [],
+            "declarations": {
+              "MorphismPilot.witness": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "MorphismPilot.certificate": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          }
+        },
+        {
+          "id": "xor-or",
+          "status": "unknown",
+          "audit": null
+        }
+      ]
+    }
+  ],
+  "schreier": {
+    "compiled": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "graphs": {
+    "torsor": {
+      "roots": 4,
+      "symbols": 33,
+      "nodes": 285
+    },
+    "lattice": {
+      "roots": 4,
+      "symbols": 10,
+      "nodes": 128
+    }
+  }
+}

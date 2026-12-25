@@ -1,0 +1,417 @@
+{
+  "node": "v24.24.0",
+  "notes": "Related YBE extension, not new held-out family; exact free group braid and two-sided inverse words in bound; no Lean certification; pool prep reported separately and common.",
+  "runs": [
+    {
+      "seed": 17,
+      "bounds": [
+        {
+          "n": 4,
+          "words": 160,
+          "rawPairs": 25600,
+          "necessaryPairs": 76,
+          "positivePairs": 12,
+          "prepMs": 4.456035999999926,
+          "oracleMs": 6.418503999999984,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.0009610000000748187,
+              "first": {
+                "visited": 11,
+                "ms": 0.18248200000005
+              },
+              "found": 10,
+              "visited": 60,
+              "totalMs": 2.092661000000021
+            },
+            {
+              "method": "short",
+              "rankMs": 0.37458699999990586,
+              "first": {
+                "visited": 4,
+                "ms": 0.4867140000000063
+              },
+              "found": 10,
+              "visited": 53,
+              "totalMs": 1.6370550000000321
+            },
+            {
+              "method": "neural",
+              "rankMs": 4.866306000000009,
+              "first": {
+                "visited": 2,
+                "ms": 4.923590999999988
+              },
+              "found": 10,
+              "visited": 66,
+              "totalMs": 6.530210000000011
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "words": 484,
+          "rawPairs": 234256,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 3.3234320000000253,
+          "oracleMs": 34.650570000000016,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.003324999999904321,
+              "first": {
+                "visited": 397,
+                "ms": 1.3441190000000915
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 6.233429000000001
+            },
+            {
+              "method": "short",
+              "rankMs": 9.723960000000034,
+              "first": {
+                "visited": 4,
+                "ms": 9.907582999999931
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 11.299532
+            },
+            {
+              "method": "neural",
+              "rankMs": 98.17615,
+              "first": {
+                "visited": 2,
+                "ms": 98.251712
+              },
+              "found": 10,
+              "visited": 124,
+              "totalMs": 99.72183800000005
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "words": 1456,
+          "rawPairs": 2119936,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 3.0817520000000513,
+          "oracleMs": 27.579791999999998,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.003164999999853535,
+              "first": {
+                "visited": 397,
+                "ms": 2.2437270000000353
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 14.05977699999994
+            },
+            {
+              "method": "short",
+              "rankMs": 12.16272600000002,
+              "first": {
+                "visited": 4,
+                "ms": 13.432424999999967
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 20.151245000000017
+            },
+            {
+              "method": "neural",
+              "rankMs": 98.88762799999995,
+              "first": {
+                "visited": 2,
+                "ms": 99.09488599999986
+              },
+              "found": 10,
+              "visited": 124,
+              "totalMs": 106.15034699999978
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 71,
+      "bounds": [
+        {
+          "n": 4,
+          "words": 160,
+          "rawPairs": 25600,
+          "necessaryPairs": 76,
+          "positivePairs": 12,
+          "prepMs": 0.2866359999998167,
+          "oracleMs": 1.38771399999996,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.0005510000000867876,
+              "first": {
+                "visited": 11,
+                "ms": 0.0367949999999837
+              },
+              "found": 10,
+              "visited": 60,
+              "totalMs": 0.6590900000001056
+            },
+            {
+              "method": "short",
+              "rankMs": 0.09718400000019756,
+              "first": {
+                "visited": 4,
+                "ms": 0.16720900000018446
+              },
+              "found": 10,
+              "visited": 53,
+              "totalMs": 1.244890999999825
+            },
+            {
+              "method": "neural",
+              "rankMs": 5.835256999999729,
+              "first": {
+                "visited": 2,
+                "ms": 5.8727930000000015
+              },
+              "found": 10,
+              "visited": 70,
+              "totalMs": 6.351294000000053
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "words": 484,
+          "rawPairs": 234256,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 1.0551590000000033,
+          "oracleMs": 18.054928999999902,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.0031349999999292777,
+              "first": {
+                "visited": 397,
+                "ms": 2.7069249999999556
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 10.969211000000087
+            },
+            {
+              "method": "short",
+              "rankMs": 13.346562000000176,
+              "first": {
+                "visited": 4,
+                "ms": 13.531487000000197
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 15.298043000000234
+            },
+            {
+              "method": "neural",
+              "rankMs": 111.48128399999996,
+              "first": {
+                "visited": 2,
+                "ms": 111.57859899999994
+              },
+              "found": 10,
+              "visited": 153,
+              "totalMs": 113.64212700000007
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "words": 1456,
+          "rawPairs": 2119936,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 2.633907000000363,
+          "oracleMs": 27.968889000000217,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.0033849999999802094,
+              "first": {
+                "visited": 397,
+                "ms": 2.1832369999997354
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 16.779741999999715
+            },
+            {
+              "method": "short",
+              "rankMs": 8.278751000000284,
+              "first": {
+                "visited": 4,
+                "ms": 8.830471000000216
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 13.873519000000215
+            },
+            {
+              "method": "neural",
+              "rankMs": 101.08132999999998,
+              "first": {
+                "visited": 2,
+                "ms": 101.25876400000016
+              },
+              "found": 10,
+              "visited": 153,
+              "totalMs": 105.26438000000007
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "bounds": [
+        {
+          "n": 4,
+          "words": 160,
+          "rawPairs": 25600,
+          "necessaryPairs": 76,
+          "positivePairs": 12,
+          "prepMs": 0.3408769999996366,
+          "oracleMs": 0.5729719999999361,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.00048100000003614696,
+              "first": {
+                "visited": 11,
+                "ms": 0.039557999999942695
+              },
+              "found": 10,
+              "visited": 60,
+              "totalMs": 0.5541040000002795
+            },
+            {
+              "method": "short",
+              "rankMs": 0.09503100000029008,
+              "first": {
+                "visited": 4,
+                "ms": 0.14449500000000626
+              },
+              "found": 10,
+              "visited": 53,
+              "totalMs": 0.6351940000004106
+            },
+            {
+              "method": "neural",
+              "rankMs": 1.9991829999999027,
+              "first": {
+                "visited": 2,
+                "ms": 2.125651000000289
+              },
+              "found": 10,
+              "visited": 43,
+              "totalMs": 2.602850000000217
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "words": 484,
+          "rawPairs": 234256,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 0.885185999999976,
+          "oracleMs": 12.502271000000292,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.002884000000449305,
+              "first": {
+                "visited": 397,
+                "ms": 4.103648000000248
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 11.994144999999662
+            },
+            {
+              "method": "short",
+              "rankMs": 9.335583000000042,
+              "first": {
+                "visited": 4,
+                "ms": 10.301268999999593
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 11.507421999999679
+            },
+            {
+              "method": "neural",
+              "rankMs": 124.25783300000057,
+              "first": {
+                "visited": 2,
+                "ms": 124.34339
+              },
+              "found": 10,
+              "visited": 107,
+              "totalMs": 126.47846500000014
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "words": 1456,
+          "rawPairs": 2119936,
+          "necessaryPairs": 2864,
+          "positivePairs": 16,
+          "prepMs": 1.9138359999997192,
+          "oracleMs": 27.848801999999523,
+          "methods": [
+            {
+              "method": "raw",
+              "rankMs": 0.0030150000002322486,
+              "first": {
+                "visited": 397,
+                "ms": 2.636870999999701
+              },
+              "found": 10,
+              "visited": 1058,
+              "totalMs": 11.622712999999749
+            },
+            {
+              "method": "short",
+              "rankMs": 8.573409000000538,
+              "first": {
+                "visited": 4,
+                "ms": 9.17481300000054
+              },
+              "found": 10,
+              "visited": 50,
+              "totalMs": 14.681430999999975
+            },
+            {
+              "method": "neural",
+              "rankMs": 98.73036299999967,
+              "first": {
+                "visited": 2,
+                "ms": 98.9851920000001
+              },
+              "found": 10,
+              "visited": 107,
+              "totalMs": 105.69457899999998
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
