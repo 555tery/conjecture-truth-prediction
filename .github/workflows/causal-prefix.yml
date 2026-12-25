@@ -1,0 +1,81 @@
+name: Causal prefix proof prediction
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: Verified raw train-validation artifact ID
+        type: string
+        default: '17861503313'
+      sha256:
+        description: Exact input artifact ZIP SHA256
+        type: string
+        default: '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc'
+      cohort_path:
+        description: Versioned cohort relative to experiments/morphism_pilot
+        type: string
+        default: real_mathlib/trace-corpus-v3/cohort.json
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/test_causal_prefix.py'
+      - '.github/workflows/causal-prefix.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/causal_prefix.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analogy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Fetch verified train-validation artifact only and make fixed graph features
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '17861503313' }}
+          ARTIFACT_SHA: ${{ inputs.sha256 || '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc' }}
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
+        run: |
+          set -euo pipefail
+          D=/tmp/causal-prefix
+          mkdir -p "$D/raw" "$D/encoded" "$D/edits" "$D/results"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > "$D/input.zip"
+          echo "$ARTIFACT_SHA  $D/input.zip" | sha256sum -c -
+          for f in trace-train.jsonl trace-validation.jsonl evaluator-events-train.jsonl evaluator-events-validation.jsonl audit.json; do
+            unzip -p "$D/input.zip" "$f" > "$D/raw/$f"
+            test -s "$D/raw/$f"
+          done
+          python3 - <<'PY'
+          import json,pathlib,os
+          d=pathlib.Path('/tmp/causal-prefix/raw')
+          assert json.loads((d/'audit.json').read_text())['cohort']==json.loads(pathlib.Path(os.environ['COHORT_PATH']).read_text())
+          PY
+          node real_mathlib/plato-dual/encode-shape-traces.mjs "$D/raw" "$D/encoded"
+      - name: Fixed ordered composition retrieval with matched controls
+        env:
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
+        run: |
+          set -euo pipefail
+          D=/tmp/causal-prefix
+          python3 -m venv /tmp/causal-prefix-venv
+          /tmp/causal-prefix-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/causal-prefix-venv/bin/python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/causal-prefix-venv/bin/python real_mathlib/plato-dual/test_causal_prefix.py
+          /tmp/causal-prefix-venv/bin/python real_mathlib/plato-dual/causal_prefix.py "$D/raw" "$D/encoded" "$COHORT_PATH" > "$D/results/analogy.json"
+          python3 - <<'PY'
+          import json,pathlib
+          r=json.loads(pathlib.Path('/tmp/causal-prefix/results/analogy.json').read_text())
+          for h in r["history"].values():
+              for v in h.values(): v.pop("decisions")
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-cross-family-causal-prefix
+          path: /tmp/causal-prefix/results/
