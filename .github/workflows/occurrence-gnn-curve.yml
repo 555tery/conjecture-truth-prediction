@@ -1,0 +1,56 @@
+name: Occurrence graph GNN matched pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/occurrence-gnn-curve.yml'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/linear_gnn_adapter.py'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/test_occurrence_graph_gnn.py'
+permissions:
+  contents: read
+jobs:
+  matched-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual
+    env:
+      PYTHONPATH: ..
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU PyTorch and scientific dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Check label-free graph-score invariance
+        run: python test_occurrence_graph_gnn.py
+      - name: Recreate only frozen training presentation inputs and labels
+        run: |
+          mkdir -p /tmp/linear-gnn
+          cp PRELABEL_GLOBAL_AUDIT.json /tmp/linear-gnn/
+          python physical-linear-balanced-csp.py train prelabel /tmp/linear-gnn/train
+          python physical-linear-balanced-csp.py train label /tmp/linear-gnn/train
+      - name: One-update integration smoke
+        run: python linear_gnn_adapter.py train --train-dirs /tmp/linear-gnn/train --out /tmp/gnn-smoke --steps 1
+      - name: Matched fixed-schedule training on 30, 60, 120 presentations
+        run: python linear_gnn_adapter.py train --train-dirs /tmp/linear-gnn/train --out /tmp/gnn-trained --steps 400
+      - name: Separate validation replay (diagnostic, not model selection)
+        run: |
+          python physical-linear-balanced-csp.py validation prelabel /tmp/linear-gnn/validation
+          python physical-linear-balanced-csp.py validation label /tmp/linear-gnn/validation
+          python linear_gnn_adapter.py validate --validation /tmp/linear-gnn/validation --models /tmp/gnn-trained --out /tmp/gnn-trained/VALIDATION.json
+          python -c 'import json; print(json.load(open("/tmp/gnn-trained/VALIDATION.json")))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: occurrence-gnn-matched-pilot
+          path: |
+            /tmp/gnn-smoke/
+            /tmp/gnn-trained/
+          if-no-files-found: warn

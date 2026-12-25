@@ -1,0 +1,131 @@
+{
+  "version": "physical-diverse-finite-csp-v1",
+  "cohorts": {
+    "train-edge-a": {
+      "split": "train",
+      "family": "cubic-edge-coloring",
+      "count": 40,
+      "prelabelSha256": "6acd03f12bffabadce6e119e1b87bfc25efe34760fb2b6fdb8172abc777e81ee",
+      "hashManifestSha256": "57797b1a353addbd403dfe8dbd2205eb7a02c07dafd618e0624872935256b5ce",
+      "graphAliasChecks": 40,
+      "attempts": 55
+    },
+    "train-edge-b": {
+      "split": "train",
+      "family": "cubic-edge-coloring",
+      "count": 40,
+      "prelabelSha256": "e6ae7431e191901315a8f57fb01ab7a69c970bec5aab6bf0b86441babfbd80ef",
+      "hashManifestSha256": "75a21c41e68e1590308159882003485c9f8ffe8250ea3a94349194d3fda50454",
+      "graphAliasChecks": 40,
+      "attempts": 41
+    },
+    "train-perm-a": {
+      "split": "train",
+      "family": "heterogeneous-permutation-union",
+      "count": 40,
+      "prelabelSha256": "faf4e841b267a79d74d613229e05aa0bd31719289ef334d3168c841d2b786079",
+      "hashManifestSha256": "9d868717f41bce810a96bb0a5036851ba768ff91570619c8d9eae0ab5cb09e8a",
+      "graphAliasChecks": 40,
+      "attempts": 40
+    },
+    "train-perm-b": {
+      "split": "train",
+      "family": "heterogeneous-permutation-union",
+      "count": 40,
+      "prelabelSha256": "eb32443b78020bab21b3b96204b6b1d0d73139c441d5947a318b19d5d275da36",
+      "hashManifestSha256": "4521b7f273f46b53b2a6809ba5f1ea005b215661955d4618443032dc8bdb6ea6",
+      "graphAliasChecks": 40,
+      "attempts": 40
+    },
+    "train-order-a": {
+      "split": "train",
+      "family": "twisted-betweenness",
+      "count": 40,
+      "prelabelSha256": "f5c8fbd5daac906a75d16e8da419a4c4122173c5ec9d88a9bd3ef7527aa74aa2",
+      "hashManifestSha256": "936ac94a07e74c103b14ef7e0cb68a016437aab6e108d63b29750690bb0f2315",
+      "graphAliasChecks": 40,
+      "attempts": 40
+    },
+    "train-order-b": {
+      "split": "train",
+      "family": "twisted-betweenness",
+      "count": 40,
+      "prelabelSha256": "b4383f12251549568a6761d8f39c8ebe68e20383d39b4f48c99d0e01dceba0c1",
+      "hashManifestSha256": "8f9b1d744f2b3ce29a683edc033eca91b1298da55d9d5fdf6d1f851daafea50a",
+      "graphAliasChecks": 40,
+      "attempts": 40
+    },
+    "validation-a": {
+      "split": "validation",
+      "family": "twisted-quadrilateral-disequality",
+      "count": 32,
+      "prelabelSha256": "b4e709d436d23bc9a430583fcc408276c6a4592f4f48274e7fa03d2999af1a0b",
+      "hashManifestSha256": "446ab30b2f95de86855bd0430ae76f12f6efef53bb699f8843116c14d3a25ce6",
+      "graphAliasChecks": 32,
+      "attempts": 32
+    },
+    "validation-b": {
+      "split": "validation",
+      "family": "twisted-quadrilateral-disequality",
+      "count": 32,
+      "prelabelSha256": "1f1f44279c6b945c5c3fa507e567e1c3440b50f1c20518e1510851add8400300",
+      "hashManifestSha256": "3531fef5ad076511e67557b8d949de2acf04d42684942a3eb1b050c5f9890f7a",
+      "graphAliasChecks": 32,
+      "attempts": 32
+    },
+    "test-a": {
+      "split": "test",
+      "family": "twisted-two-color-pattern4",
+      "count": 32,
+      "prelabelSha256": "db2f56b1d7305ce404e09e019219a55c99324219748d7584af80c8223078152c",
+      "hashManifestSha256": "913ba460318dbcfa18c56cdd6394d79142cb0bde4f649861e90b7c2ac63f6b36",
+      "graphAliasChecks": 32,
+      "attempts": 32
+    },
+    "test-b": {
+      "split": "test",
+      "family": "twisted-two-color-pattern4",
+      "count": 32,
+      "prelabelSha256": "c9e224547b99ac07cfdd4b2d85e2cb0c22e24ec7b990fb5aee7aed95313a892b",
+      "hashManifestSha256": "fceaac7e2ce5c0ea9a2146f63c9852e871616dcad616ad8391b54f75af69ba36",
+      "graphAliasChecks": 32,
+      "attempts": 32
+    }
+  },
+  "total": 368,
+  "uniqueFingerprints": 368,
+  "familySplitDisjoint": true,
+  "oldHashLedgersCompared": [
+    {
+      "path": "linear-balanced-residual/test/PRELABEL_HASHES.json",
+      "sha256": "2aa0632494da6aec56dfeaa6abcb6687db9a8d50c482c5d9931cf962a9e7955e"
+    },
+    {
+      "path": "linear-balanced-residual/train-extra-360/PRELABEL_HASHES.json",
+      "sha256": "1a0fe1110bcd3c024f0d675049ce458f795e68b3376616ea106580d9b879d613"
+    },
+    {
+      "path": "linear-balanced-residual/train-extra-720/PRELABEL_HASHES.json",
+      "sha256": "62011d917cd1bbfb53abef53dc6eed0b9ec49760f404aa9b5e1b28a8e75a1175"
+    },
+    {
+      "path": "linear-balanced-residual/train/PRELABEL_HASHES.json",
+      "sha256": "a9f202464a62027678fbc27a9067212232453ee289dce80a0e5a37f2d5de89ed"
+    },
+    {
+      "path": "linear-balanced-residual/validation-extra-48/PRELABEL_HASHES.json",
+      "sha256": "2ebcf5e55bf91b06c35a2870fe28a65052679ad07f1a04ec4f9ae60668becb17"
+    },
+    {
+      "path": "linear-balanced-residual/validation/PRELABEL_HASHES.json",
+      "sha256": "110741a5946edb861427aeb07601399d53ce4d749d06d10ad10f0c1a42fef9de"
+    }
+  ],
+  "oldLabelsRead": false,
+  "oldFingerprintOverlap": 0,
+  "graphEncoding": "occurrence-local-v2",
+  "graphEncodingSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "generatorSha256": "6e7dbc3fddb4674131796e7469a014041f49caf8b6351d0ef9d1a5fec760f64c",
+  "evaluatorSourceSha256": "bf3d7d390674b7698af8406343386d4a3d461b11280fd58636b267b6e08a8547",
+  "scope": "Before labels, physically separate manifests, exact attributed graph alias replay, WL invariant duplicate rejection, all family splits disjoint. No old labels/costs read."
+}

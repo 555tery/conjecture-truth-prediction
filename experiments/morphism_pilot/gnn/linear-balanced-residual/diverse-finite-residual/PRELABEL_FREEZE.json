@@ -1,0 +1,13 @@
+{
+  "scope": "Prospective new family-disjoint graph pilot. Prior test excluded from all fitting or choices. Test labels prohibited until checkpoint hashes locked.",
+  "prelabelAuditSha256": "ed012d5953f375ea6a0b20bec77f1174231eb5072d0a2dc2615f79b5130f011e",
+  "v2EncoderSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "v3EncoderSha256": "3c32953bf5ddc673f60c92043774517d9e0c38bffe165c7428b6b212d96afc69",
+  "generatorSha256": "6e7dbc3fddb4674131796e7469a014041f49caf8b6351d0ef9d1a5fec760f64c",
+  "cohorts": {
+    "train": 240,
+    "validation": 64,
+    "test": 64
+  },
+  "models": "matched residual MLP vs occurrence-v2/v3 graph ranker; exact common filter; future training protocol must lock before test labeling"
+}
