@@ -1,0 +1,40 @@
+{
+  "protocol": "prospective-linear-v1-frozen-before-test",
+  "utc": "2026-12-25T10:42:30.104923+00:00",
+  "train": "physically isolated train folder only; no validation/test labels or score read during fit",
+  "fixedTraining": {
+    "architectures": [
+      "residual",
+      "derived-only"
+    ],
+    "hidden": 24,
+    "steps": 400,
+    "learningRate": 0.007,
+    "seeds": [
+      17,
+      71,
+      271
+    ],
+    "loss": "group-normalized log1p(abs(cost regret)) weighted pairwise logistic; train only normalization"
+  },
+  "ranking": {
+    "all": "all survivors, exact stable score round12 with canonical candidate tie",
+    "tieOnly": "exact scalar support rational product descending; NN only exact tie classes and parent depth0..2; group normalized scalar computed over all siblings; within ties learned scores round12 canonical candidate tie; no pruning",
+    "baselines": [
+      "grammar",
+      "compiled scalar",
+      "exact rational scalar",
+      "strong pair comparator independently implemented"
+    ],
+    "repeats": 3,
+    "threads": 1
+  },
+  "sources": {
+    "post_gac_residual.py": "f4ee6c47ecba15b40950cfe10b05c3af51b5e6c6d7a34c44b205441f6a1309f6",
+    "prepare_post_gac_residual.py": "78c3407e9ecdfcde7dfc3fe9371904eccea31ccb8c4fee25738aea559492a495",
+    "compiled_post_gac.py": "7b14a1722d1cbb16080fb188f9ca8798f8f4c3534705489124cce2af23729330",
+    "post_gac_features.cpp": "5249d22849fcbc25a04ebc42cb526d0888bb06a43dc4507cc477e80e246eb3bf",
+    "benchmark_tie_only.py": "bc60459e9f836559796d450d85aecde0451780964ac31f3acb760ea8d676e4d0",
+    "evaluate_post_gac_residual.py": "9fd734e37bcd6954b5abee99575126d8876456d7d03d72cde5d4ceba016e1b8d"
+  }
+}

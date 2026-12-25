@@ -1,0 +1,46 @@
+{
+  "cohorts": {
+    "train": {
+      "split": "train",
+      "count": 120,
+      "prelabelSha256": "d3e21f489fd5fae3ef3f9aa18c268a83fe85a284f7fba5f17feefc7708657b40",
+      "hashManifestSha256": "a9f202464a62027678fbc27a9067212232453ee289dce80a0e5a37f2d5de89ed",
+      "graphAliasChecks": 120
+    },
+    "train-extra-360": {
+      "split": "train",
+      "count": 360,
+      "prelabelSha256": "5f9c161c3075d31f738dccc1f0ea3c6eccb8b21c6160b018a676e0be7379d365",
+      "hashManifestSha256": "1a0fe1110bcd3c024f0d675049ce458f795e68b3376616ea106580d9b879d613",
+      "graphAliasChecks": 360
+    },
+    "train-extra-720": {
+      "split": "train",
+      "count": 720,
+      "prelabelSha256": "0ac613b59e40c00d26f04c9fa0310012fa6d03ee2686479b5b6cf6eb516775aa",
+      "hashManifestSha256": "62011d917cd1bbfb53abef53dc6eed0b9ec49760f404aa9b5e1b28a8e75a1175",
+      "graphAliasChecks": 720
+    },
+    "validation": {
+      "split": "validation",
+      "count": 40,
+      "prelabelSha256": "f20b31f386131f0a5993738175a995660380614b258f2ec7bbd296ac2103f242",
+      "hashManifestSha256": "110741a5946edb861427aeb07601399d53ce4d749d06d10ad10f0c1a42fef9de",
+      "graphAliasChecks": 40
+    },
+    "test": {
+      "split": "test",
+      "count": 48,
+      "prelabelSha256": "bad303a7f1331e65fafe68f6bb93f57202a03b2998d18a0325cf7eb63d439026",
+      "hashManifestSha256": "2aa0632494da6aec56dfeaa6abcb6687db9a8d50c482c5d9931cf962a9e7955e",
+      "graphAliasChecks": 48
+    }
+  },
+  "total": 1288,
+  "uniqueFingerprints": 1288,
+  "familySplitDisjoint": true,
+  "constraintSignatureSplitDisjoint": true,
+  "graphEncoding": "occurrence-local-v2",
+  "graphEncodingSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "scope": "Before labels, physically separate manifests verified; no labels/costs read, aliases conservatively rejected by invariant fingerprint, exact attributed graph isomorphism replay for every prelabel instance."
+}

@@ -1,0 +1,45 @@
+{
+  "protocol": "nested-train-only-learning-curve-linear-v1",
+  "utc": "2026-12-25T10:43:48.484727+00:00",
+  "cohorts": [
+    30,
+    60,
+    120,
+    480,
+    1200
+  ],
+  "physicalOrder": [
+    "base120 seed3812027",
+    "extension360 seed3812123",
+    "extension720 seed3812219"
+  ],
+  "architectures": [
+    "24 hidden residual MLP",
+    "24 hidden derived-only MLP",
+    "bounded linear residual"
+  ],
+  "seeds": [
+    17,
+    71,
+    271
+  ],
+  "steps": 400,
+  "objective": "group-normalized log1p(abs(cost regret)) weighted pairwise logistic; same train-only normalization, fixed optimizer; full batch update work grows with size",
+  "evaluation": [
+    "strong scalar",
+    "exact rational scalar",
+    "strong pair",
+    "full learned",
+    "exact tie-only depth<=2"
+  ],
+  "noModelSelection": true,
+  "sources": {
+    "learning_curve_residual.py": "96a98101adf80065fbc903c8042f2e08ebc92ca8652e33551cd0a07534e409c4",
+    "post_gac_residual.py": "e91c86f144ed4c6543681acde4ae3a7c71b96983b70a4d1e3eb5ce28f9047b17",
+    "prepare_post_gac_residual.py": "78c3407e9ecdfcde7dfc3fe9371904eccea31ccb8c4fee25738aea559492a495",
+    "benchmark_tie_only.py": "bc60459e9f836559796d450d85aecde0451780964ac31f3acb760ea8d676e4d0",
+    "evaluate_post_gac_residual.py": "9fd734e37bcd6954b5abee99575126d8876456d7d03d72cde5d4ceba016e1b8d",
+    "compiled_post_gac.py": "7b14a1722d1cbb16080fb188f9ca8798f8f4c3534705489124cce2af23729330",
+    "post_gac_features.cpp": "5249d22849fcbc25a04ebc42cb526d0888bb06a43dc4507cc477e80e246eb3bf"
+  }
+}

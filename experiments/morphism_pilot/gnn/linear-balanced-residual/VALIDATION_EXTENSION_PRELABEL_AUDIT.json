@@ -1,0 +1,11 @@
+{
+  "cohort": "validation-extra-48",
+  "count": 48,
+  "prelabelSha256": "01b986bb7bbd87d987cf3ebc46afbb22504160765181137484c9f41863dd3a9c",
+  "hashManifestSha256": "2ebcf5e55bf91b06c35a2870fe28a65052679ad07f1a04ec4f9ae60668becb17",
+  "oldGlobalAuditSha256": "4d0f36f04a3839c5a5ac5ccbec940c6ca0546eb01ab5388315bbd91eafd9a456",
+  "graphEncodingSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "newFingerprintsUniqueAndDisjointFrom1288": true,
+  "graphAliasChecks": 48,
+  "scope": "Separate prospectively declared validation feasibility extension; old val40 and all existing folds immutable, test unlabeled."
+}
