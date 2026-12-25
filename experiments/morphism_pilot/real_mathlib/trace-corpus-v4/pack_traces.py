@@ -143,7 +143,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('output', type=Path)
     p.add_argument('inputs', nargs='+', type=Path)
+    p.add_argument('--failed-modules', type=Path, required=True)
     a = p.parse_args()
+    failed = set(a.failed_modules.read_text().splitlines())
+    assert failed <= set(SPLITS)
     rows = {s: [] for s in ORDER}
     modules = Counter()
     all_events = []
@@ -162,11 +165,12 @@ def main():
             assert b != t
             rows[s].append((r,b,t))
             modules[r['module']] += 1
-    assert set(modules) == set(SPLITS), modules
+    assert set(modules).isdisjoint(failed)
+    assert set(modules) | failed == set(SPLITS), (modules, failed)
     a.output.mkdir(parents=True, exist_ok=True)
     prior = set()
     audit = {'cohort':COHORT, 'inputRowsByModule': dict(modules), 'splits': {},
-             'proofValuesExposed': False, 'duplicatesUseRawHashesNotIsomorphism': True}
+             'failedModules': sorted(failed), 'proofValuesExposed': False, 'duplicatesUseRawHashesNotIsomorphism': True}
     side = []
     serial = 0
     for split in ORDER:

@@ -26,6 +26,13 @@ PY
 while read -r module split blob; do
   path=".lake/packages/mathlib/${module//.//}.lean"
   test "$(git hash-object "$path")" = "$blob"
-  lake env lean --run "$work/TraceCorpus.lean" "$path" "$module" "$split" "$work/$module.jsonl"
+  if ! lake env lean --run "$work/TraceCorpus.lean" "$path" "$module" "$split" "$work/$module.jsonl" > "$work/$module.log" 2>&1; then
+    echo "$module" >> "$work/failed-modules.txt"
+    rm -f "$work/$module.jsonl" "$work/$module.jsonl.events"
+  fi
+  cat "$work/$module.log"
 done < "$work/modules.txt"
-python3 real_mathlib/trace-corpus-v4/pack_traces.py "$out" "$work"/*.jsonl
+touch "$work/failed-modules.txt"
+python3 real_mathlib/trace-corpus-v4/pack_traces.py "$out" --failed-modules "$work/failed-modules.txt" "$work"/*.jsonl
+mkdir -p "$out/extractor-logs"
+cp "$work"/*.log "$work/failed-modules.txt" "$out/extractor-logs/"
