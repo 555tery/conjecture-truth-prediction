@@ -1,0 +1,521 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51786485275",
+  "testedCommit": "863f27491c3ca704d43d14f07d06d576530965f5",
+  "artifact": 17848093524,
+  "axiomAudit": "All four target declarations do not depend on any axioms.",
+  "pairedTransitionRecords": [
+    {
+      "after": [
+        2,
+        0,
+        74,
+        12,
+        16,
+        80,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        51,
+        6,
+        8,
+        40,
+        0,
+        1
+      ],
+      "pair": "mono",
+      "side": "source",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        98,
+        16,
+        16,
+        80,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        51,
+        6,
+        8,
+        40,
+        0,
+        1
+      ],
+      "pair": "mono",
+      "side": "target",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        31,
+        3,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "source",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        66,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "source",
+      "step": 1
+    },
+    {
+      "after": [
+        2,
+        0,
+        66,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "source",
+      "step": 2
+    },
+    {
+      "after": [
+        2,
+        0,
+        110,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        31,
+        3,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "target",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "target",
+      "step": 1
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_left",
+      "side": "target",
+      "step": 2
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        31,
+        3,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "source",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        66,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "source",
+      "step": 1
+    },
+    {
+      "after": [
+        2,
+        0,
+        66,
+        12,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "source",
+      "step": 2
+    },
+    {
+      "after": [
+        2,
+        0,
+        110,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        31,
+        3,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "target",
+      "step": 0
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "target",
+      "step": 1
+    },
+    {
+      "after": [
+        2,
+        0,
+        90,
+        16,
+        14,
+        146,
+        0,
+        2
+      ],
+      "before": [
+        1,
+        0,
+        45,
+        6,
+        7,
+        73,
+        0,
+        1
+      ],
+      "pair": "congr_right",
+      "side": "target",
+      "step": 2
+    },
+    {
+      "after": [
+        1,
+        0,
+        31,
+        6,
+        3,
+        5,
+        0,
+        1
+      ],
+      "before": [
+        1,
+        0,
+        17,
+        3,
+        3,
+        5,
+        0,
+        1
+      ],
+      "pair": "bound",
+      "side": "source",
+      "step": 0
+    },
+    {
+      "after": [
+        1,
+        0,
+        13,
+        2,
+        5,
+        27,
+        0,
+        1
+      ],
+      "before": [
+        1,
+        0,
+        13,
+        2,
+        5,
+        27,
+        0,
+        1
+      ],
+      "pair": "bound",
+      "side": "source",
+      "step": 1
+    },
+    {
+      "after": [
+        1,
+        0,
+        31,
+        6,
+        3,
+        5,
+        0,
+        1
+      ],
+      "before": [
+        1,
+        0,
+        17,
+        3,
+        3,
+        5,
+        0,
+        1
+      ],
+      "pair": "bound",
+      "side": "target",
+      "step": 0
+    },
+    {
+      "after": [
+        1,
+        0,
+        29,
+        6,
+        5,
+        27,
+        0,
+        1
+      ],
+      "before": [
+        1,
+        0,
+        13,
+        2,
+        5,
+        27,
+        0,
+        1
+      ],
+      "pair": "bound",
+      "side": "target",
+      "step": 1
+    }
+  ],
+  "metrics": {
+    "anchor": "congr_left",
+    "train_pairs": 3,
+    "heldout_pairs": 6,
+    "features": 8,
+    "anchor_effective_rank": 2,
+    "heldout_source_zeros": 1,
+    "heldout_target_zeros": 0,
+    "identity": {
+      "n": 6,
+      "rmse": 0.5620877698667688,
+      "exact": 1,
+      "cosine_nonzero": 0.9783654016612655,
+      "nonzero_pairs": 5,
+      "within_pair_mrr_lower": 0.7666666666666666,
+      "within_pair_informative": 5,
+      "ties": 2
+    },
+    "ridge_identity": {
+      "n": 6,
+      "rmse": 0.23010196696359717,
+      "exact": 0,
+      "cosine_nonzero": 0.9996601802591798,
+      "nonzero_pairs": 5,
+      "within_pair_mrr_lower": 0.9,
+      "within_pair_informative": 5,
+      "ties": 2
+    },
+    "independent_families_identity": {
+      "n": 3,
+      "rmse": 0.4859608807358146,
+      "exact": 1,
+      "cosine_nonzero": 0.9838248953350663,
+      "nonzero_pairs": 2,
+      "within_pair_mrr_lower": 0.75,
+      "within_pair_informative": 2,
+      "ties": 0
+    },
+    "independent_families_ridge": {
+      "n": 3,
+      "rmse": 0.31811330895415746,
+      "exact": 0,
+      "cosine_nonzero": 0.9995610650546636,
+      "nonzero_pairs": 2,
+      "within_pair_mrr_lower": 0.75,
+      "within_pair_informative": 2,
+      "ties": 0
+    },
+    "random_64_mean": {
+      "rmse": 2.7327129771639003,
+      "exact": 0,
+      "cosine_nonzero": -0.002891059521623395,
+      "within_pair_mrr_lower": 0.7666666666666666
+    },
+    "shuffled_train_64_mean": {
+      "rmse": 0.2376971847164931,
+      "exact": 0,
+      "cosine_nonzero": 0.9974893849246675,
+      "within_pair_mrr_lower": 0.9000000000000001
+    },
+    "note": "paired prescribed transitions, not candidate search; scale and fit anchor only; congr_right shares anchor family and is excluded in independent_families metrics; no root-proof performance inference"
+  },
+  "interpretation": "Known OrderDual transport; prescribed action pairs, not blind discovery. CongrRight duplicates anchor feature records. Shuffled anchors nearly tie ridge and independent family MRR is unchanged. The zero-source/nonzero-target delta prevents an exact homogeneous linear transport for this representation. No evidence of general geometric alignment or accelerated proof search."
+}
