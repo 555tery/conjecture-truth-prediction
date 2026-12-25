@@ -48,6 +48,13 @@ jobs:
           cat /tmp/transport-stock.log
           echo "stock_exit=$rc"
           if [ "$rc" = 0 ] && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-stock.log; then echo STOCK_CERTIFIED; else echo STOCK_NOT_CERTIFIED; fi
+      - name: DFA to inductive rewriting trace transport
+        if: always()
+        working-directory: experiments/morphism_pilot
+        run: |
+          node proof_transport/dfa_rewrite/solve.mjs /tmp/dfa-rewrite
+          lake env lean /tmp/dfa-rewrite/GeneratedTransport.lean | tee /tmp/transport-dfa.log
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-dfa.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
