@@ -1,0 +1,55 @@
+name: Independent real Mathlib training corpus
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/dfa_cases.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/graph_hom_cases.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/real_training_check.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/real_training_graph_corpus.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/ExtractGraphTraining.lean'
+      - 'experiments/morphism_pilot/real_mathlib/assemble_training_graphs.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/real_graph_data.mjs'
+      - '.github/workflows/mathlib-real-training.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Generate finite-table candidates and typecheck pure definitions
+        working-directory: experiments/morphism_pilot
+        run: |
+          node real_mathlib/real_graph_data.mjs --self-test
+          node real_mathlib/real_training_graph_corpus.mjs /tmp/real-training
+          cp /tmp/real-training/TrainingGraphDefs.lean .
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/TrainingGraphDefs.olean TrainingGraphDefs.lean
+      - name: Extract explicit data roots and types, never theorem proof bodies
+        working-directory: experiments/morphism_pilot
+        run: |
+          mapfile -t roots < /tmp/real-training/training-roots.txt
+          lake env lean --run real_mathlib/ExtractGraphTraining.lean /tmp/real-training/training-graph.json /tmp/real-training/training-metadata.json 1 --value-roots-file /tmp/real-training/training-value-roots.txt TrainingGraphDefs "${roots[@]}"
+      - name: Certify complete candidate mappings and concrete refutations
+        working-directory: experiments/morphism_pilot
+        run: node real_mathlib/real_training_check.mjs /tmp/real-training 3
+      - name: Assemble verified anonymous graph records
+        working-directory: experiments/morphism_pilot
+        run: node real_mathlib/assemble_training_graphs.mjs /tmp/real-training
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-real-training
+          path: /tmp/real-training
+          if-no-files-found: ignore
