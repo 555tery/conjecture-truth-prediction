@@ -1,0 +1,83 @@
+name: Strict Lean stock closures and exact MLP score trace
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/strict-ranked-trace.yml'
+      - 'experiments/morphism_pilot/heldout_burnside/strict_inputs/trace/**'
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Verify frozen model and compile traced engine
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean /tmp/strict-ranked-trace
+          lane=heldout_burnside/strict_inputs
+          node "$lane/ranker/verify_lean_ranker.mjs" | tee /tmp/strict-ranked-trace/model.log
+          sha256sum "$lane"/{BurnsideInput,JespersInput,StrictBenchmark,StrictLearnedRanker,StrictSearchRanked,StrictAttemptRanked}.lean "$lane/trace/StrictSearchRanked.lean" "$lane/ranker/frozen-lean-ranker.json" > /tmp/strict-ranked-trace/provenance.sha256
+          for mod in BurnsideInput JespersInput StrictBenchmark StrictLearnedRanker; do
+            lake env lean --root="$lane" -o ".lake/build/lib/lean/$mod.olean" "$lane/$mod.lean" 2>&1 | tee "/tmp/strict-ranked-trace/$mod.log"
+          done
+          lake env lean --root="$lane/trace" -o ".lake/build/lib/lean/StrictSearchRanked.olean" "$lane/trace/StrictSearchRanked.lean" 2>&1 | tee /tmp/strict-ranked-trace/StrictSearchRanked.log
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/strict-ranked-trace/*.log
+      - name: Replay the original 10k baseline and learned paths with evaluator-only logging
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          lane=heldout_burnside/strict_inputs
+          for mode in baseline learned; do
+            python3 - "$mode" <<'PY'
+          from pathlib import Path
+          import sys
+          lane=Path("heldout_burnside/strict_inputs")
+          s=(lane/"StrictAttemptRanked.lean").read_text()
+          assert s.count("budget 5000")==1 and s.count("theorem StrictBenchmark.discoveredRanked")==1
+          s=s.replace("__POLICY__",sys.argv[1]).replace("budget 5000","budget 10000")
+          s=s.replace("theorem StrictBenchmark.discoveredRanked","set_option strictRankedTrace true in\ntheorem StrictBenchmark.discoveredRanked")
+          (lane/"RankedTraceRun.lean").write_text(s)
+          PY
+            set +e
+            timeout 180s lake env lean --root="$lane" "$lane/RankedTraceRun.lean" > "/tmp/strict-ranked-trace/$mode.log" 2>&1
+            rc=$?
+            set -e
+            cat "/tmp/strict-ranked-trace/$mode.log"
+            if [ "$rc" = 1 ] && grep -q 'strict_ranked: unknown' "/tmp/strict-ranked-trace/$mode.log"; then echo "UNKNOWN_SEARCH_BUDGET $mode"; else echo "Trace replay did not match expected bounded exit $mode rc=$rc"; exit 1; fi
+          done
+          cp /tmp/strict-ranked-*-*.jsonl /tmp/strict-ranked-trace/
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          root=Path('/tmp/strict-ranked-trace')
+          for policy,exp in [('baseline',(804,799,9201,213,3,102,2362)),('learned',(822,817,9183,212,9,101,2333))]:
+            log=(root/f'{policy}.log').read_text()
+            line=next(x for x in log.splitlines() if 'strict_ranked: unknown;' in x)
+            fields=['nodes','advances','tacticFailures','stockCalls','stockClosed','rankCalls','rankedCandidates']
+            actual=tuple(int(re.search(r'\b'+k+r'=(\d+)',line)[1]) for k in fields)
+            assert actual==exp,(policy,actual,exp)
+            rows=[json.loads(x) for x in (root/f'strict-ranked-stock-{policy}.jsonl').read_text().splitlines()]
+            assert len(rows)==exp[4],(policy,len(rows))
+            assert all(r['proofAssigned'] and not r['branchUltimatelySolved'] and r['backtracked'] for r in rows)
+            print(policy,'EXACT COUNTER REPLAY',actual)
+          p=root/'strict-ranked-scores-learned.jsonl'
+          assert p.is_file() and p.stat().st_size>0
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-ranked-10k-evaluator-only-trace
+          path: /tmp/strict-ranked-trace
