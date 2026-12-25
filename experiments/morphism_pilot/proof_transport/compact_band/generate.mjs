@@ -114,7 +114,7 @@ theorem chart_continuous : Continuous chart := by
     unfold signedY numerator
     fun_prop
   have hd : Continuous (fun p : ℝ × ℝ => BandTarget.denominator (reflectX p.1)) := by
-    unfold BandTarget.denominator reflectX
+    simp only [BandTarget.denominator, reflectX]
     fun_prop
   exact hx.prodMk (hn.div hd (fun p => denominator_ne (reflectX p.1)))
 

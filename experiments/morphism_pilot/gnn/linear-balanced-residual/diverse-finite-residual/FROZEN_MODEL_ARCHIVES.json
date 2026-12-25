@@ -1,0 +1,130 @@
+{
+  "scope": "All 21 diverse trained archives before heldout labels. Frozen test64 consists of test-a/test-b prelabel manifests from b9f5035077b7b074da9c324b8d4bf1bb6f32d744. Evaluate all model/seed and both residual and strong-pair tie-only, exact filter and stock baselines; no fitting, selecting or tuning on holdout.",
+  "run": 51775004965,
+  "trainingCommit": "09778a885b05b0214856b31df7a94a1f0e20b7ff",
+  "archiveFields": [
+    "name",
+    "id",
+    "archiveSha256"
+  ],
+  "archives": [
+    [
+      "diverse-model-mlp-17",
+      17844766779,
+      "8a16ea2bc77829c46391a7434118dedc8896af39111501b9433b9140d0d8edd0"
+    ],
+    [
+      "diverse-model-mlp-271",
+      17844103026,
+      "5fe2f4297e42b2c41eba47a6068911180502d5cacbb5dff6d8d86e8cb885ca91"
+    ],
+    [
+      "diverse-model-mlp-71",
+      17844159458,
+      "7290945ec81c197c01ae3339c886c7a40b467dca9a51204abbf8daae5a1d0c65"
+    ],
+    [
+      "diverse-model-v2-17",
+      17844960884,
+      "78657f2da627d809ac0d25a97127b62ecec413c52ee4ada5352d842a8359fa0e"
+    ],
+    [
+      "diverse-model-v2-271",
+      17845010097,
+      "60d5de23e9ef1b5354dd7d7c47c40507a6093aa91f5a0782c40653122e1c1136"
+    ],
+    [
+      "diverse-model-v2-71",
+      17844481673,
+      "7144fe189110b1bee406e64f5733296fb7574d35fd042ce92857ba74307aa0cd"
+    ],
+    [
+      "diverse-model-v3-17",
+      17845260194,
+      "1df23bd75fa9e6e802fff7c4fd79955566bc9bdea21c228a47ae02b1581677ad"
+    ],
+    [
+      "diverse-model-v3-271",
+      17844638137,
+      "716b587d29f28c446c5b4543aa0b4f86d6c3bcfa23d60cab2cb175f417421b73"
+    ],
+    [
+      "diverse-model-v3-71",
+      17844732656,
+      "fd4f5035e58cc380fc0a2d523ad0f7bcdea04c4cc03ddc0644c8d0e066202e0b"
+    ],
+    [
+      "diverse-model-v3-absolute-batch-17",
+      17844399865,
+      "881ca8f73dc47a23e5d9e491ca186bca4cfe5a562599a754d698a012484f0843"
+    ],
+    [
+      "diverse-model-v3-absolute-batch-271",
+      17844986067,
+      "13e3723b8aa8eff2845b790410bc89b5be2574d88fb66d9e6c037ac619bb3ed2"
+    ],
+    [
+      "diverse-model-v3-absolute-batch-71",
+      17844452953,
+      "85678aa519c75aa9b8b01fb395d1af6b962ecda4e19393dda8ee7e847e25f089"
+    ],
+    [
+      "diverse-model-v3-absolute-group-17",
+      17845195297,
+      "4c4750729e26416fb56ccbfa4b994111e25cc3fd0845caef04c6f8df8a3701be"
+    ],
+    [
+      "diverse-model-v3-absolute-group-271",
+      17845066739,
+      "6f8975e6c0c6a5cffbfdcff8642a53631747c9a873945748186171371fbd04a4"
+    ],
+    [
+      "diverse-model-v3-absolute-group-71",
+      17845300701,
+      "ab9a0e7860256190d89151f9736c7a0ac4c919d87c5af06f247c2bd4e4ef4dd6"
+    ],
+    [
+      "diverse-model-v3context-17",
+      17844811170,
+      "82c10703545587244ff178278ebf2ec54e025480613639454857209b53457150"
+    ],
+    [
+      "diverse-model-v3context-271",
+      17845070220,
+      "d7a8113e14d5c80a31c639c5a789937eea972ed71824dbc0a864a6c41f88f2b7"
+    ],
+    [
+      "diverse-model-v3context-71",
+      17843439555,
+      "73d2d58ca8b54249229553ef3ca30a6bf7462b06a869ba73f2d689bf4c98909b"
+    ],
+    [
+      "diverse-model-v3context-absolute-batch-17",
+      17843839237,
+      "83645390f19532e58c8de4fb9254daf2dd248a54eed0b96fd8d5ba803b54d349"
+    ],
+    [
+      "diverse-model-v3context-absolute-batch-271",
+      17845560505,
+      "90f0ce2658ce69cce845a2fcc8acc9bbfbed4f7be1446771d1ee8c60ffc79588"
+    ],
+    [
+      "diverse-model-v3context-absolute-batch-71",
+      17845097119,
+      "92791bb7d679df719cf0ce8348182f9300dac2b875f7d3f9693d0b3004b2d563"
+    ]
+  ],
+  "trainArtifact": {
+    "id": 17844831167,
+    "sha256": "c4b90ce21d270fc64696537b5cd4597b08d173e417eba9b6549fdc3723e8df35"
+  },
+  "validationArtifact": {
+    "id": 17843719222,
+    "sha256": "d66b1df6fb9724de2cea627906b6e10d56f76286e49d4078cf1739a56506dec0"
+  },
+  "testPrelabel": [
+    "db2f56b1d7305ce404e09e019219a55c99324219748d7584af80c8223078152c",
+    "c9e224547b99ac07cfdd4b2d85e2cb0c22e24ec7b990fb5aee7aed95313a892b"
+  ],
+  "primaryEvaluation": "static fixed-subtree exact work and PN/PP; dynamic exact recursive common GAC + wall time separate. All models reported. No retrospective choice of best model."
+}
