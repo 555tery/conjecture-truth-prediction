@@ -1,0 +1,172 @@
+{
+  "anchorFamilies": 5,
+  "heldoutFamilies": 5,
+  "heldoutIds": [
+    "de_morgan",
+    "double_neg",
+    "diff_inter",
+    "union_idem",
+    "inter_diff"
+  ],
+  "dimension": 3,
+  "crossCovRank": 3,
+  "results": {
+    "raw": {
+      "expectedMRR": 0.45666666666666667,
+      "expectedTop1": 0.2,
+      "rankIntervals": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "translation": {
+      "expectedMRR": 0.5066666666666667,
+      "expectedTop1": 0.2,
+      "rankIntervals": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "pca_identity": {
+      "expectedMRR": 0.5333333333333333,
+      "expectedTop1": 0.2,
+      "rankIntervals": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "shared_rotation": {
+      "expectedMRR": 0.5666666666666667,
+      "expectedTop1": 0.2,
+      "rankIntervals": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "arity": {
+      "expectedMRR": 0.8,
+      "expectedTop1": 0.6,
+      "rankIntervals": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "random": {
+      "expectedTop1": 0.2,
+      "expectedMRR": 0.45666666666666667
+    },
+    "shuffled_anchor_rotation": {
+      "meanMRR": 0.4305666666666666,
+      "minMRR": 0.32999999999999996,
+      "maxMRR": 0.5333333333333334
+    }
+  },
+  "provenance": {
+    "commit": "fae5bd7b0a2d3cd0359149c7d98710755bf22c83",
+    "workflowRun": 51819356038,
+    "jobId": 160202419038,
+    "artifactId": 17861519217,
+    "artifactZipSHA256": "858db80f8dfc9725a04e456ddd81706b90652cddeef3feff1d7880b2a4c48054",
+    "mathlibCommit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "kernelCheckedTargetTheorems": 10,
+    "standardAxiomsOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "heldoutDirectGoldTemplateChecks": 5,
+    "heldoutRejectedWrongPositionalTemplates": 12,
+    "statementGraphs": 20
+  },
+  "interpretation": "On this intentionally simple known source logic -> Mathlib set algebra membership bridge, one shared rotation increases MRR from 0.457 to 0.567; it is better than the shuffled-anchor rotations in this small test, but Top1 stays at chance 0.2 and even a one-dimensional arity control gives MRR 0.8 / Top1 0.6. No claim of transferable proof trajectories, robust geometric structure, or search acceleration. The known membership normalization is a stronger symbolic alternative; five heldout families are an exploratory positive control."
+}
