@@ -1,0 +1,2437 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51789931988",
+  "testedCommit": "9a3869c393baa8c6340992873e5fd28a7640552f",
+  "artifact": 17850268582,
+  "artifactSha256": "f10408aa0b7583d18b88b0f1aeb30e7365a296b80235f6eb9a407f19e0cbf43a",
+  "report": {
+    "cohorts": {
+      "registry": {
+        "both_constant_head": 369,
+        "direct_cross_reference": 2,
+        "exact_anonymous_full_graph_pairs": 144,
+        "geometry": {
+          "frozen_gnn_full": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 64,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.8900639113951002,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8385416666666666,
+                  "top3": 0.9322916666666666,
+                  "top5": 0.9427083333333334
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.8890132500934822,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8385416666666666,
+                  "top3": 0.9322916666666666,
+                  "top5": 0.9427083333333334
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.07368421052631578,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9145676691729322,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8526315789473684,
+                  "top3": 0.9631578947368421,
+                  "top5": 0.9842105263157894
+                },
+                "mse": 0.0009403559623840479
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.8901952041567512,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.84375,
+                  "top3": 0.9270833333333334,
+                  "top5": 0.9375
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.888626381816493,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.84375,
+                  "top3": 0.9270833333333334,
+                  "top5": 0.9375
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.07368421052631578,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9243922305764409,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.868421052631579,
+                  "top3": 0.9736842105263158,
+                  "top5": 0.9894736842105263
+                },
+                "mse": 0.0009403559623840479
+              }
+            },
+            "scale": 0.9561895692386769,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.04786598951672956,
+                "p95": 0.0944661290537202,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.03520000265849959,
+                "p95": 0.056339956536323,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 151,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8831121980393597,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.828125,
+                    "top3": 0.9270833333333334,
+                    "top5": 0.9375
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8770172724719068,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8229166666666666,
+                    "top3": 0.921875,
+                    "top5": 0.9322916666666666
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9118107769423558,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8473684210526315,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008085474086015291
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8820879198861036,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8333333333333334,
+                    "top3": 0.921875,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8781993823645443,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8333333333333334,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.921875
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9207080200501252,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9736842105263158,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008085474086015291
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8869509750031366,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8385416666666666,
+                    "top3": 0.9270833333333334,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8800518027482037,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8333333333333334,
+                    "top3": 0.921875,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9135651629072681,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8526315789473684,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008722966145288169
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8771529975178463,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.828125,
+                    "top3": 0.921875,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8744486122379632,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.828125,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9171992481203006,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8578947368421053,
+                    "top3": 0.9736842105263158,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008722966145288162
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.880899144240565,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.828125,
+                    "top3": 0.9270833333333334,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8781594361383913,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.828125,
+                    "top3": 0.921875,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9109335839598997,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8473684210526315,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008361656938282682
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8760957527890332,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8229166666666666,
+                    "top3": 0.921875,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8725874395083476,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8229166666666666,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9154448621553885,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8526315789473684,
+                    "top3": 0.9736842105263158,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0009145434459874828
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8765766644357482,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8177083333333334,
+                    "top3": 0.9270833333333334,
+                    "top5": 0.9375
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8732166140899498,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8177083333333334,
+                    "top3": 0.921875,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9083020050125312,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8421052631578947,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008232551550377558
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8757434211607217,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8229166666666666,
+                    "top3": 0.921875,
+                    "top5": 0.9375
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8722911307565111,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8229166666666666,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.921875
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9145676691729322,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8526315789473684,
+                    "top3": 0.9736842105263158,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0008232551550377558
+                }
+              }
+            }
+          },
+          "frozen_gnn_proof": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 68,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.09375,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.877285419887957,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8229166666666666,
+                  "top3": 0.921875,
+                  "top5": 0.9322916666666666
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.09375,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.871213703846958,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8177083333333334,
+                  "top3": 0.9166666666666666,
+                  "top5": 0.921875
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.08421052631578947,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9057894736842105,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8421052631578947,
+                  "top3": 0.9526315789473684,
+                  "top5": 0.9894736842105263
+                },
+                "mse": 0.0047082999961197075
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.109375,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.8728477294204934,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.826388888888889,
+                  "top3": 0.9114583333333334,
+                  "top5": 0.921875
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.109375,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.8713683941453887,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.826388888888889,
+                  "top3": 0.9114583333333334,
+                  "top5": 0.921875
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.09473684210526316,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9082142857142855,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8473684210526315,
+                  "top3": 0.9631578947368421,
+                  "top5": 0.9789473684210527
+                },
+                "mse": 0.0047082999961197075
+              }
+            },
+            "scale": 0.9631216466011303,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.036386436178098155,
+                "p95": 0.07272126743379957,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.03021401642270029,
+                "p95": 0.0474657674909353,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 150,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8712733505605854,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8177083333333334,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8651180344837129,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8177083333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9056140350877193,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8421052631578947,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.004117160510314873
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.868094485310432,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8211805555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8635713361094114,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8159722222222223,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9051441102756892,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8421052631578947,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.004117160510314873
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.854575605939392,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8466581566604194,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8863157894736841,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.004365240605095368
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8430339955123323,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7743055555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8410698114111744,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7743055555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.884968671679198,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.004365240605095365
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8432313182260905,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.765625,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.921875
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8386251820313197,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.765625,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8863157894736841,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.004093794980360707
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8359666727799356,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7586805555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8338626682820139,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7586805555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8858458646616539,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.004413303567604284
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8656491588317142,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8072916666666666,
+                    "top3": 0.9166666666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8597112676521622,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8072916666666666,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9029824561403509,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8368421052631579,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.00412120234483167
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8622667542105319,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.810763888888889,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8576288951861674,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8055555555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8990037593984961,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8315789473684211,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.00412120234483167
+                }
+              }
+            }
+          },
+          "frozen_gnn_statement": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 132,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.93359375,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8802083333333334,
+                  "top3": 0.984375,
+                  "top5": 1
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.93359375,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8802083333333334,
+                  "top3": 0.984375,
+                  "top5": 1
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.16842105263157894,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9328947368421052,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8789473684210526,
+                  "top3": 0.9842105263157894,
+                  "top5": 1
+                },
+                "mse": 0.000014716388099240382
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.9309895833333334,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.875,
+                  "top3": 0.984375,
+                  "top5": 1
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.9309895833333334,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.875,
+                  "top3": 0.984375,
+                  "top5": 1
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.16842105263157894,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9302631578947368,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8736842105263158,
+                  "top3": 0.9842105263157894,
+                  "top5": 1
+                },
+                "mse": 0.000014716388099240382
+              }
+            },
+            "scale": 0.9956698950339486,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.049818213550065285,
+                "p95": 0.12124158261448262,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.034896167988451895,
+                "p95": 0.06496645299565916,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 131,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9292534722222222,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9947916666666666,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9292534722222222,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9947916666666666,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9285087719298244,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.868421052631579,
+                    "top3": 0.9947368421052631,
+                    "top5": 1
+                  },
+                  "mse": 0.000004504923131116485
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9292534722222222,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9947916666666666,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9292534722222222,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9947916666666666,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9285087719298244,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.868421052631579,
+                    "top3": 0.9947368421052631,
+                    "top5": 1
+                  },
+                  "mse": 0.000004504923131116485
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.92578125,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.92578125,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.925,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000009744561825944361
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9231770833333334,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.859375,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9231770833333334,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.859375,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.925,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000009744561825944303
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.92578125,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.92578125,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.925,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000010020340595616522
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9223090277777777,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.859375,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9223090277777777,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.859375,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9241228070175438,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000010107685759039877
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9309895833333334,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9309895833333334,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9302631578947368,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8736842105263158,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000005984777330009461
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9309895833333334,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9309895833333334,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.984375,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9302631578947368,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8736842105263158,
+                    "top3": 0.9842105263157894,
+                    "top5": 1
+                  },
+                  "mse": 0.000005984777330009461
+                }
+              }
+            }
+          },
+          "wl_full": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 64,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.9063030065008166,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8489583333333334,
+                  "top3": 0.9583333333333334,
+                  "top5": 0.96875
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.9018029013505987,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.84375,
+                  "top3": 0.9583333333333334,
+                  "top5": 0.96875
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.07368421052631578,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.916453634085213,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8526315789473684,
+                  "top3": 0.9789473684210527,
+                  "top5": 0.9947368421052631
+                },
+                "mse": 0.060808400817572945
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.908759869199245,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.859375,
+                  "top3": 0.953125,
+                  "top5": 0.9635416666666666
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.07291666666666667,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.8939754050905598,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.84375,
+                  "top3": 0.9375,
+                  "top5": 0.9479166666666666
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.07368421052631578,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9296992481203006,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8736842105263158,
+                  "top3": 0.9842105263157894,
+                  "top5": 0.9947368421052631
+                },
+                "mse": 0.060808400817572945
+              }
+            },
+            "scale": 0.9833625282179281,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.04001481874552983,
+                "p95": 0.09620544559237997,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.03248893025436997,
+                "p95": 0.06084586081128185,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 151,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8562208558814449,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7916666666666666,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8492236379514825,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.90625,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.885093984962406,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0032902233152092425
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8538743996096025,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7916666666666666,
+                    "top3": 0.90625,
+                    "top5": 0.921875
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8497737890517941,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8879010025062655,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.0032902233152092425
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8449374638747041,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7708333333333334,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8320511772015431,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7552083333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.921875
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8767606516290725,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.7947368421052632,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.0035705181011264505
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8465945244873802,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.8958333333333334,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8439197205246751,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.8958333333333334,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8887781954887217,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.0035705181011264527
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8431691030215909,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.765625,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8307301801169249,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.75,
+                    "top3": 0.90625,
+                    "top5": 0.921875
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8774624060150377,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.7947368421052632,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.0035092172362122414
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8470779027092946,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.921875
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8426439391017236,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7760416666666666,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.885269423558897,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.0036289663696259648
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8563930508164045,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7916666666666666,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9322916666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8494316102455292,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.78125,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9270833333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8857080200501254,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9578947368421052,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.00336694947397741
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8530650548596738,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7916666666666666,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.07291666666666667,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8488814007912632,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.90625,
+                    "top5": 0.9166666666666666
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.07368421052631578,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8879010025062655,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.0033669494739774104
+                }
+              }
+            }
+          },
+          "wl_proof": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 68,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.09375,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.9044360655713756,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8541666666666666,
+                  "top3": 0.9479166666666666,
+                  "top5": 0.953125
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.09375,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.8943647250566893,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.84375,
+                  "top3": 0.9375,
+                  "top5": 0.9479166666666666
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.08421052631578947,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9165789473684209,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8578947368421053,
+                  "top3": 0.9736842105263158,
+                  "top5": 0.9894736842105263
+                },
+                "mse": 0.06973988063632489
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.109375,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.8827658674654066,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.826388888888889,
+                  "top3": 0.9375,
+                  "top5": 0.9479166666666666
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.109375,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.8717810965837275,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8159722222222223,
+                  "top3": 0.9270833333333334,
+                  "top5": 0.9322916666666666
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.09473684210526316,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9186904761904762,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8578947368421053,
+                  "top3": 0.9736842105263158,
+                  "top5": 0.9842105263157894
+                },
+                "mse": 0.06973988063632489
+              }
+            },
+            "scale": 0.9677310057367308,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.037059143248120104,
+                "p95": 0.07999881375539183,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.03097850982864078,
+                "p95": 0.05131094385500384,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 150,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8532089122505363,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8505590571477116,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.921875
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8961403508771929,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8263157894736842,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.005905879045845351
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8530089539143212,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7899305555555557,
+                    "top3": 0.9114583333333334,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8503880152119884,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7899305555555557,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8916729323308271,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.968421052631579,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.005905879045845351
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8342613039455481,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7552083333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.921875
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8270599719641035,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.75,
+                    "top3": 0.8958333333333334,
+                    "top5": 0.9166666666666666
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8834210526315788,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8052631578947368,
+                    "top3": 0.9473684210526315,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.006105666247089827
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8397089209945893,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7690972222222223,
+                    "top3": 0.90625,
+                    "top5": 0.9114583333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8343906379592846,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.763888888888889,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.90625
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8846553884711778,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.0061056662470898295
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8327474485369316,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7604166666666666,
+                    "top3": 0.8854166666666666,
+                    "top5": 0.9166666666666666
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8271938443600616,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7552083333333334,
+                    "top3": 0.8802083333333334,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8789473684210525,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8,
+                    "top3": 0.9421052631578948,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.005829927191851715
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8408592991310315,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7743055555555557,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9114583333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8349425241331776,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7690972222222223,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.90625
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8836528822055139,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9789473684210527
+                  },
+                  "mse": 0.006225207316607458
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8540789267924257,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7916666666666666,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9270833333333334
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.09375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8487720525684196,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7864583333333334,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9114583333333334
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.08421052631578947,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.8949999999999999,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8263157894736842,
+                    "top3": 0.9526315789473684,
+                    "top5": 0.9894736842105263
+                  },
+                  "mse": 0.005990145750605182
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.8492774438006139,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.7847222222222223,
+                    "top3": 0.90625,
+                    "top5": 0.921875
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.109375,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.8462932978350993,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.7847222222222223,
+                    "top3": 0.9010416666666666,
+                    "top5": 0.9166666666666666
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.09473684210526316,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.890093984962406,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8105263157894737,
+                    "top3": 0.9631578947368421,
+                    "top5": 0.9842105263157894
+                  },
+                  "mse": 0.005990145750605182
+                }
+              }
+            }
+          },
+          "wl_statement": {
+            "anchor_pairs": 96,
+            "cross_split_equal_embeddings": 0,
+            "eval_pairs": 192,
+            "pca_dim": 8,
+            "raw_identical": 132,
+            "raw_identity": {
+              "a_to_b": {
+                "family": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.9344618055555555,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8802083333333334,
+                  "top3": 0.9947916666666666,
+                  "top5": 1
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.16666666666666666,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.9344618055555555,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8802083333333334,
+                  "top3": 0.9947916666666666,
+                  "top5": 1
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.16842105263157894,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.9337719298245613,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8789473684210526,
+                  "top3": 0.9947368421052631,
+                  "top5": 1
+                },
+                "mse": 0.0158530443813495
+              },
+              "b_to_a": {
+                "family": {
+                  "ambiguous_gold_rank": 0.171875,
+                  "chance_top1": 0.010416666666666666,
+                  "mrr": 0.9331597222222222,
+                  "pool_size_median": 96,
+                  "pool_size_min": 96,
+                  "queries": 192,
+                  "top1": 0.8776041666666666,
+                  "top3": 0.9947916666666666,
+                  "top5": 1
+                },
+                "global": {
+                  "ambiguous_gold_rank": 0.171875,
+                  "chance_top1": 0.005208333333333333,
+                  "mrr": 0.9331597222222222,
+                  "pool_size_median": 192,
+                  "pool_size_min": 192,
+                  "queries": 192,
+                  "top1": 0.8776041666666666,
+                  "top3": 0.9947916666666666,
+                  "top5": 1
+                },
+                "module": {
+                  "ambiguous_gold_rank": 0.1736842105263158,
+                  "chance_top1": 0.15263157894736842,
+                  "mrr": 0.932456140350877,
+                  "pool_size_median": 8,
+                  "pool_size_min": 2,
+                  "queries": 190,
+                  "top1": 0.8763157894736842,
+                  "top3": 0.9947368421052631,
+                  "top5": 1
+                },
+                "mse": 0.0158530443813495
+              }
+            },
+            "scale": 0.9964560524601553,
+            "shuffled_anchor_global_mrr": {
+              "orthogonal": {
+                "mean": 0.04035887299267625,
+                "p95": 0.07681595595656529,
+                "p_ge_plus_one": 0.01
+              },
+              "orthogonal_scale": {
+                "mean": 0.03304828600581946,
+                "p95": 0.05405069463190643,
+                "p_ge_plus_one": 0.01
+              }
+            },
+            "status": "ok",
+            "train_rank": 131,
+            "transformed": {
+              "identity": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9314236111111112,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9314236111111112,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.875,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9307017543859648,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8736842105263158,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.00023627026506425701
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9245614035087719,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.00023627026506425701
+                }
+              },
+              "orthogonal": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9280701754385964,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.868421052631579,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.0002522837127484739
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9245614035087719,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.0002522837127484738
+                }
+              },
+              "orthogonal_scale": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9280701754385964,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.868421052631579,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.00025213283609079595
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9245614035087719,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.0002539294723046312
+                }
+              },
+              "translation": {
+                "a_to_b": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9288194444444445,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8697916666666666,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9280701754385964,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.868421052631579,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.000241853767092879
+                },
+                "b_to_a": {
+                  "family": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.010416666666666666,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 96,
+                    "pool_size_min": 96,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "global": {
+                    "ambiguous_gold_rank": 0.16666666666666666,
+                    "chance_top1": 0.005208333333333333,
+                    "mrr": 0.9253472222222223,
+                    "pool_size_median": 192,
+                    "pool_size_min": 192,
+                    "queries": 192,
+                    "top1": 0.8645833333333334,
+                    "top3": 0.9895833333333334,
+                    "top5": 1
+                  },
+                  "module": {
+                    "ambiguous_gold_rank": 0.16842105263157894,
+                    "chance_top1": 0.15263157894736842,
+                    "mrr": 0.9245614035087719,
+                    "pool_size_median": 8,
+                    "pool_size_min": 2,
+                    "queries": 190,
+                    "top1": 0.8631578947368421,
+                    "top3": 0.9894736842105263,
+                    "top5": 1
+                  },
+                  "mse": 0.000241853767092879
+                }
+              }
+            }
+          }
+        },
+        "graphs_sha256": "52b2c5dd9de884b4ff357ad46b782ae0a6c783c8d61a45075fb4caa68043db73",
+        "pairs": 386,
+        "raw_proof_equal": 2,
+        "split_counts": {
+          "test": 98,
+          "train": 96,
+          "validation": 192
+        }
+      },
+      "same_type": {
+        "both_constant_head": 36,
+        "direct_cross_reference": 0,
+        "exact_anonymous_full_graph_pairs": 11,
+        "geometry": {
+          "frozen_gnn_full": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          },
+          "frozen_gnn_proof": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          },
+          "frozen_gnn_statement": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          },
+          "wl_full": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          },
+          "wl_proof": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          },
+          "wl_statement": {
+            "anchor_pairs": 17,
+            "eval_pairs": 0,
+            "status": "insufficient_pairs"
+          }
+        },
+        "graphs_sha256": "8bd771aaba5553b1afe96fcaded17e7d833b3dbcdd28d5a4eac5df6f6696b0db",
+        "pairs": 36,
+        "raw_proof_equal": 0,
+        "split_counts": {
+          "test": 19,
+          "train": 17,
+          "validation": 0
+        }
+      }
+    },
+    "gnn_seed": 73215,
+    "split": "validation"
+  },
+  "interpretation": "Known OrderDual pairs, static root proof term graph, not proof-state trajectories. Shared frozen coordinate system and exact duplicates provide meaningful identity baseline; fitted rotations/scales reduce MRR. 36 same-proposition distinct expression pairs, validation empty, no same-type validation metric. No model training."
+}
