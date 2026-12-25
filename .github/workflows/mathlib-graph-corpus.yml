@@ -1,0 +1,56 @@
+name: Mathlib graph corpus
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/ExtractGraph.lean'
+      - 'experiments/morphism_pilot/real_mathlib/metric_cases.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/metric_check.mjs'
+      - 'experiments/morphism_pilot/real_mathlib/graph_corpus.mjs'
+      - '.github/workflows/mathlib-graph-corpus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        id: setup
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Generate and compile candidate expression definitions
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          mkdir -p /tmp/mathlib-graph-corpus .lake/build/lib/lean
+          node real_mathlib/graph_corpus.mjs /tmp/mathlib-graph-corpus
+          cp /tmp/mathlib-graph-corpus/CandidateGraphDefs.lean CandidateGraphDefs.lean
+          lake env lean -o .lake/build/lib/lean/CandidateGraphDefs.olean CandidateGraphDefs.lean
+      - name: Export types and explicitly selected candidate expressions (not proofs)
+        if: ${{ success() }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          mapfile -t roots < /tmp/mathlib-graph-corpus/corpus-roots.txt
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-graph-corpus/candidate-graph.json /tmp/mathlib-graph-corpus/candidate-metadata.json 1 --definitions CandidateGraphDefs "${roots[@]}"
+          node -e 'const g=require("/tmp/mathlib-graph-corpus/candidate-graph.json"); console.log("graph nodes",g.nodes.length,"symbols",g.symbols.length,"value roots",g.symbols.filter(s=>s.value!==null).length); if(!g.definitionValues||!g.symbols.some(s=>s.value!==null))process.exit(1)'
+      - name: Certify metric candidates and explicit counterexamples
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: node real_mathlib/metric_check.mjs /tmp/mathlib-graph-corpus
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mathlib-graph-corpus
+          path: /tmp/mathlib-graph-corpus
+          if-no-files-found: ignore

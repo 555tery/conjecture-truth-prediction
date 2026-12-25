@@ -12,6 +12,7 @@ structure GraphState where
   names : Array Name := #[]
   depths : Array Nat := #[]
   typeRoots : Std.HashMap Nat Nat := {}
+  valueRoots : Std.HashMap Nat Nat := {}
   stringIds : Std.HashMap String Nat := {}
   strings : Array String := #[]
   deriving Inhabited
@@ -71,7 +72,7 @@ partial def encodeLevel (params : List Name) (u : Level) : ExtractM Nat := do
     match params.idxOf? n with
     | some i => intern "levelParam" #[toJson i]
     | none => throw "Undeclared universe parameter"
-  | .mvar _ => throw "Unexpected level metavariable in declaration type"
+  | .mvar _ => throw "Unexpected level metavariable in declaration expression"
 
 partial def encodeExpr (params : List Name) (depth : Nat) (e : Expr) : ExtractM Nat := do
   let key : ExprStructEq := ⟨e⟩
@@ -80,8 +81,8 @@ partial def encodeExpr (params : List Name) (depth : Nat) (e : Expr) : ExtractM 
     return i
   let i ← match e with
     | .bvar k => intern "bvar" #[toJson k]
-    | .fvar _ => throw "Unexpected free variable in declaration type"
-    | .mvar _ => throw "Unexpected expression metavariable in declaration type"
+    | .fvar _ => throw "Unexpected free variable in declaration expression"
+    | .mvar _ => throw "Unexpected expression metavariable in declaration expression"
     | .sort u => do
       let k ← encodeLevel params u
       intern "sort" #[toJson k]
@@ -128,7 +129,7 @@ def kind : ConstantInfo → String
   | .ctorInfo _ => "constructor"
   | .recInfo _ => "recursor"
 
-def runExtract (env : Environment) (requested : Array Name) (maxDepth : Nat) : ExtractM (Array Nat) := do
+def runExtract (env : Environment) (requested : Array Name) (maxDepth : Nat) (includeDefinitions : Bool := false) : ExtractM (Array Nat) := do
   let roots ← requested.mapM (fun n => symbol n 0)
   let mut i := 0
   while true do
@@ -143,20 +144,29 @@ def runExtract (env : Environment) (requested : Array Name) (maxDepth : Nat) : E
         modify fun st => { st with exprMemo := {} }
         let root ← encodeExpr ci.levelParams depth ci.type
         modify fun st => { st with typeRoots := st.typeRoots.insert i root }
+        if includeDefinitions && roots.contains i then
+          match ci with
+          | .defnInfo dv =>
+            modify fun st => { st with exprMemo := {} }
+            let valRoot ← encodeExpr ci.levelParams depth dv.value
+            modify fun st => { st with valueRoots := st.valueRoots.insert i valRoot }
+          | _ => pure ()
     i := i + 1
   return roots
 
-def graphJson (env : Environment) (s : GraphState) (roots : Array Nat) (maxDepth : Nat) : Json :=
+def graphJson (env : Environment) (s : GraphState) (roots : Array Nat) (maxDepth : Nat) (includeDefinitions : Bool := false) : Json :=
   let syms := (Array.range s.names.size).map fun i =>
     let ci := env.find? s.names[i]!
     Json.mkObj [
       ("type", toJson (s.typeRoots.get? i)),
+      ("value", toJson (s.valueRoots.get? i)),
       ("depth", toJson s.depths[i]!),
       ("kind", toJson (ci.map kind)),
       ("universeArity", toJson (ci.map fun c => c.levelParams.length))]
   Json.mkObj [
     ("schema", toJson "lean-expr-dag-v1"),
     ("maxDepth", toJson maxDepth),
+    ("definitionValues", toJson includeDefinitions),
     ("roots", toJson roots),
     ("symbols", toJson syms),
     ("nodes", toJson s.nodes)]
@@ -177,7 +187,12 @@ end MorphismGraph
 
 def main (args : List String) : IO UInt32 := do
   match args with
-  | graphPath :: metadataPath :: depthText :: moduleText :: names =>
+  | graphPath :: metadataPath :: depthText :: tail =>
+    let includeDefinitions := tail.head? == some "--definitions"
+    let rest := if includeDefinitions then tail.drop 1 else tail
+    let moduleText :: names := rest | do
+      IO.eprintln "Module and declaration names are required."
+      return 2
     if names.isEmpty then
       IO.eprintln "At least one declaration is required."
       return 2
@@ -187,16 +202,16 @@ def main (args : List String) : IO UInt32 := do
     Lean.initSearchPath (← Lean.findSysroot)
     let env ← Lean.importModules #[{ module := MorphismGraph.parseName moduleText }] {}
     let requested := names.toArray.map MorphismGraph.parseName
-    match (MorphismGraph.runExtract env requested maxDepth).run {} with
+    match (MorphismGraph.runExtract env requested maxDepth includeDefinitions).run {} with
     | .error msg =>
       IO.eprintln msg
       return 1
     | .ok (roots, s) =>
-      IO.FS.writeFile graphPath ((MorphismGraph.graphJson env s roots maxDepth).compress ++ "\n")
+      IO.FS.writeFile graphPath ((MorphismGraph.graphJson env s roots maxDepth includeDefinitions).compress ++ "\n")
       IO.FS.writeFile metadataPath ((MorphismGraph.metadataJson s).compress ++ "\n")
       IO.println s!"Extracted {roots.size} roots, {s.names.size} symbols, {s.nodes.size} nodes."
       return 0
   | _ =>
-    IO.eprintln "Usage: lake env lean --run ExtractGraph.lean graph.json metadata.json DEPTH MODULE DECL..."
+    IO.eprintln "Usage: lake env lean --run ExtractGraph.lean graph.json metadata.json DEPTH [--definitions] MODULE DECL..."
     return 2
 
