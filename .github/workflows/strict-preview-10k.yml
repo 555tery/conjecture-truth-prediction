@@ -1,0 +1,77 @@
+name: Strict V4 paid deterministic preview comparator 10k
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/strict-preview-10k.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Compile only pinned permitted endpoints and neutral controls
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          git rev-parse HEAD | tee /tmp/strict-preview-source.log
+          sha256sum heldout_burnside/strict_inputs/{BurnsideInput,JespersInput,StrictBenchmark,StrictSearchPreview,StrictAttemptPreviewWidth1,StrictAttemptPreviewWidth8}.lean | tee -a /tmp/strict-preview-source.log
+          for mod in BurnsideInput JespersInput StrictBenchmark StrictSearchPreview; do
+            lake env lean --root=heldout_burnside/strict_inputs -o ".lake/build/lib/lean/$mod.olean" "heldout_burnside/strict_inputs/$mod.lean" 2>&1 | tee "/tmp/strict-preview-$mod.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/strict-preview-$mod.log"
+          done
+      - name: One matched 10k repetition, all tactics and preview attempts charged
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          echo "repeat,width,exit,status" > /tmp/strict-preview-summary.csv
+          for repeat in 0; do
+            order="1 8"
+            if [ "$repeat" -eq 1 ]; then order="8 1"; fi
+            for width in $order; do
+              log="/tmp/strict-preview-rep${repeat}-w${width}.log"
+              sed "s/budget 5000/budget 10000/" "heldout_burnside/strict_inputs/StrictAttemptPreviewWidth${width}.lean" > "heldout_burnside/strict_inputs/StrictAttemptPreviewRun.lean"
+              set +e
+              /usr/bin/time -f 'processElapsed=%e; userCPU=%U; systemCPU=%S; maxRSSKiB=%M' timeout 180s lake env lean --root=heldout_burnside/strict_inputs "heldout_burnside/strict_inputs/StrictAttemptPreviewRun.lean" >"$log" 2>&1
+              rc=$?
+              set -e
+              cat "$log"
+              if [ "$rc" = 0 ] && grep -q 'strict_preview: success' "$log" && grep -Eq 'StrictBenchmark.discoveredPreview.*(depends on axioms|does not depend on any axioms)' "$log" && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "$log"; then
+                python - "$log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          if 'does not depend on any axioms' not in s:
+              m=re.search(r"StrictBenchmark\.discoveredPreview'?.*depends on axioms: \[(.*?)\]",s,re.S)
+              assert m is not None, 'missing exact axiom report'
+              assert {x.strip() for x in m[1].split(',')} <= allowed, 'unexpected axiom'
+          PY
+                status=CERTIFICATE_COMPILED
+              elif [ "$rc" = 124 ]; then status=UNKNOWN_TIMEOUT
+              elif grep -q 'strict_preview: unknown' "$log"; then status=UNKNOWN_SEARCH_BUDGET
+              elif grep -Eq 'maximum (number of heartbeats|recursion depth)' "$log"; then status=UNKNOWN_RESOURCE_BOUND
+              else status=ENGINE_ERROR
+              fi
+              echo "$repeat,$width,$rc,$status" | tee -a /tmp/strict-preview-summary.csv
+              if [ "$status" = ENGINE_ERROR ]; then exit 1; fi
+            done
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-preview-matched-diagnostics-10k
+          path: |
+            /tmp/strict-preview-*.log
+            /tmp/strict-preview-summary.csv
