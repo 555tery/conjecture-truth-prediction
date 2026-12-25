@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+.cache/
+data/raw/
+data/processed/
+models/
+checkpoints/
+runs/
+wandb/
+*.safetensors
+*.pt
