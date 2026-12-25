@@ -1,0 +1,70 @@
+name: Fixed proof-state trajectory geometry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fixed-proof-state-geometry.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/fixed_geometry.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/continuity_geometry.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixed_geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Fetch only known train and validation corpus files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=/tmp/fixed-proof-geometry
+          mkdir -p "$D/raw" "$D/encoded" "$D/results"
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17849598771/zip" > "$D/input.zip"
+          for f in train.jsonl validation.jsonl trace-train.jsonl trace-validation.jsonl evaluator-events-train.jsonl evaluator-events-validation.jsonl; do
+            unzip -p "$D/input.zip" "$f" > "$D/raw/$f"
+            test -s "$D/raw/$f"
+          done
+          node real_mathlib/plato-dual/encode-fixed-trajectories.mjs "$D/raw" "$D/encoded"
+      - name: Evaluate fixed representations and actual local turning without training
+        run: |
+          set -euo pipefail
+          D=/tmp/fixed-proof-geometry
+          python3 -m venv /tmp/fixed-gnn-env
+          /tmp/fixed-gnn-env/bin/pip install numpy==2.3.5
+          /tmp/fixed-gnn-env/bin/pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/fixed-gnn-env/bin/python real_mathlib/plato-dual/test_fixed_geometry.py
+          /tmp/fixed-gnn-env/bin/python real_mathlib/plato-dual/fixed_geometry.py "$D/encoded" --vectors-out "$D/results/fixed-vectors.npz" > "$D/results/fixed-direction-validation.json"
+          /tmp/fixed-gnn-env/bin/python real_mathlib/plato-dual/continuity_geometry.py "$D/raw" "$D/encoded" > "$D/results/fixed-continuity.json"
+          python3 - <<'PY'
+          import json, pathlib
+          base=pathlib.Path('/tmp/fixed-proof-geometry/results')
+          r=json.loads((base/'fixed-direction-validation.json').read_text())
+          def q(z):
+              if z is None: return None
+              return {**{k:z[k] for k in ('n','relative_sse_vs_zero','mean_cosine_nonzero','cosine_queries','win_vs_zero','tie_vs_zero')},'mrr':z['retrieval']['strict_mrr'],'top1':z['retrieval']['strict_top1'],'same_embedding_top1':z['retrieval']['same_embedding_top1']}
+          s={k:v for k,v in r.items() if k!='results'}
+          s['results']={}
+          for name,v in r['results'].items():
+              s['results'][name]={'dimension':v['dimension'],'collisions':v['feature_collision_audit'],'distance':v['distance_audit'],
+                  'controls':{k:{t:q(x[t]) for t in ('all','nonterminal','terminal')} for k,x in v['controls'].items()},
+                  'neighbors':{k:{'audit':n['neighbor_audit'],'local':{t:q(n['local_field'][t]) for t in ('all','nonterminal','terminal')},
+                      'shuffle_relative_sse':n['shuffled_train_correspondence']['all']['relative_sse_vs_zero'],
+                      'random_relative_sse':n['random_train_direction']['all']['relative_sse_vs_zero']} for k,n in v['neighbors'].items()}}
+          print(json.dumps(s))
+          c=json.loads((base/'fixed-continuity.json').read_text())
+          for v in c['splits'].values():
+              for x in v['variants'].values():
+                  x.pop('pairs')
+          print(json.dumps(c))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fixed-proof-state-geometry-validation
+          path: /tmp/fixed-proof-geometry/results/
