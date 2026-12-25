@@ -1,4 +1,6 @@
-# Research plan
+# Longer-term research plan: general conjecture truth prediction
+
+The repository's current central question is [probability-guided theory morphism discovery for Lean](MORPHISM_RESEARCH_PLAN.md). This document preserves the original broader conjecture-evaluation direction as a separate longer-term investigation.
 
 ## 1. Target and semantics
 

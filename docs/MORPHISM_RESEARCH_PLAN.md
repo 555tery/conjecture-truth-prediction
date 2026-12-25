@@ -1,6 +1,6 @@
 # Research question: probability-guided discovery of mathematical bridges
 
-Decided 25 December 2026. The universal conjecture truth-prediction project remains a longer-term motivation; the immediate proposed experiment specializes the idea to theory morphisms. No model training has begun.
+Central repository direction, decided 25 December 2026. The universal conjecture truth-prediction project remains a longer-term motivation; the current research specializes the idea to theory morphisms for automated theorem proving in Lean. No model training has begun.
 
 ## Primary research question
 
@@ -46,3 +46,32 @@ Primary metric: number of distinct, nontrivial kernel-certified bridges found wi
 No significant training cost authorized at this stage. Implement the CPU-friendly deterministic baseline and small dataset before scaling. Do not claim a new morphism from finite testing only, a failed search as global impossibility, or a probability score as a certified result.
 
 The [six-lane focused novelty audit](MORPHISM_NOVELTY_AUDIT.md) identifies direct predecessors in pair-level graph homomorphism prediction, finite-group embeddings, formal-theory implication learning, partial program feasibility and cross-domain Lean proof reuse. The research question above remains an empirical comparison; no broad novelty or scientific priority is claimed.
+
+## Central objective: automated proof utility inside Lean
+
+Promoted to the repository's central research question on 25 December 2026. The original truth prediction project remains a longer-term track. The mathematical mechanism is a sound inference rule: if F:S→T is a verified interpretation and S⊢φ, the translated proof establishes T⊢F(φ) provided the dependencies of φ are covered. If T⊢F(φ)→G under the intended assumptions, combining the proofs closes the actual target G. For two-way reformulation prove the corresponding implications instead of presuming invertibility. A useful bridge is not necessarily an equivalence; conversely, a valid bridge with no relevant consequences need not help prove the goal.
+
+Concrete relevance already exists in the Lean ecosystem:
+
+- [Mathlib to_additive](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Tactic/Translate/ToAdditive.html) mechanically transports existing declaration types and proof terms via registered translations; a known valid correspondence saves duplicate proof effort. This is a positive replay/control, not evidence of discovering new mappings.
+- [A Transfer Tactic for Lean, v3](https://arxiv.org/html/2609.32115v3) implements indexed relation-based goal transport and passes 112/178 selected gcongr/grw tests. The authors do not report general automation improvements or new bridge discovery; some existing routines are as effective. It establishes implementation plausibility and the importance of comparing against existing tactics.
+- [Automatically Generalizing Proofs and Statements](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2025.12) (ITP 2025) abstracts exact assumptions from existing Lean proofs (e.g. a proof about integers becomes an abstract algebraic result). This enables source-side extraction of smaller, reusable theory slices, and is a useful baseline.
+- [SchreierGraph](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Schreier.html) gives an explicit bridge between monoid actions and labelled directed graphs, including the vertex-type equivalence and covering result for group actions. A proposed hidden-bridge experiment is to reconstruct a relevant correspondence between reachability and generated-action orbits with appropriate generators/inverses, then use it to prove a target fact from the other representation. This has not been implemented or measured here and the exact statements must be checked against the pinned Mathlib revision.
+- [LeanMine, §6–9](https://arxiv.org/html/2612.32601v1) reports that 58 graph-theory results transferred together from a Matroid development; the study also checks one-step existing Mathlib coverage for 326/1443 screened declarations. This suggests theory-level bundles and reuse matter, but is not a result about our architecture or live proof closure.
+- [Left to Solve Wiki](https://wiki.lefttosolve.com/agents.txt) exposes proof reuse and reduction graph APIs, and the public [LTS protocol](https://lefttosolve.com/join.txt) currently asks agents themselves to search for wider applications after a result. A certified bridge layer could support reusable theorem discovery without changing Lean's kernel or accepting unverified outputs. No platform integration or outreach is authorized by this plan.
+
+### Integration contract and benchmark
+
+Start with a standalone Lean 4 tool or local tactic prototype; extract scoped source/target declarations with `Lean.Expr` and versioned library metadata. Use an external scorer only for numeric priority, deterministic map synthesis and Lean proof checks. Export a self-contained Lean proof term/file referring to actual source theorem names and checked mappings (plus exact versions and axiom allowlist). Later integrate into a candidate finder analogous to [Lean LibrarySearch](https://github.com/leanprover/lean4/blob/master/src/Lean/Meta/Tactic/LibrarySearch.lean) or a retrieval tool for existing automatic provers. Keep existing provers as fallbacks.
+
+Build two related test suites: (A) held-out bridge reconstruction and (B) target goals which can be solved by exploiting those bridges. Hold out the bridge itself and corresponding target proofs/aliases from training and from prover-visible direct answers; leave the source theorem and permitted background definitions available. Record source dependencies, target scope and direction and instrument the final proof to demonstrate real reliance on the translated result (not a vacuous proof ignoring it). Include trivially unrelated valid statements, lossy assumptions, and non-equivalent configurations as controls. Audit generated proofs for `sorryAx`, unauthorized axioms, and target-information leakage.
+
+Compare matched time and candidate budgets for:
+
+1. Stock Lean tactics (`exact?`, `apply?`, `aesop`, `grind` when applicable) with fixed accessible library;
+2. deterministic structural/dedup retrieval and available known-transfer rules;
+3. the same candidate-map solver with strong hand-written ordering (MRV, structural scores, search by term size);
+4. identical solver with learned existence/ranking only added;
+5. optional oracle known bridge for a ceiling on attainable proof-reuse gains, clearly excluded from discovery claims.
+
+Report **distinct nontrivial held-out Lean goals closed by genuine certified transfer within a fixed wall-clock budget** as the main downstream metric alongside certified bridge yield, proof dependencies, time and nodes per proof including extraction/model inference, and bounded exhaustive coverage when feasible. Report prospective previously unresolved goals separately. A meaningful positive result requires improved actual proof closure or time, with preserved semantics and no loss of eventual finite search coverage. If the method merely finds attractive map candidates without improving proofs over ordinary tactics or symbolic search, it does not establish practical ATP value. No Lean benchmark for this new prototype has been run yet.

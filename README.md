@@ -1,33 +1,31 @@
-# Conjecture Truth Prediction
+# Probability-guided theory morphism discovery for Lean
 
-An experimental research project on learning calibrated probabilities for mathematical conjectures, without generating proofs at inference time.
+A research project on learned mathematical bridge discovery, deterministic symbolic search, and formally verified theorem transfer in Lean 4.
 
-## Research question
+## Central research question
 
-Can a model learn a useful, logically consistent estimate of whether a precisely stated mathematical conjecture is true or false, including when it encounters a previously unseen family of statements?
+**Can a model trained on formal graphs of mathematical theories measurably accelerate the discovery of previously unseen, nontrivial theory morphisms by scoring candidate pairs of theories, local subtheories, and partial mapping states, while an independent symbolic solver and the Lean kernel retain mathematical soundness and completeness within an explicitly bounded search class?**
 
-The intended input is a Lean proposition with enough definitions and context to determine its meaning. LaTeX is a possible interface, with formalization checked separately. The output is a pair of probabilities, not a proof:
+The practical objective is to help Lean automated theorem provers close goals by reusing results across mathematical theories, rather than proving analogous facts repeatedly. A probability is only a search priority. The neural model does not generate proofs or construct morphisms; the symbolic solver proposes candidate states, constructs and verifies the mappings, and transports source theorems into an actual target goal. We keep unproved obligations explicit.
 
-```json
-{"true": 0.83, "false": 0.17}
-```
+- **Input:** typed formal graphs of source and target theories, optional partial correspondence, and a specified class of admissible transformations.
+- **Model output:** scalar probability estimate or ranking score of existence of a suitable bridge/continuation. An optional separate budget-success or cost score is not mathematical truth.
+- **Search:** deterministic constraints, term enumeration, and fair probability-guided prioritization. No branch excluded solely because of a learned score.
+- **Verification:** Lean kernel checks typed interpretation, preservation of required axioms, and the actual target theorem. Negative results are scoped to the explicitly searched class and fully decidable verified obligations.
 
-The numbers above are an illustrative output, not a result of a trained model.
+Success requires reproducible gains in the number of distinct certified bridges and actual held-out Lean goals closed, over strong symbolic baselines under matched computational budgets. Merely finding similar statements, or more bridges without helping proofs, is not sufficient.
 
-The model should obey complementarity under negation: p(¬H) = 1 − p(H). We also investigate agreement under equivalence, inequality under implication, and the distinction between empirical uncertainty and independence from an axiomatic theory.
+## Plans and evidence
 
-## Project structure
+- [Central research plan](docs/MORPHISM_RESEARCH_PLAN.md) — task definition, architecture, training data, bounded guarantees, and Lean proof-utility benchmark.
+- [Focused novelty audit](docs/MORPHISM_NOVELTY_AUDIT.md) — strong precedents that narrow the claim.
+- [Symbolic and learned morphism review](docs/SYMBOLIC_MORPHISMS.md) — prior art, Left to Solve integration, deterministic search and learned ordering.
+- [Experiment log](experiments/README.md) and [bounded rack enumeration](experiments/rack_bridge_enumeration.mjs) — the latter is a reproducible toy operation-recovery experiment, not a general theory-morphism solver.
 
-- [Research plan](docs/RESEARCH_PLAN.md): task definition, architecture, coherence constraints, experimental design and limitations.
-- [Dataset protocol](docs/DATASET.md): labels, sources, provenance and leakage controls.
-- [Related work](docs/RELATED_WORK.md): logical uncertainty, mathematical judgment benchmarks and existing datasets.
-- [Prior-art and implementation review](docs/PRIOR_ART_REVIEW.md): direct existing ETP classifiers, available weights, data audit and concrete first experiments.
-- [Theory-morphism research plan](docs/MORPHISM_RESEARCH_PLAN.md): specialized probability-guided search, bounded guarantees, training data and held-out evaluations.
-- [Symbolic morphism review](docs/SYMBOLIC_MORPHISMS.md): deterministic and learned precedents, LTS Wiki and reproducible bounded pilot.
-- [Experiment log](experiments/README.md): reproducibility protocol and planned baseline comparisons.
+## Longer-term motivation: general conjecture truth prediction
+
+The original question remains active as a longer-term motivation: can a model estimate calibrated, logically consistent probabilities for arbitrary precise mathematical conjectures without generating proofs? The present morphism problem is a more concrete instance with independently verifiable positive labels and a direct downstream use for automated proof search. The broader objective is documented in [conjecture truth research plan](docs/RESEARCH_PLAN.md), [dataset protocol](docs/DATASET.md), [related work](docs/RELATED_WORK.md), and [initial prior-art audit](docs/PRIOR_ART_REVIEW.md). Logical independence is not the same as failure to find a proof.
 
 ## Status
 
-Research design and a small symbolic pilot only. The immediate focus is the specialized theory-morphism predictor and verified search. No model has been trained, no model accuracy has been measured, and no open conjecture has been resolved. Future predictions can guide the allocation of proof-search and counterexample-search resources; they are not mathematical evidence of truth or falsehood.
-
-A separate research direction is predicting whether a statement is provable, refutable or independent relative to specified axioms. Independence and unproved status must never be treated as the same label.
+Research design and small bounded symbolic experiment only. No neural model has been trained, model accuracy and Lean goal-closing gains have not been measured, and no open conjecture has been resolved by this proposed system. The evidence for relevance to Lean motivates the experiment; it does not establish that the new architecture works.

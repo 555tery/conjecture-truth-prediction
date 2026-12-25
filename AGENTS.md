@@ -1,6 +1,9 @@
 # Research contribution guidance
 
-- The primary target is calibrated true/false prediction from a precise conjecture, not proof generation.
+- The primary research question is probability-guided discovery of nontrivial theory morphisms for automated theorem proving in Lean (see docs/MORPHISM_RESEARCH_PLAN.md). General conjecture truth prediction is a longer-term motivation.
+- The neural model returns a scalar existence estimate or ordering score; it does not produce a map or proof. Symbolic search may propose mappings and obligations, and only kernel-checked certificates can establish valid transport. Do not discard branches solely on learned scores.
+- Distinguish structural correspondence, axiom-preserving interpretations, equivalence, faithful embedding, and actual proof-goal closure. Count only nontrivial certified transfers and record direction and assumptions. A typechecked theorem without the intended meaning or relying on hidden target proofs is insufficient.
+- Measure end-to-end Lean goal closure and cost under equal budgets, together with certified bridge yield, against strong symbolic baselines; report negative results and unknowns honestly. Keep entire morphism families separate across data splits, not just individual examples.
 - Do not use proof-search failure, absence of literature, or an unfinished Lean proof as a false or independent label.
 - Preserve exact claim semantics, assumptions, source, license and verification provenance.
 - Group original and transformed statements across splits to prevent leakage. Strip identifying metadata and answers from model input. Keep test sets frozen.
