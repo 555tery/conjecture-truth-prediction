@@ -35,6 +35,7 @@ jobs:
           mkdir -p /tmp/linear-gnn
           cp PRELABEL_GLOBAL_AUDIT.json /tmp/linear-gnn/
           python physical-linear-balanced-csp.py train prelabel /tmp/linear-gnn/train
+          python restore_frozen_manifest.py /tmp/linear-gnn/train
           python physical-linear-balanced-csp.py train label /tmp/linear-gnn/train
       - name: One-update integration smoke
         run: python linear_gnn_adapter.py train --train-dirs /tmp/linear-gnn/train --out /tmp/gnn-smoke --steps 1
@@ -43,6 +44,7 @@ jobs:
       - name: Separate validation replay (diagnostic, not model selection)
         run: |
           python physical-linear-balanced-csp.py validation prelabel /tmp/linear-gnn/validation
+          python restore_frozen_manifest.py /tmp/linear-gnn/validation
           python physical-linear-balanced-csp.py validation label /tmp/linear-gnn/validation
           python linear_gnn_adapter.py validate --validation /tmp/linear-gnn/validation --models /tmp/gnn-trained --out /tmp/gnn-trained/VALIDATION.json
           python -c 'import json; print(json.load(open("/tmp/gnn-trained/VALIDATION.json")))'
