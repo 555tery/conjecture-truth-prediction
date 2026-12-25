@@ -1,0 +1,54 @@
+{
+  "status": "prelabel-only freeze; zero outcomes generated",
+  "date": "2026-12-25",
+  "encoder": {
+    "version": "occurrence-local-v2",
+    "sha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6"
+  },
+  "cohorts": [
+    {
+      "split": "train",
+      "presentations": 120,
+      "seed": 3812027,
+      "sha256": "d3e21f489fd5fae3ef3f9aa18c268a83fe85a284f7fba5f17feefc7708657b40"
+    },
+    {
+      "split": "train-extra-360",
+      "presentations": 360,
+      "seed": 3812123,
+      "sha256": "5f9c161c3075d31f738dccc1f0ea3c6eccb8b21c6160b018a676e0be7379d365"
+    },
+    {
+      "split": "train-extra-720",
+      "presentations": 720,
+      "seed": 3812219,
+      "sha256": "0ac613b59e40c00d26f04c9fa0310012fa6d03ee2686479b5b6cf6eb516775aa"
+    },
+    {
+      "split": "validation",
+      "presentations": 40,
+      "sha256": "f20b31f386131f0a5993738175a995660380614b258f2ec7bbd296ac2103f242"
+    },
+    {
+      "split": "test",
+      "presentations": 48,
+      "sha256": "bad303a7f1331e65fafe68f6bb93f57202a03b2998d18a0325cf7eb63d439026"
+    }
+  ],
+  "train_sizes": [
+    30,
+    60,
+    120,
+    480,
+    1200
+  ],
+  "seeds": [
+    17,
+    71,
+    271
+  ],
+  "updates": 400,
+  "policy": "same exact filter and variable ordering; bounded linear residual, 24-hidden residual MLP, derived-only MLP; full learned and exact tie-only depth≤2 vs strong exact baselines; no neural pruning. Compare work and measured end-to-end time. All cohorts locked before labels. Only train and validation labels now; frozen test label generation after policy/model/checkpoint hashes locked. No test tuning or choosing best seed. Separate physically partitioned files; prior frozen suites not reused.",
+  "independent_prelabel_check": "1288 input structures, no cross-cohort WL fingerprints, exact attributed alias replay all instances, family/signature split disjoint. Audit passed before any outcomes were computed. No global semantic equivalence claim.",
+  "protocol_revision": "Validation originally unpinned and WL alias collisions stalled prelabel generation; fixed unary pin and explicit attempt guard before any labels; train original 120 unchanged."
+}
