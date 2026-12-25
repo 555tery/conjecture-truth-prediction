@@ -1,0 +1,204 @@
+{
+  "scope": "Train-only; same canonical first unresolved variable and eager GAC, plus exact parity extraction/reduction and singleton closure. All added GAC/GF2 work charged; strong filter compared on every observed original survivor, no re-labeling or selection.",
+  "counts": {
+    "observedStates": 7928,
+    "gaussianRejected": 4666,
+    "gaussianRejectedNegative": 4666,
+    "keptPositive": 3255,
+    "keptNegative": 7,
+    "gacMixed": 256,
+    "gaussianMixed": 1,
+    "gacPN": 256,
+    "gaussianPN": 1,
+    "filterGaussianCalls": 8122,
+    "filterRowXors": 79619,
+    "filterGacCalls": 8197,
+    "filterTableProbes": 117240
+  },
+  "cohorts": {
+    "train-tseitin-a": {
+      "counts": {
+        "observedStates": 2950,
+        "gaussianRejected": 1475,
+        "gaussianRejectedNegative": 1475,
+        "keptPositive": 1475,
+        "keptNegative": 0,
+        "gacMixed": 60,
+        "gaussianMixed": 0,
+        "gacPN": 60,
+        "gaussianPN": 0,
+        "filterGaussianCalls": 2998,
+        "filterRowXors": 27617,
+        "filterGacCalls": 2998,
+        "filterTableProbes": 35976
+      },
+      "cost": {
+        "gac": {
+          "gacCalls": 9384,
+          "tableProbes": 184584,
+          "expansions": 4722,
+          "branchChecks": 9324
+        },
+        "gac-gaussian": {
+          "gacCalls": 1020,
+          "tableProbes": 18864,
+          "gaussianCalls": 992,
+          "parityRows": 7936,
+          "rowXors": 9222,
+          "gaussianFixedBits": 80,
+          "expansions": 501,
+          "branchChecks": 882
+        }
+      },
+      "wallMs": {
+        "gac": {
+          "total": 1432.285091,
+          "median": 33.22018
+        },
+        "gac-gaussian": {
+          "total": 173.459811,
+          "median": 2.3132685
+        }
+      },
+      "sidecarSha256": "bb7b12d789d17c06c38b8c0b8668c86db9ab50998916c43d1aa5538f63929d66"
+    },
+    "train-tseitin-b": {
+      "counts": {
+        "observedStates": 2978,
+        "gaussianRejected": 1489,
+        "gaussianRejectedNegative": 1489,
+        "keptPositive": 1489,
+        "keptNegative": 0,
+        "gacMixed": 60,
+        "gaussianMixed": 0,
+        "gacPN": 60,
+        "gaussianPN": 0,
+        "filterGaussianCalls": 3014,
+        "filterRowXors": 37198,
+        "filterGacCalls": 3014,
+        "filterTableProbes": 42196
+      },
+      "cost": {
+        "gac": {
+          "gacCalls": 17804,
+          "tableProbes": 430967,
+          "expansions": 8932,
+          "branchChecks": 17744
+        },
+        "gac-gaussian": {
+          "gacCalls": 1132,
+          "tableProbes": 25479,
+          "gaussianCalls": 1105,
+          "parityRows": 11050,
+          "rowXors": 13540,
+          "gaussianFixedBits": 86,
+          "expansions": 555,
+          "branchChecks": 990
+        }
+      },
+      "wallMs": {
+        "gac": {
+          "total": 2722.177173,
+          "median": 55.915802
+        },
+        "gac-gaussian": {
+          "total": 200.362644,
+          "median": 2.8481505
+        }
+      },
+      "sidecarSha256": "091944457911c5ef9905ca52df412252d7dada5fc3674b7fd8146690caf7bc5d"
+    },
+    "train-cycle-a": {
+      "counts": {
+        "observedStates": 984,
+        "gaussianRejected": 875,
+        "gaussianRejectedNegative": 875,
+        "keptPositive": 104,
+        "keptNegative": 5,
+        "gacMixed": 52,
+        "gaussianMixed": 1,
+        "gacPN": 52,
+        "gaussianPN": 1,
+        "filterGaussianCalls": 1028,
+        "filterRowXors": 6645,
+        "filterGacCalls": 1067,
+        "filterTableProbes": 18005
+      },
+      "cost": {
+        "gac": {
+          "gacCalls": 1836,
+          "tableProbes": 29088,
+          "expansions": 906,
+          "branchChecks": 1776
+        },
+        "gac-gaussian": {
+          "gacCalls": 160,
+          "tableProbes": 3643,
+          "gaussianCalls": 137,
+          "parityRows": 1714,
+          "rowXors": 1935,
+          "gaussianFixedBits": 116,
+          "expansions": 48,
+          "branchChecks": 60
+        }
+      },
+      "wallMs": {
+        "gac": {
+          "total": 113.031888,
+          "median": 1.8308435
+        },
+        "gac-gaussian": {
+          "total": 20.272945,
+          "median": 0.157605
+        }
+      },
+      "sidecarSha256": "396f5e093e6cbe7e4fa51f8e0570d62887599d931c66861dc76c9a66b6c508c3"
+    },
+    "train-cycle-b": {
+      "counts": {
+        "observedStates": 1016,
+        "gaussianRejected": 827,
+        "gaussianRejectedNegative": 827,
+        "keptPositive": 187,
+        "keptNegative": 2,
+        "gacMixed": 84,
+        "gaussianMixed": 0,
+        "gacPN": 84,
+        "gaussianPN": 0,
+        "filterGaussianCalls": 1082,
+        "filterRowXors": 8159,
+        "filterGacCalls": 1118,
+        "filterTableProbes": 21063
+      },
+      "cost": {
+        "gac": {
+          "gacCalls": 1758,
+          "tableProbes": 32190,
+          "expansions": 876,
+          "branchChecks": 1698
+        },
+        "gac-gaussian": {
+          "gacCalls": 204,
+          "tableProbes": 5694,
+          "gaussianCalls": 184,
+          "parityRows": 2704,
+          "rowXors": 2930,
+          "gaussianFixedBits": 149,
+          "expansions": 71,
+          "branchChecks": 88
+        }
+      },
+      "wallMs": {
+        "gac": {
+          "total": 114.174024,
+          "median": 1.9287670000000001
+        },
+        "gac-gaussian": {
+          "total": 26.589102,
+          "median": 0.2147755
+        }
+      },
+      "sidecarSha256": "fad445d1f5e6a027cafca741dfa69b9a122ace694ff5160e1e0bf87c986a3cd9"
+    }
+  }
+}

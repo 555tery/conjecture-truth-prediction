@@ -1,0 +1,53 @@
+{
+  "scope": "train parity extension only; no heldout labels accessed",
+  "prelabelFreeze": "09778a885b05b0214856b31df7a94a1f0e20b7ff",
+  "auditorSha256": "45ff9d97ce95e822fe1356eccf3bd40614c8b7d391b71c5e7bbaffb1badb31ef",
+  "cohorts": {
+    "train-tseitin-a": {
+      "gacChecks": 3060,
+      "graphs": 2950,
+      "positive": 1475,
+      "negative": 1475,
+      "baselineCost": 132272,
+      "regrets": 139,
+      "groups": 1530,
+      "presentations": 60,
+      "parents": 1530
+    },
+    "train-tseitin-b": {
+      "gacChecks": 3084,
+      "graphs": 2978,
+      "positive": 1489,
+      "negative": 1489,
+      "baselineCost": 252949,
+      "regrets": 135,
+      "groups": 1542,
+      "presentations": 60,
+      "parents": 1542
+    },
+    "train-cycle-a": {
+      "gacChecks": 2012,
+      "graphs": 984,
+      "positive": 104,
+      "negative": 880,
+      "baselineCost": 7658,
+      "groups": 1006,
+      "presentations": 60,
+      "parents": 1024,
+      "regrets": 53,
+      "terminal": 18
+    },
+    "train-cycle-b": {
+      "gacChecks": 2004,
+      "graphs": 1016,
+      "positive": 187,
+      "negative": 829,
+      "baselineCost": 7510,
+      "regrets": 91,
+      "groups": 1002,
+      "terminal": 46,
+      "presentations": 60,
+      "parents": 1048
+    }
+  }
+}

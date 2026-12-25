@@ -50,7 +50,7 @@ def boxY (y : ℝ) : ℝ := ${r.sign<0?"1 - y":"y"}
 
 def numerator (x : ℝ) : ℝ := ${expr(r.Q,"x")}
 
-def chart (p : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def chart (p : ℝ × ℝ) : ℝ × ℝ :=
   (reflectX p.1, (signedY p.2 + numerator p.1) / BandTarget.denominator (reflectX p.1))
 
 `}
@@ -107,17 +107,16 @@ theorem chart_image : chart '' CompactBoxSource.Box = BandTarget.Region := by
 
 #count_heartbeats in
 theorem chart_continuous : Continuous chart := by
-  unfold chart
-  apply Continuous.prodMk
-  · unfold reflectX
+  have hx : Continuous (fun p : ℝ × ℝ => reflectX p.1) := by
+    unfold reflectX
     fun_prop
-  · apply Continuous.div
-    · unfold signedY numerator
-      fun_prop
-    · unfold BandTarget.denominator reflectX
-      fun_prop
-    · intro p
-      exact denominator_ne (reflectX p.1)
+  have hn : Continuous (fun p : ℝ × ℝ => signedY p.2 + numerator p.1) := by
+    unfold signedY numerator
+    fun_prop
+  have hd : Continuous (fun p : ℝ × ℝ => BandTarget.denominator (reflectX p.1)) := by
+    unfold BandTarget.denominator reflectX
+    fun_prop
+  exact hx.prodMk (hn.div hd (fun p => denominator_ne (reflectX p.1)))
 
 #count_heartbeats in
 theorem transported : BandTarget.Statement := by
