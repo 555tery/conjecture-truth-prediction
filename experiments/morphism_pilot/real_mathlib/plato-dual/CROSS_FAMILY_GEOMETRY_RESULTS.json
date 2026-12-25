@@ -1,0 +1,663 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51791362216",
+  "testedCommit": "d4dd895f994e844fdbf85f7a0a18ed1cd563de8c",
+  "artifact": 17850434845,
+  "artifactSha256": "15457e1bc3b922ae2e0764df54591a7ff7ccba88f9cdc30aa034eb5becf0b06e",
+  "shapeSummary": {
+    "experiment": "cross-family unlabeled shape candidate discovery on exact contiguous focused paths; no training",
+    "ground_truth_pairs": false,
+    "shared_transform": "not fitted: no independently established cross-theory correspondences",
+    "reserved_test_read": false,
+    "size_factor": 2,
+    "candidate_order_null_draws": 64,
+    "notes": [
+      "Pairwise-distance patterns compared up to translation, orthogonal transform/reflection, and positive scale; no fitting individual pair transforms.",
+      "Near-neighbor distance beats average by construction, not evidence of semantic equivalence.",
+      "Temporal-order permutation null compares matched-pool minima, not semantic truth; two-step paths cannot be permuted internally.",
+      "Internal view excludes common zero-goal terminal. Full view is diagnostic. No complete theorem proof claim."
+    ],
+    "splits": {
+      "train": {
+        "encoded_hash": "c06c6cf21cabaca9d6d4b745b0578a67c7ea651c5e88f5d2132296df88a60cd3",
+        "accepted_transitions": 228,
+        "path_length_histogram": {
+          "1": 99,
+          "2": 16,
+          "3": 11,
+          "4": 5,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "paths_ge2_transitions": 38,
+        "paths_ge4_transitions": 11
+      },
+      "validation": {
+        "encoded_hash": "d83a32f28940858ff69602199686ac714ca0efac23e2b47fd263aff0837e37c1",
+        "accepted_transitions": 344,
+        "path_length_histogram": {
+          "1": 162,
+          "2": 23,
+          "3": 20,
+          "4": 4,
+          "5": 4,
+          "6": 2,
+          "7": 1,
+          "9": 1,
+          "12": 1
+        },
+        "paths_ge2_transitions": 56,
+        "paths_ge4_transitions": 13
+      }
+    },
+    "views": {
+      "internal": {
+        "view": "internal",
+        "eligible_train": 23,
+        "eligible_validation": 33,
+        "eligible_train_by_length": {
+          "2": 1,
+          "3": 11,
+          "4": 5,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "eligible_validation_by_length": {
+          "3": 20,
+          "4": 4,
+          "5": 4,
+          "6": 2,
+          "7": 1,
+          "9": 1,
+          "12": 1
+        },
+        "excluded_known_nonterminal_overlap_candidates": 0,
+        "queries_without_candidate": 8,
+        "queries_single_candidate": 10,
+        "multi_candidate_queries": 15,
+        "multi_candidate_queries_ge4_transitions": 2,
+        "summary": {
+          "wl": {
+            "queries": 15,
+            "unique_best_queries": 15,
+            "distinct_top_reference_paths": 8,
+            "max_reference_reuse": 5,
+            "mean_best_shape_distance": 0.11593259051105884,
+            "mean_random_candidate_shape_distance": 0.24952089865786764,
+            "mean_size_only_best_shape_distance": 0.26607747911938034,
+            "same_tactic_sequence_best_fraction": 0.2,
+            "same_tactic_sequence_random_fraction": 0.04555555555555556,
+            "permutation_comparable_queries": 2,
+            "mean_permutation_minimum_fraction_le_observed": 0.71875,
+            "size_only_top1_overlap_queries": 2
+          },
+          "frozen_gnn_17": {
+            "queries": 15,
+            "unique_best_queries": 15,
+            "distinct_top_reference_paths": 7,
+            "max_reference_reuse": 8,
+            "mean_best_shape_distance": 0.18229536117809836,
+            "mean_random_candidate_shape_distance": 0.45271698841371444,
+            "mean_size_only_best_shape_distance": 0.49818052417337666,
+            "same_tactic_sequence_best_fraction": 0,
+            "same_tactic_sequence_random_fraction": 0.04555555555555556,
+            "permutation_comparable_queries": 2,
+            "mean_permutation_minimum_fraction_le_observed": 0.46875,
+            "size_only_top1_overlap_queries": 5
+          },
+          "frozen_gnn_41": {
+            "queries": 15,
+            "unique_best_queries": 15,
+            "distinct_top_reference_paths": 8,
+            "max_reference_reuse": 7,
+            "mean_best_shape_distance": 0.18611090338981054,
+            "mean_random_candidate_shape_distance": 0.4762338001106444,
+            "mean_size_only_best_shape_distance": 0.5332189582327216,
+            "same_tactic_sequence_best_fraction": 0,
+            "same_tactic_sequence_random_fraction": 0.04555555555555556,
+            "permutation_comparable_queries": 2,
+            "mean_permutation_minimum_fraction_le_observed": 0.421875,
+            "size_only_top1_overlap_queries": 5
+          },
+          "frozen_gnn_73": {
+            "queries": 15,
+            "unique_best_queries": 15,
+            "distinct_top_reference_paths": 6,
+            "max_reference_reuse": 8,
+            "mean_best_shape_distance": 0.2385058713859493,
+            "mean_random_candidate_shape_distance": 0.5182702940790321,
+            "mean_size_only_best_shape_distance": 0.5346797279578125,
+            "same_tactic_sequence_best_fraction": 0,
+            "same_tactic_sequence_random_fraction": 0.04555555555555556,
+            "permutation_comparable_queries": 2,
+            "mean_permutation_minimum_fraction_le_observed": 0.765625,
+            "size_only_top1_overlap_queries": 3
+          }
+        },
+        "cross_encoder_agreement": {
+          "frozen_gnn_17": {
+            "queries": 15,
+            "top1_overlap_queries": 6,
+            "mean_top3_jaccard": 0.7133333333333333
+          },
+          "frozen_gnn_41": {
+            "queries": 15,
+            "top1_overlap_queries": 9,
+            "mean_top3_jaccard": 0.7133333333333333
+          },
+          "frozen_gnn_73": {
+            "queries": 15,
+            "top1_overlap_queries": 7,
+            "mean_top3_jaccard": 0.5666666666666667
+          }
+        }
+      },
+      "full": {
+        "view": "full",
+        "eligible_train": 38,
+        "eligible_validation": 56,
+        "eligible_train_by_length": {
+          "2": 16,
+          "3": 11,
+          "4": 5,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "eligible_validation_by_length": {
+          "2": 23,
+          "3": 20,
+          "4": 4,
+          "5": 4,
+          "6": 2,
+          "7": 1,
+          "9": 1,
+          "12": 1
+        },
+        "excluded_known_nonterminal_overlap_candidates": 0,
+        "queries_without_candidate": 6,
+        "queries_single_candidate": 7,
+        "multi_candidate_queries": 43,
+        "multi_candidate_queries_ge4_transitions": 2,
+        "summary": {
+          "wl": {
+            "queries": 43,
+            "unique_best_queries": 43,
+            "distinct_top_reference_paths": 13,
+            "max_reference_reuse": 8,
+            "mean_best_shape_distance": 0.024419708110050502,
+            "mean_random_candidate_shape_distance": 0.08269458209530745,
+            "mean_size_only_best_shape_distance": 0.04347344283421772,
+            "same_tactic_sequence_best_fraction": 0.023255813953488372,
+            "same_tactic_sequence_random_fraction": 0.019351578653904234,
+            "permutation_comparable_queries": 20,
+            "mean_permutation_minimum_fraction_le_observed": 0.73046875,
+            "size_only_top1_overlap_queries": 11
+          },
+          "frozen_gnn_17": {
+            "queries": 43,
+            "unique_best_queries": 43,
+            "distinct_top_reference_paths": 12,
+            "max_reference_reuse": 7,
+            "mean_best_shape_distance": 0.010473544291315955,
+            "mean_random_candidate_shape_distance": 0.02851933835751052,
+            "mean_size_only_best_shape_distance": 0.01844141792319368,
+            "same_tactic_sequence_best_fraction": 0.023255813953488372,
+            "same_tactic_sequence_random_fraction": 0.019351578653904234,
+            "permutation_comparable_queries": 20,
+            "mean_permutation_minimum_fraction_le_observed": 0.66875,
+            "size_only_top1_overlap_queries": 7
+          },
+          "frozen_gnn_41": {
+            "queries": 43,
+            "unique_best_queries": 43,
+            "distinct_top_reference_paths": 14,
+            "max_reference_reuse": 8,
+            "mean_best_shape_distance": 0.009148625899710652,
+            "mean_random_candidate_shape_distance": 0.02816625315980198,
+            "mean_size_only_best_shape_distance": 0.01832714929264402,
+            "same_tactic_sequence_best_fraction": 0.023255813953488372,
+            "same_tactic_sequence_random_fraction": 0.019351578653904234,
+            "permutation_comparable_queries": 20,
+            "mean_permutation_minimum_fraction_le_observed": 0.60546875,
+            "size_only_top1_overlap_queries": 10
+          },
+          "frozen_gnn_73": {
+            "queries": 43,
+            "unique_best_queries": 43,
+            "distinct_top_reference_paths": 13,
+            "max_reference_reuse": 10,
+            "mean_best_shape_distance": 0.009862531839935913,
+            "mean_random_candidate_shape_distance": 0.027343745733994812,
+            "mean_size_only_best_shape_distance": 0.018753183676914736,
+            "same_tactic_sequence_best_fraction": 0.023255813953488372,
+            "same_tactic_sequence_random_fraction": 0.019351578653904234,
+            "permutation_comparable_queries": 20,
+            "mean_permutation_minimum_fraction_le_observed": 0.6484375,
+            "size_only_top1_overlap_queries": 7
+          }
+        },
+        "cross_encoder_agreement": {
+          "frozen_gnn_17": {
+            "queries": 43,
+            "top1_overlap_queries": 15,
+            "mean_top3_jaccard": 0.5093023255813953
+          },
+          "frozen_gnn_41": {
+            "queries": 43,
+            "top1_overlap_queries": 16,
+            "mean_top3_jaccard": 0.5674418604651162
+          },
+          "frozen_gnn_73": {
+            "queries": 43,
+            "top1_overlap_queries": 17,
+            "mean_top3_jaccard": 0.4395348837209302
+          }
+        }
+      }
+    }
+  },
+  "unpairedAlignment": {
+    "experiment": "unpaired family distribution alignment, one shared affine similarity map per fixed representation",
+    "family_direction": [
+      "list",
+      "nat"
+    ],
+    "train_anchor_proofs": [
+      54,
+      52
+    ],
+    "train_heldout_proofs": [
+      16,
+      12
+    ],
+    "encoded_train_digest": "c06c6cf21cabaca9d6d4b745b0578a67c7ea651c5e88f5d2132296df88a60cd3",
+    "validation_and_reserve_not_read": true,
+    "semantic_correspondence_labels": false,
+    "notes": [
+      "Initial state means earliest observed focused path state per theorem, not proof start.",
+      "Covariance axes matched by eigenvalue rank and deterministic sign convention; repeated/near-repeated eigenvalues make axes unidentifiable.",
+      "PCA and similarity map fitted solely on hashed proof-level training anchors. Displacements from heldout longest nonterminal segment use same map, no refit.",
+      "No paired labels: shuffle destroys family membership only. Distribution alignment does not establish theorem morphisms, correspondence retrieval, or proof transfer.",
+      "Coordinate-invariant within-trajectory shapes cannot change under a single global similarity map. Shape discovery is separate."
+    ],
+    "variants": {
+      "wl": {
+        "status": "exploratory_unpaired",
+        "dimension": 8,
+        "anchor_rank": 86,
+        "isotropic_scale": 1.0871652395706075,
+        "anchor_eigenvalues_source": [
+          0.0338714491843224,
+          0.022347676786391074,
+          0.013053193652337085,
+          0.0030610773287146676,
+          0.0016918488781924436,
+          0.0009874592077641717,
+          0.0003166690292788294,
+          0.00024366278056621647
+        ],
+        "anchor_eigenvalues_target": [
+          0.03459059146550525,
+          0.02151169445745461,
+          0.016267291920784386,
+          0.013632785466111923,
+          0.0014935133271386386,
+          0.0012013558151658206,
+          0.00046500641370462363,
+          0.0001596689370203955
+        ],
+        "identity": {
+          "initial_energy_distance": 0.17774953403710955,
+          "initial_centroid_distance": 0.3433127435126179,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.04107827422656025,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_only": {
+          "initial_energy_distance": 0.041488676425478155,
+          "initial_centroid_distance": 0.11237993554936128,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.04107827422656025,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_and_scale": {
+          "initial_energy_distance": 0.044320989983067854,
+          "initial_centroid_distance": 0.11803983410974708,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.04358336167271199,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "shared_covariance_axis_map": {
+          "initial_energy_distance": 0.04132369094493796,
+          "initial_centroid_distance": 0.12335676855457199,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.04791104256827299,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "random_rotation": {
+          "initial_energy_distance": {
+            "mean": 0.043755442194506694,
+            "q05": 0.03441965961506549,
+            "q95": 0.05193312132977833
+          },
+          "initial_centroid_distance": {
+            "mean": 0.1085173590079577,
+            "q05": 0.08488141778939857,
+            "q95": 0.13417281411354195
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.040261898052739664,
+            "q05": 0.030113736537968044,
+            "q95": 0.04856774700384219
+          }
+        },
+        "shuffled_family_assignment": {
+          "initial_energy_distance": {
+            "mean": 0.16980099878013655,
+            "q05": 0.12789907123333513,
+            "q95": 0.21970118370589814
+          },
+          "initial_centroid_distance": {
+            "mean": 0.3322833118083248,
+            "q05": 0.2722083998824328,
+            "q95": 0.4013116032986434
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.03993144408484934,
+            "q05": 0.03068051436888345,
+            "q95": 0.046445526054347666
+          }
+        },
+        "null_draws": {
+          "random": 64,
+          "shuffled": 64
+        }
+      },
+      "frozen_gnn_17": {
+        "status": "exploratory_unpaired",
+        "dimension": 8,
+        "anchor_rank": 64,
+        "isotropic_scale": 1.1301135502168957,
+        "anchor_eigenvalues_source": [
+          0.0025098275463289123,
+          0.0015696037687875969,
+          0.0006567420835016796,
+          0.00032227527802893165,
+          0.0002473083438286601,
+          0.00009594556598547687,
+          0.00003873282049489055,
+          0.000011896473142386662
+        ],
+        "anchor_eigenvalues_target": [
+          0.003037168442282976,
+          0.0014459156563537464,
+          0.0011198191347829816,
+          0.0009401170197360768,
+          0.00021418687969782904,
+          0.00009867789312364708,
+          0.00006295990438530661,
+          0.000044636914072439556
+        ],
+        "identity": {
+          "initial_energy_distance": 0.06771954610682275,
+          "initial_centroid_distance": 0.1218659848455115,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01426001450518461,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_only": {
+          "initial_energy_distance": 0.015684712994150557,
+          "initial_centroid_distance": 0.04579838971549088,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01426001450518461,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_and_scale": {
+          "initial_energy_distance": 0.01757560666487469,
+          "initial_centroid_distance": 0.05012082116225996,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01573962277058549,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "shared_covariance_axis_map": {
+          "initial_energy_distance": 0.014269398462562005,
+          "initial_centroid_distance": 0.045433993225804784,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01939949476312407,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "random_rotation": {
+          "initial_energy_distance": {
+            "mean": 0.018825248331528172,
+            "q05": 0.012787911052934451,
+            "q95": 0.023012248074194188
+          },
+          "initial_centroid_distance": {
+            "mean": 0.046757671636832435,
+            "q05": 0.03103492514563058,
+            "q95": 0.0552731492150953
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.018878633337931005,
+            "q05": 0.013757333937631445,
+            "q95": 0.023543124913646418
+          }
+        },
+        "shuffled_family_assignment": {
+          "initial_energy_distance": {
+            "mean": 0.06571771067958364,
+            "q05": 0.0481303205245328,
+            "q95": 0.08171176728035957
+          },
+          "initial_centroid_distance": {
+            "mean": 0.11978749723013457,
+            "q05": 0.09909373595495999,
+            "q95": 0.14094051749152023
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.016506305060601092,
+            "q05": 0.013261232490209001,
+            "q95": 0.01976419126569444
+          }
+        },
+        "null_draws": {
+          "random": 64,
+          "shuffled": 64
+        }
+      },
+      "frozen_gnn_41": {
+        "status": "exploratory_unpaired",
+        "dimension": 8,
+        "anchor_rank": 64,
+        "isotropic_scale": 1.368996203769454,
+        "anchor_eigenvalues_source": [
+          0.002004396891843738,
+          0.001714324488809897,
+          0.0005283034597690687,
+          0.0003215471071546817,
+          0.0001799225297240561,
+          0.00008664156504340157,
+          0.00006668119386109838,
+          0.000015754371965290585
+        ],
+        "anchor_eigenvalues_target": [
+          0.00314961856688918,
+          0.002896187653674231,
+          0.0016419954407201778,
+          0.0009013743787354007,
+          0.00034086723278626516,
+          0.00020435621179659108,
+          0.00006489440829966413,
+          0.000016975916282225444
+        ],
+        "identity": {
+          "initial_energy_distance": 0.061514483760009064,
+          "initial_centroid_distance": 0.11712601600928553,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.018779317542954012,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_only": {
+          "initial_energy_distance": 0.019340063968000074,
+          "initial_centroid_distance": 0.056262542380872166,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.018779317542954012,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_and_scale": {
+          "initial_energy_distance": 0.022672528583211435,
+          "initial_centroid_distance": 0.06747295821314721,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.0232812994786808,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "shared_covariance_axis_map": {
+          "initial_energy_distance": 0.00788555172687365,
+          "initial_centroid_distance": 0.03270814022928045,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.023718460748391797,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "random_rotation": {
+          "initial_energy_distance": {
+            "mean": 0.01951576475219429,
+            "q05": 0.013456577902473328,
+            "q95": 0.025307273074068572
+          },
+          "initial_centroid_distance": {
+            "mean": 0.05497250770829157,
+            "q05": 0.039344843016479156,
+            "q95": 0.06860729877004622
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.020996396074183948,
+            "q05": 0.015285732496631512,
+            "q95": 0.02681310175556176
+          }
+        },
+        "shuffled_family_assignment": {
+          "initial_energy_distance": {
+            "mean": 0.0597764419934063,
+            "q05": 0.04169838710967674,
+            "q95": 0.0751985986265606
+          },
+          "initial_centroid_distance": {
+            "mean": 0.11483311072315719,
+            "q05": 0.09208018568873946,
+            "q95": 0.13576543687208392
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.01912443367527683,
+            "q05": 0.015271035029580828,
+            "q95": 0.02143626300705451
+          }
+        },
+        "null_draws": {
+          "random": 64,
+          "shuffled": 64
+        }
+      },
+      "frozen_gnn_73": {
+        "status": "exploratory_unpaired",
+        "dimension": 8,
+        "anchor_rank": 64,
+        "isotropic_scale": 1.4214220823427994,
+        "anchor_eigenvalues_source": [
+          0.0018969711096222118,
+          0.0011692947480642685,
+          0.0008017265629284028,
+          0.00039946882960904974,
+          0.0001699912246869168,
+          0.00006527455450591858,
+          0.00004864353027804274,
+          0.000021545790167025257
+        ],
+        "anchor_eigenvalues_target": [
+          0.0036479274718055755,
+          0.0026108022346527935,
+          0.0016391506552565595,
+          0.0008212905724559874,
+          0.00032587971216178186,
+          0.00012926884973544562,
+          0.00003582442442600434,
+          0.00002916255587248852
+        ],
+        "identity": {
+          "initial_energy_distance": 0.062081868465894904,
+          "initial_centroid_distance": 0.11811957297914703,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01683059540285957,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_only": {
+          "initial_energy_distance": 0.017509381220302808,
+          "initial_centroid_distance": 0.04667082264702001,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.01683059540285957,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "translation_and_scale": {
+          "initial_energy_distance": 0.02125566116617786,
+          "initial_centroid_distance": 0.058875693765478,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.02023941366929602,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "shared_covariance_axis_map": {
+          "initial_energy_distance": 0.02302730636624055,
+          "initial_centroid_distance": 0.06688509692281591,
+          "proof_mean_nonterminal_displacement_energy_distance": 0.026204633177519643,
+          "source_displacement_proofs": 3,
+          "target_displacement_proofs": 6
+        },
+        "random_rotation": {
+          "initial_energy_distance": {
+            "mean": 0.021704356823621943,
+            "q05": 0.01476005785727793,
+            "q95": 0.02602357257958073
+          },
+          "initial_centroid_distance": {
+            "mean": 0.0568126057827637,
+            "q05": 0.039998135567026485,
+            "q95": 0.06852254996372042
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.02107517758082105,
+            "q05": 0.016283946339769075,
+            "q95": 0.028128199217855962
+          }
+        },
+        "shuffled_family_assignment": {
+          "initial_energy_distance": {
+            "mean": 0.06130280212048631,
+            "q05": 0.04920876782918955,
+            "q95": 0.07457957182601808
+          },
+          "initial_centroid_distance": {
+            "mean": 0.11716822181871021,
+            "q05": 0.10134156888057369,
+            "q95": 0.13540530070095083
+          },
+          "proof_mean_nonterminal_displacement_energy_distance": {
+            "mean": 0.017681836201650702,
+            "q05": 0.01320914339193321,
+            "q95": 0.02260658031451034
+          }
+        },
+        "null_draws": {
+          "random": 64,
+          "shuffled": 64
+        }
+      }
+    }
+  },
+  "interpretation": "Initial-state distribution alignment mostly translation; rotation-specific gain not stable across encoders. Same map worsens independent heldout nonterminal displacement ED in all four reps. Small independent proof groups (3 source/6 target with displacement). Shape retrieval unlabeled, nearest-vs-average tautological, temporal shuffling controls do not confirm order evidence. All matches are exploratory, not theorem morphisms."
+}
