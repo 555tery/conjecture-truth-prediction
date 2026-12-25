@@ -1,0 +1,72 @@
+[
+  {
+    "id": "inter_comm",
+    "split": "train",
+    "arity": 2,
+    "source": "(p ∧ q) ↔ (q ∧ p)",
+    "target": "s ∩ t = t ∩ s"
+  },
+  {
+    "id": "union_assoc",
+    "split": "train",
+    "arity": 3,
+    "source": "((p ∨ q) ∨ r) ↔ (p ∨ (q ∨ r))",
+    "target": "(s ∪ t) ∪ u = s ∪ (t ∪ u)"
+  },
+  {
+    "id": "inter_distrib",
+    "split": "train",
+    "arity": 3,
+    "source": "(p ∧ (q ∨ r)) ↔ ((p ∧ q) ∨ (p ∧ r))",
+    "target": "s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u)"
+  },
+  {
+    "id": "absorption_union",
+    "split": "train",
+    "arity": 2,
+    "source": "(p ∨ (p ∧ q)) ↔ p",
+    "target": "s ∪ (s ∩ t) = s"
+  },
+  {
+    "id": "diff_empty",
+    "split": "train",
+    "arity": 1,
+    "source": "(p ∧ ¬ p) ↔ False",
+    "target": "s \\ s = ∅"
+  },
+  {
+    "id": "de_morgan",
+    "split": "test",
+    "arity": 2,
+    "source": "¬ (p ∨ q) ↔ (¬ p ∧ ¬ q)",
+    "target": "(s ∪ t)ᶜ = sᶜ ∩ tᶜ"
+  },
+  {
+    "id": "double_neg",
+    "split": "test",
+    "arity": 1,
+    "source": "¬ ¬ p ↔ p",
+    "target": "sᶜᶜ = s"
+  },
+  {
+    "id": "diff_inter",
+    "split": "test",
+    "arity": 3,
+    "source": "(p ∧ ¬ (q ∧ r)) ↔ ((p ∧ ¬ q) ∨ (p ∧ ¬ r))",
+    "target": "s \\ (t ∩ u) = (s \\ t) ∪ (s \\ u)"
+  },
+  {
+    "id": "union_idem",
+    "split": "test",
+    "arity": 1,
+    "source": "(p ∨ p) ↔ p",
+    "target": "s ∪ s = s"
+  },
+  {
+    "id": "inter_diff",
+    "split": "test",
+    "arity": 3,
+    "source": "((p ∧ ¬ q) ∧ r) ↔ ((p ∧ r) ∧ ¬ q)",
+    "target": "(s \\ t) ∩ u = (s ∩ u) \\ t"
+  }
+]
