@@ -1,0 +1,55 @@
+name: Lean proof portability pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/proof_transport/**'
+      - '.github/workflows/lean-proof-portability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Compile independent source theorem and target context
+        working-directory: experiments/morphism_pilot
+        run: |
+          mkdir -p .lake/build/lib/lean
+          lake env lean --root=proof_transport -o .lake/build/lib/lean/TransportSeqInput.olean proof_transport/TransportSeqInput.lean
+      - name: Known source theorem, unknown correspondence search
+        working-directory: experiments/morphism_pilot
+        run: |
+          set +e
+          /usr/bin/time -f 'elapsed=%e user=%U system=%S' timeout 180s lake env lean --root=proof_transport proof_transport/TransportSeqSearch.lean > /tmp/transport-search.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/transport-search.log
+          echo "search_exit=$rc"
+          if [ "$rc" = 0 ] && grep -q 'dependency audit:' /tmp/transport-search.log && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-search.log; then echo CERTIFIED_TRANSFER; elif [ "$rc" = 124 ]; then echo UNKNOWN_TIMEOUT; elif grep -Ei 'unknown|no compatible candidate' /tmp/transport-search.log; then echo UNKNOWN_SEARCH; else echo ENGINE_ERROR; exit 1; fi
+      - name: Stock tactics on same target (comparison)
+        if: always()
+        working-directory: experiments/morphism_pilot
+        run: |
+          set +e
+          /usr/bin/time -f 'elapsed=%e user=%U system=%S' timeout 180s lake env lean --root=proof_transport proof_transport/TransportSeqStock.lean > /tmp/transport-stock.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/transport-stock.log
+          echo "stock_exit=$rc"
+          if [ "$rc" = 0 ] && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-stock.log; then echo STOCK_CERTIFIED; else echo STOCK_NOT_CERTIFIED; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: portability-diagnostics
+          path: /tmp/transport-*.log
