@@ -180,6 +180,11 @@ def loadPacket (file : String) : CommandElabM Packet := do
   let j ← liftDecode (Json.parse s)
   liftDecode (packetFromJson j)
 
+def kernelAddChecked (env : Environment) (heartbeats : USize) (decl : Declaration) : Except Kernel.Exception Environment := by
+  first
+  | exact env.addDeclCore heartbeats (2000 : Nat).toUSize decl none true
+  | exact env.addDeclCore heartbeats decl none true
+
 def oldKernelCheck (env : Environment) (p : Packet) (cap : Nat) : Except String Unit := do
   if env.contains p.target then throw "target already exists in old snapshot"
   if p.type.hasMVar || p.type.hasFVar then throw "open expression"
@@ -188,7 +193,7 @@ def oldKernelCheck (env : Environment) (p : Packet) (cap : Nat) : Except String 
   let witness := `TemporalTypeCodec.checkOnly.neverInstalled
   if env.contains witness then throw "temporary declaration name collision"
   let decl : Declaration := .axiomDecl {name := witness, levelParams := p.levelParams, type := p.type, isUnsafe := false}
-  match env.addDeclCore (cap*1000).toUSize (2000 : Nat).toUSize decl none true with
+  match kernelAddChecked env (cap*1000).toUSize decl with
   | .ok _ => return ()
   | .error _ => throw "old kernel rejected type or resource bound"
 
@@ -196,10 +201,10 @@ syntax (name := checkTypeCmd) "#check_type_only" str "cap" num : command
 
 @[command_elab checkTypeCmd] def elabCheckType : CommandElab := fun stx => do
   match stx with
-  | `(command| #check_type_only $file:str cap $cap:num) =>
+  | `(command| #check_type_only $file:str cap $b:num) =>
     let env ← getEnv
     let p ← loadPacket file.getString
-    liftDecode (oldKernelCheck env p cap.getNat)
+    liftDecode (oldKernelCheck env p b.getNat)
     let prop ← liftTermElabM <| isProp p.type
     logInfo m!"TEMPORAL_REPLAY_OK proposition={prop} targetAbsent=true"
   | _ => throwUnsupportedSyntax

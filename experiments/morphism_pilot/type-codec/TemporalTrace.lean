@@ -71,7 +71,7 @@ private def certify (info : TargetSpec) (xs : Array Expr) (goal : Expr)
     return {status := "dependency_guard_rejected"}
   let name := `TraceKernel.certificate
   let decl : Declaration := .thmDecl {name := name, levelParams := info.levelParams, type := info.type, value := value}
-  match env.addDeclCore (cap*1000).toUSize (2000 : Nat).toUSize decl none true with
+  match TemporalTypeCodec.kernelAddChecked env (cap*1000).toUSize decl with
   | .error _ => return {status := "kernel_rejected_or_bounded"}
   | .ok checked =>
     setEnv checked
