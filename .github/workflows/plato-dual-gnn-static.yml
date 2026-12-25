@@ -1,0 +1,53 @@
+name: Train shared GNN on actual Mathlib theorem graph pairs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/plato-dual-gnn-static.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/shared_gnn.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/test_shared_gnn.py'
+permissions:
+  contents: read
+jobs:
+  dual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          lint: false
+      - name: Export registry-labeled real theorem types only
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD | cut -c1-8)" = b19a33db
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('real_mathlib/ExtractGraph.lean').read_text()
+          marker='\ndef main (args : List String) : IO UInt32 := do'
+          assert s.count(marker)==1 and s.startswith('import Lean\n')
+          tail=Path('real_mathlib/plato-dual/DualRegistry.tail.lean').read_text()
+          Path('/tmp/ActualDualRegistry.lean').write_text('import Mathlib\nimport Mathlib.Tactic.Translate.ToDual\n'+s.split(marker)[0][len('import Lean\n'):]+ '\n'+tail)
+          PY
+          lake env lean /tmp/ActualDualRegistry.lean
+          python3 real_mathlib/plato-dual/validate_dual_corpus.py /tmp/plato-dual
+      - name: Train and evaluate frozen family-disjoint validation
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/gnn-env
+          /tmp/gnn-env/bin/python -m pip install numpy==2.3.5
+          /tmp/gnn-env/bin/python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/gnn-env/bin/python real_mathlib/plato-dual/test_shared_gnn.py
+          /tmp/gnn-env/bin/python real_mathlib/plato-dual/shared_gnn.py --graphs /tmp/plato-dual/dual-graphs.jsonl --pairs /tmp/plato-dual/dual-pairs.json | tee /tmp/plato-dual/shared-gnn-static-validation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-order-duality-static-gnn
+          path: /tmp/plato-dual/
