@@ -75,7 +75,7 @@ private def exportSlate (query : Name) (limit depth : Nat) (path : String) : Met
       | _ => false))
     let slate := filtered.extract 0 (min limit filtered.size)
     let mut graphs : Array Json := #[]
-    let mut meta : Array Json := #[]
+    let mut candidateMetadata : Array Json := #[]
     for i in [:slate.size] do
       let (name, orient) := slate[i]!
       let ci ← getConstInfo name
@@ -88,14 +88,14 @@ private def exportSlate (query : Name) (limit depth : Nat) (path : String) : Met
       | .error msg => throwError "Graph export rejected: {msg}"
       | .ok (roots,s) =>
         graphs := graphs.push (obligationJson env s roots depth)
-        meta := meta.push (Json.mkObj [("position",toJson i),("candidate",toJson (toString name)),
+        candidateMetadata := candidateMetadata.push (Json.mkObj [("position",toJson i),("candidate",toJson (toString name)),
           ("orientation",toJson (orientationCode orient))])
     liftIO <| IO.FS.writeFile path (String.intercalate "\n" (graphs.toList.map Json.compress) ++ "\n")
     liftIO <| IO.FS.writeFile (path ++ ".metadata.json")
       ((Json.mkObj [("query",toJson (toString query)),("labelFree",toJson true),
-        ("candidates",toJson meta)]).compress ++ "\n")
+        ("candidates",toJson candidateMetadata)]).compress ++ "\n")
     logInfo m!"Graph-only old slate {query}: {graphs.size} rows, no candidate executed"
-syntax "#export_obligation_slate" ident "limit" num "depth" num "to" str : command
+syntax (name := export_obligation_slate) "#export_obligation_slate" ident "limit" num "depth" num "to" str : command
 @[command_elab export_obligation_slate] def elabExportSlate : CommandElab := fun stx =>
   match stx with
   | `(command| #export_obligation_slate $q:ident limit $l:num depth $d:num to $p:str) =>
