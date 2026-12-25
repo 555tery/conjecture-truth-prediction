@@ -1,0 +1,9 @@
+{
+  "scope": "Additional prospective train-only parity families; structural residual is not an advantage against affine elimination; all 240 presentations retained; no test labels or model selection",
+  "generatorSha256": "de43df3a98a8ba71b61701e2980d232246044c9988a4b6bc41ef056162a0c2ce",
+  "auditSha256": "7d294aa7301e07d707279bbb0f8fb9d7a158ab28ef3d8bbe06100bfb4ffe1f26",
+  "v3AuditSha256": "a6fd1288742adcb5b8fdd6b76a291be4b1be71cb56c13f0585ee3d10de37db13",
+  "gaussianBaselineSha256": "fb7cb52ac8570684a73fadb7dcaf00466dce5e2370aa84faaf4037f7d7be2040",
+  "cohorts": 240,
+  "depth": 4
+}

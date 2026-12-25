@@ -1,0 +1,98 @@
+name: Diverse graph ranker ablation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diverse-gnn-ablation.yml'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/diverse_gnn_adapter.py'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/diverse_loader.py'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/test_context_gnn.py'
+permissions:
+  contents: read
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Reproduce frozen train and validation only
+        run: |
+          mkdir -p /tmp/diverse
+          cp diverse-finite-residual/{PRELABEL_GLOBAL_AUDIT,V3_PRELABEL_ALIAS_COUNT_AUDIT}.json /tmp/diverse/
+          for f in train-edge-a train-edge-b train-perm-a train-perm-b train-order-a train-order-b validation-a validation-b; do
+            python physical-diverse-finite-csp.py prelabel /tmp/diverse --cohort "$f"
+            python physical-diverse-finite-csp.py label /tmp/diverse --cohort "$f"
+          done
+          (cd /tmp/diverse && tar -czf /tmp/train.tar.gz PRELABEL_GLOBAL_AUDIT.json V3_PRELABEL_ALIAS_COUNT_AUDIT.json train-*)
+          (cd /tmp/diverse && tar -czf /tmp/validation.tar.gz PRELABEL_GLOBAL_AUDIT.json V3_PRELABEL_ALIAS_COUNT_AUDIT.json validation-*)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diverse-train
+          path: /tmp/train.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diverse-validation
+          path: /tmp/validation.tar.gz
+  ablation:
+    needs: dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        variant: [mlp, v2, v3, v3context, v3-absolute-group, v3-absolute-batch, v3context-absolute-batch]
+        seed: [17, 71, 271]
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual
+    env:
+      PYTHONPATH: ..
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Context score invariance
+        run: python test_context_gnn.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: diverse-train
+          path: /tmp/download-train
+      - name: Train physically isolated fixed model
+        run: |
+          mkdir /tmp/diverse
+          tar -C /tmp/diverse -xzf /tmp/download-train/train.tar.gz
+          python diverse_gnn_adapter.py train --root /tmp/diverse --out /tmp/smoke --variant "${{ matrix.variant }}" --seed "${{ matrix.seed }}" --steps 1
+          python diverse_gnn_adapter.py train --root /tmp/diverse --out /tmp/model --variant "${{ matrix.variant }}" --seed "${{ matrix.seed }}" --steps 400
+          rm -rf /tmp/diverse/train-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diverse-model-${{ matrix.variant }}-${{ matrix.seed }}
+          path: /tmp/model
+      - uses: actions/download-artifact@v4
+        with:
+          name: diverse-validation
+          path: /tmp/download-val
+      - name: Validation-only frozen model evaluation
+        run: |
+          tar -C /tmp/diverse -xzf /tmp/download-val/validation.tar.gz
+          python diverse_gnn_adapter.py validate --root /tmp/diverse --model /tmp/model --out /tmp/validation-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diverse-report-${{ matrix.variant }}-${{ matrix.seed }}
+          path: /tmp/validation-report.json
+          if-no-files-found: warn

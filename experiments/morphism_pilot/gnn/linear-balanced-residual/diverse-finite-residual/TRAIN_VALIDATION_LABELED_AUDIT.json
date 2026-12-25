@@ -1,0 +1,105 @@
+{
+  "scope": "train and validation only; test labels absent",
+  "prelabelFreeze": "b9f5035077b7b074da9c324b8d4bf1bb6f32d744",
+  "auditorSha256": "45ff9d97ce95e822fe1356eccf3bd40614c8b7d391b71c5e7bbaffb1badb31ef",
+  "cohorts": {
+    "train-edge-a": {
+      "filtered": 8,
+      "presentations": 40,
+      "parents": 95,
+      "terminal": 58,
+      "gacChecks": 60,
+      "graphs": 55,
+      "positive": 55,
+      "negative": 0,
+      "baselineCost": 79,
+      "regrets": 5,
+      "groups": 29
+    },
+    "train-edge-b": {
+      "gacChecks": 4,
+      "graphs": 4,
+      "positive": 4,
+      "negative": 0,
+      "baselineCost": 4,
+      "groups": 2,
+      "terminal": 13,
+      "presentations": 40,
+      "parents": 44,
+      "filtered": 29
+    },
+    "train-perm-a": {
+      "filtered": 24,
+      "presentations": 40,
+      "parents": 129,
+      "gacChecks": 146,
+      "graphs": 145,
+      "positive": 145,
+      "negative": 0,
+      "baselineCost": 423,
+      "groups": 71,
+      "terminal": 34,
+      "regrets": 12
+    },
+    "train-perm-b": {
+      "gacChecks": 119,
+      "graphs": 112,
+      "positive": 110,
+      "negative": 2,
+      "baselineCost": 296,
+      "groups": 58,
+      "terminal": 35,
+      "presentations": 40,
+      "parents": 116,
+      "filtered": 23,
+      "regrets": 9
+    },
+    "train-order-a": {
+      "gacChecks": 205,
+      "graphs": 133,
+      "positive": 123,
+      "negative": 10,
+      "baselineCost": 727,
+      "groups": 85,
+      "presentations": 40,
+      "parents": 114,
+      "filtered": 17,
+      "regrets": 31,
+      "terminal": 12
+    },
+    "train-order-b": {
+      "filtered": 14,
+      "presentations": 40,
+      "parents": 119,
+      "gacChecks": 216,
+      "graphs": 128,
+      "positive": 96,
+      "negative": 32,
+      "baselineCost": 569,
+      "groups": 89,
+      "terminal": 16,
+      "regrets": 22
+    },
+    "validation-a": {
+      "gacChecks": 952,
+      "graphs": 697,
+      "positive": 313,
+      "negative": 384,
+      "baselineCost": 6242,
+      "groups": 347,
+      "presentations": 32,
+      "parents": 355,
+      "terminal": 8
+    },
+    "validation-b": {
+      "gacChecks": 1086,
+      "graphs": 781,
+      "positive": 323,
+      "negative": 458,
+      "baselineCost": 6889,
+      "groups": 381,
+      "presentations": 32,
+      "parents": 381
+    }
+  }
+}

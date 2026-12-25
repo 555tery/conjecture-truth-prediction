@@ -1,0 +1,3794 @@
+{
+  "scope": "train/validation only; strong native exact baseline and bounded one-ply lookahead, no labels in ranking; all probes charged, cached immediate children consumed; depth<=2, cap4 fixed; no pruning beyond same GAC",
+  "cohorts": {
+    "train-edge-a": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 60,
+          "survivors": 55,
+          "positive": 55,
+          "negative": 0,
+          "groups": 29
+        },
+        "maxPriorityError": 0.0,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 105,
+            "tableProbes": 2591,
+            "pythonWall": 0.039829887998621416,
+            "nativeWall": 0.01651868099997955
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 102,
+            "tableProbes": 2551,
+            "pythonWall": 0.04589023799780989,
+            "nativeWall": 0.01556167599710534
+          },
+          "pair": {
+            "roots": 40,
+            "work": 102,
+            "tableProbes": 2551,
+            "pythonWall": 0.053562388999580435,
+            "nativeWall": 0.030475129999558703
+          }
+        },
+        "manifestSha256": "4f3bbed2d67c567ad3401652d9be323460e44ddafc6015b0ff2269dc04c57bb4"
+      },
+      "roots": 40,
+      "verifiedPositives": 31,
+      "methods": {
+        "grammar": {
+          "work": 105,
+          "counts": {
+            "gacCalls": 90,
+            "tableProbes": 2591,
+            "expansions": 55,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.01418022200186897,
+            "wall": 0.0038231370017456356,
+            "setup": 0.010357085000123334,
+            "filter": 0.0031187720005618758,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 105,
+              "counts": {
+                "gacCalls": 90,
+                "tableProbes": 2591,
+                "expansions": 55,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.002730152002641262,
+                "setup": 0.01025864500024909,
+                "wall": 0.0034250440007781435,
+                "wallIncludingSetup": 0.013683689001027233
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 105,
+              "counts": {
+                "gacCalls": 90,
+                "tableProbes": 2591,
+                "expansions": 55,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.0031187720005618758,
+                "setup": 0.010357085000123334,
+                "wall": 0.0038231370017456356,
+                "wallIncludingSetup": 0.01418022200186897
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 105,
+              "counts": {
+                "gacCalls": 90,
+                "tableProbes": 2591,
+                "expansions": 55,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.0032612019999760378,
+                "setup": 0.012433900999894831,
+                "wall": 0.004066332999627775,
+                "wallIncludingSetup": 0.016500233999522607
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 102,
+          "counts": {
+            "gacCalls": 88,
+            "tableProbes": 2551,
+            "expansions": 54,
+            "verifiedLeaves": 31,
+            "rankedStates": 41,
+            "rankedFrontiers": 20
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.01595569900018745,
+            "wall": 0.00517478099982327,
+            "setup": 0.010780918000364181,
+            "filter": 0.0033610880032028945,
+            "rankingInclusive": 0.0008775299997978436,
+            "rankingExclusive": 0.0008775299997978436,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0026906289995167754,
+                "setup": 0.0105633189996297,
+                "wall": 0.004343090000020311,
+                "wallIncludingSetup": 0.014906408999650012,
+                "rankingInclusive": 0.0008775299997978436,
+                "rankingExclusive": 0.0008775299997978436
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.003802295001605671,
+                "setup": 0.011056060001465084,
+                "wall": 0.005548934000216832,
+                "wallIncludingSetup": 0.016604994001681916,
+                "rankingInclusive": 0.0007731680002507346,
+                "rankingExclusive": 0.0007731680002507346
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0033610880032028945,
+                "setup": 0.010780918000364181,
+                "wall": 0.00517478099982327,
+                "wallIncludingSetup": 0.01595569900018745,
+                "rankingInclusive": 0.0009309380011472967,
+                "rankingExclusive": 0.0009309380011472967
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 102,
+          "counts": {
+            "gacCalls": 88,
+            "tableProbes": 2551,
+            "expansions": 54,
+            "verifiedLeaves": 31,
+            "rankedStates": 41,
+            "rankedFrontiers": 20
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.015570179997212108,
+            "wall": 0.005547833998207352,
+            "setup": 0.010022345999004756,
+            "filter": 0.0032919189966378326,
+            "rankingInclusive": 0.0014612350009883812,
+            "rankingExclusive": 0.0014612350009883812,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.002768116999504855,
+                "setup": 0.009342478998405568,
+                "wall": 0.005115647999446082,
+                "wallIncludingSetup": 0.01445812699785165,
+                "rankingInclusive": 0.0014612350009883812,
+                "rankingExclusive": 0.0014612350009883812
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0032919189966378326,
+                "setup": 0.010022345999004756,
+                "wall": 0.005547833998207352,
+                "wallIncludingSetup": 0.015570179997212108,
+                "rankingInclusive": 0.0012028629994347284,
+                "rankingExclusive": 0.0012028629994347284
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0035608899988801568,
+                "setup": 0.0114675509994413,
+                "wall": 0.006918525999026315,
+                "wallIncludingSetup": 0.018386076998467615,
+                "rankingInclusive": 0.0022683980000692827,
+                "rankingExclusive": 0.0022683980000692827
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 102,
+          "counts": {
+            "gacCalls": 88,
+            "tableProbes": 2551,
+            "expansions": 54,
+            "verifiedLeaves": 31,
+            "pairJoins": 32,
+            "zeroJointScores": 0,
+            "rankedStates": 41,
+            "rankedFrontiers": 20
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.0146824879993801,
+            "wall": 0.005064415999640914,
+            "setup": 0.009767506999196485,
+            "filter": 0.0030336459985846886,
+            "rankingInclusive": 0.0012643989985008375,
+            "rankingExclusive": 0.0012643989985008375,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0030336459985846886,
+                "setup": 0.009491389998856903,
+                "wall": 0.005064415999640914,
+                "wallIncludingSetup": 0.014555805998497817,
+                "rankingInclusive": 0.0012643989985008375,
+                "rankingExclusive": 0.0012643989985008375
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.003198209004040109,
+                "setup": 0.01015865700037466,
+                "wall": 0.005372072001136985,
+                "wallIncludingSetup": 0.015530729001511645,
+                "rankingInclusive": 0.0013285149993862433,
+                "rankingExclusive": 0.0013285149993862433
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 102,
+              "counts": {
+                "gacCalls": 88,
+                "tableProbes": 2551,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "rankedStates": 41,
+                "rankedFrontiers": 20
+              },
+              "seconds": {
+                "filter": 0.0028390409975145303,
+                "setup": 0.009767506999196485,
+                "wall": 0.004914981000183616,
+                "wallIncludingSetup": 0.0146824879993801,
+                "rankingInclusive": 0.0010152809995815915,
+                "rankingExclusive": 0.0010152809995815915
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 114,
+          "counts": {
+            "gacCalls": 100,
+            "tableProbes": 2791,
+            "expansions": 54,
+            "verifiedLeaves": 31,
+            "pairJoins": 32,
+            "zeroJointScores": 0,
+            "lookaheadGacCalls": 16,
+            "lookaheadTableProbes": 320,
+            "lookaheadExpansions": 8,
+            "rankedStates": 41,
+            "rankedFrontiers": 20,
+            "prefetchConsumed": 2
+          },
+          "unusedPrefetch": 6,
+          "median": {
+            "wallIncludingSetup": 0.015587109001444333,
+            "wall": 0.00497508100079358,
+            "setup": 0.010612028000650753,
+            "filter": 0.003308656996978243,
+            "rankingInclusive": 0.0011024570012523327,
+            "rankingExclusive": 0.0007723320009063173,
+            "lookaheadFilter": 0.0003302279997114965
+          },
+          "runs": [
+            {
+              "work": 114,
+              "counts": {
+                "gacCalls": 100,
+                "tableProbes": 2791,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 16,
+                "lookaheadTableProbes": 320,
+                "lookaheadExpansions": 8,
+                "rankedStates": 41,
+                "rankedFrontiers": 20,
+                "prefetchConsumed": 2
+              },
+              "seconds": {
+                "filter": 0.002978029001496907,
+                "setup": 0.009546823997879983,
+                "wall": 0.004462238000542129,
+                "wallIncludingSetup": 0.014009061998422112,
+                "lookaheadFilter": 0.0003302279997114965,
+                "rankingInclusive": 0.0010785770004986261,
+                "rankingExclusive": 0.0007483490007871296
+              },
+              "unusedPrefetch": 6
+            },
+            {
+              "work": 114,
+              "counts": {
+                "gacCalls": 100,
+                "tableProbes": 2791,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 16,
+                "lookaheadTableProbes": 320,
+                "lookaheadExpansions": 8,
+                "rankedStates": 41,
+                "rankedFrontiers": 20,
+                "prefetchConsumed": 2
+              },
+              "seconds": {
+                "filter": 0.003308656996978243,
+                "setup": 0.010612028000650753,
+                "wall": 0.00497508100079358,
+                "wallIncludingSetup": 0.015587109001444333,
+                "lookaheadFilter": 0.00033012500034601544,
+                "rankingInclusive": 0.0011024570012523327,
+                "rankingExclusive": 0.0007723320009063173
+              },
+              "unusedPrefetch": 6
+            },
+            {
+              "work": 114,
+              "counts": {
+                "gacCalls": 100,
+                "tableProbes": 2791,
+                "expansions": 54,
+                "verifiedLeaves": 31,
+                "pairJoins": 32,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 16,
+                "lookaheadTableProbes": 320,
+                "lookaheadExpansions": 8,
+                "rankedStates": 41,
+                "rankedFrontiers": 20,
+                "prefetchConsumed": 2
+              },
+              "seconds": {
+                "filter": 0.00465834500209894,
+                "setup": 0.011783961000219279,
+                "wall": 0.006622144999255397,
+                "wallIncludingSetup": 0.018406105999474676,
+                "lookaheadFilter": 0.0004813870004909404,
+                "rankingInclusive": 0.0014522640012728516,
+                "rankingExclusive": 0.0009708770007819112
+              },
+              "unusedPrefetch": 6
+            }
+          ]
+        }
+      }
+    },
+    "train-edge-b": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 4,
+          "survivors": 4,
+          "positive": 4,
+          "negative": 0,
+          "groups": 2
+        },
+        "maxPriorityError": 0.0,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 17,
+            "tableProbes": 1075,
+            "pythonWall": 0.01753847500185657,
+            "nativeWall": 0.01458861099990827
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 17,
+            "tableProbes": 1075,
+            "pythonWall": 0.03733060599915916,
+            "nativeWall": 0.012942497997300961
+          },
+          "pair": {
+            "roots": 40,
+            "work": 17,
+            "tableProbes": 1075,
+            "pythonWall": 0.024681000000327913,
+            "nativeWall": 0.012605427999460517
+          }
+        },
+        "manifestSha256": "c0ff8671f5bb2c403d006787a6c626b9a6634436acfc7208d3bbc3622d60c8b7"
+      },
+      "roots": 40,
+      "verifiedPositives": 11,
+      "methods": {
+        "grammar": {
+          "work": 17,
+          "counts": {
+            "gacCalls": 44,
+            "tableProbes": 1075,
+            "expansions": 13,
+            "verifiedLeaves": 11
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.011680449998493714,
+            "wall": 0.002308495000761468,
+            "setup": 0.009789701998670353,
+            "filter": 0.0018619300012687745,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0013421610001387307,
+                "setup": 0.009789701998670353,
+                "wall": 0.0016143009993356827,
+                "wallIncludingSetup": 0.011404002998006035
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.002305473000888014,
+                "setup": 0.010070675001770724,
+                "wall": 0.0025907250014824967,
+                "wallIncludingSetup": 0.01266140000325322
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0018619300012687745,
+                "setup": 0.009371954997732246,
+                "wall": 0.002308495000761468,
+                "wallIncludingSetup": 0.011680449998493714
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 17,
+          "counts": {
+            "gacCalls": 44,
+            "tableProbes": 1075,
+            "expansions": 13,
+            "rankedStates": 4,
+            "rankedFrontiers": 2,
+            "verifiedLeaves": 11
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.011852499999349675,
+            "wall": 0.002257271999042132,
+            "setup": 0.009283527001116454,
+            "filter": 0.0017357669994453317,
+            "rankingInclusive": 7.615499998792075e-05,
+            "rankingExclusive": 7.615499998792075e-05,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0021161729996492795,
+                "rankingInclusive": 0.00010500799953661044,
+                "rankingExclusive": 0.00010500799953661044,
+                "setup": 0.009283527001116454,
+                "wall": 0.002568972998233221,
+                "wallIncludingSetup": 0.011852499999349675
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0017357669994453317,
+                "rankingInclusive": 7.404799998766975e-05,
+                "rankingExclusive": 7.404799998766975e-05,
+                "setup": 0.010277894999489945,
+                "wall": 0.002257271999042132,
+                "wallIncludingSetup": 0.012535166998532077
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0016251909992206492,
+                "rankingInclusive": 7.615499998792075e-05,
+                "rankingExclusive": 7.615499998792075e-05,
+                "setup": 0.008969788001650159,
+                "wall": 0.0019831819986393384,
+                "wallIncludingSetup": 0.010952970000289497
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 17,
+          "counts": {
+            "gacCalls": 44,
+            "tableProbes": 1075,
+            "expansions": 13,
+            "rankedStates": 4,
+            "rankedFrontiers": 2,
+            "verifiedLeaves": 11
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.012044381998748577,
+            "wall": 0.0023940649984979245,
+            "setup": 0.009909621000133484,
+            "filter": 0.0017563860001246212,
+            "rankingInclusive": 0.0001587319998179737,
+            "rankingExclusive": 0.0001587319998179737,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0017563860001246212,
+                "rankingInclusive": 0.0001587319998179737,
+                "rankingExclusive": 0.0001587319998179737,
+                "setup": 0.009650317000250652,
+                "wall": 0.0023940649984979245,
+                "wallIncludingSetup": 0.012044381998748577
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0015542549995188892,
+                "rankingInclusive": 0.00016249499958576052,
+                "rankingExclusive": 0.00016249499958576052,
+                "setup": 0.009909621000133484,
+                "wall": 0.0020356080003693933,
+                "wallIncludingSetup": 0.011945229000502877
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.002347291000205587,
+                "rankingInclusive": 0.00012017099970762501,
+                "rankingExclusive": 0.00012017099970762501,
+                "setup": 0.01218100699952629,
+                "wall": 0.0029724599999099155,
+                "wallIncludingSetup": 0.015153466999436205
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 17,
+          "counts": {
+            "gacCalls": 44,
+            "tableProbes": 1075,
+            "expansions": 13,
+            "pairJoins": 0,
+            "zeroJointScores": 0,
+            "rankedStates": 4,
+            "rankedFrontiers": 2,
+            "verifiedLeaves": 11
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.012151521999385295,
+            "wall": 0.0020649709995268495,
+            "setup": 0.010086550999858446,
+            "filter": 0.0014459299977716,
+            "rankingInclusive": 0.00010043900010714424,
+            "rankingExclusive": 0.00010043900010714424,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "pairJoins": 0,
+                "zeroJointScores": 0,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0017381990010107984,
+                "rankingInclusive": 9.800799989534426e-05,
+                "rankingExclusive": 9.800799989534426e-05,
+                "setup": 0.011182051999185205,
+                "wall": 0.0021353399997678935,
+                "wallIncludingSetup": 0.013317391998953099
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "pairJoins": 0,
+                "zeroJointScores": 0,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0014459299977716,
+                "rankingInclusive": 0.00010043900010714424,
+                "rankingExclusive": 0.00010043900010714424,
+                "setup": 0.010086550999858446,
+                "wall": 0.0020649709995268495,
+                "wallIncludingSetup": 0.012151521999385295
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "pairJoins": 0,
+                "zeroJointScores": 0,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0013148589991942572,
+                "rankingInclusive": 0.00010162200032937108,
+                "rankingExclusive": 0.00010162200032937108,
+                "setup": 0.009854138000719104,
+                "wall": 0.0018812389985214395,
+                "wallIncludingSetup": 0.011735376999240543
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 17,
+          "counts": {
+            "gacCalls": 44,
+            "tableProbes": 1075,
+            "expansions": 13,
+            "rankedStates": 4,
+            "rankedFrontiers": 2,
+            "verifiedLeaves": 11
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.011849074001020199,
+            "wall": 0.0022420819973376638,
+            "setup": 0.00959077000106845,
+            "filter": 0.0014987030026532011,
+            "rankingInclusive": 7.6229998740018345e-06,
+            "rankingExclusive": 7.6229998740018345e-06,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0014987030026532011,
+                "rankingInclusive": 7.115999778761761e-06,
+                "rankingExclusive": 7.115999778761761e-06,
+                "setup": 0.00959077000106845,
+                "wall": 0.0022583039999517496,
+                "wallIncludingSetup": 0.011849074001020199
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0015383630006908788,
+                "rankingInclusive": 7.6229998740018345e-06,
+                "rankingExclusive": 7.6229998740018345e-06,
+                "setup": 0.009585398999661265,
+                "wall": 0.0018361419984103122,
+                "wallIncludingSetup": 0.011421540998071578
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 17,
+              "counts": {
+                "gacCalls": 44,
+                "tableProbes": 1075,
+                "expansions": 13,
+                "rankedStates": 4,
+                "rankedFrontiers": 2,
+                "verifiedLeaves": 11
+              },
+              "seconds": {
+                "filter": 0.0012961569991603028,
+                "rankingInclusive": 3.9927999750943854e-05,
+                "rankingExclusive": 3.9927999750943854e-05,
+                "setup": 0.011069591000705259,
+                "wall": 0.0022420819973376638,
+                "wallIncludingSetup": 0.013311672998042923
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        }
+      }
+    },
+    "train-order-a": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 205,
+          "survivors": 133,
+          "positive": 123,
+          "negative": 10,
+          "groups": 85
+        },
+        "maxPriorityError": 1.7763568394002505e-15,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 294,
+            "tableProbes": 7414,
+            "pythonWall": 0.11675597599742105,
+            "nativeWall": 0.02918168399901333
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 251,
+            "tableProbes": 6534,
+            "pythonWall": 0.11391225700072027,
+            "nativeWall": 0.02919733299950167
+          },
+          "pair": {
+            "roots": 40,
+            "work": 243,
+            "tableProbes": 6424,
+            "pythonWall": 0.13076038400186007,
+            "nativeWall": 0.032370556002206285
+          }
+        },
+        "manifestSha256": "81a0f97f7109e79852bf1b7749366966830b306a83692e7952ba127117a06f8d"
+      },
+      "roots": 40,
+      "verifiedPositives": 19,
+      "methods": {
+        "grammar": {
+          "work": 294,
+          "counts": {
+            "gacCalls": 233,
+            "tableProbes": 7414,
+            "expansions": 101,
+            "verifiedLeaves": 19
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.02491869199911889,
+            "wall": 0.007970571998612286,
+            "setup": 0.016948120000506606,
+            "filter": 0.006892886996411107,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 294,
+              "counts": {
+                "gacCalls": 233,
+                "tableProbes": 7414,
+                "expansions": 101,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006892886996411107,
+                "setup": 0.016948120000506606,
+                "wall": 0.007970571998612286,
+                "wallIncludingSetup": 0.02491869199911889
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 294,
+              "counts": {
+                "gacCalls": 233,
+                "tableProbes": 7414,
+                "expansions": 101,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006901405999997223,
+                "setup": 0.015717556000254262,
+                "wall": 0.008049767001011787,
+                "wallIncludingSetup": 0.02376732300126605
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 294,
+              "counts": {
+                "gacCalls": 233,
+                "tableProbes": 7414,
+                "expansions": 101,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006560572998751013,
+                "setup": 0.017257506997339078,
+                "wall": 0.00766869000153747,
+                "wallIncludingSetup": 0.02492619699887655
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 251,
+          "counts": {
+            "gacCalls": 203,
+            "tableProbes": 6534,
+            "expansions": 88,
+            "rankedStates": 81,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 19
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.026559945998997136,
+            "wall": 0.009503540000423527,
+            "setup": 0.01705640599857361,
+            "filter": 0.006642155999998067,
+            "rankingInclusive": 0.0017816989993661991,
+            "rankingExclusive": 0.0017816989993661991,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.005683598005816748,
+                "rankingInclusive": 0.002148159998796473,
+                "rankingExclusive": 0.002148159998796473,
+                "setup": 0.01832623099880948,
+                "wall": 0.009139747999142855,
+                "wallIncludingSetup": 0.027465978997952334
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006645578005191055,
+                "rankingInclusive": 0.0017816989993661991,
+                "rankingExclusive": 0.0017816989993661991,
+                "setup": 0.015709765000792686,
+                "wall": 0.009819639999477658,
+                "wallIncludingSetup": 0.025529405000270344
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006642155999998067,
+                "rankingInclusive": 0.001601847998699668,
+                "rankingExclusive": 0.001601847998699668,
+                "setup": 0.01705640599857361,
+                "wall": 0.009503540000423527,
+                "wallIncludingSetup": 0.026559945998997136
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 251,
+          "counts": {
+            "gacCalls": 203,
+            "tableProbes": 6534,
+            "expansions": 88,
+            "rankedStates": 81,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 19
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.0287992170005964,
+            "wall": 0.011015703998964455,
+            "setup": 0.017086969999127177,
+            "filter": 0.006506510001145216,
+            "rankingInclusive": 0.0031000210001366213,
+            "rankingExclusive": 0.0031000210001366213,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006073210001886764,
+                "rankingInclusive": 0.003224119997867092,
+                "rankingExclusive": 0.003224119997867092,
+                "setup": 0.01787654400050087,
+                "wall": 0.010922673000095529,
+                "wallIncludingSetup": 0.0287992170005964
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.006506510001145216,
+                "rankingInclusive": 0.0031000210001366213,
+                "rankingExclusive": 0.0031000210001366213,
+                "setup": 0.016087668998352456,
+                "wall": 0.011015703998964455,
+                "wallIncludingSetup": 0.02710337299731691
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 251,
+              "counts": {
+                "gacCalls": 203,
+                "tableProbes": 6534,
+                "expansions": 88,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.007677959004922741,
+                "rankingInclusive": 0.002721051999287738,
+                "rankingExclusive": 0.002721051999287738,
+                "setup": 0.017086969999127177,
+                "wall": 0.0118711029995211,
+                "wallIncludingSetup": 0.028958072998648277
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 243,
+          "counts": {
+            "gacCalls": 197,
+            "tableProbes": 6424,
+            "expansions": 86,
+            "pairJoins": 762,
+            "zeroJointScores": 0,
+            "rankedStates": 81,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 19
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.02773368400266918,
+            "wall": 0.011790171000484406,
+            "setup": 0.017355686001792492,
+            "filter": 0.0074265559978812234,
+            "rankingInclusive": 0.0030383099979189865,
+            "rankingExclusive": 0.0030383099979189865,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 243,
+              "counts": {
+                "gacCalls": 197,
+                "tableProbes": 6424,
+                "expansions": 86,
+                "pairJoins": 762,
+                "zeroJointScores": 0,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.005826551001518965,
+                "rankingInclusive": 0.002452753999023116,
+                "rankingExclusive": 0.002452753999023116,
+                "setup": 0.017355686001792492,
+                "wall": 0.009901772000375786,
+                "wallIncludingSetup": 0.027257458002168278
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 243,
+              "counts": {
+                "gacCalls": 197,
+                "tableProbes": 6424,
+                "expansions": 86,
+                "pairJoins": 762,
+                "zeroJointScores": 0,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.00908967299710639,
+                "rankingInclusive": 0.003925729000911815,
+                "rankingExclusive": 0.003925729000911815,
+                "setup": 0.023888867002369807,
+                "wall": 0.014898977999564522,
+                "wallIncludingSetup": 0.03878784500193433
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 243,
+              "counts": {
+                "gacCalls": 197,
+                "tableProbes": 6424,
+                "expansions": 86,
+                "pairJoins": 762,
+                "zeroJointScores": 0,
+                "rankedStates": 81,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.0074265559978812234,
+                "rankingInclusive": 0.0030383099979189865,
+                "rankingExclusive": 0.0030383099979189865,
+                "setup": 0.015943513002184773,
+                "wall": 0.011790171000484406,
+                "wallIncludingSetup": 0.02773368400266918
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 295,
+          "counts": {
+            "gacCalls": 253,
+            "tableProbes": 7892,
+            "expansions": 82,
+            "pairJoins": 1212,
+            "zeroJointScores": 0,
+            "lookaheadGacCalls": 102,
+            "lookaheadTableProbes": 2696,
+            "lookaheadExpansions": 43,
+            "rankedStates": 80,
+            "rankedFrontiers": 36,
+            "prefetchConsumed": 16,
+            "verifiedLeaves": 19
+          },
+          "unusedPrefetch": 27,
+          "median": {
+            "wallIncludingSetup": 0.031211313002131646,
+            "wall": 0.013459407001846557,
+            "setup": 0.017554044000462454,
+            "filter": 0.007471801996871363,
+            "rankingInclusive": 0.007341648000874557,
+            "rankingExclusive": 0.004684447000727232,
+            "lookaheadFilter": 0.0025924129990926303
+          },
+          "runs": [
+            {
+              "work": 295,
+              "counts": {
+                "gacCalls": 253,
+                "tableProbes": 7892,
+                "expansions": 82,
+                "pairJoins": 1212,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 102,
+                "lookaheadTableProbes": 2696,
+                "lookaheadExpansions": 43,
+                "rankedStates": 80,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 16,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.007708368001658528,
+                "lookaheadFilter": 0.0026572010001473245,
+                "rankingInclusive": 0.007341648000874557,
+                "rankingExclusive": 0.004684447000727232,
+                "setup": 0.017554044000462454,
+                "wall": 0.013657269001669192,
+                "wallIncludingSetup": 0.031211313002131646
+              },
+              "unusedPrefetch": 27
+            },
+            {
+              "work": 295,
+              "counts": {
+                "gacCalls": 253,
+                "tableProbes": 7892,
+                "expansions": 82,
+                "pairJoins": 1212,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 102,
+                "lookaheadTableProbes": 2696,
+                "lookaheadExpansions": 43,
+                "rankedStates": 80,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 16,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.007119599998532067,
+                "lookaheadFilter": 0.0025924129990926303,
+                "rankingInclusive": 0.007692751000831777,
+                "rankingExclusive": 0.005100338001739146,
+                "setup": 0.016963133001354436,
+                "wall": 0.013459407001846557,
+                "wallIncludingSetup": 0.030422540003200993
+              },
+              "unusedPrefetch": 27
+            },
+            {
+              "work": 295,
+              "counts": {
+                "gacCalls": 253,
+                "tableProbes": 7892,
+                "expansions": 82,
+                "pairJoins": 1212,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 102,
+                "lookaheadTableProbes": 2696,
+                "lookaheadExpansions": 43,
+                "rankedStates": 80,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 16,
+                "verifiedLeaves": 19
+              },
+              "seconds": {
+                "filter": 0.007471801996871363,
+                "lookaheadFilter": 0.0025669389983704605,
+                "rankingInclusive": 0.007094381998740573,
+                "rankingExclusive": 0.004527443000370113,
+                "setup": 0.0182375260005756,
+                "wall": 0.013198273998114018,
+                "wallIncludingSetup": 0.03143579999868962
+              },
+              "unusedPrefetch": 27
+            }
+          ]
+        }
+      }
+    },
+    "train-order-b": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 216,
+          "survivors": 128,
+          "positive": 96,
+          "negative": 32,
+          "groups": 89
+        },
+        "maxPriorityError": 8.881784197001252e-16,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 292,
+            "tableProbes": 7357,
+            "pythonWall": 0.11097177800047575,
+            "nativeWall": 0.027818425000077696
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 280,
+            "tableProbes": 7015,
+            "pythonWall": 0.11701871700097399,
+            "nativeWall": 0.028173691999654693
+          },
+          "pair": {
+            "roots": 40,
+            "work": 280,
+            "tableProbes": 7015,
+            "pythonWall": 0.13392671000065093,
+            "nativeWall": 0.030659109997486667
+          }
+        },
+        "manifestSha256": "10c40a217ef6a41399e16018a29623adcb7e3e55cd3073e6cae3c879d468560b"
+      },
+      "roots": 40,
+      "verifiedPositives": 16,
+      "methods": {
+        "grammar": {
+          "work": 292,
+          "counts": {
+            "gacCalls": 237,
+            "tableProbes": 7357,
+            "expansions": 95,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.025772987998607277,
+            "wall": 0.008797713001058582,
+            "setup": 0.01677575699886802,
+            "filter": 0.00760796900067362,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 292,
+              "counts": {
+                "gacCalls": 237,
+                "tableProbes": 7357,
+                "expansions": 95,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.0065825559972836345,
+                "setup": 0.01677575699886802,
+                "wall": 0.0075277649966665194,
+                "wallIncludingSetup": 0.02430352199553454
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 292,
+              "counts": {
+                "gacCalls": 237,
+                "tableProbes": 7357,
+                "expansions": 95,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.00760796900067362,
+                "setup": 0.01751368299846945,
+                "wall": 0.008797713001058582,
+                "wallIncludingSetup": 0.02631139599952803
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 292,
+              "counts": {
+                "gacCalls": 237,
+                "tableProbes": 7357,
+                "expansions": 95,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.007748072998765565,
+                "setup": 0.015638199998647906,
+                "wall": 0.010134787999959372,
+                "wallIncludingSetup": 0.025772987998607277
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 280,
+          "counts": {
+            "gacCalls": 229,
+            "tableProbes": 7015,
+            "expansions": 91,
+            "rankedStates": 74,
+            "rankedFrontiers": 34,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.027324343999225675,
+            "wall": 0.010204674000306113,
+            "setup": 0.016303459000027942,
+            "filter": 0.007075901006373897,
+            "rankingInclusive": 0.0016044129979491117,
+            "rankingExclusive": 0.0016044129979491117,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.007657157001176529,
+                "setup": 0.016303459000027942,
+                "wall": 0.01168169499896976,
+                "wallIncludingSetup": 0.027985153998997703,
+                "rankingInclusive": 0.00270414500073457,
+                "rankingExclusive": 0.00270414500073457
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.007075901006373897,
+                "setup": 0.01624868599810725,
+                "wall": 0.010204674000306113,
+                "wallIncludingSetup": 0.02645335999841336,
+                "rankingInclusive": 0.0016044129979491117,
+                "rankingExclusive": 0.0016044129979491117
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.006489580998731981,
+                "setup": 0.017287697999563534,
+                "wall": 0.010036645999662142,
+                "wallIncludingSetup": 0.027324343999225675,
+                "rankingInclusive": 0.001484795999203925,
+                "rankingExclusive": 0.001484795999203925
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 280,
+          "counts": {
+            "gacCalls": 229,
+            "tableProbes": 7015,
+            "expansions": 91,
+            "rankedStates": 74,
+            "rankedFrontiers": 34,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.02857532699863441,
+            "wall": 0.011941676999413176,
+            "setup": 0.016633649999221234,
+            "filter": 0.0073181239990844915,
+            "rankingInclusive": 0.00277106000112326,
+            "rankingExclusive": 0.00277106000112326,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.007434539001678786,
+                "setup": 0.016633649999221234,
+                "wall": 0.011941676999413176,
+                "wallIncludingSetup": 0.02857532699863441,
+                "rankingInclusive": 0.002976159000354528,
+                "rankingExclusive": 0.002976159000354528
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.0073181239990844915,
+                "setup": 0.016134732998580148,
+                "wall": 0.0119695289995434,
+                "wallIncludingSetup": 0.028104261998123548,
+                "rankingInclusive": 0.002234199000213266,
+                "rankingExclusive": 0.002234199000213266
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.006621962996177899,
+                "setup": 0.017227899001227343,
+                "wall": 0.011580960000173945,
+                "wallIncludingSetup": 0.028808859001401288,
+                "rankingInclusive": 0.00277106000112326,
+                "rankingExclusive": 0.00277106000112326
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 280,
+          "counts": {
+            "gacCalls": 229,
+            "tableProbes": 7015,
+            "expansions": 91,
+            "pairJoins": 1490,
+            "zeroJointScores": 0,
+            "rankedStates": 74,
+            "rankedFrontiers": 34,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.028777843001535075,
+            "wall": 0.010943071000838245,
+            "setup": 0.01783477200069683,
+            "filter": 0.006839102994945279,
+            "rankingInclusive": 0.0028537549992506683,
+            "rankingExclusive": 0.0028537549992506683,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "pairJoins": 1490,
+                "zeroJointScores": 0,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.006839102994945279,
+                "setup": 0.01783477200069683,
+                "wall": 0.010943071000838245,
+                "wallIncludingSetup": 0.028777843001535075,
+                "rankingInclusive": 0.0026776310000968806,
+                "rankingExclusive": 0.0026776310000968806
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "pairJoins": 1490,
+                "zeroJointScores": 0,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.007312629999432829,
+                "setup": 0.018123241002285795,
+                "wall": 0.011633740000434045,
+                "wallIncludingSetup": 0.02975698100271984,
+                "rankingInclusive": 0.0030381829997168097,
+                "rankingExclusive": 0.0030381829997168097
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 280,
+              "counts": {
+                "gacCalls": 229,
+                "tableProbes": 7015,
+                "expansions": 91,
+                "pairJoins": 1490,
+                "zeroJointScores": 0,
+                "rankedStates": 74,
+                "rankedFrontiers": 34,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.006353214002047025,
+                "setup": 0.017516283000077237,
+                "wall": 0.010685020000437362,
+                "wallIncludingSetup": 0.0282013030005146,
+                "rankingInclusive": 0.0028537549992506683,
+                "rankingExclusive": 0.0028537549992506683
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 314,
+          "counts": {
+            "gacCalls": 264,
+            "tableProbes": 7835,
+            "expansions": 90,
+            "rankedStates": 72,
+            "rankedFrontiers": 33,
+            "verifiedLeaves": 16,
+            "pairJoins": 2440,
+            "zeroJointScores": 6,
+            "lookaheadGacCalls": 115,
+            "lookaheadTableProbes": 2458,
+            "lookaheadExpansions": 46,
+            "prefetchConsumed": 30
+          },
+          "unusedPrefetch": 16,
+          "median": {
+            "wallIncludingSetup": 0.03143651900336408,
+            "wall": 0.013945188001343922,
+            "setup": 0.01749133100202016,
+            "filter": 0.007550637000349525,
+            "rankingInclusive": 0.007783073999689805,
+            "rankingExclusive": 0.0047227330005625845,
+            "lookaheadFilter": 0.002934649000508216
+          },
+          "runs": [
+            {
+              "work": 314,
+              "counts": {
+                "gacCalls": 264,
+                "tableProbes": 7835,
+                "expansions": 90,
+                "rankedStates": 72,
+                "rankedFrontiers": 33,
+                "verifiedLeaves": 16,
+                "pairJoins": 2440,
+                "zeroJointScores": 6,
+                "lookaheadGacCalls": 115,
+                "lookaheadTableProbes": 2458,
+                "lookaheadExpansions": 46,
+                "prefetchConsumed": 30
+              },
+              "seconds": {
+                "filter": 0.007550637000349525,
+                "setup": 0.019112422000944207,
+                "wall": 0.01323388600076214,
+                "wallIncludingSetup": 0.03234630800170635,
+                "rankingInclusive": 0.007529192998845247,
+                "rankingExclusive": 0.004594543998337031,
+                "lookaheadFilter": 0.002934649000508216
+              },
+              "unusedPrefetch": 16
+            },
+            {
+              "work": 314,
+              "counts": {
+                "gacCalls": 264,
+                "tableProbes": 7835,
+                "expansions": 90,
+                "rankedStates": 72,
+                "rankedFrontiers": 33,
+                "verifiedLeaves": 16,
+                "pairJoins": 2440,
+                "zeroJointScores": 6,
+                "lookaheadGacCalls": 115,
+                "lookaheadTableProbes": 2458,
+                "lookaheadExpansions": 46,
+                "prefetchConsumed": 30
+              },
+              "seconds": {
+                "filter": 0.008237848998305708,
+                "setup": 0.0156962620012564,
+                "wall": 0.014004337000187661,
+                "wallIncludingSetup": 0.02970059900144406,
+                "rankingInclusive": 0.007783073999689805,
+                "rankingExclusive": 0.0047227330005625845,
+                "lookaheadFilter": 0.00306034099912722
+              },
+              "unusedPrefetch": 16
+            },
+            {
+              "work": 314,
+              "counts": {
+                "gacCalls": 264,
+                "tableProbes": 7835,
+                "expansions": 90,
+                "rankedStates": 72,
+                "rankedFrontiers": 33,
+                "verifiedLeaves": 16,
+                "pairJoins": 2440,
+                "zeroJointScores": 6,
+                "lookaheadGacCalls": 115,
+                "lookaheadTableProbes": 2458,
+                "lookaheadExpansions": 46,
+                "prefetchConsumed": 30
+              },
+              "seconds": {
+                "filter": 0.007347034001213615,
+                "setup": 0.01749133100202016,
+                "wall": 0.013945188001343922,
+                "wallIncludingSetup": 0.03143651900336408,
+                "rankingInclusive": 0.008058776000325452,
+                "rankingExclusive": 0.005366304000290256,
+                "lookaheadFilter": 0.0026924720000351954
+              },
+              "unusedPrefetch": 16
+            }
+          ]
+        }
+      }
+    },
+    "train-perm-a": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 146,
+          "survivors": 145,
+          "positive": 145,
+          "negative": 0,
+          "groups": 71
+        },
+        "maxPriorityError": 0.0,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 142,
+            "tableProbes": 3775,
+            "pythonWall": 0.05346594500042556,
+            "nativeWall": 0.019847779000429
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 133,
+            "tableProbes": 3537,
+            "pythonWall": 0.05653115000040998,
+            "nativeWall": 0.02169101999970735
+          },
+          "pair": {
+            "roots": 40,
+            "work": 133,
+            "tableProbes": 3537,
+            "pythonWall": 0.0584881959989616,
+            "nativeWall": 0.022798060999321024
+          }
+        },
+        "manifestSha256": "d1bbfabf9fb606f602db41288cc2f6a96007bdeec96ac15ff5cbbb0f0c9ea6d4"
+      },
+      "roots": 40,
+      "verifiedPositives": 16,
+      "methods": {
+        "grammar": {
+          "work": 142,
+          "counts": {
+            "gacCalls": 125,
+            "tableProbes": 3775,
+            "expansions": 57,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.017876966000585526,
+            "wall": 0.004714337000677915,
+            "setup": 0.013265293999666028,
+            "filter": 0.003848389000268071,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 142,
+              "counts": {
+                "gacCalls": 125,
+                "tableProbes": 3775,
+                "expansions": 57,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.003848389000268071,
+                "setup": 0.012850783999965643,
+                "wall": 0.004821355999865773,
+                "wallIncludingSetup": 0.017672139999831415
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 142,
+              "counts": {
+                "gacCalls": 125,
+                "tableProbes": 3775,
+                "expansions": 57,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.003895108002325287,
+                "setup": 0.013914154999838502,
+                "wall": 0.004714337000677915,
+                "wallIncludingSetup": 0.018628492000516417
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 142,
+              "counts": {
+                "gacCalls": 125,
+                "tableProbes": 3775,
+                "expansions": 57,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.0037139260052754253,
+                "setup": 0.013265293999666028,
+                "wall": 0.004611672000919498,
+                "wallIncludingSetup": 0.017876966000585526
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 133,
+          "counts": {
+            "gacCalls": 119,
+            "tableProbes": 3537,
+            "expansions": 54,
+            "rankedStates": 77,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.020241768000687443,
+            "wall": 0.006844635002835275,
+            "setup": 0.012961802001427714,
+            "filter": 0.004017961999579711,
+            "rankingInclusive": 0.001702308001313213,
+            "rankingExclusive": 0.001702308001313213,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.0034446070039848564,
+                "setup": 0.012961802001427714,
+                "wall": 0.006161691002034786,
+                "wallIncludingSetup": 0.0191234930034625,
+                "rankingInclusive": 0.0016808740010674228,
+                "rankingExclusive": 0.0016808740010674228
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004017961999579711,
+                "setup": 0.01412045400002171,
+                "wall": 0.006844635002835275,
+                "wallIncludingSetup": 0.020965089002856985,
+                "rankingInclusive": 0.0019492579986035707,
+                "rankingExclusive": 0.0019492579986035707
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004738938998798403,
+                "setup": 0.012949722000485053,
+                "wall": 0.00729204600020239,
+                "wallIncludingSetup": 0.020241768000687443,
+                "rankingInclusive": 0.001702308001313213,
+                "rankingExclusive": 0.001702308001313213
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 133,
+          "counts": {
+            "gacCalls": 119,
+            "tableProbes": 3537,
+            "expansions": 54,
+            "rankedStates": 77,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.021457237999584322,
+            "wall": 0.0073595860003479174,
+            "setup": 0.013882262000151968,
+            "filter": 0.003776544000629656,
+            "rankingInclusive": 0.0026572939991638123,
+            "rankingExclusive": 0.0026572939991638123,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.0035289149977870693,
+                "setup": 0.013882262000151968,
+                "wall": 0.0072686970011091034,
+                "wallIncludingSetup": 0.02115095900126107,
+                "rankingInclusive": 0.0027105630010737514,
+                "rankingExclusive": 0.0027105630010737514
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.005889347005449963,
+                "setup": 0.01342999200005579,
+                "wall": 0.009620629999517405,
+                "wallIncludingSetup": 0.023050621999573195,
+                "rankingInclusive": 0.0026572939991638123,
+                "rankingExclusive": 0.0026572939991638123
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.003776544000629656,
+                "setup": 0.014097651999236405,
+                "wall": 0.0073595860003479174,
+                "wallIncludingSetup": 0.021457237999584322,
+                "rankingInclusive": 0.0024748270016061724,
+                "rankingExclusive": 0.0024748270016061724
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 133,
+          "counts": {
+            "gacCalls": 119,
+            "tableProbes": 3537,
+            "expansions": 54,
+            "pairJoins": 11,
+            "zeroJointScores": 0,
+            "rankedStates": 77,
+            "rankedFrontiers": 37,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.020660487998611643,
+            "wall": 0.0076141819995427795,
+            "setup": 0.013046305999068863,
+            "filter": 0.004423387999395345,
+            "rankingInclusive": 0.0020609869980035,
+            "rankingExclusive": 0.0020609869980035,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.003452282998296141,
+                "setup": 0.012678412998411659,
+                "wall": 0.006919659999311989,
+                "wallIncludingSetup": 0.019598072997723648,
+                "rankingInclusive": 0.002405233000899898,
+                "rankingExclusive": 0.002405233000899898
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.005281665001348301,
+                "setup": 0.013620166001146572,
+                "wall": 0.007949559999360645,
+                "wallIncludingSetup": 0.021569726000507217,
+                "rankingInclusive": 0.0018423869964863115,
+                "rankingExclusive": 0.0018423869964863115
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 133,
+              "counts": {
+                "gacCalls": 119,
+                "tableProbes": 3537,
+                "expansions": 54,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "rankedStates": 77,
+                "rankedFrontiers": 37,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004423387999395345,
+                "setup": 0.013046305999068863,
+                "wall": 0.0076141819995427795,
+                "wallIncludingSetup": 0.020660487998611643,
+                "rankingInclusive": 0.0020609869980035,
+                "rankingExclusive": 0.0020609869980035
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 179,
+          "counts": {
+            "gacCalls": 166,
+            "tableProbes": 4591,
+            "expansions": 53,
+            "pairJoins": 11,
+            "zeroJointScores": 0,
+            "lookaheadGacCalls": 90,
+            "lookaheadTableProbes": 1870,
+            "lookaheadExpansions": 44,
+            "rankedStates": 75,
+            "rankedFrontiers": 36,
+            "prefetchConsumed": 20,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 24,
+          "median": {
+            "wallIncludingSetup": 0.02319907799937937,
+            "wall": 0.009576662000199576,
+            "setup": 0.013622415999179793,
+            "filter": 0.004955671999596234,
+            "rankingInclusive": 0.006037265997292707,
+            "rankingExclusive": 0.0038600729967583902,
+            "lookaheadFilter": 0.002093903004151798
+          },
+          "runs": [
+            {
+              "work": 179,
+              "counts": {
+                "gacCalls": 166,
+                "tableProbes": 4591,
+                "expansions": 53,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 90,
+                "lookaheadTableProbes": 1870,
+                "lookaheadExpansions": 44,
+                "rankedStates": 75,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 20,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004955671999596234,
+                "setup": 0.01255380199972933,
+                "wall": 0.009702006997486023,
+                "wallIncludingSetup": 0.022255808997215354,
+                "lookaheadFilter": 0.0019853670009979396,
+                "rankingInclusive": 0.00584543999775633,
+                "rankingExclusive": 0.0038600729967583902
+              },
+              "unusedPrefetch": 24
+            },
+            {
+              "work": 179,
+              "counts": {
+                "gacCalls": 166,
+                "tableProbes": 4591,
+                "expansions": 53,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 90,
+                "lookaheadTableProbes": 1870,
+                "lookaheadExpansions": 44,
+                "rankedStates": 75,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 20,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004619741003807576,
+                "setup": 0.014262068998050381,
+                "wall": 0.009560584001064854,
+                "wallIncludingSetup": 0.023822652999115235,
+                "lookaheadFilter": 0.002093903004151798,
+                "rankingInclusive": 0.0062498210008925525,
+                "rankingExclusive": 0.0041559179967407545
+              },
+              "unusedPrefetch": 24
+            },
+            {
+              "work": 179,
+              "counts": {
+                "gacCalls": 166,
+                "tableProbes": 4591,
+                "expansions": 53,
+                "pairJoins": 11,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 90,
+                "lookaheadTableProbes": 1870,
+                "lookaheadExpansions": 44,
+                "rankedStates": 75,
+                "rankedFrontiers": 36,
+                "prefetchConsumed": 20,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.005060044995843782,
+                "setup": 0.013622415999179793,
+                "wall": 0.009576662000199576,
+                "wallIncludingSetup": 0.02319907799937937,
+                "lookaheadFilter": 0.002612632998989284,
+                "rankingInclusive": 0.006037265997292707,
+                "rankingExclusive": 0.003424632998303423
+              },
+              "unusedPrefetch": 24
+            }
+          ]
+        }
+      }
+    },
+    "train-perm-b": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 119,
+          "survivors": 112,
+          "positive": 110,
+          "negative": 2,
+          "groups": 58
+        },
+        "maxPriorityError": 8.881784197001252e-16,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 40,
+            "work": 121,
+            "tableProbes": 3414,
+            "pythonWall": 0.04373854099912933,
+            "nativeWall": 0.01963584200166224
+          },
+          "scalar": {
+            "roots": 40,
+            "work": 115,
+            "tableProbes": 3295,
+            "pythonWall": 0.07318729300050109,
+            "nativeWall": 0.022159428003305948
+          },
+          "pair": {
+            "roots": 40,
+            "work": 115,
+            "tableProbes": 3295,
+            "pythonWall": 0.05389762300183065,
+            "nativeWall": 0.021105701999658777
+          }
+        },
+        "manifestSha256": "6fa756659ea2bfa844f0847e2ca36387447857102e7baa750b47cccf947fcae3"
+      },
+      "roots": 40,
+      "verifiedPositives": 16,
+      "methods": {
+        "grammar": {
+          "work": 121,
+          "counts": {
+            "gacCalls": 111,
+            "tableProbes": 3414,
+            "expansions": 50,
+            "verifiedLeaves": 16
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.020911775000513444,
+            "wall": 0.005431560000033642,
+            "setup": 0.015753035000670934,
+            "filter": 0.004522273000929999,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 121,
+              "counts": {
+                "gacCalls": 111,
+                "tableProbes": 3414,
+                "expansions": 50,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004522273000929999,
+                "setup": 0.013883096999961708,
+                "wall": 0.005431560000033642,
+                "wallIncludingSetup": 0.01931465699999535
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 121,
+              "counts": {
+                "gacCalls": 111,
+                "tableProbes": 3414,
+                "expansions": 50,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.003252764000080788,
+                "setup": 0.015753035000670934,
+                "wall": 0.00515873999984251,
+                "wallIncludingSetup": 0.020911775000513444
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 121,
+              "counts": {
+                "gacCalls": 111,
+                "tableProbes": 3414,
+                "expansions": 50,
+                "verifiedLeaves": 16
+              },
+              "seconds": {
+                "filter": 0.004858944000261545,
+                "setup": 0.0188401119989976,
+                "wall": 0.006571110001004854,
+                "wallIncludingSetup": 0.025411222000002454
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 115,
+          "counts": {
+            "gacCalls": 107,
+            "tableProbes": 3295,
+            "expansions": 48,
+            "verifiedLeaves": 16,
+            "rankedStates": 56,
+            "rankedFrontiers": 27
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.02163808399836853,
+            "wall": 0.0059832700012520945,
+            "setup": 0.015780814001118415,
+            "filter": 0.00374674299837352,
+            "rankingInclusive": 0.0012174900002719369,
+            "rankingExclusive": 0.0012174900002719369,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.00374674299837352,
+                "setup": 0.01444133599898123,
+                "wall": 0.0059832700012520945,
+                "wallIncludingSetup": 0.020424606000233325,
+                "rankingInclusive": 0.0014384269979927922,
+                "rankingExclusive": 0.0014384269979927922
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.0029973810005685664,
+                "setup": 0.01662638199968569,
+                "wall": 0.005011701998682838,
+                "wallIncludingSetup": 0.02163808399836853,
+                "rankingInclusive": 0.0012174900002719369,
+                "rankingExclusive": 0.0012174900002719369
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.004224425998017978,
+                "setup": 0.015780814001118415,
+                "wall": 0.006073012000342715,
+                "wallIncludingSetup": 0.02185382600146113,
+                "rankingInclusive": 0.0010233329999209673,
+                "rankingExclusive": 0.0010233329999209673
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 115,
+          "counts": {
+            "gacCalls": 107,
+            "tableProbes": 3295,
+            "expansions": 48,
+            "verifiedLeaves": 16,
+            "rankedStates": 56,
+            "rankedFrontiers": 27
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.020414820000951295,
+            "wall": 0.006492509001418512,
+            "setup": 0.013773453999874619,
+            "filter": 0.0033207469982698967,
+            "rankingInclusive": 0.0019235989993831026,
+            "rankingExclusive": 0.0019235989993831026,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.0030814589981673635,
+                "setup": 0.013773453999874619,
+                "wall": 0.00549962900004175,
+                "wallIncludingSetup": 0.01927308299991637,
+                "rankingInclusive": 0.0015878609997344029,
+                "rankingExclusive": 0.0015878609997344029
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.0033207469982698967,
+                "setup": 0.013922310999532783,
+                "wall": 0.006492509001418512,
+                "wallIncludingSetup": 0.020414820000951295,
+                "rankingInclusive": 0.002272991001518676,
+                "rankingExclusive": 0.002272991001518676
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.007911947001502995,
+                "setup": 0.013548474002163857,
+                "wall": 0.011231550000502466,
+                "wallIncludingSetup": 0.024780024002666323,
+                "rankingInclusive": 0.0019235989993831026,
+                "rankingExclusive": 0.0019235989993831026
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 115,
+          "counts": {
+            "gacCalls": 107,
+            "tableProbes": 3295,
+            "expansions": 48,
+            "verifiedLeaves": 16,
+            "pairJoins": 22,
+            "zeroJointScores": 0,
+            "rankedStates": 56,
+            "rankedFrontiers": 27
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.019577944998673047,
+            "wall": 0.005444449999231438,
+            "setup": 0.013832825997724285,
+            "filter": 0.003211604003809043,
+            "rankingInclusive": 0.0014096799995968468,
+            "rankingExclusive": 0.0014096799995968468,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.0031308259981415176,
+                "setup": 0.014235337999707554,
+                "wall": 0.005342606998965493,
+                "wallIncludingSetup": 0.019577944998673047,
+                "rankingInclusive": 0.0014096799995968468,
+                "rankingExclusive": 0.0014096799995968468
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.0039193669986161694,
+                "setup": 0.013708776000385114,
+                "wall": 0.006043081999905553,
+                "wallIncludingSetup": 0.019751858000290667,
+                "rankingInclusive": 0.0013221770004747668,
+                "rankingExclusive": 0.0013221770004747668
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 115,
+              "counts": {
+                "gacCalls": 107,
+                "tableProbes": 3295,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "rankedStates": 56,
+                "rankedFrontiers": 27
+              },
+              "seconds": {
+                "filter": 0.003211604003809043,
+                "setup": 0.013832825997724285,
+                "wall": 0.005444449999231438,
+                "wallIncludingSetup": 0.019277275996955723,
+                "rankingInclusive": 0.0014414170000236481,
+                "rankingExclusive": 0.0014414170000236481
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 147,
+          "counts": {
+            "gacCalls": 139,
+            "tableProbes": 4043,
+            "expansions": 48,
+            "verifiedLeaves": 16,
+            "pairJoins": 22,
+            "zeroJointScores": 0,
+            "lookaheadGacCalls": 56,
+            "lookaheadTableProbes": 1190,
+            "lookaheadExpansions": 28,
+            "rankedStates": 56,
+            "rankedFrontiers": 27,
+            "prefetchConsumed": 12
+          },
+          "unusedPrefetch": 16,
+          "median": {
+            "wallIncludingSetup": 0.02208325299898206,
+            "wall": 0.00852770400024383,
+            "setup": 0.014095739999902435,
+            "filter": 0.004809079001461214,
+            "rankingInclusive": 0.004227296000408387,
+            "rankingExclusive": 0.003001070999289368,
+            "lookaheadFilter": 0.001218611002968828
+          },
+          "runs": [
+            {
+              "work": 147,
+              "counts": {
+                "gacCalls": 139,
+                "tableProbes": 4043,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 56,
+                "lookaheadTableProbes": 1190,
+                "lookaheadExpansions": 28,
+                "rankedStates": 56,
+                "rankedFrontiers": 27,
+                "prefetchConsumed": 12
+              },
+              "seconds": {
+                "filter": 0.0053604709974024445,
+                "setup": 0.013045126000179152,
+                "wall": 0.009038126998802909,
+                "wallIncludingSetup": 0.02208325299898206,
+                "lookaheadFilter": 0.0011677730003611941,
+                "rankingInclusive": 0.004145785999298823,
+                "rankingExclusive": 0.002978012998937629
+              },
+              "unusedPrefetch": 16
+            },
+            {
+              "work": 147,
+              "counts": {
+                "gacCalls": 139,
+                "tableProbes": 4043,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 56,
+                "lookaheadTableProbes": 1190,
+                "lookaheadExpansions": 28,
+                "rankedStates": 56,
+                "rankedFrontiers": 27,
+                "prefetchConsumed": 12
+              },
+              "seconds": {
+                "filter": 0.0034918250030386844,
+                "setup": 0.014213789999757864,
+                "wall": 0.007514971999626141,
+                "wallIncludingSetup": 0.021728761999384005,
+                "lookaheadFilter": 0.001218611002968828,
+                "rankingInclusive": 0.004227296000408387,
+                "rankingExclusive": 0.003008684997439559
+              },
+              "unusedPrefetch": 16
+            },
+            {
+              "work": 147,
+              "counts": {
+                "gacCalls": 139,
+                "tableProbes": 4043,
+                "expansions": 48,
+                "verifiedLeaves": 16,
+                "pairJoins": 22,
+                "zeroJointScores": 0,
+                "lookaheadGacCalls": 56,
+                "lookaheadTableProbes": 1190,
+                "lookaheadExpansions": 28,
+                "rankedStates": 56,
+                "rankedFrontiers": 27,
+                "prefetchConsumed": 12
+              },
+              "seconds": {
+                "filter": 0.004809079001461214,
+                "setup": 0.014095739999902435,
+                "wall": 0.00852770400024383,
+                "wallIncludingSetup": 0.022623444000146264,
+                "lookaheadFilter": 0.0020356680001896166,
+                "rankingInclusive": 0.005036738999478985,
+                "rankingExclusive": 0.003001070999289368
+              },
+              "unusedPrefetch": 16
+            }
+          ]
+        }
+      }
+    },
+    "validation-a": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 952,
+          "survivors": 697,
+          "positive": 313,
+          "negative": 384,
+          "groups": 347
+        },
+        "maxPriorityError": 2.6645352591003757e-15,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 32,
+            "work": 786,
+            "tableProbes": 22075,
+            "pythonWall": 0.49454303600259664,
+            "nativeWall": 0.06587610600217886
+          },
+          "scalar": {
+            "roots": 32,
+            "work": 748,
+            "tableProbes": 21351,
+            "pythonWall": 0.51153242899818,
+            "nativeWall": 0.07558825500018429
+          },
+          "pair": {
+            "roots": 32,
+            "work": 785,
+            "tableProbes": 22512,
+            "pythonWall": 0.5814282140004252,
+            "nativeWall": 0.10230139699842766
+          }
+        },
+        "manifestSha256": "0bd5086cd2491b80e8176369a888f1ed6fda057c017597d326775035fd6d605e"
+      },
+      "roots": 32,
+      "verifiedPositives": 31,
+      "methods": {
+        "grammar": {
+          "work": 786,
+          "counts": {
+            "gacCalls": 574,
+            "tableProbes": 22075,
+            "expansions": 244,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.05771485700051926,
+            "wall": 0.024249155999314098,
+            "setup": 0.03346570100120516,
+            "filter": 0.021286225005951565,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 786,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22075,
+                "expansions": 244,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.020243147993824095,
+                "setup": 0.03198107300158881,
+                "wall": 0.023285177000616386,
+                "wallIncludingSetup": 0.0552662500022052
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 786,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22075,
+                "expansions": 244,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.024770792001618247,
+                "setup": 0.04051171300034184,
+                "wall": 0.028689587999906507,
+                "wallIncludingSetup": 0.06920130100024835
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 786,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22075,
+                "expansions": 244,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.021286225005951565,
+                "setup": 0.03346570100120516,
+                "wall": 0.024249155999314098,
+                "wallIncludingSetup": 0.05771485700051926
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 748,
+          "counts": {
+            "gacCalls": 548,
+            "tableProbes": 21351,
+            "expansions": 232,
+            "rankedStates": 262,
+            "rankedFrontiers": 98,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.0712067240037868,
+            "wall": 0.03300520000129836,
+            "setup": 0.036727870000049734,
+            "filter": 0.02126595600066139,
+            "rankingInclusive": 0.00817098200059263,
+            "rankingExclusive": 0.00817098200059263,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.02126595600066139,
+                "rankingInclusive": 0.008185992000562692,
+                "rankingExclusive": 0.008185992000562692,
+                "setup": 0.03820152400248844,
+                "wall": 0.03300520000129836,
+                "wallIncludingSetup": 0.0712067240037868
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.05385825301073055,
+                "rankingInclusive": 0.006945908000034251,
+                "rankingExclusive": 0.006945908000034251,
+                "setup": 0.036727870000049734,
+                "wall": 0.06474536499899841,
+                "wallIncludingSetup": 0.10147323499904815
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.019817560997125838,
+                "rankingInclusive": 0.00817098200059263,
+                "rankingExclusive": 0.00817098200059263,
+                "setup": 0.036564172997714195,
+                "wall": 0.03211139099948923,
+                "wallIncludingSetup": 0.06867556399720343
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 748,
+          "counts": {
+            "gacCalls": 548,
+            "tableProbes": 21351,
+            "expansions": 232,
+            "rankedStates": 262,
+            "rankedFrontiers": 98,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.07916629300189015,
+            "wall": 0.0405265540016444,
+            "setup": 0.038639739000245754,
+            "filter": 0.02274768000097538,
+            "rankingInclusive": 0.012427918999492249,
+            "rankingExclusive": 0.012427918999492249,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.022103716991750844,
+                "rankingInclusive": 0.013485117001437175,
+                "rankingExclusive": 0.013485117001437175,
+                "setup": 0.03769660699936139,
+                "wall": 0.03986089699856166,
+                "wallIncludingSetup": 0.07755750399792305
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.02402996300088489,
+                "rankingInclusive": 0.012427918999492249,
+                "rankingExclusive": 0.012427918999492249,
+                "setup": 0.03915464899910148,
+                "wall": 0.04112032600096427,
+                "wallIncludingSetup": 0.08027497500006575
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 748,
+              "counts": {
+                "gacCalls": 548,
+                "tableProbes": 21351,
+                "expansions": 232,
+                "rankedStates": 262,
+                "rankedFrontiers": 98,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.02274768000097538,
+                "rankingInclusive": 0.012369752998893091,
+                "rankingExclusive": 0.012369752998893091,
+                "setup": 0.038639739000245754,
+                "wall": 0.0405265540016444,
+                "wallIncludingSetup": 0.07916629300189015
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 785,
+          "counts": {
+            "gacCalls": 574,
+            "tableProbes": 22512,
+            "expansions": 243,
+            "pairJoins": 24389,
+            "zeroJointScores": 4,
+            "rankedStates": 282,
+            "rankedFrontiers": 108,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.09754959399970176,
+            "wall": 0.05806614899984197,
+            "setup": 0.03723925699932806,
+            "filter": 0.023596536004333757,
+            "rankingInclusive": 0.031103863004773302,
+            "rankingExclusive": 0.031103863004773302,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 785,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22512,
+                "expansions": 243,
+                "pairJoins": 24389,
+                "zeroJointScores": 4,
+                "rankedStates": 282,
+                "rankedFrontiers": 108,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.023596536004333757,
+                "rankingInclusive": 0.030485258001135662,
+                "rankingExclusive": 0.030485258001135662,
+                "setup": 0.03676991700012877,
+                "wall": 0.057973684999524266,
+                "wallIncludingSetup": 0.09474360199965304
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 785,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22512,
+                "expansions": 243,
+                "pairJoins": 24389,
+                "zeroJointScores": 4,
+                "rankedStates": 282,
+                "rankedFrontiers": 108,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.023789270007455343,
+                "rankingInclusive": 0.03211631999920428,
+                "rankingExclusive": 0.03211631999920428,
+                "setup": 0.03723925699932806,
+                "wall": 0.06049704199904227,
+                "wallIncludingSetup": 0.09773629899837033
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 785,
+              "counts": {
+                "gacCalls": 574,
+                "tableProbes": 22512,
+                "expansions": 243,
+                "pairJoins": 24389,
+                "zeroJointScores": 4,
+                "rankedStates": 282,
+                "rankedFrontiers": 108,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.02193628099621492,
+                "rankingInclusive": 0.031103863004773302,
+                "rankingExclusive": 0.031103863004773302,
+                "setup": 0.039483444999859785,
+                "wall": 0.05806614899984197,
+                "wallIncludingSetup": 0.09754959399970176
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 1054,
+          "counts": {
+            "gacCalls": 861,
+            "tableProbes": 35056,
+            "expansions": 225,
+            "pairJoins": 57807,
+            "zeroJointScores": 19,
+            "lookaheadGacCalls": 642,
+            "lookaheadTableProbes": 27096,
+            "lookaheadExpansions": 239,
+            "rankedStates": 274,
+            "rankedFrontiers": 104,
+            "prefetchConsumed": 117,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 122,
+          "median": {
+            "wallIncludingSetup": 0.14168021299838074,
+            "wall": 0.10618201599754684,
+            "setup": 0.03625233100137848,
+            "filter": 0.0372517200044058,
+            "rankingInclusive": 0.09197164999932284,
+            "rankingExclusive": 0.0654532659968936,
+            "lookaheadFilter": 0.02651838400242923
+          },
+          "runs": [
+            {
+              "work": 1054,
+              "counts": {
+                "gacCalls": 861,
+                "tableProbes": 35056,
+                "expansions": 225,
+                "pairJoins": 57807,
+                "zeroJointScores": 19,
+                "lookaheadGacCalls": 642,
+                "lookaheadTableProbes": 27096,
+                "lookaheadExpansions": 239,
+                "rankedStates": 274,
+                "rankedFrontiers": 104,
+                "prefetchConsumed": 117,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03991911899947809,
+                "lookaheadFilter": 0.029006897001181642,
+                "rankingInclusive": 0.10150267799781432,
+                "rankingExclusive": 0.07249578099663267,
+                "setup": 0.04205395600047268,
+                "wall": 0.11665253799947095,
+                "wallIncludingSetup": 0.15870649399994363
+              },
+              "unusedPrefetch": 122
+            },
+            {
+              "work": 1054,
+              "counts": {
+                "gacCalls": 861,
+                "tableProbes": 35056,
+                "expansions": 225,
+                "pairJoins": 57807,
+                "zeroJointScores": 19,
+                "lookaheadGacCalls": 642,
+                "lookaheadTableProbes": 27096,
+                "lookaheadExpansions": 239,
+                "rankedStates": 274,
+                "rankedFrontiers": 104,
+                "prefetchConsumed": 117,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03419941100082724,
+                "lookaheadFilter": 0.023353813998710393,
+                "rankingInclusive": 0.0882641300022442,
+                "rankingExclusive": 0.06491031600353381,
+                "setup": 0.03625233100137848,
+                "wall": 0.10273471800064726,
+                "wallIncludingSetup": 0.13898704900202574
+              },
+              "unusedPrefetch": 122
+            },
+            {
+              "work": 1054,
+              "counts": {
+                "gacCalls": 861,
+                "tableProbes": 35056,
+                "expansions": 225,
+                "pairJoins": 57807,
+                "zeroJointScores": 19,
+                "lookaheadGacCalls": 642,
+                "lookaheadTableProbes": 27096,
+                "lookaheadExpansions": 239,
+                "rankedStates": 274,
+                "rankedFrontiers": 104,
+                "prefetchConsumed": 117,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.0372517200044058,
+                "lookaheadFilter": 0.02651838400242923,
+                "rankingInclusive": 0.09197164999932284,
+                "rankingExclusive": 0.0654532659968936,
+                "setup": 0.0354981970008339,
+                "wall": 0.10618201599754684,
+                "wallIncludingSetup": 0.14168021299838074
+              },
+              "unusedPrefetch": 122
+            }
+          ]
+        }
+      }
+    },
+    "validation-b": {
+      "proof": {
+        "counts": {
+          "candidateGacChecks": 1086,
+          "survivors": 781,
+          "positive": 323,
+          "negative": 458,
+          "groups": 381
+        },
+        "maxPriorityError": 2.6645352591003757e-15,
+        "maxPairError": 0.0,
+        "recursiveParity": {
+          "grammar": {
+            "roots": 32,
+            "work": 1139,
+            "tableProbes": 28399,
+            "pythonWall": 0.6199131080015832,
+            "nativeWall": 0.07854998399852775
+          },
+          "scalar": {
+            "roots": 32,
+            "work": 1147,
+            "tableProbes": 28892,
+            "pythonWall": 0.6614075100014816,
+            "nativeWall": 0.08674936899706154
+          },
+          "pair": {
+            "roots": 32,
+            "work": 851,
+            "tableProbes": 23872,
+            "pythonWall": 0.6210936329980541,
+            "nativeWall": 0.10975334599697817
+          }
+        },
+        "manifestSha256": "852d0df38d0cc26f5a466c6b791707a87e0e47dcdcae79ab4beb8b6c4ae0eb86"
+      },
+      "roots": 32,
+      "verifiedPositives": 31,
+      "methods": {
+        "grammar": {
+          "work": 1139,
+          "counts": {
+            "gacCalls": 836,
+            "tableProbes": 28399,
+            "expansions": 335,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.0743906809989312,
+            "wall": 0.03594742200084511,
+            "setup": 0.037503983998703916,
+            "filter": 0.03191362900270178,
+            "rankingInclusive": 0.0,
+            "rankingExclusive": 0.0,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 1139,
+              "counts": {
+                "gacCalls": 836,
+                "tableProbes": 28399,
+                "expansions": 335,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03188988599595177,
+                "setup": 0.037503983998703916,
+                "wall": 0.03594742200084511,
+                "wallIncludingSetup": 0.07345140599954902
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1139,
+              "counts": {
+                "gacCalls": 836,
+                "tableProbes": 28399,
+                "expansions": 335,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03191362900270178,
+                "setup": 0.038939202999699773,
+                "wall": 0.03545147799923143,
+                "wallIncludingSetup": 0.0743906809989312
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1139,
+              "counts": {
+                "gacCalls": 836,
+                "tableProbes": 28399,
+                "expansions": 335,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.068142753993925,
+                "setup": 0.03504863599755481,
+                "wall": 0.0722205170000052,
+                "wallIncludingSetup": 0.10726915299756001
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "scalar": {
+          "work": 1147,
+          "counts": {
+            "gacCalls": 843,
+            "tableProbes": 28892,
+            "expansions": 336,
+            "rankedStates": 344,
+            "rankedFrontiers": 124,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.08793474200228957,
+            "wall": 0.05048265400046148,
+            "setup": 0.03671105100056593,
+            "filter": 0.03433670199683547,
+            "rankingInclusive": 0.011586455997075973,
+            "rankingExclusive": 0.011586455997075973,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03433670199683547,
+                "rankingInclusive": 0.011586455997075973,
+                "rankingExclusive": 0.011586455997075973,
+                "setup": 0.03671105100056593,
+                "wall": 0.051438276998851507,
+                "wallIncludingSetup": 0.08814932799941744
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03540194699917265,
+                "rankingInclusive": 0.010208986996985914,
+                "rankingExclusive": 0.010208986996985914,
+                "setup": 0.03745208800182809,
+                "wall": 0.05048265400046148,
+                "wallIncludingSetup": 0.08793474200228957
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03124318800337278,
+                "rankingInclusive": 0.012026716000491433,
+                "rankingExclusive": 0.012026716000491433,
+                "setup": 0.03540950499882456,
+                "wall": 0.04768874899900766,
+                "wallIncludingSetup": 0.08309825399783222
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "exact-scalar": {
+          "work": 1147,
+          "counts": {
+            "gacCalls": 843,
+            "tableProbes": 28892,
+            "expansions": 336,
+            "rankedStates": 344,
+            "rankedFrontiers": 124,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.09251569299931361,
+            "wall": 0.05391403000021455,
+            "setup": 0.03521228899990092,
+            "filter": 0.032438006999655045,
+            "rankingInclusive": 0.016820300998915627,
+            "rankingExclusive": 0.016820300998915627,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.031215900003644492,
+                "rankingInclusive": 0.016820300998915627,
+                "rankingExclusive": 0.016820300998915627,
+                "setup": 0.03463548699937746,
+                "wall": 0.05354396800021277,
+                "wallIncludingSetup": 0.08817945499959023
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03323938499761425,
+                "rankingInclusive": 0.017790932000480097,
+                "rankingExclusive": 0.017790932000480097,
+                "setup": 0.03521228899990092,
+                "wall": 0.057303403999412694,
+                "wallIncludingSetup": 0.09251569299931361
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 1147,
+              "counts": {
+                "gacCalls": 843,
+                "tableProbes": 28892,
+                "expansions": 336,
+                "rankedStates": 344,
+                "rankedFrontiers": 124,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.032438006999655045,
+                "rankingInclusive": 0.016179082001144707,
+                "rankingExclusive": 0.016179082001144707,
+                "setup": 0.0393250310021358,
+                "wall": 0.05391403000021455,
+                "wallIncludingSetup": 0.09323906100235035
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "pair": {
+          "work": 851,
+          "counts": {
+            "gacCalls": 627,
+            "tableProbes": 23872,
+            "expansions": 256,
+            "pairJoins": 27412,
+            "zeroJointScores": 5,
+            "rankedStates": 303,
+            "rankedFrontiers": 111,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 0,
+          "median": {
+            "wallIncludingSetup": 0.09710647599831645,
+            "wall": 0.06127853799944205,
+            "setup": 0.03689126100016438,
+            "filter": 0.023360271009096323,
+            "rankingInclusive": 0.033994572002939094,
+            "rankingExclusive": 0.033994572002939094,
+            "lookaheadFilter": 0.0
+          },
+          "runs": [
+            {
+              "work": 851,
+              "counts": {
+                "gacCalls": 627,
+                "tableProbes": 23872,
+                "expansions": 256,
+                "pairJoins": 27412,
+                "zeroJointScores": 5,
+                "rankedStates": 303,
+                "rankedFrontiers": 111,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.022657962992980174,
+                "rankingInclusive": 0.033994572002939094,
+                "rankingExclusive": 0.033994572002939094,
+                "setup": 0.035827937998874404,
+                "wall": 0.06127853799944205,
+                "wallIncludingSetup": 0.09710647599831645
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 851,
+              "counts": {
+                "gacCalls": 627,
+                "tableProbes": 23872,
+                "expansions": 256,
+                "pairJoins": 27412,
+                "zeroJointScores": 5,
+                "rankedStates": 303,
+                "rankedFrontiers": 111,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.030569387997275044,
+                "rankingInclusive": 0.03881831200305896,
+                "rankingExclusive": 0.03881831200305896,
+                "setup": 0.04393648199948075,
+                "wall": 0.07495852400097647,
+                "wallIncludingSetup": 0.11889500600045722
+              },
+              "unusedPrefetch": 0
+            },
+            {
+              "work": 851,
+              "counts": {
+                "gacCalls": 627,
+                "tableProbes": 23872,
+                "expansions": 256,
+                "pairJoins": 27412,
+                "zeroJointScores": 5,
+                "rankedStates": 303,
+                "rankedFrontiers": 111,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.023360271009096323,
+                "rankingInclusive": 0.03126913000414788,
+                "rankingExclusive": 0.03126913000414788,
+                "setup": 0.03689126100016438,
+                "wall": 0.0592613610015178,
+                "wallIncludingSetup": 0.09615262200168218
+              },
+              "unusedPrefetch": 0
+            }
+          ]
+        },
+        "probe-pair": {
+          "work": 1092,
+          "counts": {
+            "gacCalls": 914,
+            "tableProbes": 35176,
+            "expansions": 210,
+            "pairJoins": 65910,
+            "zeroJointScores": 7,
+            "lookaheadGacCalls": 726,
+            "lookaheadTableProbes": 27714,
+            "lookaheadExpansions": 260,
+            "rankedStates": 288,
+            "rankedFrontiers": 105,
+            "prefetchConsumed": 119,
+            "verifiedLeaves": 31
+          },
+          "unusedPrefetch": 141,
+          "median": {
+            "wallIncludingSetup": 0.15062398099780694,
+            "wall": 0.11210921099882398,
+            "setup": 0.036828344000696234,
+            "filter": 0.03785801899539365,
+            "rankingInclusive": 0.1004936349968375,
+            "rankingExclusive": 0.07357702200442873,
+            "lookaheadFilter": 0.029625250997924013
+          },
+          "runs": [
+            {
+              "work": 1092,
+              "counts": {
+                "gacCalls": 914,
+                "tableProbes": 35176,
+                "expansions": 210,
+                "pairJoins": 65910,
+                "zeroJointScores": 7,
+                "lookaheadGacCalls": 726,
+                "lookaheadTableProbes": 27714,
+                "lookaheadExpansions": 260,
+                "rankedStates": 288,
+                "rankedFrontiers": 105,
+                "prefetchConsumed": 119,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03558791899286007,
+                "lookaheadFilter": 0.026916612992408773,
+                "rankingInclusive": 0.1004936349968375,
+                "rankingExclusive": 0.07357702200442873,
+                "setup": 0.038514769998982956,
+                "wall": 0.11210921099882398,
+                "wallIncludingSetup": 0.15062398099780694
+              },
+              "unusedPrefetch": 141
+            },
+            {
+              "work": 1092,
+              "counts": {
+                "gacCalls": 914,
+                "tableProbes": 35176,
+                "expansions": 210,
+                "pairJoins": 65910,
+                "zeroJointScores": 7,
+                "lookaheadGacCalls": 726,
+                "lookaheadTableProbes": 27714,
+                "lookaheadExpansions": 260,
+                "rankedStates": 288,
+                "rankedFrontiers": 105,
+                "prefetchConsumed": 119,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.040556161002314184,
+                "lookaheadFilter": 0.031645910001316224,
+                "rankingInclusive": 0.10739857099952133,
+                "rankingExclusive": 0.0757526609982051,
+                "setup": 0.0357815870002014,
+                "wall": 0.11987470699932601,
+                "wallIncludingSetup": 0.1556562939995274
+              },
+              "unusedPrefetch": 141
+            },
+            {
+              "work": 1092,
+              "counts": {
+                "gacCalls": 914,
+                "tableProbes": 35176,
+                "expansions": 210,
+                "pairJoins": 65910,
+                "zeroJointScores": 7,
+                "lookaheadGacCalls": 726,
+                "lookaheadTableProbes": 27714,
+                "lookaheadExpansions": 260,
+                "rankedStates": 288,
+                "rankedFrontiers": 105,
+                "prefetchConsumed": 119,
+                "verifiedLeaves": 31
+              },
+              "seconds": {
+                "filter": 0.03785801899539365,
+                "lookaheadFilter": 0.029625250997924013,
+                "rankingInclusive": 0.0993990360011594,
+                "rankingExclusive": 0.06977378500323539,
+                "setup": 0.036828344000696234,
+                "wall": 0.11055805899923143,
+                "wallIncludingSetup": 0.14738640299992767
+              },
+              "unusedPrefetch": 141
+            }
+          ]
+        }
+      }
+    }
+  }
+}

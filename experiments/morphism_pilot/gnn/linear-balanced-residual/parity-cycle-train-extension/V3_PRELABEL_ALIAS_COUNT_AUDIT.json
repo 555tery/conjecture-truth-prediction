@@ -1,0 +1,50 @@
+{
+  "scope": "Prelabel manifests only; full domains and one prospectively chosen locally supported coordinate restriction per presentation, no GAC, SAT labels or objective outcomes. Separate occurrence-local-v3 encoder; v2 unchanged.",
+  "prelabelAuditSha256": "7d294aa7301e07d707279bbb0f8fb9d7a158ab28ef3d8bbe06100bfb4ffe1f26",
+  "encoderSha256": "3c32953bf5ddc673f60c92043774517d9e0c38bffe165c7428b6b212d96afc69",
+  "baseEncoderSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "auditSourceSha256": "6cbda4db613a52b8a270b5e6748f7278699111fbe1138adfaddc15c3bb98250c",
+  "counts": {
+    "instances": 240,
+    "fullDomainAliasTests": 240,
+    "pairCountChecks": 106042,
+    "nodes": 211042,
+    "edges": 848712,
+    "partialAliasTests": 240
+  },
+  "cohorts": {
+    "train-tseitin-a": {
+      "instances": 60,
+      "fullDomainAliasTests": 60,
+      "pairCountChecks": 26442,
+      "nodes": 51282,
+      "edges": 221472,
+      "partialAliasTests": 60
+    },
+    "train-tseitin-b": {
+      "instances": 60,
+      "fullDomainAliasTests": 60,
+      "pairCountChecks": 29480,
+      "nodes": 57800,
+      "edges": 245001,
+      "partialAliasTests": 60
+    },
+    "train-cycle-a": {
+      "instances": 60,
+      "fullDomainAliasTests": 60,
+      "pairCountChecks": 23644,
+      "nodes": 48124,
+      "edges": 180831,
+      "partialAliasTests": 60
+    },
+    "train-cycle-b": {
+      "instances": 60,
+      "fullDomainAliasTests": 60,
+      "pairCountChecks": 26476,
+      "nodes": 53836,
+      "edges": 201408,
+      "partialAliasTests": 60
+    }
+  },
+  "pass": true
+}

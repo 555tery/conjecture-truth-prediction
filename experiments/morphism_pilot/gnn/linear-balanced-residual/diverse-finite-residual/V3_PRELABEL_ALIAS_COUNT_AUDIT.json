@@ -1,0 +1,98 @@
+{
+  "scope": "Prelabel manifests only; full domains and one prospectively chosen locally supported coordinate restriction per presentation, no GAC, SAT labels or objective outcomes. Separate occurrence-local-v3 encoder; v2 unchanged.",
+  "prelabelAuditSha256": "ed012d5953f375ea6a0b20bec77f1174231eb5072d0a2dc2615f79b5130f011e",
+  "encoderSha256": "3c32953bf5ddc673f60c92043774517d9e0c38bffe165c7428b6b212d96afc69",
+  "baseEncoderSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "auditSourceSha256": "6cbda4db613a52b8a270b5e6748f7278699111fbe1138adfaddc15c3bb98250c",
+  "counts": {
+    "instances": 368,
+    "fullDomainAliasTests": 368,
+    "pairCountChecks": 368562,
+    "nodes": 763058,
+    "edges": 4350546,
+    "partialAliasTests": 368
+  },
+  "cohorts": {
+    "train-edge-a": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 16320,
+      "nodes": 29640,
+      "edges": 100800,
+      "partialAliasTests": 40
+    },
+    "train-edge-b": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 16320,
+      "nodes": 29960,
+      "edges": 101440,
+      "partialAliasTests": 40
+    },
+    "train-perm-a": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 17844,
+      "nodes": 39044,
+      "edges": 126854,
+      "partialAliasTests": 40
+    },
+    "train-perm-b": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 17880,
+      "nodes": 39080,
+      "edges": 126980,
+      "partialAliasTests": 40
+    },
+    "train-order-a": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 32616,
+      "nodes": 63536,
+      "edges": 275654,
+      "partialAliasTests": 40
+    },
+    "train-order-b": {
+      "instances": 40,
+      "fullDomainAliasTests": 40,
+      "pairCountChecks": 32520,
+      "nodes": 63440,
+      "edges": 275096,
+      "partialAliasTests": 40
+    },
+    "validation-a": {
+      "instances": 32,
+      "fullDomainAliasTests": 32,
+      "pairCountChecks": 65304,
+      "nodes": 144568,
+      "edges": 1004392,
+      "partialAliasTests": 32
+    },
+    "validation-b": {
+      "instances": 32,
+      "fullDomainAliasTests": 32,
+      "pairCountChecks": 65718,
+      "nodes": 144982,
+      "edges": 1010602,
+      "partialAliasTests": 32
+    },
+    "test-a": {
+      "instances": 32,
+      "fullDomainAliasTests": 32,
+      "pairCountChecks": 52110,
+      "nodes": 104494,
+      "edges": 665474,
+      "partialAliasTests": 32
+    },
+    "test-b": {
+      "instances": 32,
+      "fullDomainAliasTests": 32,
+      "pairCountChecks": 51930,
+      "nodes": 104314,
+      "edges": 663254,
+      "partialAliasTests": 32
+    }
+  },
+  "pass": true
+}

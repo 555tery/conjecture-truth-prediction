@@ -1,0 +1,117 @@
+{
+  "version": "physical-parity-cycle-train-extension-v1",
+  "cohorts": {
+    "train-tseitin-a": {
+      "split": "train",
+      "family": "tseitin-charge-disjunction",
+      "count": 60,
+      "prelabelSha256": "1cc366fcf0e6c54752821eba9395afec16841eca20776063093a8f72d9716539",
+      "hashManifestSha256": "2fd9899b8708ecd3f57b32e36f9fb71caad18422e1a4dc90358c4fc308f91f2c",
+      "graphAliasChecks": 60,
+      "attempts": 61
+    },
+    "train-tseitin-b": {
+      "split": "train",
+      "family": "tseitin-charge-disjunction",
+      "count": 60,
+      "prelabelSha256": "7f780078f6986a653a5f1b79796bf18cc9b7b7c2b2e52c933cd6e47bf8232822",
+      "hashManifestSha256": "bf9861000e3bfd8835fce139ca94aeda44f017921dd4b983f644de17efc8c60a",
+      "graphAliasChecks": 60,
+      "attempts": 60
+    },
+    "train-cycle-a": {
+      "split": "train",
+      "family": "cycle-space-parity-disjunction",
+      "count": 60,
+      "prelabelSha256": "35bfaa39ec1dd7f4ac7e9fb990e3895c6456ad88f509d8fdc0ed99068d87eff6",
+      "hashManifestSha256": "e4820207624f27dcb62f826f81220daee70413bd787e560853efbc61dc01d0cc",
+      "graphAliasChecks": 60,
+      "attempts": 60
+    },
+    "train-cycle-b": {
+      "split": "train",
+      "family": "cycle-space-parity-disjunction",
+      "count": 60,
+      "prelabelSha256": "41d61c6b52b0000784370283381f2a7e63af15c054c803f5fba941d5c94eac11",
+      "hashManifestSha256": "e752e01957f72e4a4cf3fe69a2cd2f23bc7e41a953763b0bdccd0f7d1fe57db3",
+      "graphAliasChecks": 60,
+      "attempts": 60
+    }
+  },
+  "total": 240,
+  "uniqueFingerprints": 240,
+  "familySplitDisjoint": true,
+  "oldHashLedgersCompared": [
+    {
+      "path": "linear-balanced-residual/test/PRELABEL_HASHES.json",
+      "sha256": "2aa0632494da6aec56dfeaa6abcb6687db9a8d50c482c5d9931cf962a9e7955e"
+    },
+    {
+      "path": "linear-balanced-residual/train-extra-360/PRELABEL_HASHES.json",
+      "sha256": "1a0fe1110bcd3c024f0d675049ce458f795e68b3376616ea106580d9b879d613"
+    },
+    {
+      "path": "linear-balanced-residual/train-extra-720/PRELABEL_HASHES.json",
+      "sha256": "62011d917cd1bbfb53abef53dc6eed0b9ec49760f404aa9b5e1b28a8e75a1175"
+    },
+    {
+      "path": "linear-balanced-residual/train/PRELABEL_HASHES.json",
+      "sha256": "a9f202464a62027678fbc27a9067212232453ee289dce80a0e5a37f2d5de89ed"
+    },
+    {
+      "path": "linear-balanced-residual/validation-extra-48/PRELABEL_HASHES.json",
+      "sha256": "2ebcf5e55bf91b06c35a2870fe28a65052679ad07f1a04ec4f9ae60668becb17"
+    },
+    {
+      "path": "linear-balanced-residual/validation/PRELABEL_HASHES.json",
+      "sha256": "110741a5946edb861427aeb07601399d53ce4d749d06d10ad10f0c1a42fef9de"
+    },
+    {
+      "path": "diverse-finite-residual/test-a/PRELABEL_HASHES.json",
+      "sha256": "913ba460318dbcfa18c56cdd6394d79142cb0bde4f649861e90b7c2ac63f6b36"
+    },
+    {
+      "path": "diverse-finite-residual/test-b/PRELABEL_HASHES.json",
+      "sha256": "fceaac7e2ce5c0ea9a2146f63c9852e871616dcad616ad8391b54f75af69ba36"
+    },
+    {
+      "path": "diverse-finite-residual/train-edge-a/PRELABEL_HASHES.json",
+      "sha256": "57797b1a353addbd403dfe8dbd2205eb7a02c07dafd618e0624872935256b5ce"
+    },
+    {
+      "path": "diverse-finite-residual/train-edge-b/PRELABEL_HASHES.json",
+      "sha256": "75a21c41e68e1590308159882003485c9f8ffe8250ea3a94349194d3fda50454"
+    },
+    {
+      "path": "diverse-finite-residual/train-order-a/PRELABEL_HASHES.json",
+      "sha256": "936ac94a07e74c103b14ef7e0cb68a016437aab6e108d63b29750690bb0f2315"
+    },
+    {
+      "path": "diverse-finite-residual/train-order-b/PRELABEL_HASHES.json",
+      "sha256": "8f9b1d744f2b3ce29a683edc033eca91b1298da55d9d5fdf6d1f851daafea50a"
+    },
+    {
+      "path": "diverse-finite-residual/train-perm-a/PRELABEL_HASHES.json",
+      "sha256": "9d868717f41bce810a96bb0a5036851ba768ff91570619c8d9eae0ab5cb09e8a"
+    },
+    {
+      "path": "diverse-finite-residual/train-perm-b/PRELABEL_HASHES.json",
+      "sha256": "4521b7f273f46b53b2a6809ba5f1ea005b215661955d4618443032dc8bdb6ea6"
+    },
+    {
+      "path": "diverse-finite-residual/validation-a/PRELABEL_HASHES.json",
+      "sha256": "446ab30b2f95de86855bd0430ae76f12f6efef53bb699f8843116c14d3a25ce6"
+    },
+    {
+      "path": "diverse-finite-residual/validation-b/PRELABEL_HASHES.json",
+      "sha256": "3531fef5ad076511e67557b8d949de2acf04d42684942a3eb1b050c5f9890f7a"
+    }
+  ],
+  "oldLabelsRead": false,
+  "oldFingerprintOverlap": 0,
+  "graphEncoding": "occurrence-local-v2",
+  "graphEncodingSha256": "e79779bb3f5ea2950d62cf575e174e2f4b5a7ed7e6e1d11556ae19b530eb0ff6",
+  "generatorSha256": "de43df3a98a8ba71b61701e2980d232246044c9988a4b6bc41ef056162a0c2ce",
+  "evaluatorSourceSha256": "bf3d7d390674b7698af8406343386d4a3d461b11280fd58636b267b6e08a8547",
+  "scope": "Before labels, physically separate manifests, exact attributed graph alias replay, WL invariant duplicate rejection, all family splits disjoint. No old labels/costs read."
+}
