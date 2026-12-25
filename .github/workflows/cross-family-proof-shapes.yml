@@ -1,0 +1,73 @@
+name: Cross-family proof trajectory shape geometry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cross-family-proof-shapes.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/cross_family_shapes.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/family_distribution_alignment.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Fetch locked V2 train and validation provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=/tmp/cross-family-shapes
+          mkdir -p "$D/raw" "$D/encoded" "$D/results"
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17850668112/zip" > "$D/input.zip"
+          echo "db2140a1a61ac787109a8db88a1b255c2e6339ee7c92cd2abde1a03d247c890d  $D/input.zip" | sha256sum -c -
+          for f in trace-train.jsonl trace-validation.jsonl evaluator-events-train.jsonl evaluator-events-validation.jsonl audit.json; do
+            unzip -p "$D/input.zip" "$f" > "$D/raw/$f"
+            test -s "$D/raw/$f"
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          d=pathlib.Path('/tmp/cross-family-shapes/raw')
+          a=json.loads((d/'audit.json').read_text())
+          c=json.loads(pathlib.Path('real_mathlib/trace-corpus-v2/cohort.json').read_text())
+          assert a['cohort']==c
+          assert sum(1 for s in (d/'trace-train.jsonl').open() if s.strip())==228
+          assert sum(1 for s in (d/'trace-validation.jsonl').open() if s.strip())==344
+          PY
+          node real_mathlib/plato-dual/encode-shape-traces.mjs "$D/raw" "$D/encoded"
+      - name: Fixed shape discovery and unpaired family alignment without training
+        run: |
+          set -euo pipefail
+          D=/tmp/cross-family-shapes
+          python3 -m venv /tmp/shape-gnn-env
+          /tmp/shape-gnn-env/bin/pip install numpy==2.3.5
+          /tmp/shape-gnn-env/bin/pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/shape-gnn-env/bin/python real_mathlib/plato-dual/test_cross_family_shapes.py
+          /tmp/shape-gnn-env/bin/python real_mathlib/plato-dual/cross_family_shapes.py "$D/raw" "$D/encoded" real_mathlib/trace-corpus-v2/cohort.json > "$D/results/shape-candidates.json"
+          /tmp/shape-gnn-env/bin/python real_mathlib/plato-dual/family_distribution_alignment.py "$D/raw" "$D/encoded" real_mathlib/trace-corpus-v2/cohort.json > "$D/results/family-distribution-alignment.json"
+          python3 - <<'PY'
+          import json, pathlib
+          b=pathlib.Path('/tmp/cross-family-shapes/results')
+          r=json.loads((b/'shape-candidates.json').read_text())
+          examples={}
+          for mode,v in r['views'].items():
+              out=[]
+              for q in v.pop('query_details'):
+                  matches={k:[dict(theorem=p['theorem'],family=p['family'],shape_distance=p['shape_distance'],same_tactic_sequence=p['same_sequence'],tactic_set_jaccard=p['set_jaccard']) for p in x['top_candidates'] if p['is_best']] for k,x in q['matches'].items()}
+                  out.append(dict(theorem=q['query']['theorem'],family=q['query']['family'],transitions=q['query']['transitions'],terminal=q['query']['terminal'],candidates=q['candidate_count'],matches=matches))
+              examples[mode]=out
+          print(json.dumps(r))
+          print(json.dumps({'evaluator_only_best_matches':examples}))
+          print((b/'family-distribution-alignment.json').read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cross-family-trajectory-shape-discovery
+          path: /tmp/cross-family-shapes/results/
