@@ -1,0 +1,36 @@
+name: Analytic compact coordinate chart proof workload
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/proof_transport/compact_band/**'
+      - '.github/workflows/compact-band-proof-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Generate exact presentation-level candidates and partial frontiers
+        working-directory: experiments/morphism_pilot
+        run: |
+          node proof_transport/compact_band/generate.mjs /tmp/compact-band
+      - name: Verify sampled universal candidate laws and direct Lean baseline
+        working-directory: experiments/morphism_pilot
+        run: node proof_transport/compact_band/verify.mjs /tmp/compact-band
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-band-proof-workload
+          path: /tmp/compact-band

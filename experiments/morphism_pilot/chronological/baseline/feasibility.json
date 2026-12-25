@@ -1,0 +1,903 @@
+[
+  {
+    "task_id": "abi-ker-le",
+    "split": "val",
+    "family": "abelianization-quotient",
+    "mathlib_A_sha": "2270f87f5f84941dcce91d6dcfd8e9b91b63275e",
+    "mathlib_B_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0-rc2",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0-rc2",
+    "target_module": "Mathlib.GroupTheory.Abelianization.Defs",
+    "target_decl": "Group.Abelianization.map_ker_le_ker_map",
+    "added_commit_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "added_commit_utc": "2026-11-12T08:21:06Z",
+    "statement_source": "import Mathlib.GroupTheory.Abelianization.Defs\n\n\ndef Goal : Prop :=\n  ∀ {G H : Type*} [Group G] [Group H] (f : G →* H),\n    f.ker.map Group.Abelianization.of ≤ (Group.Abelianization.map f).ker\n",
+    "statement_hash": "c70a4f45a43fc13ca0385d40e9f45bfb5f5cf33ed0f7eb9e9b63fb2085c3acb1",
+    "required_decl_names": [
+      "Group.Abelianization.of",
+      "Group.Abelianization.map",
+      "MonoidHom.ker",
+      "Subgroup.map",
+      "Function.Surjective"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Group.Abelianization.of",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Group.Abelianization.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MonoidHom.ker",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Subgroup.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Function.Surjective",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "abi-ker-eq",
+    "split": "val",
+    "family": "abelianization-quotient",
+    "mathlib_A_sha": "2270f87f5f84941dcce91d6dcfd8e9b91b63275e",
+    "mathlib_B_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0-rc2",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0-rc2",
+    "target_module": "Mathlib.GroupTheory.Abelianization.Defs",
+    "target_decl": "Group.Abelianization.map_ker_eq_ker_map",
+    "added_commit_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "added_commit_utc": "2026-11-12T08:21:06Z",
+    "statement_source": "import Mathlib.GroupTheory.Abelianization.Defs\n\n\ndef Goal : Prop :=\n  ∀ {G H : Type*} [Group G] [Group H] (f : G →* H) (hf : Function.Surjective f),\n    f.ker.map Group.Abelianization.of = (Group.Abelianization.map f).ker\n",
+    "statement_hash": "9d0963933104c8b67c68116f82552a3f7230c63ec7b2c4d02f12972b2a432604",
+    "required_decl_names": [
+      "Group.Abelianization.of",
+      "Group.Abelianization.map",
+      "MonoidHom.ker",
+      "Subgroup.map",
+      "Function.Surjective"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Group.Abelianization.of",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Group.Abelianization.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MonoidHom.ker",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Subgroup.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Function.Surjective",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "abi-quotient-natural-bridge",
+    "split": "val",
+    "family": "abelianization-quotient",
+    "mathlib_A_sha": "2270f87f5f84941dcce91d6dcfd8e9b91b63275e",
+    "mathlib_B_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0-rc2",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0-rc2",
+    "target_module": "Mathlib.GroupTheory.Abelianization.Defs",
+    "target_decl": "Group.Abelianization.quotientMulEquiv",
+    "added_commit_sha": "e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "added_commit_utc": "2026-11-12T08:21:06Z",
+    "statement_source": "import Mathlib.GroupTheory.Abelianization.Defs\nopen Group\n\ndef Goal : Prop :=\n  ∀ {G : Type*} [Group G] (N : Subgroup G) [N.Normal],\n    ∃ e : Abelianization (G ⧸ N) ≃* (Abelianization G ⧸ N.map Abelianization.of),\n      ∀ x : G, e (Abelianization.of (x : G ⧸ N)) =\n        (Abelianization.of x : Abelianization G ⧸ N.map Abelianization.of)\n",
+    "statement_hash": "4c8f4847a0013edf8f0d15eaad830e6d6993aa559c1295946505e2f953e90427",
+    "required_decl_names": [
+      "Group.Abelianization.of",
+      "Group.Abelianization.map",
+      "MonoidHom.ker",
+      "Subgroup.map",
+      "Function.Surjective",
+      "Group.Abelianization.lift",
+      "QuotientGroup.mk'",
+      "QuotientGroup.lift",
+      "MulEquiv"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Group.Abelianization.of",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Group.Abelianization.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MonoidHom.ker",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Subgroup.map",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Function.Surjective",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Group.Abelianization.lift",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "QuotientGroup.mk'",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "QuotientGroup.lift",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MulEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "morphism-plus-naturality",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/e1545ebed97594477bbd88b2fe948ffce56e5af2",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "galois-algequiv",
+    "split": "val",
+    "family": "galois-equivariance",
+    "mathlib_A_sha": "d568c8c09630de097a046763c17b9ea99f95f950",
+    "mathlib_B_sha": "718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "lean_toolchain_A": "leanprover/lean4:v4.31.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.31.0-rc1",
+    "target_module": "Mathlib.FieldTheory.Galois.IsGaloisGroup",
+    "target_decl": "IsGaloisGroup.of_algEquiv",
+    "added_commit_sha": "718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "added_commit_utc": "2026-05-29T15:08:01Z",
+    "statement_source": "import Mathlib.FieldTheory.Galois.IsGaloisGroup\n\n\ndef Goal : Prop :=\n  ∀ (G A B B' : Type*) [Group G] [CommSemiring A] [Semiring B] [Algebra A B]\n    [MulSemiringAction G B] [IsGaloisGroup G A B] [Semiring B'] [Algebra A B']\n    [MulSemiringAction G B'] (e : B ≃ₐ[A] B')\n    (he : ∀ (g : G) (x : B), e (g • x) = g • e x),\n    IsGaloisGroup G A B'\n",
+    "statement_hash": "50dc9b085fbb9b3bd65f5588722b400efdfb11e63ce8854f038ed4c4adaae456",
+    "required_decl_names": [
+      "IsGaloisGroup",
+      "AlgEquiv",
+      "MulSemiringAction",
+      "FaithfulSMul",
+      "Algebra.IsInvariant"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "IsGaloisGroup",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MulSemiringAction",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "FaithfulSMul",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Algebra.IsInvariant",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "galois-ringequiv",
+    "split": "val",
+    "family": "galois-equivariance",
+    "mathlib_A_sha": "d568c8c09630de097a046763c17b9ea99f95f950",
+    "mathlib_B_sha": "718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "lean_toolchain_A": "leanprover/lean4:v4.31.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.31.0-rc1",
+    "target_module": "Mathlib.FieldTheory.Galois.IsGaloisGroup",
+    "target_decl": "IsGaloisGroup.of_ringEquiv",
+    "added_commit_sha": "718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "added_commit_utc": "2026-05-29T15:08:01Z",
+    "statement_source": "import Mathlib.FieldTheory.Galois.IsGaloisGroup\n\n\ndef Goal : Prop :=\n  ∀ (G A A' B : Type*) [Group G] [CommSemiring A] [Semiring B] [Algebra A B]\n    [MulSemiringAction G B] [IsGaloisGroup G A B] [CommSemiring A'] [Algebra A' B]\n    (e : A ≃+* A') (he : ∀ a, algebraMap A' B (e a) = algebraMap A B a),\n    IsGaloisGroup G A' B\n",
+    "statement_hash": "d7c021da02559b63f61940067498beeab922b38f839acbaf52ed338e8455f433",
+    "required_decl_names": [
+      "IsGaloisGroup",
+      "RingEquiv",
+      "Algebra.smul_def",
+      "Algebra.IsInvariant"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "IsGaloisGroup",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "RingEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Algebra.smul_def",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Algebra.IsInvariant",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/718a85326b4a6cf8a553c1714b388c3ea1cd76ca",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "galois-restrict-unique",
+    "split": "val",
+    "family": "galois-equivariance",
+    "mathlib_A_sha": "196c5943d1af9553dc818e99a03e8e0646b12e32",
+    "mathlib_B_sha": "7a524f0f25c8ff458b96e5bbc3cd1b547d47b3b5",
+    "lean_toolchain_A": "leanprover/lean4:v4.37.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.37.0-rc1",
+    "target_module": "Mathlib.FieldTheory.Galois.IsGaloisGroup",
+    "target_decl": "IsGaloisGroup.restrictHom_eq_of_algebraMap_smul",
+    "added_commit_sha": "7a524f0f25c8ff458b96e5bbc3cd1b547d47b3b5",
+    "added_commit_utc": "2026-11-27T11:33:33Z",
+    "statement_source": "import Mathlib.FieldTheory.Galois.IsGaloisGroup\n\n\ndef Goal : Prop :=\n  ∀ (G G' A B C : Type*) [Group G] [Group G'] [CommRing A] [CommRing B]\n    [CommRing C] [IsDomain C] [Algebra A B] [Algebra A C] [Algebra B C]\n    [FaithfulSMul B C] [IsScalarTower A B C] [Finite G] [Finite G']\n    [MulSemiringAction G C] [IsGaloisGroup G A C] [MulSemiringAction G' B]\n    [IsGaloisGroup G' A B] (f : G →* G')\n    (hf : ∀ g x, algebraMap B C (f g • x) = g • algebraMap B C x),\n    IsGaloisGroup.restrictHom G G' A B C = f\n",
+    "statement_hash": "a73b8d1a0acaca2c0ddf881a5bf86e7d2a3766e3db2048e63c21566c6bb7989c",
+    "required_decl_names": [
+      "IsGaloisGroup.restrictHom",
+      "IsGaloisGroup.algebraMap_restrictHom_smul",
+      "FaithfulSMul.algebraMap_injective",
+      "MonoidHom.ext"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "IsGaloisGroup.restrictHom",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "IsGaloisGroup.algebraMap_restrictHom_smul",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "FaithfulSMul.algebraMap_injective",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "MonoidHom.ext",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/7a524f0f25c8ff458b96e5bbc3cd1b547d47b3b5",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "homeomorph-disjoint-union-iff",
+    "split": "val",
+    "family": "disjoint-union-topology",
+    "mathlib_A_sha": "9a4f164603e49a733b11970e56a41d9e9e68f280",
+    "mathlib_B_sha": "70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0",
+    "target_module": "Mathlib.Topology.Homeomorph.Lemmas",
+    "target_decl": "Set.isHomeomorph_unionEqSigmaOfDisjoint_iff",
+    "added_commit_sha": "70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "added_commit_utc": "2026-11-19T15:11:47Z",
+    "statement_source": "import Mathlib.Topology.Homeomorph.Lemmas\nopen Filter Function Set Topology\n\ndef Goal : Prop :=\n  ∀ {X ι : Type*} [TopologicalSpace X] {s : ι → Set X} (hs : Pairwise (Disjoint on s)),\n    IsHomeomorph (unionEqSigmaOfDisjoint hs) ↔\n      ∀ i, ∃ u ∈ 𝓝ˢ (s i), ∀ j ≠ i, Disjoint u (s j)\n",
+    "statement_hash": "ac75dc1da32d0ebe46b04d49e71cd26b4ac3e381500746b7de8333158c2129c9",
+    "required_decl_names": [
+      "Set.unionEqSigmaOfDisjoint",
+      "IsHomeomorph",
+      "Equiv.isHomeomorph_iff",
+      "inducing_sigma",
+      "mem_nhdsSet"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Set.unionEqSigmaOfDisjoint",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "IsHomeomorph",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Equiv.isHomeomorph_iff",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "inducing_sigma",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "mem_nhdsSet",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "upgrade-existing-equivalence",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "homeomorph-disjoint-union-natural-bridge",
+    "split": "val",
+    "family": "disjoint-union-topology",
+    "mathlib_A_sha": "9a4f164603e49a733b11970e56a41d9e9e68f280",
+    "mathlib_B_sha": "70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0",
+    "target_module": "Mathlib.Topology.Homeomorph.Lemmas",
+    "target_decl": "Homeomorph.Set.iUnion",
+    "added_commit_sha": "70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "added_commit_utc": "2026-11-19T15:11:47Z",
+    "statement_source": "import Mathlib.Topology.Homeomorph.Lemmas\nopen Filter Function Set Topology\n\ndef Goal : Prop :=\n  ∀ {X ι : Type*} [TopologicalSpace X] {s : ι → Set X}\n    (hs : ∀ i, ∃ u ∈ 𝓝ˢ (s i), ∀ j ≠ i, Disjoint u (s j)),\n    ∃ e : (⋃ i, s i) ≃ₜ (Σ i, s i), ∀ x : (⋃ i, s i), ((e x).snd : X) = x\n",
+    "statement_hash": "c8016d1080f18adc1bd2576894a7460c851fa8fb8d8f992a5596d3bdc21bc7ad",
+    "required_decl_names": [
+      "Set.unionEqSigmaOfDisjoint",
+      "Homeomorph",
+      "IsInducing",
+      "Set.disjoint_iff"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Set.unionEqSigmaOfDisjoint",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Homeomorph",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "IsInducing",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Set.disjoint_iff",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "morphism-plus-naturality",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/70cebc908bcbecd2c276fe4992b1772a296c6f77",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "linear-det-equiv",
+    "split": "val",
+    "family": "endomorphism-conjugation-invariants",
+    "mathlib_A_sha": "78ce48549f1a43acb7fb364910afa04206f408ea",
+    "mathlib_B_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "lean_toolchain_A": "leanprover/lean4:v4.27.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.27.0-rc1",
+    "target_module": "Mathlib.LinearAlgebra.Determinant",
+    "target_decl": "LinearMap.det_map",
+    "added_commit_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "added_commit_utc": "2025-12-31T13:57:29Z",
+    "statement_source": "import Mathlib.LinearAlgebra.Determinant\nimport Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv\nopen Module LinearMap Matrix\n\ndef Goal : Prop :=\n  ∀ {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]\n    [Module K W] {F : Type*} [EquivLike F (End K V) (End K W)]\n    [AlgEquivClass F K _ _] (f : F) (x : End K V), (f x).det = x.det\n",
+    "statement_hash": "eca63be50785316783166edd03ffde3417cfe16739c228c26628db27926b2b30",
+    "required_decl_names": [
+      "Module.End",
+      "AlgEquivClass",
+      "LinearEquiv.conjAlgEquiv",
+      "AlgEquiv.eq_linearEquivConjAlgEquiv",
+      "LinearMap.det"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Module.End",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquivClass",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearEquiv.conjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquiv.eq_linearEquivConjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearMap.det",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/081e83047682782dcc8575deb3863c800c3f53c4",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "matrix-det-equiv",
+    "split": "val",
+    "family": "endomorphism-conjugation-invariants",
+    "mathlib_A_sha": "78ce48549f1a43acb7fb364910afa04206f408ea",
+    "mathlib_B_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "lean_toolchain_A": "leanprover/lean4:v4.27.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.27.0-rc1",
+    "target_module": "Mathlib.LinearAlgebra.Determinant",
+    "target_decl": "Matrix.det_map",
+    "added_commit_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "added_commit_utc": "2025-12-31T13:57:29Z",
+    "statement_source": "import Mathlib.LinearAlgebra.Determinant\nimport Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv\nopen Module Matrix LinearMap\n\ndef Goal : Prop :=\n  ∀ {K m n : Type*} [Field K] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]\n    {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]\n    [AlgEquivClass F K _ _] (f : F) (x : Matrix m m K), (f x).det = x.det\n",
+    "statement_hash": "11ff4aa31869e88df0aa2052d28907e2ab50b0450193677bdf5df77c3bedd8b6",
+    "required_decl_names": [
+      "Matrix.toLinAlgEquiv'",
+      "Matrix.toMatrixAlgEquiv'",
+      "AlgEquivClass",
+      "LinearEquiv.conjAlgEquiv",
+      "Matrix.det"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Matrix.toLinAlgEquiv'",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Matrix.toMatrixAlgEquiv'",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquivClass",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearEquiv.conjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Matrix.det",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/081e83047682782dcc8575deb3863c800c3f53c4",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "linear-trace-equiv",
+    "split": "val",
+    "family": "endomorphism-conjugation-invariants",
+    "mathlib_A_sha": "78ce48549f1a43acb7fb364910afa04206f408ea",
+    "mathlib_B_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "lean_toolchain_A": "leanprover/lean4:v4.27.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.27.0-rc1",
+    "target_module": "Mathlib.LinearAlgebra.Trace",
+    "target_decl": "LinearMap.trace_map",
+    "added_commit_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "added_commit_utc": "2025-12-31T13:57:29Z",
+    "statement_source": "import Mathlib.LinearAlgebra.Trace\nimport Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv\nopen Module LinearMap Matrix\n\ndef Goal : Prop :=\n  ∀ {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]\n    [Module K W] {F : Type*} [EquivLike F (End K V) (End K W)]\n    [AlgEquivClass F K _ _] (f : F) (x : End K V), (f x).trace K W = x.trace K V\n",
+    "statement_hash": "d970992737368f2c2305cef11fc51425e701f464d5d8ac893c876d6228c0e196",
+    "required_decl_names": [
+      "Module.End",
+      "AlgEquivClass",
+      "LinearEquiv.conjAlgEquiv",
+      "AlgEquiv.eq_linearEquivConjAlgEquiv",
+      "LinearMap.trace"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Module.End",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquivClass",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearEquiv.conjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquiv.eq_linearEquivConjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearMap.trace",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/081e83047682782dcc8575deb3863c800c3f53c4",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "matrix-trace-equiv",
+    "split": "val",
+    "family": "endomorphism-conjugation-invariants",
+    "mathlib_A_sha": "78ce48549f1a43acb7fb364910afa04206f408ea",
+    "mathlib_B_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "lean_toolchain_A": "leanprover/lean4:v4.27.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.27.0-rc1",
+    "target_module": "Mathlib.LinearAlgebra.Trace",
+    "target_decl": "Matrix.trace_map",
+    "added_commit_sha": "081e83047682782dcc8575deb3863c800c3f53c4",
+    "added_commit_utc": "2025-12-31T13:57:29Z",
+    "statement_source": "import Mathlib.LinearAlgebra.Trace\nimport Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv\nopen Module Matrix LinearMap\n\ndef Goal : Prop :=\n  ∀ {K m n : Type*} [Field K] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]\n    {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]\n    [AlgEquivClass F K _ _] (f : F) (x : Matrix m m K), (f x).trace = x.trace\n",
+    "statement_hash": "135263d930263fb12e01a466db94380ea8f5ae8928a0f485f444bd85dcc98e7d",
+    "required_decl_names": [
+      "Matrix.toLinAlgEquiv'",
+      "Matrix.toMatrixAlgEquiv'",
+      "AlgEquivClass",
+      "LinearEquiv.conjAlgEquiv",
+      "Matrix.trace"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Matrix.toLinAlgEquiv'",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Matrix.toMatrixAlgEquiv'",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "AlgEquivClass",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "LinearEquiv.conjAlgEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Matrix.trace",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "theorem-transfer",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/081e83047682782dcc8575deb3863c800c3f53c4",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "torsor-point-reflection",
+    "split": "val",
+    "family": "torsor-topology",
+    "mathlib_A_sha": "d5331d6fd7302656853f1c2cd8cbb994504e74d9",
+    "mathlib_B_sha": "55ad1c56adc88131d141e9f625f9a9b4b28ce941",
+    "lean_toolchain_A": "leanprover/lean4:v4.32.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.32.0-rc1",
+    "target_module": "Mathlib.Topology.Algebra.Group.Torsor",
+    "target_decl": "Homeomorph.pointReflection",
+    "added_commit_sha": "55ad1c56adc88131d141e9f625f9a9b4b28ce941",
+    "added_commit_utc": "2026-06-20T17:52:00Z",
+    "statement_source": "import Mathlib.Topology.Algebra.Group.Torsor\n\n\ndef Goal : Prop :=\n  ∀ {V P : Type*} [AddGroup V] [TopologicalSpace V] [AddTorsor V P]\n    [TopologicalSpace P] [IsTopologicalAddTorsor P] (p : P),\n    ∃ e : P ≃ₜ P, ∀ q : P, e q = Equiv.pointReflection p q\n",
+    "statement_hash": "c68f4533f36e2b256ecdd18a727ad8acb18001243506cdcb19a6e102e07cab75",
+    "required_decl_names": [
+      "Equiv.pointReflection",
+      "Homeomorph",
+      "Homeomorph.vaddConst",
+      "IsTopologicalAddTorsor"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Equiv.pointReflection",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Homeomorph",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Homeomorph.vaddConst",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "IsTopologicalAddTorsor",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "upgrade-existing-equivalence",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/55ad1c56adc88131d141e9f625f9a9b4b28ce941",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "matrix-reindex-ringequiv",
+    "split": "val",
+    "family": "matrix-reindex",
+    "mathlib_A_sha": "ea11968e8fe65da43cb8e1bf15ca4159e762e4b9",
+    "mathlib_B_sha": "5b9fcab5dee0561c06eda8391bff16113cc422e1",
+    "lean_toolchain_A": "leanprover/lean4:v4.31.0-rc1",
+    "lean_toolchain_B": "leanprover/lean4:v4.31.0-rc1",
+    "target_module": "Mathlib.LinearAlgebra.Matrix.Reindex",
+    "target_decl": "Matrix.reindexRingEquiv",
+    "added_commit_sha": "5b9fcab5dee0561c06eda8391bff16113cc422e1",
+    "added_commit_utc": "2026-06-06T21:53:49Z",
+    "statement_source": "import Mathlib.LinearAlgebra.Matrix.Reindex\nopen Matrix\n\ndef Goal : Prop :=\n  ∀ {R m n : Type*} [Mul R] [AddCommMonoid R] [Fintype m] [Fintype n]\n    (e : m ≃ n), ∃ f : Matrix m m R ≃+* Matrix n n R,\n      ∀ A : Matrix m m R, f A = Matrix.reindex e e A\n",
+    "statement_hash": "662aae7b1229d4b67eb380f01d2edef9af34aaa9f04e54f423a62f61f76335ab",
+    "required_decl_names": [
+      "Matrix.reindex",
+      "Matrix.submatrix_mul_equiv",
+      "RingEquiv",
+      "Equiv"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Matrix.reindex",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Matrix.submatrix_mul_equiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "RingEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Equiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "morphism-plus-naturality",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/5b9fcab5dee0561c06eda8391bff16113cc422e1",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  },
+  {
+    "task_id": "order-prod-congr",
+    "split": "val",
+    "family": "order-product-control",
+    "mathlib_A_sha": "e1beb09d4e10d32901d02045b844ef8489ba01ab",
+    "mathlib_B_sha": "3524024421292a0ad9337a7f7108563a4150c3d4",
+    "lean_toolchain_A": "leanprover/lean4:v4.36.0-rc2",
+    "lean_toolchain_B": "leanprover/lean4:v4.36.0-rc2",
+    "target_module": "Mathlib.Order.Hom.Basic",
+    "target_decl": "OrderIso.prodCongr",
+    "added_commit_sha": "3524024421292a0ad9337a7f7108563a4150c3d4",
+    "added_commit_utc": "2026-11-03T04:18:24Z",
+    "statement_source": "import Mathlib.Order.Hom.Basic\n\n\ndef Goal : Prop :=\n  ∀ {α β γ δ : Type*} [LE α] [LE β] [LE γ] [LE δ]\n    (e₁ : α ≃o γ) (e₂ : β ≃o δ),\n    ∃ f : α × β ≃o γ × δ, ∀ p : α × β, f p = (e₁ p.1, e₂ p.2)\n",
+    "statement_hash": "e3f2a66a2845596f38b92127dc0c562247006a11b312eb02f95aedbd998b8c25",
+    "required_decl_names": [
+      "Equiv.prodCongr",
+      "OrderIso.toEquiv",
+      "Prod.le_def",
+      "OrderIso"
+    ],
+    "statement_elaborates_in_A": null,
+    "old_equivalent_statement": null,
+    "source_decl_audit": [
+      {
+        "name": "Equiv.prodCongr",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "OrderIso.toEquiv",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "Prod.le_def",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      },
+      {
+        "name": "OrderIso",
+        "module": null,
+        "introduced_sha": null,
+        "introduced_date": null
+      }
+    ],
+    "selection": "proof-inspected-feasibility",
+    "source_dependency_audited": false,
+    "task_kind": "morphism-plus-naturality",
+    "source_url": "https://github.com/leanprover-community/mathlib4/commit/3524024421292a0ad9337a7f7108563a4150c3d4",
+    "warning": "Original diff inspected by human/agent, so not blind test. Goal body is header-derived; Lean elaboration pending. No cached source from newer B may be imported."
+  }
+]

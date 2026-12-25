@@ -1,0 +1,8 @@
+{
+  "sha256": "e20779639b7a00cebe97a8e6ad8d12e4f823a1f52c435e0a4a321905324b99d2",
+  "status": "header-only prospective lexical candidates; no proof labels read, no target test rows released to training",
+  "train": 256,
+  "validation": 30,
+  "hidden": 128,
+  "firstParentHead": "14f472b8ca354627facb3b17829f7e8cc223205c"
+}

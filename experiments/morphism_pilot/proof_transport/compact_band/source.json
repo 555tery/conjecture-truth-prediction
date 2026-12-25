@@ -1,0 +1,1 @@
+{"sort":"compact unit box in ℝ × ℝ","theorems":["isCompact_Icc","IsCompact.prod","IsCompact.image"],"mathlib":"b19a33db3379b26e9dd8e640ee93c4f0548fca0a","candidateGrammar":"chart(a,b)=(τ(a),(σ b+Q(a))/D(τ(a))), τ(a)=a or 1-a, σ=±1, Q cubic or lower with all four integer coefficients in [-3,3]."}

@@ -1,0 +1,67 @@
+name: Chronological proof traces (feasibility)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/morphism_pilot/chronological/**'
+      - '.github/workflows/chronological-proof-traces.yml'
+permissions:
+  contents: read
+jobs:
+  old-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 196c5943d1af9553dc818e99a03e8e0646b12e32
+          path: historical-A
+          persist-credentials: false
+      - name: Pin historical toolchain and environment
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = '196c5943d1af9553dc818e99a03e8e0646b12e32'
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.37.0-rc1'
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get historical Mathlib dependency cache
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          lean --version
+          lake exe cache get Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+      - name: Build adapter and elaborate target statement
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/chronological-results"
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/chronological"
+          cp "$lane/"*.lean .
+          lake env lean -o .lake/build/lib/lean/ChronologicalProofTrace.olean ChronologicalProofTrace.lean 2>&1 | tee "$GITHUB_WORKSPACE/chronological-results/adapter.log"
+          lake env lean ChronologicalTraceSmoke.lean 2>&1 | tee "$GITHUB_WORKSPACE/chronological-results/smoke.log"
+          lake env lean GaloisGoal.lean 2>&1 | tee "$GITHUB_WORKSPACE/chronological-results/statement.log"
+      - name: Run bounded chronological exact-candidate traces
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          lake env lean GaloisTrace.lean 2>&1 | tee "$GITHUB_WORKSPACE/chronological-results/galois-trace.log"
+      - name: Stock proof search comparison (failure is unknown)
+        working-directory: historical-A
+        run: |
+          set +e
+          /usr/bin/time -p timeout 180s lake env lean GaloisStock.lean > "$GITHUB_WORKSPACE/chronological-results/galois-stock.log" 2>&1
+          rc=$?
+          echo "$rc" > "$GITHUB_WORKSPACE/chronological-results/galois-stock-exit.txt"
+          cat "$GITHUB_WORKSPACE/chronological-results/galois-stock.log"
+          exit 0
+      - name: Parse and check recorded proof dependencies
+        run: |
+          python experiments/morphism_pilot/chronological/parse_chronological.py chronological-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chronological-feasibility-galois
+          path: chronological-results
