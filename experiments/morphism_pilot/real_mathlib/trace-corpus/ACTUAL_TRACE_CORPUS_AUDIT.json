@@ -1,0 +1,37 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51789179257",
+  "testedCommit": "d07aa71001041341e5da7b12c614bd4436473845",
+  "artifact": 17849846923,
+  "artifactSha256": "38b1e3f181aae179ad494f42b4befa7c0bae775b73d4706b5fe0c1b0f3c87cc0",
+  "inputRowsByModule": {
+    "Mathlib.Data.Finset.Powerset": 33,
+    "Mathlib.Data.List.Rotate": 93,
+    "Mathlib.Data.Option.Basic": 12,
+    "Mathlib.Order.Interval.Set.Basic": 55
+  },
+  "splits": {
+    "train": {
+      "input": 105,
+      "kept": 104,
+      "uniqueNonTerminalStates": 120,
+      "distinctCrossSplitOverlap": 0,
+      "duplicateTransition": 1
+    },
+    "validation": {
+      "input": 33,
+      "kept": 33,
+      "uniqueNonTerminalStates": 42,
+      "distinctCrossSplitOverlap": 0
+    },
+    "test": {
+      "input": 55,
+      "kept": 44,
+      "uniqueNonTerminalStates": 48,
+      "distinctCrossSplitOverlap": 0,
+      "duplicateTransition": 11
+    }
+  },
+  "proofValuesExposed": false,
+  "duplicatesUseRawHashesNotIsomorphism": true,
+  "scope": "focused atomic tactic states selected from successful source elaboration; continuity not yet established; no test rows inspected"
+}
