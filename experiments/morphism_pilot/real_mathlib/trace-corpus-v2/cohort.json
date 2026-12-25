@@ -1,0 +1,60 @@
+{
+  "schema": "actual-mathlib-trace-cohort-v2",
+  "mathlibCommit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "selection": "Committed before extraction: six existing Mathlib source modules chosen by module family and source line counts only; no trace-based selection or tuning.",
+  "reserveNotExecuted": [
+    "Mathlib.Order.Interval.Set.Basic"
+  ],
+  "excludedDependencyPrefixes": [
+    "Mathlib.Order.Interval"
+  ],
+  "excludeValidationFamiliesFromTrain": [
+    "Mathlib.Data.Finset",
+    "Mathlib.Order.Filter",
+    "Mathlib.Topology.MetricSpace"
+  ],
+  "modules": [
+    {
+      "module": "Mathlib.Data.List.Sort",
+      "split": "train",
+      "family": "list",
+      "sourceLines": 904,
+      "blob": "002a8267d35636740a0c6183cb3cb0b80def4c68"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Basic",
+      "split": "train",
+      "family": "nat",
+      "sourceLines": 276,
+      "blob": "6e8833a2c5fcc0284d42347d69974e061bbd1162"
+    },
+    {
+      "module": "Mathlib.Data.Nat.GCD.Basic",
+      "split": "train",
+      "family": "nat",
+      "sourceLines": 304,
+      "blob": "c6cec8caa96cf5e6b300161865279350cb348a9e"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Card",
+      "split": "validation",
+      "family": "finset",
+      "sourceLines": 1013,
+      "blob": "575e214e39408d2b94dbbbb3d0e04fcdc80b05b9"
+    },
+    {
+      "module": "Mathlib.Order.Filter.Basic",
+      "split": "validation",
+      "family": "filter",
+      "sourceLines": 1427,
+      "blob": "83303bdabed5ff7d3e63c8944cb2645113e94408"
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+      "split": "validation",
+      "family": "metric",
+      "sourceLines": 280,
+      "blob": "f69cf4117f2e7b2ac316a7a9085200ca195fcf13"
+    }
+  ]
+}
