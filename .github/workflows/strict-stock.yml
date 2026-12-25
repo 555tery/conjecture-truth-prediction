@@ -1,0 +1,45 @@
+name: Strict two-input stock Lean diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/heldout_burnside/strict_inputs/stock_diagnostic.py'
+      - '.github/workflows/strict-stock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock-tactics:
+    strategy:
+      fail-fast: false
+      matrix:
+        tactic: [exact, apply, aesop, grind, elim]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Compile endpoint inputs only
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          mkdir -p .lake/build/lib/lean
+          for mod in BurnsideInput JespersInput StrictBenchmark; do
+            lake env lean --root=heldout_burnside/strict_inputs -o ".lake/build/lib/lean/$mod.olean" "heldout_burnside/strict_inputs/$mod.lean" | tee "/tmp/strict-stock-$mod.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/strict-stock-$mod.log"
+          done
+      - name: Run stock tactic on raw and unpacked endpoint
+        working-directory: experiments/morphism_pilot
+        run: python heldout_burnside/strict_inputs/stock_diagnostic.py ${{ matrix.tactic }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stock-diagnostics-${{ matrix.tactic }}
+          path: /tmp/strict-stock-*
