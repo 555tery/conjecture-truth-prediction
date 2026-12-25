@@ -1,0 +1,102 @@
+{
+  "rows": 408,
+  "states": 34,
+  "first_applicable": 63,
+  "bounded_two_step_closed": 32,
+  "offline_continuation_checks": 516,
+  "charged_collection_heartbeats": 1728658,
+  "diagnostics": {
+    "applicable": {
+      "train": {
+        "states": 34,
+        "top1_success": 29,
+        "oracle_success": 33
+      },
+      "leave_family_out": {
+        "eq": {
+          "states": 3,
+          "top1_success": 2,
+          "oracle_success": 3
+        },
+        "function": {
+          "states": 4,
+          "top1_success": 4,
+          "oracle_success": 4
+        },
+        "list": {
+          "states": 4,
+          "top1_success": 2,
+          "oracle_success": 4
+        },
+        "nat": {
+          "states": 19,
+          "top1_success": 15,
+          "oracle_success": 18
+        },
+        "option": {
+          "states": 4,
+          "top1_success": 4,
+          "oracle_success": 4
+        }
+      }
+    },
+    "bounded": {
+      "train": {
+        "states": 34,
+        "top1_success": 13,
+        "oracle_success": 16
+      },
+      "leave_family_out": {
+        "eq": {
+          "states": 3,
+          "top1_success": 1,
+          "oracle_success": 2
+        },
+        "function": {
+          "states": 4,
+          "top1_success": 2,
+          "oracle_success": 2
+        },
+        "list": {
+          "states": 4,
+          "top1_success": 3,
+          "oracle_success": 3
+        },
+        "nat": {
+          "states": 19,
+          "top1_success": 4,
+          "oracle_success": 8
+        },
+        "option": {
+          "states": 4,
+          "top1_success": 1,
+          "oracle_success": 1
+        }
+      }
+    }
+  },
+  "family_counts": {
+    "eq": 36,
+    "function": 48,
+    "list": 48,
+    "nat": 228,
+    "option": 48
+  },
+  "provenance": {
+    "commit": "d04adf97e910b3b97f2bb4da9b846dd2dc380dce",
+    "run": 51836690453,
+    "job": 160257777580,
+    "artifact": 17868458157,
+    "zip_sha256": "9f6e6b2d88bb1e0104ff1f2a991d8462c7ab3f0e781df9a2cbb0a6a567b2aa15",
+    "artifact_url": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51836690453/artifacts/17868458157",
+    "bounded_weights": "weights.json",
+    "applicability_weights": "applicability_weights.json",
+    "raw_rows": "rows.json"
+  },
+  "interpretation": {
+    "labels": "applicability means tactic execution did not throw, even unchanged. Bounded closure means all goals closed by a first action or by one of 12 second actions after it, checked operationally but not by a separate kernel proof certificate. Failures are bounded objective negatives, never global nonexistence.",
+    "candidate_input": "ten shared binary pre-state features and action index only; no after-state or teacher-prefix labels used at inference",
+    "training": "per-action logistic models separately on applicability and bounded closure; fixed L2 and 500 gradient iterations, quantized logit x10",
+    "validation": "family-held-out diagnostics on five training fixture families; no old online-hard test used for fitting. 34 correlated states from 16 manual roots; no claim of semantic bridge discovery or solve speedup. Strong symbolic baseline and actual certificate validation belong to online runner."
+  }
+}
