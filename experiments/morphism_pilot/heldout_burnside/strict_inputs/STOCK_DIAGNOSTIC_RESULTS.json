@@ -1,0 +1,84 @@
+{
+  "schema": "strict-stock-diagnostic-results-v1",
+  "run": 51780484052,
+  "goal": "StrictBenchmark.Goal",
+  "kernelCertified": 0,
+  "attempts": 10,
+  "unknownUnresolved": 8,
+  "unknownPartialAdmitted": 2,
+  "source": "same BurnsideInput and JespersInput, no bridge proof",
+  "rawHeartbeats": "tactic only; cold wall includes Lean process startup, imports, preprocessing and compilation",
+  "rows": [
+    {
+      "tactic": "exact?",
+      "mode": "raw",
+      "rawHeartbeats": 45078818,
+      "coldWallSeconds": 16.1,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "exact?",
+      "mode": "expanded",
+      "rawHeartbeats": 22215582,
+      "coldWallSeconds": 14.235,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "apply?",
+      "mode": "raw",
+      "rawHeartbeats": 52459423,
+      "coldWallSeconds": 13.557,
+      "status": "unknown-partial-admitted"
+    },
+    {
+      "tactic": "apply?",
+      "mode": "expanded",
+      "rawHeartbeats": 23700726,
+      "coldWallSeconds": 11.403,
+      "status": "unknown-partial-admitted"
+    },
+    {
+      "tactic": "aesop",
+      "mode": "raw",
+      "rawHeartbeats": 15235,
+      "coldWallSeconds": 2.407,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "aesop",
+      "mode": "expanded",
+      "rawHeartbeats": 49729356,
+      "coldWallSeconds": 4.372,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "grind",
+      "mode": "raw",
+      "rawHeartbeats": 2888,
+      "coldWallSeconds": 2.387,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "grind",
+      "mode": "expanded",
+      "rawHeartbeats": 403305,
+      "coldWallSeconds": 2.504,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "solve_by_elim",
+      "mode": "raw",
+      "rawHeartbeats": 29256,
+      "coldWallSeconds": 2.747,
+      "status": "unknown-unresolved"
+    },
+    {
+      "tactic": "solve_by_elim",
+      "mode": "expanded",
+      "rawHeartbeats": 52872,
+      "coldWallSeconds": 2.748,
+      "status": "unknown-unresolved"
+    }
+  ],
+  "note": "GitHub job success means diagnostics completed, not theorem proof. Both partial apply? outputs depended on sorryAx and were rejected. Conditional YBE-subvariety goal, not unrestricted skew-brace theorem."
+}
