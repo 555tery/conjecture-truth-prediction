@@ -48,3 +48,15 @@ verifies proof-search speedup nor proves that alternative proofs follow
 similar time-ordered paths. A lexical source/target orientation in the
 same-type cohort has no mathematical direction: interpret any fit
 accordingly. The temporal trajectory experiment remains separate.
+
+## Predeclared distinct-proof test
+
+The green extraction run 51789931988 produced 36 same-type pairs with
+17 train, 0 validation, and 19 test. Since validation contained no cases,
+there is no metric-dependent selection or model tuning for this cohort.
+The separate `plato-same-type-proof-test.yml` workflow verifies the exact
+artifact ZIP digest, extracts only its `same_type` files, and runs the
+unchanged fixed encoders, dimensions, seed, geometry and shuffled controls
+on the 19 predeclared test pairs. It never extracts or evaluates the
+registry test corpus. Treat the result as a small exploratory descriptive
+measurement, not a definitive independent-author generalization test.

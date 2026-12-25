@@ -225,9 +225,11 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--split", choices=["validation","test"], default="validation")
     p.add_argument("--gnn", action="store_true")
+    p.add_argument("--cohort", choices=["all","registry","same_type"], default="all")
     args=p.parse_args()
     report = {"split": args.split, "gnn_seed": SEED, "cohorts": {}}
-    for cohort in ("registry", "same_type"):
+    cohorts = ("registry", "same_type") if args.cohort == "all" else (args.cohort,)
+    for cohort in cohorts:
         base=args.root/cohort
         pairs=json.loads((base/"pairs.json").read_text())
         names=json.loads((base/"evaluator-names.json").read_text())

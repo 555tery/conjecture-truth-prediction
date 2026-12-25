@@ -1,0 +1,65 @@
+name: Frozen same-statement proof-term test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/plato-same-type-proof-test.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  same-type-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Extract only the locked same-statement cohort from prior green CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17850268582/zip" > /tmp/same-type-source.zip
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          archive=Path('/tmp/same-type-source.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='f10408aa0b7583d18b88b0f1aeb30e7365a296b80235f6eb9a407f19e0cbf43a'
+          base=Path('/tmp/same-type-only/same_type')
+          base.mkdir(parents=True)
+          with zipfile.ZipFile(archive) as z:
+              for file in ('graphs.jsonl','pairs.json','evaluator-names.json'):
+                  member='same_type/'+file
+                  assert z.namelist().count(member)==1, member
+                  (base/file).write_bytes(z.read(member))
+          assert hashlib.sha256((base/'graphs.jsonl').read_bytes()).hexdigest()=='8bd771aaba5553b1afe96fcaded17e7d833b3dbcdd28d5a4eac5df6f6696b0db'
+          pairs=json.loads((base/'pairs.json').read_text())
+          assert len(pairs)==36
+          assert {s:sum(p["split"]==s for p in pairs) for s in ('train','validation','test')}=={'train':17,'validation':0,'test':19}
+          assert not (base.parent/'registry').exists()
+          PY
+      - name: Run existing frozen encoders and predeclared test exactly once
+        working-directory: experiments/morphism_pilot
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/same-type-venv
+          /tmp/same-type-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/same-type-venv/bin/python real_mathlib/plato-dual/test_geometric_proof_terms.py
+          /tmp/same-type-venv/bin/python real_mathlib/plato-dual/geometric_proof_terms.py /tmp/same-type-only --cohort same_type --split test --gnn | tee /tmp/same-type-only/geometric-test.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/same-type-only/geometric-test.json').read_text())
+          assert r['split']=='test' and set(r['cohorts'])=={'same_type'}
+          assert r['cohorts']['same_type']['split_counts']=={'train':17,'validation':0,'test':19}
+          assert set(r['cohorts']['same_type']['geometry'])=={f'{encoder}_{scope}' for encoder in ('wl','frozen_gnn') for scope in ('statement','proof','full')}
+          PY
+          echo "Exploratory: 19 predeclared test pairs. No registry test; no model fitting beyond unchanged geometric anchor map."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: same-type-frozen-exploratory-test
+          path: /tmp/same-type-only/geometric-test.json
