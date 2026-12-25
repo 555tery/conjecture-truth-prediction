@@ -1,0 +1,165 @@
+{
+  "scope": "frozen inference only on original anonymous synthetic CI graph corpus; no label usage; no gold",
+  "threads": 1,
+  "gpu": "unmeasured",
+  "dataset_sha256": "a74be45d414f53a1c2ed9a0e9cdd4504e8a29ef6a87eb4f73b983128a2e887a4",
+  "graphs": 256,
+  "nodes": 28143,
+  "forward_edges": 60027,
+  "models": [
+    {
+      "artifact": "mlp17.zip",
+      "checkpoint_sha256": "e8e0b0d9ac3bb2e2981cc4a24c7fc8fd374815ec984f645c17bac47c225b8bc1",
+      "config": {
+        "hidden": 32,
+        "layers": 0,
+        "dropout": 0.1
+      },
+      "max_abs_ci_torch_prediction_delta": 5.662441253662109e-07,
+      "naive_single": {
+        "wall_ms_median": 135.45069199972204,
+        "cpu_ms_median": 135.45869499999986,
+        "wall_ms_runs": [
+          124.2454089997409,
+          135.45069199972204,
+          145.50269599976673
+        ]
+      },
+      "batch_no_cache": {
+        "wall_ms_median": 28.68034199991598,
+        "cpu_ms_median": 28.686885000000384,
+        "wall_ms_runs": [
+          32.629925000037474,
+          28.68034199991598,
+          27.964536000126827
+        ]
+      },
+      "batch_node_cache": {
+        "wall_ms_median": 21.784765999655065,
+        "cpu_ms_median": 21.77859900000012,
+        "wall_ms_runs": [
+          21.784765999655065,
+          21.30097700000988,
+          22.775721000016347
+        ]
+      },
+      "full_score_cache_cold": {
+        "model_scored": 256,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "lookup_ms": 2.299929999935557,
+        "model_ms": 21.420362000753812,
+        "total_ms": 33.448446999955195
+      },
+      "full_score_cache_warm": {
+        "wall_ms_median": 3.5797740001726197,
+        "cpu_ms_median": 3.582672999999925,
+        "wall_ms_runs": [
+          4.967536999629374,
+          3.5797740001726197,
+          2.6425299997754337
+        ],
+        "model_scored": 0,
+        "cache_hits": 256,
+        "duplicate_hits": 0,
+        "lookup_ms": 2.631853999901068,
+        "model_ms": 0.0,
+        "total_ms": 2.6353289999860863
+      },
+      "unique_cached_node_features": 28,
+      "max_abs_batch_delta": 6.854534149169922e-07,
+      "max_abs_node_cache_delta": 7.450580596923828e-07,
+      "max_abs_full_cache_delta": 7.450580596923828e-07,
+      "batch_speedup": 4.722771158032873,
+      "node_cache_speedup": 6.217679455536348
+    },
+    {
+      "artifact": "gnn17.zip",
+      "checkpoint_sha256": "40b9eb574718d19839682d74e082732cdb1f6365d9b6187c2c6ec79980378b83",
+      "config": {
+        "hidden": 32,
+        "layers": 3,
+        "dropout": 0.1
+      },
+      "max_abs_ci_torch_prediction_delta": 1.7881393432617188e-07,
+      "naive_single": {
+        "wall_ms_median": 382.869144000324,
+        "cpu_ms_median": 381.82600599999984,
+        "wall_ms_runs": [
+          382.869144000324,
+          372.4024210000607,
+          448.93305400000827
+        ]
+      },
+      "batch_no_cache": {
+        "wall_ms_median": 178.36045499961983,
+        "cpu_ms_median": 178.34033299999953,
+        "wall_ms_runs": [
+          148.27986000000237,
+          178.36045499961983,
+          185.99592900000061
+        ]
+      },
+      "batch_node_cache": {
+        "wall_ms_median": 165.04057599968291,
+        "cpu_ms_median": 165.04929099999987,
+        "wall_ms_runs": [
+          173.87765800003763,
+          165.04057599968291,
+          163.86132200022985
+        ]
+      },
+      "full_score_cache_cold": {
+        "model_scored": 256,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "lookup_ms": 2.7755480000450916,
+        "model_ms": 155.8516220002275,
+        "total_ms": 166.9517279997308
+      },
+      "full_score_cache_warm": {
+        "wall_ms_median": 3.5088690001430223,
+        "cpu_ms_median": 3.5075219999995966,
+        "wall_ms_runs": [
+          3.5088690001430223,
+          3.3954690002246934,
+          3.626041999723384
+        ],
+        "model_scored": 0,
+        "cache_hits": 256,
+        "duplicate_hits": 0,
+        "lookup_ms": 3.615467000145145,
+        "model_ms": 0.0,
+        "total_ms": 3.618902000198432
+      },
+      "unique_cached_node_features": 28,
+      "max_abs_batch_delta": 1.7881393432617188e-07,
+      "max_abs_node_cache_delta": 2.682209014892578e-07,
+      "max_abs_full_cache_delta": 2.682209014892578e-07,
+      "batch_speedup": 2.1466033151863178,
+      "node_cache_speedup": 2.3198485686396273
+    }
+  ],
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ]
+}
