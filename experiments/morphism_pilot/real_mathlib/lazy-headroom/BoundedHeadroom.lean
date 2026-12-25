@@ -64,13 +64,14 @@ partial def exhaust (tactics : Array Syntax) (root : MVarId) (source : Name)
       let p ← certify root
       let c ← IO.getNumHeartbeats
       let yes := mentions source p
-      s.modify fun q => {q with certified := q.certified+1,
-        sourceCertified := q.sourceCertified + (if yes then 1 else 0),
-        firstAt := if q.certified == 0 then q.attempts else q.firstAt,
-        firstSourceAt := if yes && q.sourceCertified == 0 then q.attempts else q.firstSourceAt,
-        minDepth := lower q.minDepth used,
-        minSourceDepth := if yes then lower q.minSourceDepth used else q.minSourceDepth,
-        minPathHB := lower q.minPathHB (pathHB + c-h)}
+      s.modify fun q => { q with
+        certified := q.certified + 1
+        sourceCertified := q.sourceCertified + (if yes then 1 else 0)
+        firstAt := if q.certified == 0 then q.attempts else q.firstAt
+        firstSourceAt := if yes && q.sourceCertified == 0 then q.attempts else q.firstSourceAt
+        minDepth := lower q.minDepth used
+        minSourceDepth := if yes then lower q.minSourceDepth used else q.minSourceDepth
+        minPathHB := lower q.minPathHB (pathHB + c - h) }
     catch _ =>
       s.modify fun q => {q with certificateFailures := q.certificateFailures+1}
     return
@@ -142,7 +143,7 @@ example {α : Type} (p q r : Set α) :
 -- constructor for a cross-sort relation, so a depth/cap failure is expected.
 example {R C : Type} (M : R → C → Prop) :
     ∃ A : R ⊕ C → R ⊕ C → Prop,
-      Symmetric A ∧ Irreflexive A ∧ ∀ r c, A (Sum.inl r) (Sum.inr c) ↔ M r c := by
+      (∀ a b, A a b → A b a) ∧ (∀ a, ¬ A a a) ∧ ∀ r c, A (Sum.inl r) (Sum.inr c) ↔ M r c := by
   bounded_headroom "hidden_sum_relation" Set.image_union
   let A : R ⊕ C → R ⊕ C → Prop := fun x y =>
     match x, y with
