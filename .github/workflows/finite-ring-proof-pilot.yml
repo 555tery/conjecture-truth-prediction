@@ -1,0 +1,53 @@
+name: Finite ring proof transport pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/proof_transport/finite_ring/**'
+      - '.github/workflows/finite-ring-proof-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-ring-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Regenerate frozen train and validation only
+        run: |
+          python experiments/morphism_pilot/proof_transport/finite_ring/regenerate-finite-ring-train-validation.py /tmp/finite-ring/corpus
+          python experiments/morphism_pilot/proof_transport/finite_ring/audit-finite-ring-interpretations.py /tmp/finite-ring/corpus
+      - name: Emit pure decidable proof certificates
+        run: python experiments/morphism_pilot/proof_transport/finite_ring/emit-finite-ring-lean.py /tmp/finite-ring/corpus /tmp/finite-ring/certificates --method decide
+      - name: Check nine certificates and audit all printed axioms
+        run: |
+          python experiments/morphism_pilot/proof_transport/finite_ring/verify-finite-ring-lean.py /tmp/finite-ring/certificates experiments/morphism_pilot /tmp/finite-ring/verification --timeout 180
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-ring-proof-workload
+          path: /tmp/finite-ring
+      - name: Report certified and unknown cases
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/finite-ring/verification/LEAN_PURE_DECIDE_REPORT.json')
+          assert p.exists(), 'No verification report; all unfinished cases remain unknown'
+          x=json.loads(p.read_text())
+          print(f"Pure decide certified: {x['certified']}/9; unknown: {x['unknown']}/9")
+          assert x['certified']==9, 'Uncertified case(s) remain unknown, not false labels'
+          PY
+

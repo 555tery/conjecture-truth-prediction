@@ -1,0 +1,74 @@
+{
+  "scope": "No heldout labels or inputs read. Independent entrywise GF2 matrix products, exact group/Grassmann/Jordan formulas, unordered tuple enumeration, all-source-pair witness verification.",
+  "sourceSha256": "2e7ee129dcfe4b7e1e3938d372273770e5751cab39325515b21f1c39feffc377",
+  "cases": {
+    "BP2-M3": {
+      "sourcePairChecks": 16,
+      "unaryChecks": 511,
+      "rootChecks": 57,
+      "exactCountingFormula": 56
+    },
+    "BP3-M3": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 511,
+      "rootChecks": 57,
+      "exactCountingFormula": 168
+    },
+    "BP3-M4": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 65535,
+      "rootChecks": 801,
+      "exactCountingFormula": 10080
+    },
+    "SR2-M3": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 511,
+      "pairChecks": 210,
+      "independentUnorderedTuples": 42,
+      "rootChecks": 21
+    },
+    "SR2-M4": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 65535,
+      "pairChecks": 49455,
+      "independentUnorderedTuples": 3675,
+      "rootChecks": 315
+    },
+    "SR3-M3": {
+      "sourcePairChecks": 0,
+      "unaryChecks": 511,
+      "pairChecks": 210,
+      "independentUnorderedTuples": 0,
+      "rootChecks": 21
+    },
+    "SR3-M4": {
+      "sourcePairChecks": 256,
+      "unaryChecks": 65535,
+      "pairChecks": 49455,
+      "independentUnorderedTuples": 15540,
+      "rootChecks": 315
+    },
+    "TP3-M3": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 512,
+      "exactJordanCount": 42
+    },
+    "TP3-M4": {
+      "sourcePairChecks": 64,
+      "unaryChecks": 65536,
+      "exactJordanCount": 1260
+    },
+    "TP4-M3": {
+      "sourcePairChecks": 0,
+      "unaryChecks": 512,
+      "exactJordanCount": 0
+    },
+    "TP4-M4": {
+      "sourcePairChecks": 256,
+      "unaryChecks": 65536,
+      "exactJordanCount": 2520
+    }
+  },
+  "trainManifestSha256": "662ae67c2f839fd604ef85db599b46889afc8f6d06c2da42a75dc6ac0fe296de",
+  "validationManifestSha256": "9b7e03e566f82935262d83a541e8a6c5880b7b9ea328d53f181688fc862ea831"
+}

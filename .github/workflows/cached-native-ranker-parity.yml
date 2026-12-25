@@ -1,0 +1,44 @@
+name: Cached native ranker parity
+on:
+  push:
+    paths:
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/dynamic-callback/**'
+      - '.github/workflows/cached-native-ranker-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual/dynamic-callback
+    env:
+      PYTHONPATH: ../:../../
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Compile exact native filter and ranking features
+        run: |
+          g++ -O3 -std=c++17 -shared -fPIC post_gac_features.cpp -o post_gac_features.so
+          g++ -O3 -std=c++17 -shared -fPIC compiled_pair_factor.cpp -o compiled_pair_factor_native.so
+          g++ -O3 -std=c++17 -shared -fPIC native_gac.cpp -o native_gac_impl.so
+      - name: Seeded model/cache exact parity on synthetic cases only
+        run: |
+          set -o pipefail
+          python -m unittest -v test_dynamic_callback 2>&1 | tee /tmp/dynamic-parity.log
+          grep -q 'Ran 4 tests' /tmp/dynamic-parity.log
+          ! grep -qi 'skipped' /tmp/dynamic-parity.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cached-ranker-parity
+          path: /tmp/dynamic-parity.log
