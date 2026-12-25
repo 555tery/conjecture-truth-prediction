@@ -1,0 +1,268 @@
+{
+  "cohort": {
+    "schema": "actual-mathlib-trace-cohort-v3",
+    "mathlibCommit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "selection": "Committed before extraction: fourteen Mathlib modules selected by module family and source line counts only, excluding v1/v2 extracted modules. No tactic traces or new outcomes were inspected. Long source files prioritized prospectively.",
+    "reserveNotExecuted": [
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Analysis.Convex.Basic"
+    ],
+    "excludedDependencyPrefixes": [
+      "Mathlib.Order.Interval",
+      "Mathlib.Analysis.Convex"
+    ],
+    "excludeValidationFamiliesFromTrain": [
+      "Mathlib.Combinatorics.SimpleGraph",
+      "Mathlib.RingTheory.Ideal",
+      "Mathlib.Topology.Connected"
+    ],
+    "modules": [
+      {
+        "module": "Mathlib.GroupTheory.Coset.Basic",
+        "split": "train",
+        "family": "group",
+        "sourceLines": 573,
+        "blob": "8debda0f0a97944fb4dcbe4fe3d2c45953df5335"
+      },
+      {
+        "module": "Mathlib.GroupTheory.Perm.Cycle.Type",
+        "split": "train",
+        "family": "group",
+        "sourceLines": 821,
+        "blob": "f521165631331315e5a47253b488fd7d0d9c69d6"
+      },
+      {
+        "module": "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+        "split": "train",
+        "family": "group",
+        "sourceLines": 1009,
+        "blob": "6b80ac00cf699a8c182a0a2c48ce8a6e530fd4be"
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Dimension.Finite",
+        "split": "train",
+        "family": "linear",
+        "sourceLines": 574,
+        "blob": "7c0abb8ca245ffd25fdc52d26b43f1ede5555ca5"
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "split": "train",
+        "family": "linear",
+        "sourceLines": 860,
+        "blob": "3e550e96b5bb96f92a816c2f0739836af7657325"
+      },
+      {
+        "module": "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+        "split": "train",
+        "family": "polynomial",
+        "sourceLines": 513,
+        "blob": "53dad4ccf809ac246419ef8a9d207dff814b0d89"
+      },
+      {
+        "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+        "split": "train",
+        "family": "polynomial",
+        "sourceLines": 796,
+        "blob": "299e32a90e27192d5dd5dc7e232a318fbe1152fa"
+      },
+      {
+        "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+        "split": "validation",
+        "family": "simplegraph",
+        "sourceLines": 1177,
+        "blob": "1e96c37bf06741f7c8ca49c3e0ef9b4dd42a8149"
+      },
+      {
+        "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+        "split": "validation",
+        "family": "simplegraph",
+        "sourceLines": 1091,
+        "blob": "6c0fcffbe1cbcb9cb89f0dd306442ca913a6eca9"
+      },
+      {
+        "module": "Mathlib.Combinatorics.SimpleGraph.Maps",
+        "split": "validation",
+        "family": "simplegraph",
+        "sourceLines": 937,
+        "blob": "ec75277720459511a67f1f469ab2b5681342b9fa"
+      },
+      {
+        "module": "Mathlib.RingTheory.Ideal.Operations",
+        "split": "validation",
+        "family": "ideal",
+        "sourceLines": 1386,
+        "blob": "a7ea57e845d8d1139b821f320fb687ece4b6ae31"
+      },
+      {
+        "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+        "split": "validation",
+        "family": "ideal",
+        "sourceLines": 1217,
+        "blob": "52b8f8f5ab8721232f1f1fe08a668a4531690d0d"
+      },
+      {
+        "module": "Mathlib.Topology.Connected.Basic",
+        "split": "validation",
+        "family": "connected",
+        "sourceLines": 818,
+        "blob": "fe2cd387ef92ae4c77fc2cdb4c0448256d7b673f"
+      },
+      {
+        "module": "Mathlib.Topology.Connected.PathConnected",
+        "split": "validation",
+        "family": "connected",
+        "sourceLines": 767,
+        "blob": "595f9739708aeaf0532bfa40ce3d7c4e821df137"
+      }
+    ],
+    "priorExcludedModules": [
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Data.List.Rotate",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.List.Sort",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.Nat.GCD.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Order.Filter.Basic",
+      "Mathlib.Topology.MetricSpace.Pseudo.Basic"
+    ]
+  },
+  "inputRowsByModule": {
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas": 133,
+    "Mathlib.Algebra.Polynomial.Eval.Defs": 100,
+    "Mathlib.Combinatorics.SimpleGraph.Basic": 179,
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": 215,
+    "Mathlib.Combinatorics.SimpleGraph.Maps": 88,
+    "Mathlib.GroupTheory.Coset.Basic": 60,
+    "Mathlib.GroupTheory.Perm.Cycle.Type": 178,
+    "Mathlib.GroupTheory.SpecificGroups.Cyclic": 184,
+    "Mathlib.LinearAlgebra.Dimension.Finite": 107,
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": 164,
+    "Mathlib.RingTheory.Ideal.Operations": 252,
+    "Mathlib.RingTheory.Ideal.Quotient.Operations": 104,
+    "Mathlib.Topology.Connected.Basic": 130,
+    "Mathlib.Topology.Connected.PathConnected": 112
+  },
+  "splits": {
+    "train": {
+      "input": 926,
+      "kept": 921,
+      "uniqueNonTerminalStates": 921,
+      "distinctCrossSplitOverlap": 0,
+      "duplicateTransition": 5
+    },
+    "validation": {
+      "input": 1080,
+      "kept": 1070,
+      "uniqueNonTerminalStates": 1066,
+      "distinctCrossSplitOverlap": 0,
+      "duplicateTransition": 10
+    }
+  },
+  "proofValuesExposed": false,
+  "duplicatesUseRawHashesNotIsomorphism": true,
+  "trajectoryEvents": {
+    "train": {
+      "observedEvents": 1016,
+      "observedBlocks": 439,
+      "acceptedRawEvents": 926,
+      "barriers": 90,
+      "contiguousFocusedPaths": 400,
+      "pathLengthHistogram": {
+        "1": 187,
+        "2": 92,
+        "3": 48,
+        "4": 35,
+        "5": 11,
+        "6": 8,
+        "7": 6,
+        "8": 6,
+        "9": 2,
+        "10": 3,
+        "11": 1,
+        "19": 1
+      },
+      "multiStepPaths": 213,
+      "nonterminalPathLengthHistogram": {
+        "0": 186,
+        "1": 92,
+        "2": 49,
+        "3": 35,
+        "4": 11,
+        "5": 8,
+        "6": 6,
+        "7": 5,
+        "8": 3,
+        "9": 3,
+        "10": 1,
+        "18": 1
+      },
+      "nonterminalWindows": {
+        "2": 315,
+        "3": 193,
+        "4": 120,
+        "5": 82
+      },
+      "nonterminalPathsAtLeastFourSteps": 38,
+      "maxSteps": 19,
+      "focusedClosedPaths": 397,
+      "completeObservedFocusedBlockChains": 394,
+      "fullTheoremProofClaim": false
+    },
+    "validation": {
+      "observedEvents": 1305,
+      "observedBlocks": 597,
+      "acceptedRawEvents": 1080,
+      "barriers": 225,
+      "contiguousFocusedPaths": 479,
+      "pathLengthHistogram": {
+        "1": 180,
+        "2": 143,
+        "3": 85,
+        "4": 37,
+        "5": 17,
+        "6": 8,
+        "7": 3,
+        "8": 4,
+        "10": 1,
+        "15": 1
+      },
+      "multiStepPaths": 299,
+      "nonterminalPathLengthHistogram": {
+        "0": 176,
+        "1": 147,
+        "2": 83,
+        "3": 38,
+        "4": 18,
+        "5": 8,
+        "6": 3,
+        "7": 4,
+        "9": 1,
+        "14": 1
+      },
+      "nonterminalWindows": {
+        "2": 305,
+        "3": 149,
+        "4": 76,
+        "5": 41
+      },
+      "nonterminalPathsAtLeastFourSteps": 35,
+      "maxSteps": 15,
+      "focusedClosedPaths": 472,
+      "completeObservedFocusedBlockChains": 467,
+      "fullTheoremProofClaim": false
+    }
+  },
+  "verifiedCI": {
+    "runId": 51818799907,
+    "jobId": 160200653821,
+    "sourceCommit": "e037a8f21cb3b8b0047d2c7adbb215e853664550",
+    "conclusion": "success",
+    "artifactId": 17861503313,
+    "artifactBytes": 7035471,
+    "artifactZipSHA256": "61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc",
+    "url": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51818799907/artifacts/17861503313",
+    "auditSource": "Workflow output of pack_traces.py"
+  }
+}
