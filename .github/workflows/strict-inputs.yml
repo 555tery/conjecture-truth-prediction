@@ -1,0 +1,31 @@
+name: Strict two-input statement
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/heldout_burnside/strict_inputs/**'
+      - '.github/workflows/strict-inputs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Typecheck endpoint theories and exact goal, no gold proof imported
+        working-directory: experiments/morphism_pilot
+        run: |
+          mkdir -p .lake/build/lib/lean
+          lake env lean --root=heldout_burnside/strict_inputs -o .lake/build/lib/lean/BurnsideInput.olean heldout_burnside/strict_inputs/BurnsideInput.lean
+          lake env lean --root=heldout_burnside/strict_inputs -o .lake/build/lib/lean/JespersInput.olean heldout_burnside/strict_inputs/JespersInput.lean
+          lake env lean --root=heldout_burnside/strict_inputs heldout_burnside/strict_inputs/StrictBenchmark.lean
