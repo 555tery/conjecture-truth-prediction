@@ -1,0 +1,62 @@
+name: Post-GAC residual prospective comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/gnn/post_gac_residual.py'
+      - 'experiments/morphism_pilot/gnn/prepare_*residual.py'
+      - 'experiments/morphism_pilot/gnn/evaluate_*residual.py'
+      - '.github/workflows/post-gac-residual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [matched, switch]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install NumPy and SciPy
+        run: |
+          python -m pip install numpy scipy
+          python -m unittest test_post_gac_residual
+      - name: Generate fixed prospective families
+        run: |
+          if [ "${{ matrix.dataset }}" = matched ]; then
+            python matched-selector-residual.py /tmp/residual
+            python prepare_post_gac_residual.py /tmp/residual/RESIDUAL_MANIFEST.json /tmp/residual/residual-frontiers.jsonl.gz /tmp/trainval.jsonl.gz --symbolic /tmp/residual/residual-symbolic.jsonl.gz
+          else
+            python residual-switch-suite/generate.py /tmp/residual
+            python prepare_switch_residual.py /tmp/residual /tmp/trainval.jsonl.gz
+          fi
+      - name: Train and freeze predetermined models before test preparation
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python post_gac_residual.py /tmp/trainval.jsonl.gz /tmp/models --steps 400 --seeds 17 71 271
+      - name: Frozen test evaluation, no tuning
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          if [ "${{ matrix.dataset }}" = matched ]; then
+            python prepare_post_gac_residual.py /tmp/residual/RESIDUAL_MANIFEST.json /tmp/residual/residual-frontiers.jsonl.gz /tmp/test.jsonl.gz --symbolic /tmp/residual/residual-symbolic.jsonl.gz --frozen-test
+            python evaluate_post_gac_residual.py /tmp/test.jsonl.gz /tmp/models /tmp/residual/RESIDUAL_MANIFEST.json /tmp/test-results.json --recursive --repeats 3
+          else
+            python prepare_switch_residual.py /tmp/residual /tmp/test.jsonl.gz --frozen-test
+            python evaluate_switch_residual.py /tmp/residual /tmp/test.jsonl.gz /tmp/models /tmp/test-results.json --repeats 1
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: residual-${{ matrix.dataset }}
+          path: |
+            /tmp/models
+            /tmp/test-results.json
