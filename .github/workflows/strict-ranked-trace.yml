@@ -48,11 +48,10 @@ jobs:
           s=(lane/"StrictAttemptRanked.lean").read_text()
           assert s.count("budget 5000")==1 and s.count("theorem StrictBenchmark.discoveredRanked")==1
           s=s.replace("__POLICY__",sys.argv[1]).replace("budget 5000","budget 10000")
-          s=s.replace("theorem StrictBenchmark.discoveredRanked","set_option StrictSearchRanked.strictRankedTrace true in\ntheorem StrictBenchmark.discoveredRanked")
           (lane/"RankedTraceRun.lean").write_text(s)
           PY
             set +e
-            timeout 180s lake env lean --root="$lane" "$lane/RankedTraceRun.lean" > "/tmp/strict-ranked-trace/$mode.log" 2>&1
+            STRICT_RANKED_TRACE=1 timeout 180s lake env lean --root="$lane" "$lane/RankedTraceRun.lean" > "/tmp/strict-ranked-trace/$mode.log" 2>&1
             rc=$?
             set -e
             cat "/tmp/strict-ranked-trace/$mode.log"

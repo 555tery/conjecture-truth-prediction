@@ -7,10 +7,8 @@ open Lean Meta Elab Tactic
 
 namespace StrictSearchRanked
 
-register_option strictRankedTrace : Bool := { defValue := false, descr := "Record evaluator-only traces" }
-
 private def traceEnabled : CoreM Bool := do
-  return strictRankedTrace.get (← getOptions)
+  return (← IO.getEnv "STRICT_RANKED_TRACE") == some "1"
 
 private def appendTrace (kind policy : String) (payload : Json) : IO Unit := do
   IO.FS.withFile s!"/tmp/strict-ranked-{kind}-{policy}.jsonl" .append fun h =>
