@@ -1,0 +1,63 @@
+{
+  "scope": "train and validation only; test not inspected",
+  "method": "Independent frozenset direct-table GAC and fixed eager DFS with exact probes; reconstruct ALL structurally observed complete survivor groups, labels, costs, regret, graph records and file hashes.",
+  "cohorts": {
+    "train": {
+      "gacChecks": 1574,
+      "graphs": 1221,
+      "positive": 176,
+      "negative": 1045,
+      "baselineCost": 14414,
+      "groups": 787,
+      "presentations": 120,
+      "parents": 787,
+      "regrets": 142
+    },
+    "train-extra-360": {
+      "gacChecks": 4710,
+      "graphs": 3656,
+      "positive": 502,
+      "negative": 3154,
+      "baselineCost": 43954,
+      "groups": 2355,
+      "presentations": 360,
+      "parents": 2355,
+      "regrets": 360
+    },
+    "train-extra-720": {
+      "gacChecks": 9450,
+      "graphs": 7395,
+      "positive": 1008,
+      "negative": 6387,
+      "baselineCost": 87513,
+      "groups": 4725,
+      "presentations": 720,
+      "parents": 4725,
+      "regrets": 739
+    },
+    "validation": {
+      "filtered": 29,
+      "presentations": 40,
+      "parents": 48,
+      "gacChecks": 29,
+      "groups": 12,
+      "graphs": 8,
+      "positive": 7,
+      "negative": 1,
+      "baselineCost": 14,
+      "terminal": 7
+    },
+    "validation-extra-48": {
+      "terminal": 45,
+      "presentations": 48,
+      "parents": 115,
+      "gacChecks": 137,
+      "graphs": 75,
+      "positive": 70,
+      "negative": 5,
+      "baselineCost": 154,
+      "groups": 59,
+      "filtered": 11
+    }
+  }
+}

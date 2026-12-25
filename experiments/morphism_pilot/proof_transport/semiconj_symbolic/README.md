@@ -22,3 +22,7 @@ node /path/to/semiconj-symbolic-port/frontiers.mjs /tmp/semiconj
 ```
 
 This emits separated `frontier-inputs.jsonl`, `frontier-evaluator-labels.jsonl`, and `frontier-evaluator-groups.jsonl`. A partial child is positive iff at least one exact valid complete chart extends it. All complete maps have been enumerated, so each included sibling group is complete; absent children have no survivor of the sound local necessary filter. The input file contains only case, prefix and candidate, not any exact label, residual or completion count. Use case-wise group splits.
+
+Each theorem proof is wrapped in Mathlib's `#count_heartbeats in` command, which measures elaboration work independently of import startup. Verification records the reported heartbeat counts and per-file wall time. Compare one-step bridge and transport combined against stock induction on identical charts, rather than interpreting process startup variation as proof cost.
+
+Optional leakage-free syntax baseline: run `syntax-cost-features.mjs /tmp/semiconj` after frontier generation. It emits per-candidate upper/lower expansion-work estimates using only visible source/target monomial counts and assigned coefficient syntax. No evaluator label, residual, proof or completion count is accessed. Compare learned heartbeat ranking against this deterministic baseline as well as a simple fixed proof-template order.

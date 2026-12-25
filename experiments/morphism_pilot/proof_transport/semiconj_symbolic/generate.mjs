@@ -80,10 +80,12 @@ for(const c of contexts){
   const name="Candidate_"+r.id.slice(-10);
   let text=inputLean+`\nnamespace ${name}\n\ndef chart (p : ℤ × ℤ) : ℤ := ${chart(r.coefficients)}\n\n`;
   if(r.label){
-   text+=`theorem one_step : Function.Semiconj chart Input.next Input.scalar := by
+   text+=`#count_heartbeats in
+theorem one_step : Function.Semiconj chart Input.next Input.scalar := by
   rintro ⟨x, y⟩
   simp [chart, Input.next, Input.scalar] <;> ring
 
+#count_heartbeats in
 theorem transported (n : ℕ) (u : ℤ × ℤ) :
     chart ((Input.next^[n]) u) = (Input.scalar^[n]) (chart u) :=
   (one_step.iterate_right n) u
@@ -93,7 +95,8 @@ theorem transported (n : ℕ) (u : ℤ × ℤ) :
 `;
   }else{
    const [x,y]=r.witness;
-   text+=`theorem refutation : ¬ Function.Semiconj chart Input.next Input.scalar := by
+   text+=`#count_heartbeats in
+theorem refutation : ¬ Function.Semiconj chart Input.next Input.scalar := by
   intro h
   have he := h ((${x}, ${y}) : ℤ × ℤ)
   norm_num [chart, Input.next, Input.scalar] at he
@@ -108,6 +111,7 @@ theorem transported (n : ℕ) (u : ℤ × ℤ) :
   if(r.label){
    const bname="Stock_"+r.id.slice(-10);
    const stock=inputLean+`\nnamespace ${bname}\n\ndef chart (p : ℤ × ℤ) : ℤ := ${chart(r.coefficients)}\n\n
+#count_heartbeats in
 theorem stock_baseline (n : ℕ) (u : ℤ × ℤ) :
     chart ((Input.next^[n]) u) = (Input.scalar^[n]) (chart u) := by
   induction n generalizing u with

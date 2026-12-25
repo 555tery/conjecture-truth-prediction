@@ -1,0 +1,544 @@
+{
+  "scope": "post-lock explanatory audit, no feature/model change or test tuning; signature comprises exact integer/rational multisets fixing all 131 aggregate features, including variance before square root and support counts before logs",
+  "counts": {
+    "regretPairs": 50,
+    "PN": 46,
+    "scalarTie": 33,
+    "scalarTiePN": 31,
+    "exactSignatureCollision": 33,
+    "exactSignatureCollisionPN": 31,
+    "PP": 4,
+    "scalarTiePP": 2,
+    "exactSignatureCollisionPP": 2
+  },
+  "collisions": [
+    {
+      "group": "LIN-FRONTIER-e37d646c975ded1035c41daaf25d854209e968a794858c158f59369cfb10e306",
+      "ids": [
+        "LIN-test-004-S0002",
+        "LIN-test-004-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        4,
+        6
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-9fef5fd3b23e3c7a85673875b3219c2c24c6e0787da9daa95f66fc35ab4a905a",
+      "ids": [
+        "LIN-test-005-S0002",
+        "LIN-test-005-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        6
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-8aaffcd2f6aba8ba52461ba0a5e8a7f377b9bcf127749a0fb2cda14438fe57eb",
+      "ids": [
+        "LIN-test-008-S0000",
+        "LIN-test-008-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        13,
+        24
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-31844ac05726e844e4afcbea3d2d4b00f467154f9536421a52615f32b01c464d",
+      "ids": [
+        "LIN-test-008-S0002",
+        "LIN-test-008-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        10,
+        12
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-03f1e44a742e6039bb296640bc5345d13b76013bd257dc394d61e3413434e8e2",
+      "ids": [
+        "LIN-test-008-S0004",
+        "LIN-test-008-S0005"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        3,
+        4
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-eddf0e830076bbfa6d2f35093ca945aea21c742893dfa5bafd31032344be49ed",
+      "ids": [
+        "LIN-test-011-S0000",
+        "LIN-test-011-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        10,
+        24
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-db354fc777d1416121f3a1c1b4a31bc83a620ecade2daa14cc2f6215fae09fa7",
+      "ids": [
+        "LIN-test-011-S0002",
+        "LIN-test-011-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        15
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-885f5158af14cc6d747da9fe1f72152f1d7b880ec7ad2b9f2b5642111b1de0d7",
+      "ids": [
+        "LIN-test-011-S0004",
+        "LIN-test-011-S0005"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        4,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-f664acaeb99c12b0733f529749576a40b0177d68e322e44d70e69628931a24ac",
+      "ids": [
+        "LIN-test-013-S0002",
+        "LIN-test-013-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        4,
+        9
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-5d9f8c949c7b5af5d37ea006fc895e174c0af2cd483b81015e24e35b0f1704bd",
+      "ids": [
+        "LIN-test-017-S0002",
+        "LIN-test-017-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        6,
+        7
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-5cfe71205b4e673883e7357b625da35aa01a6fc2960e81f82f5a555e7a5a11db",
+      "ids": [
+        "LIN-test-022-S0000",
+        "LIN-test-022-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        16,
+        30
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-0a2a2b1f7474dbc949e2661cc07d61a90768662e3595eaebe84d8da12bc753f7",
+      "ids": [
+        "LIN-test-022-S0002",
+        "LIN-test-022-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        13,
+        12
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-7a6f5ed135da98a3cee084a46c9284ebe3cc062ebe206bcac87612286aeb60ec",
+      "ids": [
+        "LIN-test-022-S0004",
+        "LIN-test-022-S0005"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        10,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-04586ed893b8e21279e8544baebf27cbb84b7607cc30ab0d4c7d6059d82e2c37",
+      "ids": [
+        "LIN-test-025-S0000",
+        "LIN-test-025-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        10,
+        27
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-0280dff548faf240176952ebcf5ec911c690a83c5d4468eef4d552f7bfc902b5",
+      "ids": [
+        "LIN-test-025-S0002",
+        "LIN-test-025-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        15
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-de632881f972f88a40a74663b6e688e9fcabff140ff3a0ed966f2dec1ad4e123",
+      "ids": [
+        "LIN-test-025-S0004",
+        "LIN-test-025-S0005"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        4,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-c5c55a1243af60fbb3df5f1caff3682712da350796b766df657c0f27ed3911d8",
+      "ids": [
+        "LIN-test-031-S0000",
+        "LIN-test-031-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        27,
+        13
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-cdc8ba33a5adc8081ca0c4a2313afd1bcaf60e170300e7bcc12af7dea030fb68",
+      "ids": [
+        "LIN-test-031-S0008",
+        "LIN-test-031-S0009"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        10,
+        9
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-b7c3ad97b2625b7b271a597b9caee2d17e4d32a85d3834b10a82417397815995",
+      "ids": [
+        "LIN-test-031-S0010",
+        "LIN-test-031-S0011"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-fa688336a760373e1b0bbdbceb2720fa0be9b0e20902c48c5537fa79e091ad50",
+      "ids": [
+        "LIN-test-032-S0000",
+        "LIN-test-032-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        28,
+        27
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-818b0c3be3749dedbf8203fe0dcf0b04a72682fc54c82706b0c0cb235459e7bb",
+      "ids": [
+        "LIN-test-032-S0002",
+        "LIN-test-032-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        12,
+        13
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-cce4838a9043d879ae2bc4e6698067017f25b868e59f550b969d2117175a8e6b",
+      "ids": [
+        "LIN-test-032-S0006",
+        "LIN-test-032-S0007"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        3,
+        7
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-5e3c08d9bcd1a2a2dd4e288cc8c21a6eb4a7f036163224059a03a6207f5a751f",
+      "ids": [
+        "LIN-test-033-S0004",
+        "LIN-test-033-S0005"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        3,
+        4
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-4800d31dba79eefffbbad52548eab8792bd2200563db58a880fbcda61df86f32",
+      "ids": [
+        "LIN-test-037-S0000",
+        "LIN-test-037-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        31,
+        10
+      ],
+      "labels": [
+        1,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-586be4e29d923b0b8f6747bc9ff8c080432417b20feb1b8f42463e3dc5f34001",
+      "ids": [
+        "LIN-test-037-S0002",
+        "LIN-test-037-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        15,
+        13
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-9a367a842e9de2ae4fc065ee238ef24a7417f59a79b221a1247395eff2c95bbc",
+      "ids": [
+        "LIN-test-037-S0006",
+        "LIN-test-037-S0007"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        6,
+        4
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-28e3e5498aaae0a9caa448f48a4e0eec84689639f8dc57644501c670310bb8fb",
+      "ids": [
+        "LIN-test-037-S0008",
+        "LIN-test-037-S0009"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        9
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-8af982adc16aac0971ba5ecbb3240aa1b9e84d5fe03766796570b344df6597b4",
+      "ids": [
+        "LIN-test-037-S0010",
+        "LIN-test-037-S0011"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        4,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-b8cd46b77d214b84d62cfd15c256fa9de145acc5fca5ae727d03e6cabb8937a5",
+      "ids": [
+        "LIN-test-038-S0003",
+        "LIN-test-038-S0004"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        3,
+        7
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-4f35d9ff53b900698e7cbb7afae05195fe8cbab95c28aa92c7514fe43fdb6096",
+      "ids": [
+        "LIN-test-039-S0000",
+        "LIN-test-039-S0001"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        25,
+        24
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-94163838594a730a1d40be1e859bf97c8f1d11c2c83c65934dbc4b7b5b7004f2",
+      "ids": [
+        "LIN-test-039-S0002",
+        "LIN-test-039-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        12,
+        10
+      ],
+      "labels": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-54528396d269bd283a08b066ab5b82e925e2310454f30d1fe655727bee2e6714",
+      "ids": [
+        "LIN-test-039-S0006",
+        "LIN-test-039-S0007"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        4
+      ],
+      "labels": [
+        1,
+        1
+      ]
+    },
+    {
+      "group": "LIN-FRONTIER-3809d696953517496b7b40583c8012714c3e019693b6dc475aaa6ad9e1b4b23c",
+      "ids": [
+        "LIN-test-047-S0002",
+        "LIN-test-047-S0003"
+      ],
+      "scalarEqual": true,
+      "costs": [
+        7,
+        3
+      ],
+      "labels": [
+        1,
+        0
+      ]
+    }
+  ]
+}

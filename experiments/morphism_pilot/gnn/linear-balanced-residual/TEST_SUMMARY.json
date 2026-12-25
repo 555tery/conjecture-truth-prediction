@@ -1,0 +1,1700 @@
+{
+  "baselines": {
+    "frontiers": {
+      "grammar": {
+        "totalWork": 2622,
+        "oracleWork": 2445,
+        "pairCount": 50,
+        "weightedConcordance": 0.5
+      },
+      "symbolic": {
+        "totalWork": 2577,
+        "oracleWork": 2445,
+        "pairCount": 50,
+        "weightedConcordance": 0.57
+      },
+      "exact-symbolic": {
+        "totalWork": 2577,
+        "oracleWork": 2445,
+        "pairCount": 50,
+        "weightedConcordance": 0.57
+      },
+      "pair": {
+        "totalWork": 2577,
+        "oracleWork": 2445,
+        "pairCount": 50,
+        "weightedConcordance": 0.69
+      }
+    },
+    "recursive": {
+      "grammar": {
+        "work": 1159,
+        "median": {
+          "wall": 0.195624516999942,
+          "setup": 0.002885584999603452,
+          "filter": 0.1888029360047767,
+          "rank": 0.0
+        }
+      },
+      "symbolic": {
+        "work": 1114,
+        "median": {
+          "wall": 0.24338555399936013,
+          "setup": 0.014934946999346721,
+          "filter": 0.21205099300368602,
+          "rank": 0.009882090998871718
+        }
+      },
+      "exact-symbolic": {
+        "work": 1114,
+        "median": {
+          "wall": 0.22522287799984042,
+          "setup": 0.013082270998893364,
+          "filter": 0.18657386200766268,
+          "rank": 0.019204162006644765
+        }
+      },
+      "pair": {
+        "work": 1120,
+        "median": {
+          "wall": 0.23479642699976466,
+          "setup": 0.016829937000693462,
+          "filter": 0.19961538100051257,
+          "rank": 0.01350291400194692
+        }
+      }
+    }
+  },
+  "cohorts": {
+    "30": {
+      "linear-residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27869732400222347,
+              "ranking": 0.03530512400129737,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24516252000057648,
+              "ranking": 0.03099837299896535,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24379131900013817,
+              "ranking": 0.031245604996456677,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2558837210009794,
+            "ranking": 0.0325163673322398,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24379131900013817,
+              0.27869732400222347
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25329955899815104,
+              "ranking": 0.03947950300062075,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2513156989989511,
+              "ranking": 0.040712294999138976,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2533564020004633,
+              "ranking": 0.04151635600192094,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2526572199991885,
+            "ranking": 0.04056938466722689,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2513156989989511,
+              0.2533564020004633
+            ]
+          }
+        }
+      },
+      "mlp": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24866503399971407,
+              "ranking": 0.033526482003708225,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2580,
+              "frontierConcordance": 0.55,
+              "recursiveWork": 1117,
+              "wall": 0.24680522100061353,
+              "ranking": 0.04019016699976419,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2395097129988244,
+              "ranking": 0.030985240001427883,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2578,
+            "frontierConcordance": 0.5633333333333334,
+            "recursiveWork": 1115,
+            "wall": 0.244993322666384,
+            "ranking": 0.0349006296683001,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2580
+            ],
+            "recursiveWork": [
+              1114,
+              1117
+            ],
+            "wall": [
+              0.2395097129988244,
+              0.24866503399971407
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2687301960008881,
+              "ranking": 0.047504261000085535,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25900871600015307,
+              "ranking": 0.04575239099904138,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24578319600141185,
+              "ranking": 0.03996404599638481,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2578407026674843,
+            "ranking": 0.044406899331837245,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24578319600141185,
+              0.2687301960008881
+            ]
+          }
+        }
+      },
+      "residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2826055270015786,
+              "ranking": 0.03918929399651461,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27883651299998746,
+              "ranking": 0.03876345100115941,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24426138999751856,
+              "ranking": 0.03357586300035109,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2685678099996949,
+            "ranking": 0.03717620266600837,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24426138999751856,
+              0.2826055270015786
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2517827209999268,
+              "ranking": 0.04095199800349292,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.244485750999047,
+              "ranking": 0.03972149199944397,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.28365418100065654,
+              "ranking": 0.04915349400107516,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.25997421766654344,
+            "ranking": 0.04327566133467068,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.244485750999047,
+              0.28365418100065654
+            ]
+          }
+        }
+      }
+    },
+    "60": {
+      "linear-residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2372800689995529,
+              "ranking": 0.029134437001175684,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2368425390009179,
+              "ranking": 0.03046733699966353,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.23929173600117792,
+              "ranking": 0.0358485250008016,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.23780478133388291,
+            "ranking": 0.031816766333880274,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2368425390009179,
+              0.23929173600117792
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2901031609990241,
+              "ranking": 0.05033009300086633,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25003273500033174,
+              "ranking": 0.03889007799944011,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2796886109990737,
+              "ranking": 0.044588223997834575,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2732748356661432,
+            "ranking": 0.04460279833271367,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.25003273500033174,
+              0.2901031609990241
+            ]
+          }
+        }
+      },
+      "mlp": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2676,
+              "frontierConcordance": 0.43,
+              "recursiveWork": 1219,
+              "wall": 0.26225276800005304,
+              "ranking": 0.03358925000202362,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2676,
+              "frontierConcordance": 0.43,
+              "recursiveWork": 1216,
+              "wall": 0.30384386000014274,
+              "ranking": 0.041545793999375746,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2586,
+              "frontierConcordance": 0.51,
+              "recursiveWork": 1123,
+              "wall": 0.27152348900017387,
+              "ranking": 0.035287736997815955,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2646,
+            "frontierConcordance": 0.45666666666666667,
+            "recursiveWork": 1186,
+            "wall": 0.2792067056667899,
+            "ranking": 0.036807593666405104,
+            "inferenceStates": 305.3333333333333
+          },
+          "minMax": {
+            "frontierWork": [
+              2586,
+              2676
+            ],
+            "recursiveWork": [
+              1123,
+              1219
+            ],
+            "wall": [
+              0.26225276800005304,
+              0.30384386000014274
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2517845019997367,
+              "ranking": 0.041889349998655234,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.306408743999782,
+              "ranking": 0.05089178799835281,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.254049274999943,
+              "ranking": 0.04119927200144957,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2707475069998206,
+            "ranking": 0.04466013666615254,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2517845019997367,
+              0.306408743999782
+            ]
+          }
+        }
+      },
+      "residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24038728600044124,
+              "ranking": 0.03123114999698373,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.26273392099938064,
+              "ranking": 0.03266485400172314,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27902288599898384,
+              "ranking": 0.03754944100001012,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2607146976662686,
+            "ranking": 0.033815148332905665,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24038728600044124,
+              0.27902288599898384
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24687027699837927,
+              "ranking": 0.04040036299647909,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25167063399931067,
+              "ranking": 0.040313977002824686,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2529220089982118,
+              "ranking": 0.042118367001421575,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.25048763999863394,
+            "ranking": 0.04094423566690845,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24687027699837927,
+              0.2529220089982118
+            ]
+          }
+        }
+      }
+    },
+    "120": {
+      "linear-residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2774991860010232,
+              "ranking": 0.038845578005293646,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2350634770009492,
+              "ranking": 0.029311492999568145,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.26011948500172366,
+              "ranking": 0.030681899998398876,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.25756071600123204,
+            "ranking": 0.03294632366775355,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2350634770009492,
+              0.2774991860010232
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.29040476399995896,
+              "ranking": 0.04592983999873468,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24918676200104528,
+              "ranking": 0.039372246998937044,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25625714900161256,
+              "ranking": 0.04294891799963807,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.26528289166753893,
+            "ranking": 0.042750334999103266,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24918676200104528,
+              0.29040476399995896
+            ]
+          }
+        }
+      },
+      "mlp": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2673,
+              "frontierConcordance": 0.45,
+              "recursiveWork": 1210,
+              "wall": 0.2893009100012023,
+              "ranking": 0.04232202899720505,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2673,
+              "frontierConcordance": 0.45,
+              "recursiveWork": 1210,
+              "wall": 0.2638456249992487,
+              "ranking": 0.03645785199796592,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2676,
+              "frontierConcordance": 0.43,
+              "recursiveWork": 1213,
+              "wall": 0.31082252499800234,
+              "ranking": 0.04363957300029142,
+              "inferenceStates": 312
+            }
+          ],
+          "mean": {
+            "frontierWork": 2674,
+            "frontierConcordance": 0.44333333333333336,
+            "recursiveWork": 1211,
+            "wall": 0.2879896866661511,
+            "ranking": 0.04080648466515413,
+            "inferenceStates": 312
+          },
+          "minMax": {
+            "frontierWork": [
+              2673,
+              2676
+            ],
+            "recursiveWork": [
+              1210,
+              1213
+            ],
+            "wall": [
+              0.2638456249992487,
+              0.31082252499800234
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2526058829971589,
+              "ranking": 0.0409491830027946,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25948412200023085,
+              "ranking": 0.04559498100070414,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2995786970009249,
+              "ranking": 0.05152084400106105,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.27055623399943823,
+            "ranking": 0.046021669334853264,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2526058829971589,
+              0.2995786970009249
+            ]
+          }
+        }
+      },
+      "residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24920823300135453,
+              "ranking": 0.03186535499889942,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24892256699922655,
+              "ranking": 0.03243753500055391,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25458549800032415,
+              "ranking": 0.032552213999679225,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2509054326669684,
+            "ranking": 0.03228503466637752,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24892256699922655,
+              0.25458549800032415
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24732107599947994,
+              "ranking": 0.04003520799869875,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2500353069990524,
+              "ranking": 0.039415004000602494,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2731275309988632,
+              "ranking": 0.05291552800190402,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2568279713324652,
+            "ranking": 0.04412191333373509,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.24732107599947994,
+              0.2731275309988632
+            ]
+          }
+        }
+      }
+    },
+    "480": {
+      "linear-residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.23591233200295392,
+              "ranking": 0.0303171390019088,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.24202317199888057,
+              "ranking": 0.030937539000206016,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2400007589985762,
+              "ranking": 0.03006628100092712,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.23931208766680356,
+            "ranking": 0.030440319667680644,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.23591233200295392,
+              0.24202317199888057
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.26978643800066493,
+              "ranking": 0.03975651000109792,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27045854299967687,
+              "ranking": 0.04658286000176304,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.3029360310015363,
+              "ranking": 0.047365959999751794,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.28106033733395935,
+            "ranking": 0.044568443334204254,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.26978643800066493,
+              0.3029360310015363
+            ]
+          }
+        }
+      },
+      "mlp": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2667,
+              "frontierConcordance": 0.49,
+              "recursiveWork": 1204,
+              "wall": 0.26721232400041117,
+              "ranking": 0.03523881600176537,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2667,
+              "frontierConcordance": 0.49,
+              "recursiveWork": 1204,
+              "wall": 0.25716562400066323,
+              "ranking": 0.0332027450044734,
+              "inferenceStates": 312
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2667,
+              "frontierConcordance": 0.49,
+              "recursiveWork": 1204,
+              "wall": 0.2679854889984199,
+              "ranking": 0.036949253000784665,
+              "inferenceStates": 312
+            }
+          ],
+          "mean": {
+            "frontierWork": 2667,
+            "frontierConcordance": 0.49,
+            "recursiveWork": 1204,
+            "wall": 0.2641211456664981,
+            "ranking": 0.03513027133567448,
+            "inferenceStates": 312
+          },
+          "minMax": {
+            "frontierWork": [
+              2667,
+              2667
+            ],
+            "recursiveWork": [
+              1204,
+              1204
+            ],
+            "wall": [
+              0.25716562400066323,
+              0.2679854889984199
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2533520250003676,
+              "ranking": 0.04254844400111324,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25168682199955583,
+              "ranking": 0.04012027399994622,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2506916269985595,
+              "ranking": 0.04083964499886861,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2519101579994943,
+            "ranking": 0.041169454333309353,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2506916269985595,
+              0.2533520250003676
+            ]
+          }
+        }
+      },
+      "residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25435062899896366,
+              "ranking": 0.03488634499854015,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2440898599988941,
+              "ranking": 0.032436373996006296,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.26909278999710295,
+              "ranking": 0.03139816199973211,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.25584442633165355,
+            "ranking": 0.032906960331426184,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2440898599988941,
+              0.26909278999710295
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2541373110002496,
+              "ranking": 0.04183142100055193,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2558747030006998,
+              "ranking": 0.041276655995261535,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.29661393999731445,
+              "ranking": 0.04997188599782021,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.26887531799942127,
+            "ranking": 0.044359987664544555,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2541373110002496,
+              0.29661393999731445
+            ]
+          }
+        }
+      }
+    },
+    "1200": {
+      "linear-residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.23743683299835538,
+              "ranking": 0.029737039998508408,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27014125100004094,
+              "ranking": 0.03778655099722528,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2391981909995593,
+              "ranking": 0.029440720997627068,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.24892542499931855,
+            "ranking": 0.03232143733112025,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.23743683299835538,
+              0.27014125100004094
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2508259610008281,
+              "ranking": 0.04056016900085524,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2508375970000998,
+              "ranking": 0.03910261500186607,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.29724564899879624,
+              "ranking": 0.05057092700144494,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.266303068999908,
+            "ranking": 0.04341123700138875,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2508259610008281,
+              0.29724564899879624
+            ]
+          }
+        }
+      },
+      "mlp": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2658,
+              "frontierConcordance": 0.51,
+              "recursiveWork": 1195,
+              "wall": 0.281716071000119,
+              "ranking": 0.044090354001582455,
+              "inferenceStates": 310
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2604,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1141,
+              "wall": 0.2807970340013526,
+              "ranking": 0.03355152600170186,
+              "inferenceStates": 302
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2604,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1141,
+              "wall": 0.28608608400054436,
+              "ranking": 0.0414594349977051,
+              "inferenceStates": 302
+            }
+          ],
+          "mean": {
+            "frontierWork": 2622,
+            "frontierConcordance": 0.5499999999999999,
+            "recursiveWork": 1159,
+            "wall": 0.2828663963340053,
+            "ranking": 0.039700438333663136,
+            "inferenceStates": 304.6666666666667
+          },
+          "minMax": {
+            "frontierWork": [
+              2604,
+              2658
+            ],
+            "recursiveWork": [
+              1141,
+              1195
+            ],
+            "wall": [
+              0.2807970340013526,
+              0.28608608400054436
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.27116333599997233,
+              "ranking": 0.04605318699941563,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2493309079982282,
+              "ranking": 0.039704018998691026,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2648575279999932,
+              "ranking": 0.04770249400235116,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2617839239993979,
+            "ranking": 0.04448656666681927,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2493309079982282,
+              0.27116333599997233
+            ]
+          }
+        }
+      },
+      "residual": {
+        "full": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2417442819973985,
+              "ranking": 0.03198900700272134,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.25687992300163387,
+              "ranking": 0.03374728599965238,
+              "inferenceStates": 292
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.23946697600013067,
+              "ranking": 0.03278424099926269,
+              "inferenceStates": 292
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.24603039366638768,
+            "ranking": 0.03284017800054547,
+            "inferenceStates": 292
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.23946697600013067,
+              0.25687992300163387
+            ]
+          }
+        },
+        "tieOnly": {
+          "seeds": [
+            {
+              "seed": 17,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2490718399999423,
+              "ranking": 0.04199183600167089,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 271,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.3167395989999022,
+              "ranking": 0.05760547699765084,
+              "inferenceStates": 218
+            },
+            {
+              "seed": 71,
+              "frontierWork": 2577,
+              "frontierConcordance": 0.57,
+              "recursiveWork": 1114,
+              "wall": 0.2497192929981793,
+              "ranking": 0.04106140299745675,
+              "inferenceStates": 218
+            }
+          ],
+          "mean": {
+            "frontierWork": 2577,
+            "frontierConcordance": 0.57,
+            "recursiveWork": 1114,
+            "wall": 0.2718435773326746,
+            "ranking": 0.04688623866559283,
+            "inferenceStates": 218
+          },
+          "minMax": {
+            "frontierWork": [
+              2577,
+              2577
+            ],
+            "recursiveWork": [
+              1114,
+              1114
+            ],
+            "wall": [
+              0.2490718399999423,
+              0.3167395989999022
+            ]
+          }
+        }
+      }
+    }
+  }
+}

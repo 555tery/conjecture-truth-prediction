@@ -16,7 +16,8 @@ for(const x of files){
  let status="unknown";
  if(r.status===0&&clean)status="kernel-certified";
  await fs.writeFile(resolve(logDir,x.file+".log"),outText);
- const row={...x,status,exitCode:r.status,elapsedMs,signal:r.signal,error:r.error?.message};rows.push(row);console.log(JSON.stringify(row));
+ const heartbeats=[...outText.matchAll(/Used ([0-9]+) heartbeats/g)].map(m=>Number(m[1]));
+ const row={...x,status,exitCode:r.status,elapsedMs,heartbeats,signal:r.signal,error:r.error?.message};rows.push(row);console.log(JSON.stringify(row));
 }
 const report={rows,certified:rows.filter(x=>x.status==="kernel-certified").length,unknown:rows.filter(x=>x.status!=="kernel-certified").length,
  transport:rows.filter(x=>x.kind==="transport"&&x.status==="kernel-certified").length,refutation:rows.filter(x=>x.kind==="refutation"&&x.status==="kernel-certified").length,stock:rows.filter(x=>x.kind==="stock"&&x.status==="kernel-certified").length};

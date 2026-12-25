@@ -1,0 +1,16 @@
+{
+  "checkpointLock": "64a68039f9508ef335df54bd8f9e7bf398f20416",
+  "prelabelFreeze": "d5b6d7a014087661a7cbdf356d26c544b74b97a8",
+  "scope": "test only, after lock; independent set GAC, eager DFS, complete observed frontier reconstruction and exact graph record/file hash comparison",
+  "counts": {
+    "gacChecks": 574,
+    "graphs": 405,
+    "positive": 70,
+    "negative": 335,
+    "baselineCost": 2986,
+    "groups": 287,
+    "presentations": 48,
+    "parents": 293,
+    "terminal": 6
+  }
+}
