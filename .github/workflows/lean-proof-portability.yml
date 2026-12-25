@@ -52,6 +52,7 @@ jobs:
         if: always()
         working-directory: experiments/morphism_pilot
         run: |
+          set -o pipefail
           node proof_transport/dfa_rewrite/solve.mjs /tmp/dfa-rewrite
           lake env lean /tmp/dfa-rewrite/GeneratedTransport.lean | tee /tmp/transport-dfa.log
           ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-dfa.log
@@ -59,11 +60,17 @@ jobs:
         if: always()
         working-directory: experiments/morphism_pilot
         run: |
+          set -euo pipefail
           node proof_transport/anchored/anchored_split_epi.mjs proof_transport/anchored/anchored-cases.json /tmp/anchored
           mkdir -p .lake/build/lib/lean
-          lake env lean --root=proof_transport/anchored -o .lake/build/lib/lean/AnchoredSplitEpi.olean proof_transport/anchored/AnchoredSplitEpi.lean
+          lake env lean --root=proof_transport/anchored -o .lake/build/lib/lean/AnchoredSplitEpi.olean proof_transport/anchored/AnchoredSplitEpi.lean | tee /tmp/transport-anchored-source.log
           lake env lean /tmp/anchored/AnchoredSplitEpiCertificates.lean | tee /tmp/transport-anchored.log
-          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-anchored.log
+          expected=$(node -p "require('/tmp/anchored/anchored-report.json').totals.accepted")
+          test "$expected" -eq 11
+          test "$(grep -Ec 'dependency audit: AnchoredSplitEpiCertificates\.Case_.*\.transferred → AnchoredSplitEpi\.transfer(Idem|Invol|Comm|Regular)' /tmp/transport-anchored.log)" -eq "$expected"
+          test "$(grep -Ec "^'AnchoredSplitEpi\.transfer(Idem|Invol|Comm|Regular)' depends on axioms: \[propext\]$" /tmp/transport-anchored-source.log)" -eq 4
+          test "$(grep -Ec "^'AnchoredSplitEpiCertificates\.Case_.*\.transferred' depends on axioms: \[propext\]$" /tmp/transport-anchored.log)" -eq "$expected"
+          ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' /tmp/transport-anchored-source.log /tmp/transport-anchored.log
       - name: Hall theorem to bitmask scheduling transport
         if: always()
         working-directory: experiments/morphism_pilot
