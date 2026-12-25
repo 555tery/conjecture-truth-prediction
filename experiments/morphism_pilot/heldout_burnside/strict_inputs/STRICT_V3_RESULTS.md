@@ -1,0 +1,5 @@
+# Strict V3 and normalization
+
+The unchanged two-input strict goal was compiled and attempted in [run 51771340357](https://github.com/555tery/conjecture-truth-prediction/actions/runs/51771340357). Neutral controls pass; actual result UNKNOWN at 5,000 attempts (401 nodes, 396 advances, 4,604 failed actions, 206 depth stops). V2 113 nodes; larger count is search instrumentation, not evidence of progress toward proof.
+
+Separate [run 51771727327](https://github.com/555tery/conjecture-truth-prediction/actions/runs/51771727327) certified generic maximal-theory and finite-closure equivalences and their specialization to the original goal, without specifying a model or interpretation. The normalized goal also UNKNOWN at 5,000 attempts (489 nodes). No solution for the original Jespers/Burnside benchmark. V4 uses type-directed premise retrieval and stock proof-obligation solving, logs outer attempts and inner heartbeats; same target and outer budget do not imply equal work. V4 not yet validated.
