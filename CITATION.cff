@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite it using the metadata below; for a particular mathematical result, cite its original paper or precise revision and all actual authors."
+title: "Probability-guided Theory Morphism Discovery for Lean"
+type: software
+authors:
+  - given-names: Danil
+    family-names: Pokulevskii
+repository-code: "https://github.com/555tery/conjecture-truth-prediction"
+url: "https://github.com/555tery/conjecture-truth-prediction"
+license:
+  - Apache-2.0
+  - CC-BY-4.0

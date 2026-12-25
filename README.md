@@ -32,3 +32,7 @@ The original question remains active as a longer-term motivation: can a model es
 ## Status
 
 The [exact bounded interpretation pilot](experiments/morphism_pilot/README.md) now performs complete search over a small group-word grammar, produces exact partial-state labels, and generates Lean proof-transport examples. Node tests and all three generated Lean rack transports passed. The first small neural MLP was trained and compared with symbolic ordering; it reduced node counts against MRV but did not improve wall time. Broader Lean goal-closing gains have not been measured, and no open conjecture has been resolved by the proposed system. The evidence for relevance to Lean motivates the experiment; it does not establish that the new architecture works.
+
+## License and citation
+
+Software and Lean formalizations are licensed under [Apache-2.0](LICENSE); original author-owned research prose, documentation and illustrations under [CC BY 4.0](LICENSES/CC-BY-4.0.txt), subject to existing file-specific terms and third-party/coauthor rights. See [LICENSING.md](LICENSING.md) and [CITATION.cff](CITATION.cff). Please cite the specific result and its authors when using mathematical results.
