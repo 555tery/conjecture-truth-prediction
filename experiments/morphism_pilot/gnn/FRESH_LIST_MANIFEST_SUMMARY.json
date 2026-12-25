@@ -1,0 +1,130 @@
+{
+  "version": "fresh-marked-relational-list-gac-v2",
+  "seed": 1592639511,
+  "scope": "finite marked relational predicate interpretations on fixed finite models; candidate atomic symmetric relations corresponding to disjoint colors; source extensional lists and graph disjointness/hypergraph NAE. Constructed hard cyclic GAC-gap proxies, not universal theory morphisms.",
+  "predeclaredGrammar": {
+    "coreCatalog": [
+      "odd-cycle-3",
+      "odd-cycle-5",
+      "odd-cycle-7",
+      "clique-4",
+      "clique-5",
+      "odd-wheel-5",
+      "fano",
+      "complete-3-hypergraph-5",
+      "complete-3-hypergraph-6",
+      "complete-3-hypergraph-7"
+    ],
+    "gadgets": [
+      "single",
+      "wide",
+      "dual",
+      "threshold"
+    ],
+    "maxParentDepth": 2,
+    "candidate": "all nonempty pairwise-disjoint marked primitive relations; independently permuted arguments dedup (all symmetric)",
+    "selection": "all canonical distinct catalogue presentations, every structurally reached parent through depth 2, all surviving children including singleton/all-hit/all-fail; terminal/empty groups recorded"
+  },
+  "preliminaryFail": "Earlier random predicate formula v1 produced 337 complete binary groups but zero mixed after GAC; stopped on hypergraph integer-width bug, superseded and excluded from this fresh benchmark. This v2 is a separately declared structured-hardness catalogue, not model tuning.",
+  "canonicalization": "exact source variable permutation within invariant structural profiles, marker/color relabeling by incidence columns, unordered symmetric constraint endpoints and axiom order. Argument permutations and quantified alpha renames canonicalized by full symmetric relations/tuple formulation. Exact target domain permutation and primitive relabeling. Random global relabel invariant verified per catalogue item; cross-old syntactic kind invariant checked.",
+  "existingCorpusAudit": {
+    "equational": {
+      "sha256": "d4e6b6f132455a38c373dcfb49344900a4636ec56e33192864532ca9298ed746",
+      "presentations": 240,
+      "equations": 1565,
+      "invariant": "old term-equality; new marked quantified relation constraints. Predicate/function kind and binders invariant under permutations; therefore no syntactic alias cross-match."
+    },
+    "category": {
+      "sha256": "623f02003608637a8d4068215b73c451a785323e8bd9bdda3bc635a02914592a",
+      "presentations": 140,
+      "equations": 991,
+      "invariant": "old term-equality; new marked quantified relation constraints. Predicate/function kind and binders invariant under permutations; therefore no syntactic alias cross-match."
+    },
+    "constructor": {
+      "sha256": "c2ec337b921bd9335250af4083f493cec18ab7f608fc1f713942c5ced1c232b5",
+      "presentations": 160,
+      "equations": 1057,
+      "invariant": "old term-equality; new marked quantified relation constraints. Predicate/function kind and binders invariant under permutations; therefore no syntactic alias cross-match."
+    }
+  },
+  "labels": "independent direct finite relation equality/intersection table compared to list/inequality/NAE algebra; exhaustive full assignment tensor vs GAC DFS checked all observed states, roots; uncached DFS representative checks",
+  "filter": "generalized arc consistency fixed point across exact relation constraint tables",
+  "cost": "least canonical unresolved nonsingleton variable, eager GAC check every propagated-domain candidate, ascending candidate DFS stop first witness/exhaustion; c=expansions+child GAC calls",
+  "symbolicPriority": "higher is sum log(number of locally allowed tuples in propagated domains / total tuple choices for each constraint), no labels or global completion counts",
+  "counts": {
+    "presentations": 40,
+    "fullAssignments": 91470288,
+    "localTuplesAudited": 69672,
+    "parentsConsidered": 483,
+    "candidateGacChecks": 1397,
+    "literalDFSAudits": 75,
+    "graphs": 1300,
+    "positive": 980,
+    "negative": 320,
+    "completeFrontiers": 483,
+    "survivorChildren": 1300,
+    "mixedGroups": 55,
+    "allPositiveGroups": 288,
+    "allNegativeGroups": 103,
+    "singletonGroups": 16,
+    "emptyGroups": 37,
+    "positiveNegativePairs": 91,
+    "positiveRoot": 40
+  },
+  "families": {
+    "finite-marked-relational-graph-list": {
+      "presentations": 24,
+      "fullAssignments": 23939230,
+      "localTuplesAudited": 13242,
+      "parentsConsidered": 316,
+      "candidateGacChecks": 935,
+      "literalDFSAudits": 43,
+      "graphs": 853,
+      "positive": 695,
+      "negative": 158,
+      "completeFrontiers": 316,
+      "survivorChildren": 853,
+      "mixedGroups": 31,
+      "allPositiveGroups": 209,
+      "allNegativeGroups": 39,
+      "singletonGroups": 4,
+      "emptyGroups": 37,
+      "positiveNegativePairs": 51,
+      "positiveRoot": 24
+    },
+    "finite-marked-relational-hypergraph-list": {
+      "presentations": 16,
+      "fullAssignments": 67531058,
+      "localTuplesAudited": 56430,
+      "parentsConsidered": 167,
+      "candidateGacChecks": 462,
+      "literalDFSAudits": 32,
+      "graphs": 447,
+      "positive": 285,
+      "negative": 162,
+      "completeFrontiers": 167,
+      "survivorChildren": 447,
+      "mixedGroups": 24,
+      "allPositiveGroups": 79,
+      "allNegativeGroups": 64,
+      "singletonGroups": 12,
+      "emptyGroups": 0,
+      "positiveNegativePairs": 40,
+      "positiveRoot": 16
+    }
+  },
+  "files": {
+    "fresh-list-graphs.jsonl.gz": "b865d4c8b3097230efc381de0cb7daff057eeac8547c31c048bcb07ce654478d",
+    "fresh-list-frontiers.jsonl.gz": "d86eb0999c8fc56dc0f29a81da2ba57b96b30e0105dd860827f4d6ee8edde499",
+    "fresh-list-costs.jsonl.gz": "189d53a0cab00791cbcc904346d0977f06f5221c33c1717a4abaa15acd4603a6",
+    "fresh-list-symbolic.jsonl.gz": "796452fbdc5840c0566cbaa69a9fe12487080581505d6f49ac3c8cf79fda75c3"
+  },
+  "limitations": [
+    "heldout only, no fitting; both related families share broad group",
+    "structured hardness motifs, not representative of all mathematical theory morphisms",
+    "finite target with fixed marked predicate correspondence and atomic candidate grammar; not universal theorem interpretation",
+    "depth-limited parent coverage although each emitted frontier complete",
+    "canonical isomorphism for this relational list/constraint syntax, not general semantic equivalence"
+  ],
+  "full_manifest_sha256": "9940c0bc0c90693dbc2bc81fd6aa372a390a9d2ff43485f66cd50848f1f6a112"
+}
