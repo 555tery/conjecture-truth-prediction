@@ -72,7 +72,7 @@ function validate(theory) {
   }
 }
 
-function solve(theory, { maxLength = 3, abelian = false, ordering = "mrv", fixed = {}, score = null } = {}) {
+function solve(theory, { maxLength = 3, abelian = false, ordering = "mrv", fixed = {}, score = null, firstOnly = false } = {}) {
   validate(theory);
   if (!Number.isInteger(maxLength) || maxLength < 1) throw new Error("Invalid length bound");
   if (!["lex", "mrv"].includes(ordering)) throw new Error("Invalid ordering");
@@ -129,11 +129,12 @@ function solve(theory, { maxLength = 3, abelian = false, ordering = "mrv", fixed
       mapping[name] = word;
       if (visit(next, ordered.slice(1))) state.exists = true;
       delete mapping[name];
+      if (firstOnly && state.exists) break;
     }
     return state.exists;
   }
   const exists = visit(constraints, theory.signature.map(s => s.name));
-  return { exists, solutions, states, stats, domainSizes: Object.fromEntries(Object.entries(domains).map(([s, d]) => [s, d.length])) };
+  return { exists, complete: !firstOnly || !exists, solutions, states, stats, domainSizes: Object.fromEntries(Object.entries(domains).map(([s, d]) => [s, d.length])) };
 }
 
 const x = v(0), y = v(1), z = v(2);

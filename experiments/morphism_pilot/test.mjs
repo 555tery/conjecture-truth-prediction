@@ -43,6 +43,14 @@ for (const theory of [rack, quandle, semigroup, commutativeSemigroup]) {
 }
 
 const r = solve(rack);
+const first = solve(rack, { firstOnly: true });
+assert.equal(first.complete, false);
+assert.equal(first.solutions.length, 1);
+assert.ok(canonical(r.solutions).includes(canonical(first.solutions)[0]));
+assert.ok(first.stats.nodes < r.stats.nodes);
+const absent = solve(commutativeSemigroup, { firstOnly: true });
+assert.equal(absent.complete, true);
+assert.equal(absent.exists, false);
 assert.equal(r.solutions.length, 3);
 assert.ok(r.solutions.some(s => JSON.stringify(s.act) === "[1,2,-1]" && JSON.stringify(s.undo) === "[-1,2,1]"));
 assert.equal(solve(rack, { fixed: { act: [1,2,-1] } }).solutions.length, 1);
