@@ -141,8 +141,8 @@ private def libraryCandidates (index : Index) (target : Expr) (hints : Array Nam
       let score := full.foldl (fun c n => c + (if goalSymbols.contains n then 2 else 0) + (if hints.contains n then 1 else 0)) 0
       let missing := full.foldl (fun c n => if goalSymbols.contains n || hints.contains n then c else c+1) 0
       ranked := ranked.push ⟨name, orient, score, missing, arity, ranked.size⟩
-  let ranked := ranked.qsort libraryRankLt
-  return (ranked.extract 0 (min limit ranked.size)).map (fun r => Step.libraryApply r.name r.orient)
+  let ordered := ranked.qsort libraryRankLt
+  return (ordered.extract 0 (min limit ordered.size)).map (fun r => Step.libraryApply r.name r.orient)
 
 private def localProjections (e : Expr) : MetaM (Array Expr) := do
   let type ← whnf (← inferType e)
@@ -322,9 +322,7 @@ private partial def dfs (index : Index) (limit depth fuel pathDepth : Nat) (stat
       catch _ => pure false
     stats := {stats with actionRawHeartbeats := stats.actionRawHeartbeats + usedHB}
     if let .stockProof := step then
-      stats := {stats with stockCalls := stats.stockCalls + 1,
-        stockClosed := stats.stockClosed + (if advanced then 1 else 0),
-        stockRawHeartbeats := stats.stockRawHeartbeats + usedHB}
+      stats := {stats with stockCalls := stats.stockCalls + 1, stockClosed := stats.stockClosed + (if advanced then 1 else 0), stockRawHeartbeats := stats.stockRawHeartbeats + usedHB}
     if advanced then
       stats := {stats with advances := stats.advances + 1}
       let (solved, left, nextStats) ← dfs index limit (depth - 1) remaining (pathDepth+1) stats
