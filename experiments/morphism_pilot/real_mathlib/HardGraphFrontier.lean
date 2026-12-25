@@ -91,3 +91,7 @@ theorem refutes_bad_component (a : Fin 4) (q : Fin 7) (hq : 4 ≤ q.val) :
   norm_num at impossible
 
 end HardGraphFrontier
+
+#print axioms HardGraphFrontier.certificate
+#print axioms HardGraphFrontier.positive_extension
+#print axioms HardGraphFrontier.refutes_bad_component

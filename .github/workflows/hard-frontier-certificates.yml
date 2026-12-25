@@ -1,0 +1,41 @@
+name: Independent hard-frontier Lean certificates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/Hard*Frontier.lean'
+      - 'experiments/morphism_pilot/real_mathlib/MycielskiFrontier.lean'
+      - 'experiments/morphism_pilot/real_mathlib/ChvatalListFrontier.lean'
+      - '.github/workflows/hard-frontier-certificates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [HardGraphFrontier, HardDfaFrontier, MycielskiFrontier, ChvatalListFrontier]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Independently certify fixture (evaluator only, never model input)
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          lake env lean "real_mathlib/${{ matrix.fixture }}.lean" | tee "/tmp/${{ matrix.fixture }}.log"
+          if grep -Eq 'sorryAx|declaration uses .sorry.|Lean.ofReduceBool|Lean.trustCompiler' "/tmp/${{ matrix.fixture }}.log"; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hard-frontier-${{ matrix.fixture }}
+          path: /tmp/${{ matrix.fixture }}.log
