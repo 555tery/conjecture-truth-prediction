@@ -1,0 +1,34 @@
+name: Persistent exact proof verifier timing
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/morphism_pilot/persistent/**'
+      - '.github/workflows/persistent-proof-timing.yml'
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Warmup then independently verify fixed proof candidate slates
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          export PROOF_TRACE_ENV_FINGERPRINT="$(lean --version) / $(git -C .lake/packages/mathlib rev-parse HEAD)"
+          lake env lean persistent/PersistentProofTrace.lean 2>&1 | tee /tmp/persistent-proof-trace.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: persistent-proof-trace
+          path: /tmp/persistent-proof-trace.log

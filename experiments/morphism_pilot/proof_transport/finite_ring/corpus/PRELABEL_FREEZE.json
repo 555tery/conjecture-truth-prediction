@@ -1,0 +1,29 @@
+{
+  "version": "finite-ring-matrix-interpretations-v1",
+  "sourceSha256": "07ec5775bb1d64fcfc67f57f78a2751af944710b6a468600a88120e73331b79e",
+  "splits": {
+    "train": {
+      "sha256": "de9e9f9ab65fa64e37ec996f3c800e694ce0cfa41d76ea528b27cf110be801cf",
+      "cases": 7,
+      "families": [
+        "boolean-product",
+        "square-zero-radical"
+      ]
+    },
+    "validation": {
+      "sha256": "673a9c62e2d8a62c05f567fdeec42a93ddc996cc41272b680bc0c2f3702262a6",
+      "cases": 4,
+      "families": [
+        "truncated-polynomial"
+      ]
+    },
+    "test": {
+      "sha256": "d660b0b1ac0854297023f29299561933f85b436198b0c3aa51a5b12bc63b26ce",
+      "cases": 2,
+      "families": [
+        "quadratic-quiver"
+      ]
+    }
+  },
+  "scope": "No matrix candidate labels; only source ring laws and source identity checked by exact finite arithmetic."
+}

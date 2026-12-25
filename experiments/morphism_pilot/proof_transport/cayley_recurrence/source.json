@@ -1,0 +1,1 @@
+{"sort":"Matrix (Fin 2) (Fin 2) ℚ","theorems":["Matrix.aeval_self_charpoly","Matrix.charpoly_fin_two","Matrix.mulVec_mulVec"],"mathlib":"b19a33db3379b26e9dd8e640ee93c4f0548fca0a","candidateGrammar":"All integer 2×2 linear charts P with entries in [-3,3]. Valid iff P has nonzero determinant and P*A=M*P."}
