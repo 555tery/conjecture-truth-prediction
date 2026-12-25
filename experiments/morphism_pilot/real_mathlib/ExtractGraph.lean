@@ -35,8 +35,7 @@ def symbol (n : Name) (depth : Nat) : ExtractM Nat := do
   | some i => return i
   | none =>
     let i := s.names.size
-    set { s with names := s.names.push n, depths := s.depths.push depth,
-      symbolIds := s.symbolIds.insert n i }
+    set { s with names := s.names.push n, depths := s.depths.push depth, symbolIds := s.symbolIds.insert n i }
     return i
 
 def stringLiteral (v : String) : ExtractM Nat := do

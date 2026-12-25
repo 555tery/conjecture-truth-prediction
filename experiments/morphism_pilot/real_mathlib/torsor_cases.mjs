@@ -31,11 +31,24 @@ namespace MorphismPilot
 variable {G : Type*} [Group G]
 def recovered : ${type} G G where
   smul := fun g p => ${a("g","p")}
-  one_smul := by intros; group
-  mul_smul := by intros; group${isTorsor?`
+  one_smul := by
+    intro p
+    change ${a("(1 : G)","p")} = p
+    first | rfl | group
+  mul_smul := by
+    intro g h p
+    change ${a("(g * h)","p")} = ${a("g",a("h","p"))}
+    first | rfl | group${isTorsor?`
+  nonempty := ⟨(1 : G)⟩
   sdiv := fun p q => ${q("p","q")}
-  sdiv_smul' := by intros; group
-  smul_sdiv' := by intros; group`:""}
+  sdiv_smul' := by
+    intro p r
+    change ${a(q("p","r"),"r")} = p
+    first | rfl | group
+  smul_sdiv' := by
+    intro g p
+    change ${q(a("g","p"),"p")} = g
+    first | rfl | group`:""}
 
 ${result}
 end MorphismPilot

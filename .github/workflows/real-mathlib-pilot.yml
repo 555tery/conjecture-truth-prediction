@@ -6,6 +6,9 @@ on:
       - 'experiments/morphism_pilot/real_mathlib/**'
       - '.github/workflows/real-mathlib-pilot.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,8 +31,8 @@ jobs:
         working-directory: experiments/morphism_pilot
         run: |
           mkdir -p /tmp/mathlib-morphism-report
-          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/torsor-graph.json /tmp/mathlib-morphism-report/torsor-metadata.json 1 Mathlib.Algebra.Torsor.Defs MulAction Torsor
-          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/lattice-graph.json /tmp/mathlib-morphism-report/lattice-metadata.json 1 Mathlib.Order.Defs.Lattice SemilatticeInf SemilatticeSup
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/torsor-graph.json /tmp/mathlib-morphism-report/torsor-metadata.json 1 Mathlib.Algebra.Torsor.Defs MulAction MulAction.mk Torsor Torsor.mk
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/lattice-graph.json /tmp/mathlib-morphism-report/lattice-metadata.json 1 Mathlib.Order.Defs.Lattice SemilatticeInf SemilatticeInf.mk SemilatticeSup SemilatticeSup.mk
       - name: Check actual theorem transfers and compare ordering
         if: ${{ always() && steps.setup.outcome == 'success' }}
         working-directory: experiments/morphism_pilot
