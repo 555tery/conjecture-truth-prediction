@@ -1,0 +1,68 @@
+name: Frozen linear ranker cross-family validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cross-family-frozen-validation.yml'
+      - 'experiments/morphism_pilot/gnn/linear-balanced-residual/cross_family_frozen_validation.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual
+    env:
+      PYTHONPATH: ..
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install same frozen CPU model dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Download exact frozen training artifact, extract only trained checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17843852857" > /tmp/linear-artifact-meta.json
+          python -c 'import json; d=json.load(open("/tmp/linear-artifact-meta.json")); assert d["id"]==17843852857 and d["name"]=="occurrence-gnn-matched-pilot" and not d["expired"] and d["workflow_run"]["id"]==51774416551'
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17843852857/zip" > /tmp/linear-frozen.zip
+          echo '332315ef9e11f34184d5a91c8f340cc64a1867a3582bafa415e2e4dc9698b8fc  /tmp/linear-frozen.zip' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import itertools
+          root=Path('/tmp/frozen-models');root.mkdir()
+          files=['GNN_CURVE_PROTOCOL.json']+[f'{n}-{a}-{s}.pt' for n,a,s in itertools.product((30,60,120),('mlp','gnn'),(17,71,271))]
+          with ZipFile('/tmp/linear-frozen.zip') as z:
+              for name in files:
+                  member='gnn-trained/'+name
+                  assert z.namelist().count(member)==1,member
+                  (root/name).write_bytes(z.read(member))
+          PY
+      - name: Reproduce only new diverse validation premises and exact labels
+        run: |
+          mkdir /tmp/diverse-validation
+          cp diverse-finite-residual/{PRELABEL_GLOBAL_AUDIT,V3_PRELABEL_ALIAS_COUNT_AUDIT}.json /tmp/diverse-validation/
+          for f in validation-a validation-b; do
+            python physical-diverse-finite-csp.py prelabel /tmp/diverse-validation --cohort "$f"
+            python physical-diverse-finite-csp.py label /tmp/diverse-validation --cohort "$f"
+          done
+      - name: Cross-family evaluation of all 18 frozen models, no fitting
+        run: python cross_family_frozen_validation.py --models /tmp/frozen-models --linear-audit PRELABEL_GLOBAL_AUDIT.json --validation-root /tmp/diverse-validation --out /tmp/transfer-static.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-linear-transfer-diverse-validation
+          path: |
+            /tmp/transfer-static.json
+            /tmp/linear-artifact-meta.json
+          if-no-files-found: warn
