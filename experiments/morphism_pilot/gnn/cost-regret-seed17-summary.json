@@ -1,0 +1,658 @@
+[
+  {
+    "artifact_id": 17835821187,
+    "policy": "fresh-composition-heldout",
+    "layers": 0,
+    "control": "initial weights, training normalization and every epoch batch order hashes match",
+    "grammar_order": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.263157894736842,
+      "first_witness_work": 32.66541353383459,
+      "failed_work_before_witness": 9.68796992481203,
+      "rr": 0.8721804511278195,
+      "hit_1": 0.7481203007518797,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5545458092450574,
+          "macro_regret_fraction": 0.44464152017226494,
+          "micro_regret_fraction": 0.49510601339987315
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.5768726591760299,
+          "macro_regret_fraction": 0.42527374217032243,
+          "micro_regret_fraction": 0.5233909188197523
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.5411740654859921,
+          "macro_regret_fraction": 0.45855355278339344,
+          "micro_regret_fraction": 0.42187036120732313
+        }
+      }
+    },
+    "strong_symbolic": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.2293233082706767,
+      "first_witness_work": 37.266917293233085,
+      "failed_work_before_witness": 15.353383458646617,
+      "rr": 0.8994360902255639,
+      "hit_1": 0.8120300751879699,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.660194629931472,
+          "macro_regret_fraction": 0.3375703603149538,
+          "micro_regret_fraction": 0.5231878463701783
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.7216760299625469,
+          "macro_regret_fraction": 0.28174871149715813,
+          "micro_regret_fraction": 0.48381363705855374
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.5474674026279531,
+          "macro_regret_fraction": 0.4529251631195137,
+          "micro_regret_fraction": 0.6251360712518556
+        }
+      }
+    },
+    "unweighted": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.3195488721804511,
+      "first_witness_work": 31.81203007518797,
+      "failed_work_before_witness": 8.368421052631579,
+      "rr": 0.8493107769423559,
+      "hit_1": 0.706766917293233,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5409019447553283,
+          "macro_regret_fraction": 0.4545437961996517,
+          "micro_regret_fraction": 0.46302627588298545
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.5625,
+          "macro_regret_fraction": 0.43570573681294916,
+          "micro_regret_fraction": 0.44301330071854456
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.514929540388256,
+          "macro_regret_fraction": 0.48463716925812533,
+          "micro_regret_fraction": 0.5148441365660564
+        }
+      },
+      "inference": {
+        "frontier_size": 837,
+        "model_scored": 837,
+        "batches": 27,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.6987019999940003,
+        "model_scoring_ms": 75.47074599999348,
+        "total_ms": 76.17123099998935,
+        "ms_per_candidate": 0.09100505495817127
+      }
+    },
+    "log-regret": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.3383458646616542,
+      "first_witness_work": 32.07518796992481,
+      "failed_work_before_witness": 8.556390977443609,
+      "rr": 0.8399122807017544,
+      "hit_1": 0.6879699248120301,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5341350274620952,
+          "macro_regret_fraction": 0.46025409467310807,
+          "micro_regret_fraction": 0.46426700488020073
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.56062734082397,
+          "macro_regret_fraction": 0.4371102311949716,
+          "micro_regret_fraction": 0.44396881210824035
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.5011680724983477,
+          "macro_regret_fraction": 0.49839863714803356,
+          "micro_regret_fraction": 0.516823354774864
+        }
+      },
+      "inference": {
+        "frontier_size": 837,
+        "model_scored": 837,
+        "batches": 27,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.15214399999763373,
+        "model_scoring_ms": 70.14453499999718,
+        "total_ms": 70.29835199999468,
+        "ms_per_candidate": 0.08398847311827322
+      }
+    }
+  },
+  {
+    "artifact_id": 17836070039,
+    "policy": "fresh-composition-heldout",
+    "layers": 3,
+    "control": "initial weights, training normalization and every epoch batch order hashes match",
+    "grammar_order": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.263157894736842,
+      "first_witness_work": 32.66541353383459,
+      "failed_work_before_witness": 9.68796992481203,
+      "rr": 0.8721804511278195,
+      "hit_1": 0.7481203007518797,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5545458092450574,
+          "macro_regret_fraction": 0.44464152017226494,
+          "micro_regret_fraction": 0.49510601339987315
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.5768726591760299,
+          "macro_regret_fraction": 0.42527374217032243,
+          "micro_regret_fraction": 0.5233909188197523
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.5411740654859921,
+          "macro_regret_fraction": 0.45855355278339344,
+          "micro_regret_fraction": 0.42187036120732313
+        }
+      }
+    },
+    "strong_symbolic": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.2293233082706767,
+      "first_witness_work": 37.266917293233085,
+      "failed_work_before_witness": 15.353383458646617,
+      "rr": 0.8994360902255639,
+      "hit_1": 0.8120300751879699,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.660194629931472,
+          "macro_regret_fraction": 0.3375703603149538,
+          "micro_regret_fraction": 0.5231878463701783
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.7216760299625469,
+          "macro_regret_fraction": 0.28174871149715813,
+          "micro_regret_fraction": 0.48381363705855374
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.5474674026279531,
+          "macro_regret_fraction": 0.4529251631195137,
+          "micro_regret_fraction": 0.6251360712518556
+        }
+      }
+    },
+    "unweighted": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.255639097744361,
+      "first_witness_work": 33.45864661654135,
+      "failed_work_before_witness": 10.045112781954888,
+      "rr": 0.8828320802005013,
+      "hit_1": 0.7744360902255639,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5384086986530595,
+          "macro_regret_fraction": 0.4605092592819744,
+          "micro_regret_fraction": 0.42596983649948994
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.5701310861423221,
+          "macro_regret_fraction": 0.4292766429296048,
+          "micro_regret_fraction": 0.46120623757835194
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.4789203660763294,
+          "macro_regret_fraction": 0.5183174797732982,
+          "micro_regret_fraction": 0.334735279564572
+        }
+      },
+      "inference": {
+        "frontier_size": 837,
+        "model_scored": 837,
+        "batches": 27,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.18513200001279984,
+        "model_scoring_ms": 461.1981259999993,
+        "total_ms": 461.38534300000345,
+        "ms_per_candidate": 0.5512369689366827
+      }
+    },
+    "log-regret": {
+      "groups": 266,
+      "memberships": 875,
+      "unique_states": 837,
+      "first_rank": 1.2593984962406015,
+      "first_witness_work": 28.37593984962406,
+      "failed_work_before_witness": 5.590225563909774,
+      "rr": 0.8796992481203008,
+      "hit_1": 0.7669172932330827,
+      "types": {
+        "all": {
+          "groups": 266,
+          "pairs": 807,
+          "macro_concordance": 0.5328502011772689,
+          "macro_regret_fraction": 0.4663170708592484,
+          "micro_regret_fraction": 0.3513606661336127
+        },
+        "positive_negative": {
+          "groups": 178,
+          "pairs": 410,
+          "macro_concordance": 0.5642322097378277,
+          "macro_regret_fraction": 0.4344616318642792,
+          "micro_regret_fraction": 0.3737196147378077
+        },
+        "positive_positive": {
+          "groups": 109,
+          "pairs": 397,
+          "macro_concordance": 0.48295359075175587,
+          "macro_regret_fraction": 0.514624113211752,
+          "micro_regret_fraction": 0.29346857991093517
+        }
+      },
+      "inference": {
+        "frontier_size": 837,
+        "model_scored": 837,
+        "batches": 27,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.1815290000024561,
+        "model_scoring_ms": 365.3793699999994,
+        "total_ms": 365.5630020000018,
+        "ms_per_candidate": 0.43675388530466164
+      }
+    }
+  },
+  {
+    "artifact_id": 17835054626,
+    "policy": "fresh-expanded-strict",
+    "layers": 0,
+    "control": "initial weights, training normalization and every epoch batch order hashes match",
+    "grammar_order": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.2424242424242424,
+      "first_witness_work": 37.42424242424242,
+      "failed_work_before_witness": 12.696969696969697,
+      "rr": 0.8787878787878788,
+      "hit_1": 0.7575757575757576,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.6091390091390091,
+          "macro_regret_fraction": 0.3978956228956229,
+          "micro_regret_fraction": 0.6443256578947368
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.5426666666666666,
+          "macro_regret_fraction": 0.4573333333333333,
+          "micro_regret_fraction": 0.8055555555555556
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.7558641975308642,
+          "macro_regret_fraction": 0.2441358024691358,
+          "micro_regret_fraction": 0.5301966292134831
+        }
+      }
+    },
+    "strong_symbolic": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.0909090909090908,
+      "first_witness_work": 30.393939393939394,
+      "failed_work_before_witness": 1.5454545454545454,
+      "rr": 0.9545454545454546,
+      "hit_1": 0.9090909090909091,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.5879749879749879,
+          "macro_regret_fraction": 0.414983164983165,
+          "micro_regret_fraction": 0.5108963815789473
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.6433333333333333,
+          "macro_regret_fraction": 0.3566666666666667,
+          "micro_regret_fraction": 0.4740410052910053
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.43765432098765433,
+          "macro_regret_fraction": 0.5456790123456791,
+          "micro_regret_fraction": 0.5369850187265918
+        }
+      }
+    },
+    "unweighted": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.1515151515151516,
+      "first_witness_work": 25.242424242424242,
+      "failed_work_before_witness": 2.515151515151515,
+      "rr": 0.9242424242424242,
+      "hit_1": 0.8484848484848485,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.7168991502324835,
+          "macro_regret_fraction": 0.282631874298541,
+          "micro_regret_fraction": 0.17105263157894737
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.632,
+          "macro_regret_fraction": 0.368,
+          "micro_regret_fraction": 0.3458994708994709
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.945164609053498,
+          "macro_regret_fraction": 0.054835390946502055,
+          "micro_regret_fraction": 0.04728464419475655
+        }
+      },
+      "inference": {
+        "frontier_size": 148,
+        "model_scored": 148,
+        "batches": 5,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.026309000006108363,
+        "model_scoring_ms": 11.088494000006222,
+        "total_ms": 11.116495999999643,
+        "ms_per_candidate": 0.07511145945945705
+      }
+    },
+    "log-regret": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.1515151515151516,
+      "first_witness_work": 25.242424242424242,
+      "failed_work_before_witness": 2.515151515151515,
+      "rr": 0.9242424242424242,
+      "hit_1": 0.8484848484848485,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.7376623376623377,
+          "macro_regret_fraction": 0.26186868686868686,
+          "micro_regret_fraction": 0.16200657894736842
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.6586666666666666,
+          "macro_regret_fraction": 0.3413333333333333,
+          "micro_regret_fraction": 0.33465608465608465
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.9472222222222222,
+          "macro_regret_fraction": 0.05277777777777778,
+          "micro_regret_fraction": 0.039794007490636704
+        }
+      },
+      "inference": {
+        "frontier_size": 148,
+        "model_scored": 148,
+        "batches": 5,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.02480700000262459,
+        "model_scoring_ms": 9.723328000006859,
+        "total_ms": 9.74956700000007,
+        "ms_per_candidate": 0.06587545270270317
+      }
+    }
+  },
+  {
+    "artifact_id": 17835124134,
+    "policy": "fresh-expanded-strict",
+    "layers": 3,
+    "control": "initial weights, training normalization and every epoch batch order hashes match",
+    "grammar_order": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.2424242424242424,
+      "first_witness_work": 37.42424242424242,
+      "failed_work_before_witness": 12.696969696969697,
+      "rr": 0.8787878787878788,
+      "hit_1": 0.7575757575757576,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.6091390091390091,
+          "macro_regret_fraction": 0.3978956228956229,
+          "micro_regret_fraction": 0.6443256578947368
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.5426666666666666,
+          "macro_regret_fraction": 0.4573333333333333,
+          "micro_regret_fraction": 0.8055555555555556
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.7558641975308642,
+          "macro_regret_fraction": 0.2441358024691358,
+          "micro_regret_fraction": 0.5301966292134831
+        }
+      }
+    },
+    "strong_symbolic": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.0909090909090908,
+      "first_witness_work": 30.393939393939394,
+      "failed_work_before_witness": 1.5454545454545454,
+      "rr": 0.9545454545454546,
+      "hit_1": 0.9090909090909091,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.5879749879749879,
+          "macro_regret_fraction": 0.414983164983165,
+          "micro_regret_fraction": 0.5108963815789473
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.6433333333333333,
+          "macro_regret_fraction": 0.3566666666666667,
+          "micro_regret_fraction": 0.4740410052910053
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.43765432098765433,
+          "macro_regret_fraction": 0.5456790123456791,
+          "micro_regret_fraction": 0.5369850187265918
+        }
+      }
+    },
+    "unweighted": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.1515151515151516,
+      "first_witness_work": 25.242424242424242,
+      "failed_work_before_witness": 2.515151515151515,
+      "rr": 0.9242424242424242,
+      "hit_1": 0.8484848484848485,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.7533189033189033,
+          "macro_regret_fraction": 0.24621212121212122,
+          "micro_regret_fraction": 0.15515350877192982
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.6753333333333333,
+          "macro_regret_fraction": 0.32466666666666666,
+          "micro_regret_fraction": 0.3237433862433862
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.9583333333333334,
+          "macro_regret_fraction": 0.041666666666666664,
+          "micro_regret_fraction": 0.03581460674157303
+        }
+      },
+      "inference": {
+        "frontier_size": 148,
+        "model_scored": 148,
+        "batches": 5,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.023964999996906045,
+        "model_scoring_ms": 34.868623999997794,
+        "total_ms": 34.89440200000615,
+        "ms_per_candidate": 0.23577298648652806
+      }
+    },
+    "log-regret": {
+      "groups": 33,
+      "memberships": 149,
+      "unique_states": 148,
+      "first_rank": 1.1515151515151516,
+      "first_witness_work": 25.21212121212121,
+      "failed_work_before_witness": 2.484848484848485,
+      "rr": 0.9242424242424242,
+      "hit_1": 0.8484848484848485,
+      "types": {
+        "all": {
+          "groups": 33,
+          "pairs": 203,
+          "macro_concordance": 0.7643578643578643,
+          "macro_regret_fraction": 0.23282828282828283,
+          "micro_regret_fraction": 0.0693530701754386
+        },
+        "positive_negative": {
+          "groups": 25,
+          "pairs": 80,
+          "macro_concordance": 0.6946666666666667,
+          "macro_regret_fraction": 0.30533333333333335,
+          "micro_regret_fraction": 0.1335978835978836
+        },
+        "positive_positive": {
+          "groups": 9,
+          "pairs": 123,
+          "macro_concordance": 0.9722222222222222,
+          "macro_regret_fraction": 0.027777777777777776,
+          "micro_regret_fraction": 0.023876404494382022
+        }
+      },
+      "inference": {
+        "frontier_size": 148,
+        "model_scored": 148,
+        "batches": 5,
+        "cache_capacity": 0,
+        "cache_entries": 0,
+        "cache_hits": 0,
+        "duplicate_hits": 0,
+        "cache_lookup_ms": 0.02533800000037445,
+        "model_scoring_ms": 31.01788200000044,
+        "total_ms": 31.04481200000464,
+        "ms_per_candidate": 0.20976224324327458
+      }
+    }
+  }
+]
