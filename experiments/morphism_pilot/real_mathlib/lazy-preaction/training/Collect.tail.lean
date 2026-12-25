@@ -4,6 +4,13 @@ namespace LazyPreactionTraining
 set_option maxRecDepth 2048
 set_option maxHeartbeats 0
 
+def tryAction (action : Syntax) : TacticM Bool := do
+  try
+    evalTactic action
+    return true
+  catch _ =>
+    return false
+
 elab "collect_preaction " id:str : tactic => do
   let orig ← Tactic.saveState
   let fs ← LazyPreaction.features
@@ -11,25 +18,18 @@ elab "collect_preaction " id:str : tactic => do
   for i in [:actions.size] do
     orig.restore
     let h ← IO.getNumHeartbeats
-    let mut applicable := false
-    let mut closed := false
+    let applicable ← tryAction actions[i]!
+    let closed := applicable && (← getUnsolvedGoals).isEmpty
     let mut twoStep := false
     let mut nContinuation := 0
-    try
-      evalTactic actions[i]!
-      applicable := true
-      closed := (← getUnsolvedGoals).isEmpty
-      if !closed then
-        let next ← Tactic.saveState
-        for j in [:actions.size] do
-          next.restore
-          nContinuation := nContinuation + 1
-          try
-            evalTactic actions[j]!
-            if (← getUnsolvedGoals).isEmpty then
-              twoStep := true
-          catch _ => pure ()
-    catch _ => pure ()
+    if applicable && !closed then
+      let child ← Tactic.saveState
+      for j in [:actions.size] do
+        child.restore
+        nContinuation := nContinuation + 1
+        let ok ← tryAction actions[j]!
+        if ok && (← getUnsolvedGoals).isEmpty then
+          twoStep := true
     let cost := (← IO.getNumHeartbeats) - h
     IO.println s!"PREACTION_TRAIN {id.getString} {i} {String.intercalate "," (fs.toList.map toString)} {applicable} {closed} {twoStep} {nContinuation} {cost}"
   orig.restore
