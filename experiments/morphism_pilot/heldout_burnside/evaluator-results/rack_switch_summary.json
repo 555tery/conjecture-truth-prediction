@@ -1,0 +1,565 @@
+[
+  {
+    "depth": 1,
+    "orderedPairs": 100,
+    "nYbe": 28,
+    "nInv": 22,
+    "nND": 21,
+    "timeMs": 28.057696000000007,
+    "recoverability": {
+      "counts": {
+        "1": 12
+      },
+      "results": [
+        {
+          "f": "y",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "y",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "x",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷ x)",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "x",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷ x)",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        }
+      ]
+    },
+    "innerPreserving": [
+      {
+        "f": "y",
+        "g": "(y ▷ x)",
+        "fi": "(x ▷⁻¹ y)",
+        "gi": "x",
+        "lfi": "y",
+        "lgi": "(y ▷⁻¹ x)",
+        "n": 1,
+        "fkey": "2",
+        "gkey": "1,2",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "y",
+        "g": "(y ▷⁻¹ x)",
+        "fi": "(x ▷ y)",
+        "gi": "x",
+        "lfi": "y",
+        "lgi": "(y ▷ x)",
+        "n": 1,
+        "fkey": "2",
+        "gkey": "1,-2",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "(x ▷ y)",
+        "g": "x",
+        "fi": "y",
+        "gi": "(y ▷⁻¹ x)",
+        "lfi": "(x ▷⁻¹ y)",
+        "lgi": "x",
+        "n": 1,
+        "fkey": "2,1",
+        "gkey": "1",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "(x ▷⁻¹ y)",
+        "g": "x",
+        "fi": "y",
+        "gi": "(y ▷ x)",
+        "lfi": "(x ▷ y)",
+        "lgi": "x",
+        "n": 1,
+        "fkey": "2,-1",
+        "gkey": "1",
+        "preservesInnerGroup": true
+      }
+    ]
+  },
+  {
+    "depth": 2,
+    "orderedPairs": 9604,
+    "nYbe": 116,
+    "nInv": 106,
+    "nND": 105,
+    "timeMs": 337.964253,
+    "recoverability": {
+      "counts": {
+        "1": 20,
+        "2": 16
+      },
+      "results": [
+        {
+          "f": "y",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "y",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "x",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷ x)",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷ (x ▷ x))",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷ y)",
+          "g": "(x ▷⁻¹ (x ▷⁻¹ x))",
+          "depth": 1,
+          "ops": [
+            "f(x,y)",
+            "fInv(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "x",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷ x)",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷ (x ▷ x))",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ y)",
+          "g": "(x ▷⁻¹ (x ▷⁻¹ x))",
+          "depth": 1,
+          "ops": [
+            "fInv(x,y)",
+            "f(x,y)"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷ (x ▷ x))",
+          "depth": 2,
+          "ops": [
+            "fInv(x,g(y,x))",
+            "f(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷ (x ▷⁻¹ x))",
+          "depth": 2,
+          "ops": [
+            "f(x,g(y,x))",
+            "fInv(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷⁻¹ (x ▷ x))",
+          "depth": 2,
+          "ops": [
+            "f(x,gInv(y,x))",
+            "fInv(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷ y)",
+          "g": "(y ▷⁻¹ (x ▷⁻¹ x))",
+          "depth": 2,
+          "ops": [
+            "fInv(x,gInv(y,x))",
+            "f(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷ (x ▷ x))",
+          "depth": 2,
+          "ops": [
+            "f(x,g(y,x))",
+            "fInv(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷ (x ▷⁻¹ x))",
+          "depth": 2,
+          "ops": [
+            "fInv(x,g(y,x))",
+            "f(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷⁻¹ (x ▷ x))",
+          "depth": 2,
+          "ops": [
+            "fInv(x,gInv(y,x))",
+            "f(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ y)",
+          "g": "(y ▷⁻¹ (x ▷⁻¹ x))",
+          "depth": 2,
+          "ops": [
+            "f(x,gInv(y,x))",
+            "fInv(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷ (y ▷ y))",
+          "g": "(x ▷ x)",
+          "depth": 2,
+          "ops": [
+            "f(x,gInv(y,x))",
+            "fInv(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷ (y ▷ y))",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 2,
+          "ops": [
+            "f(x,g(y,x))",
+            "fInv(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷ (y ▷⁻¹ y))",
+          "g": "(x ▷ x)",
+          "depth": 2,
+          "ops": [
+            "f(x,g(y,x))",
+            "fInv(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷ (y ▷⁻¹ y))",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 2,
+          "ops": [
+            "f(x,gInv(y,x))",
+            "fInv(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ (y ▷ y))",
+          "g": "(x ▷ x)",
+          "depth": 2,
+          "ops": [
+            "fInv(x,g(y,x))",
+            "f(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ (y ▷ y))",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 2,
+          "ops": [
+            "fInv(x,gInv(y,x))",
+            "f(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ (y ▷⁻¹ y))",
+          "g": "(x ▷ x)",
+          "depth": 2,
+          "ops": [
+            "fInv(x,gInv(y,x))",
+            "f(x,g(y,x))"
+          ]
+        },
+        {
+          "f": "(x ▷⁻¹ (y ▷⁻¹ y))",
+          "g": "(x ▷⁻¹ x)",
+          "depth": 2,
+          "ops": [
+            "fInv(x,g(y,x))",
+            "f(x,gInv(y,x))"
+          ]
+        },
+        {
+          "f": "(y ▷ (y ▷ y))",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷ (y ▷ y))",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ (y ▷⁻¹ y))",
+          "g": "(y ▷ x)",
+          "depth": 1,
+          "ops": [
+            "g(y,x)",
+            "gInv(y,x)"
+          ]
+        },
+        {
+          "f": "(y ▷⁻¹ (y ▷⁻¹ y))",
+          "g": "(y ▷⁻¹ x)",
+          "depth": 1,
+          "ops": [
+            "gInv(y,x)",
+            "g(y,x)"
+          ]
+        }
+      ]
+    },
+    "innerPreserving": [
+      {
+        "f": "y",
+        "g": "(y ▷ x)",
+        "fi": "(x ▷⁻¹ y)",
+        "gi": "x",
+        "lfi": "y",
+        "lgi": "(y ▷⁻¹ x)",
+        "n": 1,
+        "fkey": "2",
+        "gkey": "1,2",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "y",
+        "g": "(y ▷⁻¹ x)",
+        "fi": "(x ▷ y)",
+        "gi": "x",
+        "lfi": "y",
+        "lgi": "(y ▷ x)",
+        "n": 1,
+        "fkey": "2",
+        "gkey": "1,-2",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "(x ▷ y)",
+        "g": "x",
+        "fi": "y",
+        "gi": "(y ▷⁻¹ x)",
+        "lfi": "(x ▷⁻¹ y)",
+        "lgi": "x",
+        "n": 1,
+        "fkey": "2,1",
+        "gkey": "1",
+        "preservesInnerGroup": true
+      },
+      {
+        "f": "(x ▷⁻¹ y)",
+        "g": "x",
+        "fi": "y",
+        "gi": "(y ▷ x)",
+        "lfi": "(x ▷ y)",
+        "lgi": "x",
+        "n": 1,
+        "fkey": "2,-1",
+        "gkey": "1",
+        "preservesInnerGroup": true
+      }
+    ]
+  }
+]

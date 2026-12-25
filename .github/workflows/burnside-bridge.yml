@@ -16,12 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: node experiments/morphism_pilot/carrier_search.mjs > /tmp/carrier-report.json
+      - run: node experiments/morphism_pilot/heldout_burnside/rack_switch_search.mjs > /tmp/rack-switch-report.json
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        id: setup
         with:
           lake-package-directory: experiments/morphism_pilot
           auto-config: false
@@ -34,3 +36,33 @@ jobs:
           set -o pipefail
           lake env lean heldout_burnside/AugmentedRack.lean | tee /tmp/augmented-rack-axioms.txt
           if grep -q 'sorryAx' /tmp/augmented-rack-axioms.txt; then exit 1; fi
+      - name: Check extended universal verifier
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          lake env lean heldout_burnside/AugmentedRackUniversal.lean | tee /tmp/augmented-universal-axioms.txt
+          if grep -q 'sorryAx' /tmp/augmented-universal-axioms.txt; then exit 1; fi
+      - name: Emit and compile certificates from fresh search output
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/burnside-evaluator
+          node carrier_search.mjs > /tmp/burnside-evaluator/carrier-report.json
+          node heldout_burnside/emit-burnside-certs.mjs /tmp/burnside-evaluator/carrier-report.json heldout_burnside/AugmentedRackUniversal.lean /tmp/burnside-evaluator/Generated.lean
+          lake env lean /tmp/burnside-evaluator/Generated.lean | tee /tmp/burnside-evaluator/axioms.txt
+          if grep -q 'sorryAx' /tmp/burnside-evaluator/axioms.txt; then exit 1; fi
+      - name: Check abstract finite-separation equivalence
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          lake env lean heldout_burnside/ChartSeparation.lean | tee /tmp/chart-separation-axioms.txt
+          if grep -q 'sorryAx' /tmp/chart-separation-axioms.txt; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: burnside-evaluator
+          path: /tmp/burnside-evaluator
+          if-no-files-found: ignore
