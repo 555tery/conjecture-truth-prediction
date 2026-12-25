@@ -1,0 +1,57 @@
+{
+  "scope": "Root only, local Python process, exact bucket elimination includes certificate assignment recovery; no comparison to graph ranker wall time. Both methods same unranked gate order. Gaussian exact solvability control for affine languages.",
+  "families": {
+    "bool-xor3": {
+      "branches": 64,
+      "positive": 21,
+      "bucket_cells": 45634,
+      "peak_bucket_cells": 64,
+      "bucket_ms": 34.17631699949197,
+      "dfs_ms": 157.293215000891,
+      "gaussian_checks": 64,
+      "bucket_first_ms": 25.21156599959795,
+      "dfs_first_ms": 109.96074600097927
+    },
+    "bool-nand3": {
+      "branches": 64,
+      "positive": 13,
+      "bucket_cells": 43742,
+      "peak_bucket_cells": 64,
+      "bucket_ms": 23.509177999585518,
+      "dfs_ms": 68.41494400009651,
+      "bucket_first_ms": 16.371438999158272,
+      "dfs_first_ms": 46.539423999774954
+    },
+    "affine-latin3": {
+      "branches": 48,
+      "positive": 27,
+      "bucket_cells": 146463,
+      "peak_bucket_cells": 243,
+      "bucket_ms": 19.925895999449494,
+      "dfs_ms": 141.99521300020024,
+      "gaussian_checks": 48,
+      "bucket_first_ms": 6.800475000318329,
+      "dfs_first_ms": 52.90041600051154
+    },
+    "balanced-nonfunctional4": {
+      "branches": 48,
+      "positive": 35,
+      "bucket_cells": 8904308,
+      "peak_bucket_cells": 16384,
+      "bucket_ms": 28.221411001595698,
+      "dfs_ms": 198.43806099970607,
+      "bucket_first_ms": 9.229962000517844,
+      "dfs_first_ms": 65.71033500063095
+    },
+    "non-group-latin5": {
+      "branches": 48,
+      "positive": 25,
+      "bucket_cells": 60292875,
+      "peak_bucket_cells": 78125,
+      "bucket_ms": 80.97803000123349,
+      "dfs_ms": 6050.57745299905,
+      "bucket_first_ms": 34.91646700035744,
+      "dfs_first_ms": 2790.8183309996275
+    }
+  }
+}
