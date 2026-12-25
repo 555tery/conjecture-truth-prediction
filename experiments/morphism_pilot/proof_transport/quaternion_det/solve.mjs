@@ -80,7 +80,7 @@ function reprLean(xs){
 `;
 }
 const simpMul="repr, FourSquareTarget.product, Matrix.mul_apply, Fin.sum_univ_two, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im";
-const simpDet="repr, FourSquareTarget.normSq, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im";
+const simpDet="repr, FourSquareTarget.normSq, pow_two, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im";
 const rows=[];let id=0;
 for(const a of accepted){
  const name="Positive"+String(++id).padStart(2,"0");
@@ -106,7 +106,7 @@ theorem transported : FourSquareTarget.NormLaw := by
     _ = Matrix.det (repr x * repr y) := congrArg Matrix.det (repr_mul x y)
     _ = Matrix.det (repr x) * Matrix.det (repr y) := Matrix.det_mul _ _
     _ = (FourSquareTarget.normSq x : ℂ) * (FourSquareTarget.normSq y : ℂ) := by simp only [repr_det]
-    _ = ((FourSquareTarget.normSq x * FourSquareTarget.normSq y : ℝ) : ℂ) := by push_cast
+    _ = ((FourSquareTarget.normSq x * FourSquareTarget.normSq y : ℝ) : ℂ) := by push_cast <;> ring
 
 #print axioms transported
 
