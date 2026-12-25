@@ -1,0 +1,38 @@
+name: Online prefix geometry restricted-bank
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/online-prefix-hard/**'
+      - '.github/workflows/online-prefix-hard.yml'
+permissions:
+  contents: read
+jobs:
+  online-prefix-hard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          lint: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/online-prefix-hard
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+          lake env lean real_mathlib/online-prefix-hard/PrefixSearchHard.lean | tee /tmp/online-prefix-hard/lean.log
+          python3 real_mathlib/online-prefix-hard/evaluate.py /tmp/online-prefix-hard/lean.log | tee /tmp/online-prefix-hard/results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: online-prefix-hard-smoke
+          path: /tmp/online-prefix-hard/
