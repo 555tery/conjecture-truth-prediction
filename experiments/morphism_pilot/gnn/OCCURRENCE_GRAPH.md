@@ -1,0 +1,5 @@
+# Occurrence-local graph v2
+
+Old shared value-port graph is generally not invariant to independent local-domain renamings (178/200 changed WL fingerprints) or extensional tuple-coordinate permutations (196/200). These are CSP aliases, not arbitrary permutations of formal operation arguments whose positions can be mathematical semantics. New distinct encoding uses owned variable/value ports, occurrence-local factor and tuple facts, and invariant scope links. Repeated variable scopes are rejected rather than silently changing semantics. Duplicate factor occurrences are distinct. Debug provenance keys never supplied to model.
+
+Independent label-free test: 36 GAC-consistent states from 12 synthetic fixed-seed fixtures, 40 aliases each, 1,440 explicit isomorphisms with exact feature/edge multiplicity and independent GAC alias verification; 1,440 WL and pure node-reindex controls. Test source included, CI pending. This proves the checked alias cases, not empirical speed or accuracy. Old graph checkpoints are not compatible with new representation; train anew only on independent, predeclared corpus.

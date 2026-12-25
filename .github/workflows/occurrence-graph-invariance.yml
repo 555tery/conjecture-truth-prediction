@@ -1,0 +1,20 @@
+name: Extensional graph invariance regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/gnn/occurrence_graph.py'
+      - 'experiments/morphism_pilot/gnn/test_occurrence_graph.py'
+      - '.github/workflows/occurrence-graph-invariance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  invariance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check explicit node bijections and GAC aliases without labels
+        working-directory: experiments/morphism_pilot/gnn
+        run: python test_occurrence_graph.py
