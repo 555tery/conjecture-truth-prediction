@@ -119,23 +119,27 @@ private def tryCandidate (info : TargetSpec) (xs : Array Expr)
   let available ← Lean.getRemainingHeartbeats
   if available == 0 then return {status := "global_budget_exhausted"}
   let localCap := min available (cap*1000)
-  let result : Result ← withTheReader Core.Context (fun ctx => {ctx with initHeartbeats := start, maxHeartbeats := localCap}) do
-    try
-      let goal ← mkFreshExprSyntheticOpaqueMVar target
-      let ruleExpr ← Lean.Meta.LibrarySearch.mkLibrarySearchLemma name orient
-      let applied ← try
-        pure (some (← goal.mvarId!.apply ruleExpr {newGoals := .nonDependentFirst}))
-      catch _ => pure none
-      let some pending := applied | return {status := "apply_failed"}
-      let residual := pending.length
-      let closed ← try
-        let remaining ← closeWithLibrary pending 2
-        pure remaining.isEmpty
-      catch _ => pure false
-      if !closed then return {status := "stock_unresolved", residual := residual}
-      let r ← certify info xs goal cap name
-      return {r with residual := residual}
-    catch _ => return {status := "engine_or_resource_unknown"}
+  let result : Result ← tryCatchRuntimeEx
+    (withTheReader Core.Context (fun ctx => {ctx with initHeartbeats := start, maxHeartbeats := localCap}) do
+      try
+        let goal ← mkFreshExprSyntheticOpaqueMVar target
+        let ruleExpr ← Lean.Meta.LibrarySearch.mkLibrarySearchLemma name orient
+        let applied ← try
+          pure (some (← goal.mvarId!.apply ruleExpr {newGoals := .nonDependentFirst}))
+        catch _ => pure none
+        let some pending := applied | return {status := "apply_failed"}
+        let residual := pending.length
+        let closed ← try
+          let remaining ← closeWithLibrary pending 2
+          pure remaining.isEmpty
+        catch _ => pure false
+        if !closed then return {status := "stock_unresolved", residual := residual}
+        let r ← certify info xs goal cap name
+        return {r with residual := residual}
+      catch _ => return {status := "engine_or_resource_unknown"})
+    (fun e =>
+      if e.isMaxHeartbeat || e.isMaxRecDepth then pure {status := "resource_bound"}
+      else throw e)
   restoreState initial
   let finish ← IO.getNumHeartbeats
   let wallFinish ← IO.monoNanosNow
