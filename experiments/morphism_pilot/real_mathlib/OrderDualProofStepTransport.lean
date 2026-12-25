@@ -59,11 +59,13 @@ theorem sourceMono {α : Type u} {β : Type v} [SemilatticeSup α] [SemilatticeS
 theorem targetMono {α : Type u} {β : Type v} [SemilatticeInf α] [SemilatticeInf β]
     {f : α → β} (h : Monotone f) (x y : α) : f (x ⊓ y) ≤ f x ⊓ f y := by
   fail_if_success (apply @sup_le β)
-  key_step "mono" "target" 0 (refine @sup_le (OrderDual β) (inferInstance : SemilatticeSup (OrderDual β)) (f x) (f y) (f (x ⊓ y)) ?_ ?_)
-  · guard_target = f (x ⊓ y) ≤ f x
-    exact h (show x ⊓ y ≤ x from @le_sup_left (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) x y)
-  · guard_target = f (x ⊓ y) ≤ f y
-    exact h (show x ⊓ y ≤ y from @le_sup_right (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) x y)
+  key_step "mono" "target" 0 (refine @sup_le (OrderDual β) (OrderDual.instSemilatticeSup β) (f x) (f y) (f (x ⊓ y)) ?_ ?_)
+  · change f (x ⊓ y) ≤ f x
+    guard_target = f (x ⊓ y) ≤ f x
+    exact h (show x ⊓ y ≤ x from @le_sup_left (OrderDual α) (OrderDual.instSemilatticeSup α) x y)
+  · change f (x ⊓ y) ≤ f y
+    guard_target = f (x ⊓ y) ≤ f y
+    exact h (show x ⊓ y ≤ y from @le_sup_right (OrderDual α) (OrderDual.instSemilatticeSup α) x y)
 
 
 theorem sourceCongrLeft {α : Type u} [SemilatticeSup α] {a b c : α}
@@ -78,14 +80,16 @@ theorem sourceCongrLeft {α : Type u} [SemilatticeSup α] {a b c : α}
 
 theorem targetCongrLeft {α : Type u} [SemilatticeInf α] {a b c : α}
     (hb : a ⊓ c ≤ b) (hc : a ⊓ b ≤ c) : a ⊓ b = a ⊓ c := by
-  key_step "congr_left" "target" 0 (refine @le_antisymm (OrderDual α) (inferInstance : PartialOrder (OrderDual α)) (a ⊓ b) (a ⊓ c) ?_ ?_)
-  · guard_target = a ⊓ c ≤ a ⊓ b
-    key_step "congr_left" "target" 1 (refine @sup_le (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a b (a ⊓ c) ?_ ?_)
-    · exact @le_sup_left (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a c
+  key_step "congr_left" "target" 0 (refine @le_antisymm (OrderDual α) (OrderDual.instPartialOrder α) (a ⊓ b : α) (a ⊓ c : α) ?_ ?_)
+  · change a ⊓ c ≤ a ⊓ b
+    guard_target = a ⊓ c ≤ a ⊓ b
+    key_step "congr_left" "target" 1 (refine @sup_le (OrderDual α) (OrderDual.instSemilatticeSup α) a b (a ⊓ c : α) ?_ ?_)
+    · exact @le_sup_left (OrderDual α) (OrderDual.instSemilatticeSup α) a c
     · exact hb
-  · guard_target = a ⊓ b ≤ a ⊓ c
-    key_step "congr_left" "target" 2 (refine @sup_le (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a c (a ⊓ b) ?_ ?_)
-    · exact @le_sup_left (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a b
+  · change a ⊓ b ≤ a ⊓ c
+    guard_target = a ⊓ b ≤ a ⊓ c
+    key_step "congr_left" "target" 2 (refine @sup_le (OrderDual α) (OrderDual.instSemilatticeSup α) a c (a ⊓ b : α) ?_ ?_)
+    · exact @le_sup_left (OrderDual α) (OrderDual.instSemilatticeSup α) a b
     · exact hc
 
 
@@ -101,15 +105,17 @@ theorem sourceCongrRight {α : Type u} [SemilatticeSup α] {a b c : α}
 
 theorem targetCongrRight {α : Type u} [SemilatticeInf α] {a b c : α}
     (ha : b ⊓ c ≤ a) (hb : a ⊓ c ≤ b) : a ⊓ c = b ⊓ c := by
-  key_step "congr_right" "target" 0 (refine @le_antisymm (OrderDual α) (inferInstance : PartialOrder (OrderDual α)) (a ⊓ c) (b ⊓ c) ?_ ?_)
-  · guard_target = b ⊓ c ≤ a ⊓ c
-    key_step "congr_right" "target" 1 (refine @sup_le (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a c (b ⊓ c) ?_ ?_)
+  key_step "congr_right" "target" 0 (refine @le_antisymm (OrderDual α) (OrderDual.instPartialOrder α) (a ⊓ c : α) (b ⊓ c : α) ?_ ?_)
+  · change b ⊓ c ≤ a ⊓ c
+    guard_target = b ⊓ c ≤ a ⊓ c
+    key_step "congr_right" "target" 1 (refine @sup_le (OrderDual α) (OrderDual.instSemilatticeSup α) a c (b ⊓ c : α) ?_ ?_)
     · exact ha
-    · exact @le_sup_right (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) b c
-  · guard_target = a ⊓ c ≤ b ⊓ c
-    key_step "congr_right" "target" 2 (refine @sup_le (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) b c (a ⊓ c) ?_ ?_)
+    · exact @le_sup_right (OrderDual α) (OrderDual.instSemilatticeSup α) b c
+  · change a ⊓ c ≤ b ⊓ c
+    guard_target = a ⊓ c ≤ b ⊓ c
+    key_step "congr_right" "target" 2 (refine @sup_le (OrderDual α) (OrderDual.instSemilatticeSup α) b c (a ⊓ c : α) ?_ ?_)
     · exact hb
-    · exact @le_sup_right (OrderDual α) (inferInstance : SemilatticeSup (OrderDual α)) a c
+    · exact @le_sup_right (OrderDual α) (OrderDual.instSemilatticeSup α) a c
 
 
 theorem sourceBound {α : Type u} [Preorder α] (a : α) : BddAbove (Iio a) := by
