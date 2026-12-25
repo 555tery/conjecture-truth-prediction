@@ -1,0 +1,29 @@
+{
+  "eligibleSelectedPairs": 386,
+  "graphs": 772,
+  "splitPairs": {
+    "validation": 192,
+    "test": 98,
+    "train": 96
+  },
+  "splitModules": {
+    "validation": 31,
+    "test": 15,
+    "train": 26
+  },
+  "structurallyIdenticalRawPairs": {
+    "validation": 132,
+    "test": 53,
+    "train": 58
+  },
+  "rawGraphHashOverlapAcrossSplits": 0,
+  "proofValuesExposed": false,
+  "graphHashesAreRawNotCanonical": true,
+  "sha256": {
+    "dual-pairs.json": "a2dce1fdd5a1cee729826334eb385d66d416e3186c71d2b559a77b59d9060d1d",
+    "dual-graphs.jsonl": "2dcf44dc2851c7e658124e3f04a3e6e4383859855c3a922e83fd3222270f39cf",
+    "evaluator-names.json": "aefe08afd036d0b8ebd13e2cfde397d93767b571e9c92474f584718f997a6325"
+  },
+  "run": 51785497370,
+  "artifact": 17847494256
+}

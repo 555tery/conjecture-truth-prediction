@@ -1,0 +1,343 @@
+{
+  "cross_cov_rank": 8,
+  "cross_split_identical_feature_vectors": 0,
+  "dimension": 8,
+  "evaluation_modules": 31,
+  "evaluation_pairs": 192,
+  "graphs_sha256": "2dcf44dc2851c7e658124e3f04a3e6e4383859855c3a922e83fd3222270f39cf",
+  "mean_squared_error_pca_identity": 0.0001956759043270724,
+  "mean_squared_error_pca_procrustes": 0.0002260617024478239,
+  "metrics": {
+    "centroid_translation": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9231770833333334,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9231770833333334,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9258771929824561,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8631578947368421,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9258771929824561,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8631578947368421,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        }
+      }
+    },
+    "identity_pca": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9205729166666666,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.8541666666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9205729166666666,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.8541666666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9232456140350876,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8578947368421053,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9258771929824561,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8631578947368421,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        }
+      }
+    },
+    "identity_raw": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9292534722222222,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.8697916666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9292534722222222,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.8697916666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9292534722222222,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.8697916666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9292534722222222,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.8697916666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9285087719298245,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.868421052631579,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9285087719298245,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.868421052631579,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        }
+      }
+    },
+    "procrustes": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9205729166666666,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.8541666666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.010416666666666666,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 96,
+          "pool_size_min": 96,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9205729166666666,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.8541666666666666,
+          "top3": 0.9947916666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.1875,
+          "chance_top1": 0.005208333333333333,
+          "mrr": 0.9227430555555555,
+          "pool_size_median": 192,
+          "pool_size_min": 192,
+          "queries": 192,
+          "top1": 0.859375,
+          "top3": 0.9895833333333334,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9232456140350876,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8578947368421053,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.18947368421052632,
+          "chance_top1": 0.1526315789473684,
+          "mrr": 0.9258771929824561,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 190,
+          "top1": 0.8631578947368421,
+          "top3": 0.9947368421052631,
+          "top5": 1
+        }
+      }
+    }
+  },
+  "note": "Expected tie-aware hits and MRR; same-module/family pools conditional on known group, singletons excluded. Fixed global MRR is exploratory and proof-free.",
+  "pairs_sha256": "a2dce1fdd5a1cee729826334eb385d66d416e3186c71d2b559a77b59d9060d1d",
+  "pca_rank": 131,
+  "raw_identical_pair_fraction": 0.6875,
+  "shared_modules": 0,
+  "shuffled_anchor_controls": {
+    "global": {
+      "draws": 99,
+      "fraction_ge_observed_plus_one": 0.01,
+      "mean_global_mrr": 0.03786935683274603,
+      "p95_global_mrr": 0.06849313673367079
+    },
+    "within_family": {
+      "draws": 99,
+      "fraction_ge_observed_plus_one": 0.01,
+      "mean_global_mrr": 0.039173254147365284,
+      "p95_global_mrr": 0.08553000761694565
+    }
+  },
+  "split": "validation",
+  "train_modules": 26,
+  "train_pairs": 96,
+  "train_singular_values": [
+    3.0785528548064276,
+    1.8193136932632972,
+    1.1895656971817743,
+    1.0976964809412362,
+    1.086282286348935,
+    0.9876245992399502,
+    0.85429619260931,
+    0.7723179859477516
+  ],
+  "run": 51785754434,
+  "artifact": 17849040441,
+  "interpretation": "No improvement over identity; static structural retrieval only, no proof transfer, held-out test unused."
+}
