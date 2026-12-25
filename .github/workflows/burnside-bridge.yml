@@ -1,0 +1,36 @@
+name: Burnside bridge verifier
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/heldout_burnside/**'
+      - 'experiments/morphism_pilot/carrier_search.mjs'
+      - '.github/workflows/burnside-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  carrier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: node experiments/morphism_pilot/carrier_search.mjs > /tmp/carrier-report.json
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          lake env lean heldout_burnside/AugmentedRack.lean | tee /tmp/augmented-rack-axioms.txt
+          if grep -q 'sorryAx' /tmp/augmented-rack-axioms.txt; then exit 1; fi

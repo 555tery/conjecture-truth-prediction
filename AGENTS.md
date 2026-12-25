@@ -11,3 +11,5 @@
 - Separate model outputs and experimental evidence from established mathematics. Never describe a probability as a proof or a scientific record.
 - Use small reproducible experiments first; report actual executions, exact versions, resources and limitations. Do not silently invent measurements.
 - Keep documentation and commit messages clear; consolidate related changes into atomic commits. Avoid unsolicited outreach or submissions.
+
+- **Held-out Burnside/YBE isolation:** no rack, quandle, skew-brace, YBE, Burnside, faithful group action/marker or derived benchmark examples in training. Exclude `heldout_burnside/`, `docs/BRACE_BURNSIDE_BENCHMARK.md`, related experiment results and all gold/target proof or aliases from any model-visible retrieval or features. This applies to both neural scoring and answer-specific symbolic heuristics. Generic grammar and target obligations are allowed; evaluate on exact proof checks. Do not change the test split based on observed results.

@@ -1,0 +1,1309 @@
+{
+  "node": "v24.24.0",
+  "bound": 3,
+  "prepMs": 19.915492999999998,
+  "actions": [
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      1,
+      2,
+      -1
+    ]
+  ],
+  "trainingStates": 968,
+  "counts": [
+    {
+      "carrier": "G",
+      "attempts": 28,
+      "equivariant": 10,
+      "regularCertified": 2,
+      "markerGeneratesG": 0,
+      "markedSeedGeneration": 0
+    },
+    {
+      "carrier": "X",
+      "attempts": 7,
+      "equivariant": 1,
+      "regularCertified": 0,
+      "markerGeneratesG": 0,
+      "markedSeedGeneration": 0
+    },
+    {
+      "carrier": "GG",
+      "attempts": 848,
+      "equivariant": 120,
+      "regularCertified": 52,
+      "markerGeneratesG": 24,
+      "markedSeedGeneration": 0
+    },
+    {
+      "carrier": "GX",
+      "attempts": 212,
+      "equivariant": 14,
+      "regularCertified": 6,
+      "markerGeneratesG": 4,
+      "markedSeedGeneration": 4
+    },
+    {
+      "carrier": "XG",
+      "attempts": 212,
+      "equivariant": 14,
+      "regularCertified": 6,
+      "markerGeneratesG": 4,
+      "markedSeedGeneration": 4
+    },
+    {
+      "carrier": "XX",
+      "attempts": 53,
+      "equivariant": 1,
+      "regularCertified": 0,
+      "markerGeneratesG": 0,
+      "markedSeedGeneration": 0
+    }
+  ],
+  "reports": [
+    {
+      "seed": 17,
+      "methods": [
+        {
+          "method": "raw",
+          "rankMs": 0.004637000000002445,
+          "first": {
+            "visited": 134,
+            "ms": 0.2678089999999429
+          },
+          "firstSeed": {
+            "visited": 972,
+            "ms": 2.55360799999994
+          },
+          "visited": 972,
+          "count": 25,
+          "totalMs": 2.5579139999999825,
+          "pool": 1360
+        },
+        {
+          "method": "short",
+          "rankMs": 1.2324730000000272,
+          "first": {
+            "visited": 458,
+            "ms": 2.492206000000124
+          },
+          "firstSeed": {
+            "visited": 458,
+            "ms": 2.4939090000000306
+          },
+          "visited": 599,
+          "count": 10,
+          "totalMs": 2.6019790000000285,
+          "pool": 1360
+        },
+        {
+          "method": "balance",
+          "rankMs": 9.268853000000036,
+          "first": {
+            "visited": 319,
+            "ms": 10.045969999999897
+          },
+          "firstSeed": {
+            "visited": 319,
+            "ms": 10.04756199999997
+          },
+          "visited": 354,
+          "count": 10,
+          "totalMs": 10.141481999999996,
+          "pool": 652
+        },
+        {
+          "method": "neural",
+          "rankMs": 212.35432100000003,
+          "first": {
+            "visited": 168,
+            "ms": 213.09143699999981
+          },
+          "firstSeed": {
+            "visited": 168,
+            "ms": 213.09404099999983
+          },
+          "visited": 340,
+          "count": 10,
+          "totalMs": 213.56500199999982,
+          "pool": 1360
+        },
+        {
+          "method": "balance-neural",
+          "rankMs": 42.88515099999995,
+          "first": {
+            "visited": 108,
+            "ms": 42.99577599999998
+          },
+          "firstSeed": {
+            "visited": 108,
+            "ms": 42.99638699999991
+          },
+          "visited": 213,
+          "count": 10,
+          "totalMs": 43.11013600000001,
+          "pool": 652
+        }
+      ]
+    },
+    {
+      "seed": 71,
+      "methods": [
+        {
+          "method": "raw",
+          "rankMs": 0.004276000000118074,
+          "first": {
+            "visited": 134,
+            "ms": 0.6809229999998934
+          },
+          "firstSeed": {
+            "visited": 972,
+            "ms": 1.669292999999925
+          },
+          "visited": 972,
+          "count": 25,
+          "totalMs": 1.6739699999998265,
+          "pool": 1360
+        },
+        {
+          "method": "short",
+          "rankMs": 2.1022369999996044,
+          "first": {
+            "visited": 458,
+            "ms": 3.046961999999894
+          },
+          "firstSeed": {
+            "visited": 458,
+            "ms": 3.047813000000133
+          },
+          "visited": 599,
+          "count": 10,
+          "totalMs": 3.1596490000001722,
+          "pool": 1360
+        },
+        {
+          "method": "balance",
+          "rankMs": 1.7173539999998866,
+          "first": {
+            "visited": 319,
+            "ms": 2.186580999999933
+          },
+          "firstSeed": {
+            "visited": 319,
+            "ms": 2.1875730000001568
+          },
+          "visited": 354,
+          "count": 10,
+          "totalMs": 2.2236870000001545,
+          "pool": 652
+        },
+        {
+          "method": "neural",
+          "rankMs": 81.74403399999983,
+          "first": {
+            "visited": 160,
+            "ms": 81.9528049999999
+          },
+          "firstSeed": {
+            "visited": 160,
+            "ms": 81.95406699999967
+          },
+          "visited": 245,
+          "count": 10,
+          "totalMs": 82.30495799999971,
+          "pool": 1360
+        },
+        {
+          "method": "balance-neural",
+          "rankMs": 41.956224999999904,
+          "first": {
+            "visited": 105,
+            "ms": 42.10073999999986
+          },
+          "firstSeed": {
+            "visited": 105,
+            "ms": 42.101460999999745
+          },
+          "visited": 162,
+          "count": 10,
+          "totalMs": 42.17699300000004,
+          "pool": 652
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "methods": [
+        {
+          "method": "raw",
+          "rankMs": 0.004977000000053522,
+          "first": {
+            "visited": 134,
+            "ms": 0.533132999999907
+          },
+          "firstSeed": {
+            "visited": 972,
+            "ms": 5.671875
+          },
+          "visited": 972,
+          "count": 25,
+          "totalMs": 5.691172999999253,
+          "pool": 1360
+        },
+        {
+          "method": "short",
+          "rankMs": 5.440391000000091,
+          "first": {
+            "visited": 458,
+            "ms": 7.802883999999722
+          },
+          "firstSeed": {
+            "visited": 458,
+            "ms": 7.804205999999795
+          },
+          "visited": 599,
+          "count": 10,
+          "totalMs": 7.915842000000339,
+          "pool": 1360
+        },
+        {
+          "method": "balance",
+          "rankMs": 2.7635300000001735,
+          "first": {
+            "visited": 319,
+            "ms": 4.378652000000329
+          },
+          "firstSeed": {
+            "visited": 319,
+            "ms": 4.380505000000085
+          },
+          "visited": 354,
+          "count": 10,
+          "totalMs": 4.438952000000427,
+          "pool": 652
+        },
+        {
+          "method": "neural",
+          "rankMs": 153.59300500000018,
+          "first": {
+            "visited": 154,
+            "ms": 153.73051900000019
+          },
+          "firstSeed": {
+            "visited": 154,
+            "ms": 153.73102000000017
+          },
+          "visited": 366,
+          "count": 10,
+          "totalMs": 153.93157800000017,
+          "pool": 1360
+        },
+        {
+          "method": "balance-neural",
+          "rankMs": 91.7592939999995,
+          "first": {
+            "visited": 100,
+            "ms": 92.2174559999994
+          },
+          "firstSeed": {
+            "visited": 100,
+            "ms": 92.218527
+          },
+          "visited": 219,
+          "count": 10,
+          "totalMs": 92.49485800000002,
+          "pool": 652
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        -1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        -1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "p": [
+        1,
+        -2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "p": [
+        1,
+        2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          2
+        ]
+      ],
+      "p": [
+        -1,
+        -2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          2
+        ]
+      ],
+      "p": [
+        -1,
+        2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        -1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GG",
+      "a": [
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": false,
+        "witnesses": [
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GX",
+      "a": [
+        [
+          1,
+          2
+        ],
+        null
+      ],
+      "p": [
+        1,
+        -2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": -1
+          },
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GX",
+      "a": [
+        [
+          1,
+          2
+        ],
+        null
+      ],
+      "p": [
+        1,
+        2,
+        -1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": 1
+          },
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GX",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        null
+      ],
+      "p": [
+        -1,
+        -2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": -1
+          },
+          {
+            "activeGroup": 0,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "GX",
+      "a": [
+        [
+          2,
+          -1
+        ],
+        null
+      ],
+      "p": [
+        -1,
+        2,
+        1
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": 1
+          },
+          {
+            "activeGroup": 0,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "XG",
+      "a": [
+        null,
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        -1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "XG",
+      "a": [
+        null,
+        [
+          1,
+          2
+        ]
+      ],
+      "p": [
+        2,
+        1,
+        -2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "XG",
+      "a": [
+        null,
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        -1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": -1
+          },
+          {
+            "activeGroup": 1,
+            "sign": -1
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "XG",
+      "a": [
+        null,
+        [
+          2,
+          -1
+        ]
+      ],
+      "p": [
+        -2,
+        1,
+        2
+      ],
+      "certificate": {
+        "equivariant": true,
+        "regularCertified": true,
+        "markerGeneratesG": true,
+        "markedSeedGeneration": true,
+        "witnesses": [
+          {
+            "activeGroup": -1,
+            "sign": 1
+          },
+          {
+            "activeGroup": 1,
+            "sign": 1
+          }
+        ]
+      }
+    }
+  ]
+}
