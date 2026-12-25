@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import {v,app,words,translate,solve} from './solver.mjs';
 import {makeFeatures,makeSymbolicScore} from './features.mjs';
 import {predict} from './mlp.mjs';
@@ -137,4 +138,5 @@ function main(){
  }
  return {trainGroups:train.length,trainRows:rows.length,trainPositives:rows.filter(r=>r.label).length,trainPairs:train.reduce((s,g)=>s+g.rows.filter(r=>r.label).length*g.rows.filter(r=>!r.label).length,0),testCases:test.map(c=>({id:c.id,solutions:c.count})),results};
 }
-console.log(JSON.stringify(main(),null,2));
+export { expandedCases };
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)console.log(JSON.stringify(main(),null,2));

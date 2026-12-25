@@ -1,0 +1,45 @@
+{
+  "original": {
+    "trainCount": 26,
+    "testCount": 28,
+    "alpha": [],
+    "argumentPermutation": []
+  },
+  "coupled": {
+    "trainCount": 26,
+    "testCount": 20,
+    "alpha": [],
+    "argumentPermutation": []
+  },
+  "coupledNew": {
+    "trainCount": 26,
+    "testCount": 20,
+    "alpha": [],
+    "argumentPermutation": []
+  },
+  "expanded": {
+    "trainCount": 130,
+    "testCount": 30,
+    "alpha": [],
+    "argumentPermutation": []
+  },
+  "regret": {
+    "trainCount": 19,
+    "testCount": 11,
+    "alpha": [],
+    "argumentPermutation": [
+      {
+        "test": "rotation-ab:3",
+        "train": [
+          "factor-ab:3"
+        ]
+      },
+      {
+        "test": "rotation-ac:3",
+        "train": [
+          "factor-ac:3"
+        ]
+      }
+    ]
+  }
+}

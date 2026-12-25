@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import {v,app,words,translate,solve} from './solver.mjs';
 import {cases} from './learning_cases.mjs';
 import {makeFeatures,makeSymbolicScore} from './features.mjs';
@@ -8,10 +9,10 @@ const canon=m=>JSON.stringify(Object.entries(m).sort(([a],[b])=>a.localeCompare(
 const refs=t=>'variable' in t?[]:[t.symbol,...t.args.flatMap(refs)];
 const vars=t=>'variable' in t?[t.variable]:t.args.flatMap(vars);
 function grammar(names){const vars=[v(0),v(1),v(2)],out=[...vars];for(const d of [1,2]){const prev=[...out];for(const n of names)for(const x of prev)for(const y of prev)out.push(app(n,x,y));}return [...new Map(out.map(t=>[JSON.stringify(t),t])).values()]}
-function generated(){
+function generated(seedBase=4100,seedStride=137){
  const all=[],failed=[];
  for(let i=0;i<16;i++){
-  const seed=4100+137*i,n=i<10?3:2,L=i<10?3:4,r=rnd(seed),names=Array.from({length:n},(_,i)=>'f'+i),domain=words(2,L),terms=grammar(names);
+  const seed=seedBase+seedStride*i,n=i<10?3:2,L=i<10?3:4,r=rnd(seed),names=Array.from({length:n},(_,i)=>'f'+i),domain=words(2,L),terms=grammar(names);
   const gold=Object.fromEntries(names.map(k=>[k,pick(r,domain)])),bucket=new Map();
   for(const t of terms){const k=translate(t,gold,false).join();if(!bucket.has(k))bucket.set(k,[]);bucket.get(k).push(t)}
   const candidates=[];
@@ -100,4 +101,5 @@ function main(){
  }
  return {frozen:{ids:g.all.map(c=>c.id),failed:g.failed,nodeCap:4096,trainRows:rows.length},oracle:data.map(c=>({id:c.id,variant:c.variant,seed:c.seed,n:c.n,L:c.L,count:c.count,states:c.states,positiveStates:c.positiveStates,leaves:c.leaves,oracleMs:c.oracleMs})),results};
 }
-console.log(JSON.stringify(main(),null,2));
+export { generated };
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url)console.log(JSON.stringify(main(),null,2));
