@@ -1,0 +1,9 @@
+# Actual Mathlib tactic-state traces (experimental)
+
+Run from the pinned morphism pilot project: `bash real_mathlib/trace-corpus/run.sh /tmp/actual-trace-corpus` after `lake exe cache get`. This re-elaborates actual source modules using Lean's incremental frontend on Mathlib b19a33db. Module families and split membership are fixed before extracting traces.
+
+Each example is a before/after pair of **focused tactic goal lists**, not a full theorem proof. Only original atomic user syntax directly under sequence containers is retained; nested speculative tactics are not independently labeled. Source module elaboration must finish without errors. The parent theorem's proof body is checked only to reject direct sorry; it is never exported. Removed goals must have actual non-sorry assignments in the recorded post-state. Unknown open metavariables and unclosed telescopes are excluded rather than fabricated. The representation uses the shared raw lean-proof-state-dag-v1 schema. No declaration names, tactic texts, definition/proof values or source/theorem metadata are model features. Depth-one dependency types preserve structure; this is not complete proof-state semantics.
+
+The packer removes identical raw transitions and nonterminal raw states already seen in earlier splits. The zero-goal terminal is allowed in multiple splits. This checks raw hashes, not canonical graph isomorphism or semantic equivalence. Run an additional post-encoding collision check before model training. Source theorem names and tactic kinds are evaluator metadata only; validation/test are not used to fit the model.
+
+These are positive observed transitions, not cross-theory transport correspondences or negative branch labels. Use for auxiliary self-supervised transition/reconstruction training, action prediction on held-out families or honest exact proof search evaluation. Focus closure is not theorem closure.
