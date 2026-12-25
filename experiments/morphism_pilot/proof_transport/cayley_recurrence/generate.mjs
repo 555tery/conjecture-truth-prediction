@@ -74,7 +74,9 @@ theorem chart_injective : Function.Injective chart := by
   have h1 := congrFun h 1
   simp [chart] at h0 h1
   funext i
-  fin_cases i <;> linarith
+  fin_cases i
+  · change u 0 = v 0; linarith
+  · change u 1 = v 1; linarith
 
 #count_heartbeats in
 theorem chart_step (v : PairTarget.State) :
