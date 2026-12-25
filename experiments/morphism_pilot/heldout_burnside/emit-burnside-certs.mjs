@@ -36,7 +36,7 @@ export function renderCandidate(carrier, match, witness, name) {
   const coord = z => direction==="left"?z[j]:"("+z[j]+")⁻¹";
   const seedGoal = witness.sign===1?"mark x":"(mark x)⁻¹";
   const finalGeneration = witness.sign===1?"  exact hm":
-    "  simpa only [inv_inv] using (Subgroup.closure (Set.range (marker mark))).inv_mem hm";
+    "  change mark x ∈ Subgroup.closure (Set.range (marker mark))\n  have hmInv := (Subgroup.closure (Set.range (marker mark))).inv_mem hm\n  rw [inv_inv] at hmInv\n  exact hmInv";
   const oneFields = [0,1].map(k=>"    ·\n"+branch(actionOne[k],base[k])).join("\n");
   const mulFields = [0,1].map(k=>"    ·\n"+branch(actionMul[k],actionNested[k])).join("\n");
   return `namespace ${name}
