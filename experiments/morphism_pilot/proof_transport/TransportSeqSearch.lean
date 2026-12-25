@@ -110,8 +110,8 @@ syntax (name := bridgeSearchTac) "bridge_search" "[" ident,* "]"
 
 @[tactic bridgeSearchTac] def evalBridgeSearch : Tactic := fun stx =>
   match stx with
-  | `(tactic| bridge_search [$mods:ident,*] endo ($endo:term) limit $cap:num discharge $dis:tactic) =>
-    solve (mods.getElems.map (fun x => x.getId)) endo.raw cap.getNat dis.raw
+  | `(tactic| bridge_search [$mods:ident,*] endo ($endoArg:term) limit $cap:num discharge $dis:tactic) =>
+    solve (mods.getElems.map (fun x => x.getId)) endoArg.raw cap.getNat dis.raw
   | _ => throwUnsupportedSyntax
 
 open TransportSeqInput
