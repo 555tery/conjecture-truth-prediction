@@ -1,0 +1,59 @@
+name: Strict endpoint matched candidate ranking 20k
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/strict-ranked-20k.yml'
+permissions:
+  contents: read
+jobs:
+  same-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Verify frozen training artifact and compile only endpoints and common engine
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euxo pipefail
+          mkdir -p .lake/build/lib/lean /tmp/strict-ranked
+          lane=heldout_burnside/strict_inputs
+          node "$lane/ranker/verify_lean_ranker.mjs" | tee /tmp/strict-ranked/model.log
+          sha256sum "$lane"/{BurnsideInput,JespersInput,StrictBenchmark,StrictLearnedRanker,StrictSearchRanked,StrictAttemptRanked}.lean "$lane/ranker"/{train-only-168,frozen-lean-ranker,score-parity}.json > /tmp/strict-ranked/provenance.sha256
+          lean --version | tee /tmp/strict-ranked/toolchain.log
+          for mod in BurnsideInput JespersInput StrictBenchmark StrictLearnedRanker StrictSearchRanked; do
+            lake env lean --root="$lane" -o ".lake/build/lib/lean/$mod.olean" "$lane/$mod.lean" 2>&1 | tee "/tmp/strict-ranked/$mod.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/strict-ranked/$mod.log"
+          done
+      - name: Same endpoint and budget under baseline, structural and learned ordering
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          lane=heldout_burnside/strict_inputs
+          grep -q "budget 5000" "$lane/StrictAttemptRanked.lean"
+          for mode in baseline structural learned; do
+            sed -e "s/__POLICY__/$mode/" -e "s/budget 5000/budget 20000/" "$lane/StrictAttemptRanked.lean" > "$lane/RankedRun.lean"
+            set +e
+            /usr/bin/time -f 'WALL_SECONDS=%e' timeout 180s lake env lean --root="$lane" "$lane/RankedRun.lean" > "/tmp/strict-ranked/$mode.log" 2>&1
+            rc=$?
+            set -e
+            cat "/tmp/strict-ranked/$mode.log"
+            if [ "$rc" = 0 ] && grep -q 'strict_ranked: success' "/tmp/strict-ranked/$mode.log" && grep -q 'STRICT_CERT_AUDIT_OK' "/tmp/strict-ranked/$mode.log" && ! grep -Eq 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "/tmp/strict-ranked/$mode.log"; then status=KERNEL_CERTIFIED; elif [ "$rc" = 124 ]; then status=UNKNOWN_TIMEOUT; elif grep -q 'strict_ranked: unknown' "/tmp/strict-ranked/$mode.log"; then status=UNKNOWN_SEARCH_BUDGET; elif grep -Eq 'maximum (number of heartbeats|recursion depth)' "/tmp/strict-ranked/$mode.log"; then status=UNKNOWN_RESOURCE_BOUND; else status=ENGINE_ERROR; fi
+            printf '%s %s exit=%s\n' "$mode" "$status" "$rc" | tee -a /tmp/strict-ranked/outcomes.txt
+          done
+          ! grep -q ENGINE_ERROR /tmp/strict-ranked/outcomes.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-endpoint-matched-ranking-20k
+          path: /tmp/strict-ranked
+

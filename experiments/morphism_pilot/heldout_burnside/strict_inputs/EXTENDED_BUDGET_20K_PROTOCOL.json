@@ -1,0 +1,61 @@
+{
+  "budget": 20000,
+  "priorRuns": [
+    51781578852,
+    51781578911
+  ],
+  "sourceChecks": [
+    {
+      "file": "BurnsideInput.lean",
+      "identical": true,
+      "sha": "2bef79594606be7fea5178800d47e98359ed8e24"
+    },
+    {
+      "file": "JespersInput.lean",
+      "identical": true,
+      "sha": "6134754f0f3e4e4ed2db1a67df1e88316d768625"
+    },
+    {
+      "file": "StrictBenchmark.lean",
+      "identical": true,
+      "sha": "2568153b8ced32d2fcea26635efdd1d5be29a312"
+    },
+    {
+      "file": "StrictSearchRanked.lean",
+      "identical": true,
+      "sha": "ef7e77561692cb3fa26067de8be8c6a6e241306d"
+    },
+    {
+      "file": "StrictLearnedRanker.lean",
+      "identical": true,
+      "sha": "35d05ec3ffe28d9d9e28a50f46a05bc0ede025a5"
+    },
+    {
+      "file": "StrictAttemptRanked.lean",
+      "identical": true,
+      "sha": "f7220b323f5c7c8215690e744eab17d1026f4853"
+    },
+    {
+      "file": "ranker/frozen-lean-ranker.json",
+      "identical": true,
+      "sha": "7c048d72bde1745b29c08e9106a1bf05ef6e02e5"
+    },
+    {
+      "file": "StrictSearchPreview.lean",
+      "identical": true,
+      "sha": "ffb716b62e8cd43c0f8e6aea01409518de167492"
+    },
+    {
+      "file": "StrictAttemptPreviewWidth1.lean",
+      "identical": true,
+      "sha": "507de1a9866de5eeaa1633b90f83ab8cfd27f601"
+    },
+    {
+      "file": "StrictAttemptPreviewWidth8.lean",
+      "identical": true,
+      "sha": "5bc92d41a40dbdeede790992c5672ead3ba5814b"
+    }
+  ],
+  "scope": "Budget extension of same previously observed endpoint; neither new holdout nor retraining; same fixed weights and candidate grammar, exact proof criterion, 180s per policy; 3 library-ordering policies and 2 preview widths on separate runners.",
+  "note": "No target-specific hints or selective re-runs."
+}
