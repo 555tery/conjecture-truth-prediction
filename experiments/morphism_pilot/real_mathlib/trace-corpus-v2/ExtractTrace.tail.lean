@@ -22,7 +22,7 @@ private def prohibitedSymbol (env : Environment) (n : Name) (split : String) : B
   let s := n.toString.toLower
   let excluded := ["jespers", "burnside", "skewbrace"].any fun key => (s.splitOn key).length > 1
   let m := (moduleName? env n).getD ""
-  let validationFamily := ["Mathlib.Data.Finset", "Mathlib.Order.Filter", "Mathlib.Topology.MetricSpace"].any fun prefix => m.startsWith prefix
+  let validationFamily := ["Mathlib.Data.Finset", "Mathlib.Order.Filter", "Mathlib.Topology.MetricSpace"].any fun pfx => m.startsWith pfx
   excluded || m.startsWith "Mathlib.Order.Interval" || (split == "train" && validationFamily)
 
 def rawGraph (env : Environment) (goals : List ClosedGoal) (forbidden : Name) (split : String) : Except String Json := do
