@@ -1,0 +1,4063 @@
+{
+  "nodeVersion": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "datasetMs": 1082.612483,
+  "partitions": {
+    "train": {
+      "families": [
+        "semigroup",
+        "unary-composition",
+        "unary-binary"
+      ],
+      "cases": 26,
+      "positiveCases": 20,
+      "states": 968,
+      "positiveStates": 226
+    },
+    "validation": {
+      "families": [
+        "interchange"
+      ],
+      "cases": 8,
+      "positiveCases": 4,
+      "states": 7184,
+      "positiveStates": 240
+    },
+    "test": {
+      "families": [
+        "rack-quandle-division",
+        "heap"
+      ],
+      "cases": 28,
+      "positiveCases": 21,
+      "states": 6008,
+      "positiveStates": 177
+    }
+  },
+  "budgets": [
+    10,
+    25,
+    50,
+    100,
+    250,
+    1000
+  ],
+  "wallBudgetsMs": [
+    0.1,
+    0.5,
+    1,
+    5,
+    10,
+    50
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "trainingMs": 172.00260200000002,
+      "validationAuc": 0.7641828076996928,
+      "testAuc": 0.6999526202732909,
+      "summary": {
+        "lex": {
+          "positiveNodes": 1478,
+          "allNodes": 1693,
+          "checks": 1767,
+          "scoreCalls": 0,
+          "positiveMs": 13.764887000000954,
+          "allMs": 14.953514000000723,
+          "solvedByNodeBudget": [
+            9,
+            9,
+            19,
+            19,
+            20,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            16,
+            18,
+            21,
+            21,
+            21
+          ]
+        },
+        "mrv": {
+          "positiveNodes": 474,
+          "allNodes": 689,
+          "checks": 753,
+          "scoreCalls": 0,
+          "positiveMs": 11.985675000000356,
+          "allMs": 13.100802000000158,
+          "solvedByNodeBudget": [
+            9,
+            10,
+            20,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            17,
+            17,
+            21,
+            21,
+            21
+          ]
+        },
+        "symbolic": {
+          "positiveNodes": 71,
+          "allNodes": 286,
+          "checks": 342,
+          "scoreCalls": 1976,
+          "positiveMs": 40.13183100000015,
+          "allMs": 47.00814700000001,
+          "solvedByNodeBudget": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            4,
+            7,
+            20,
+            21,
+            21
+          ]
+        },
+        "random": {
+          "positiveNodes": 682,
+          "allNodes": 897,
+          "checks": 952,
+          "scoreCalls": 2108,
+          "positiveMs": 10.441028000001097,
+          "allMs": 12.945604000000912,
+          "solvedByNodeBudget": [
+            6,
+            14,
+            17,
+            19,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            17,
+            17,
+            21,
+            21,
+            21
+          ]
+        },
+        "neural": {
+          "positiveNodes": 259,
+          "allNodes": 474,
+          "checks": 526,
+          "scoreCalls": 2028,
+          "positiveMs": 82.97402000000079,
+          "allMs": 92.93395200000032,
+          "solvedByNodeBudget": [
+            12,
+            19,
+            20,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            2,
+            5,
+            16,
+            19,
+            21
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "rack:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.33718099999987317,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.49925200000006953,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 5,
+              "checks": 5,
+              "elapsedMs": 2.415392000000111,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 21,
+              "checks": 21,
+              "elapsedMs": 0.40726600000016333,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 17,
+              "checks": 17,
+              "elapsedMs": 4.805855999999949,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 981,
+              "checks": 988,
+              "elapsedMs": 1.6475500000001375,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 61,
+              "checks": 61,
+              "elapsedMs": 0.22631699999988086,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 6,
+              "checks": 6,
+              "elapsedMs": 3.0220939999999246,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 53,
+              "checks": 53,
+              "elapsedMs": 0.35688999999979387,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 14,
+              "checks": 14,
+              "elapsedMs": 5.612597000000051,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.2877579999999398,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.24013700000000426,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 1.2268349999999373,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 14,
+              "checks": 14,
+              "elapsedMs": 0.32154800000012074,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 27,
+              "checks": 27,
+              "elapsedMs": 1.224711999999954,
+              "scoreCalls": 36,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 101,
+              "checks": 104,
+              "elapsedMs": 0.3944169999999758,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 17,
+              "checks": 17,
+              "elapsedMs": 0.21803399999998874,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.5714199999999892,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 12,
+              "checks": 12,
+              "elapsedMs": 0.1888810000000376,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 13,
+              "elapsedMs": 0.9759520000000066,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.22476400000005015,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.17604199999982484,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 5,
+              "elapsedMs": 1.5046370000000024,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 37,
+              "checks": 38,
+              "elapsedMs": 0.1783949999999095,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 20,
+              "checks": 21,
+              "elapsedMs": 4.393483999999944,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.41554800000017167,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.23491899999999077,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 1.098414000000048,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 5,
+              "checks": 6,
+              "elapsedMs": 0.26838900000007015,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 4.8363429999999425,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.20070799999984956,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.18705800000020645,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 1.981416999999965,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.1907340000000204,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 4.171554000000015,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.2198470000000725,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.19410800000014206,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.9297120000001087,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.6562559999999849,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.4713810000000649,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.12244200000009187,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.12446500000010019,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 0.923232999999982,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 29,
+              "checks": 28,
+              "elapsedMs": 0.21245599999997467,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 53,
+              "checks": 51,
+              "elapsedMs": 5.258043999999927,
+              "scoreCalls": 120,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.15642300000013165,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.17460000000005493,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 0.8771050000000287,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 157,
+              "checks": 153,
+              "elapsedMs": 0.4050520000000688,
+              "scoreCalls": 200,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 5,
+              "elapsedMs": 3.2160930000000008,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.1100530000001072,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.4655519999998887,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 1.9388130000002093,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 18,
+              "checks": 16,
+              "elapsedMs": 0.24436400000013236,
+              "scoreCalls": 36,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 8,
+              "checks": 7,
+              "elapsedMs": 0.7784169999999904,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.41653900000005706,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.23572100000001228,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 1.0741579999998976,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 8,
+              "checks": 7,
+              "elapsedMs": 0.1593870000001516,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 1.1023399999999128,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 5,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.24638599999980215,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.2328259999999318,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 4,
+              "elapsedMs": 2.6846620000001167,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 42,
+              "checks": 42,
+              "elapsedMs": 0.3552289999997811,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 9,
+              "elapsedMs": 5.886965000000146,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.22655699999995704,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.20220100000005914,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 1.5532200000002376,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 15,
+              "checks": 15,
+              "elapsedMs": 0.32765799999970113,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 9,
+              "elapsedMs": 2.466107000000193,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.1617710000000443,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.18135000000029322,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 1.1416469999999208,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.24518499999976484,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 2.1421559999998863,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.12690799999973024,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.12070899999980611,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.9098130000002129,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.15709400000014284,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.441555999999764,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "heap:group:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.11047400000006746,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.12264299999969808,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.3409769999998389,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 11,
+              "checks": 12,
+              "elapsedMs": 0.11000400000011723,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 11,
+              "elapsedMs": 1.0532560000001467,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.12485600000036357,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.1358220000001893,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.30846900000005917,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 14,
+              "checks": 17,
+              "elapsedMs": 0.1094029999999293,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 10,
+              "elapsedMs": 1.492359000000306,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 2.635048000000097,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 2.221484000000146,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 6.420847999999751,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 136,
+              "checks": 139,
+              "elapsedMs": 2.5613890000004176,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 16,
+              "checks": 17,
+              "elapsedMs": 17.827021999999943,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.9037140000000363,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 1.478559000000132,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 4.5116689999999835,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 64,
+              "checks": 65,
+              "elapsedMs": 1.4221550000002026,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 16,
+              "checks": 17,
+              "elapsedMs": 16.57746300000008,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.18417399999998452,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.17516100000011647,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.4646509999997761,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 5,
+              "checks": 6,
+              "elapsedMs": 0.22152900000037334,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.40204799999992247,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.3419880000001285,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.18214099999977407,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 1.1712510000002112,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 11,
+              "elapsedMs": 0.18393299999979718,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.5623370000002978,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.9793959999997242,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 3.3025910000001204,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 3.6506090000002587,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 6,
+              "checks": 7,
+              "elapsedMs": 1.0478080000002592,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 2.094575000000077,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 3.722005000000081,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 1.1621979999999894,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 3.925388000000112,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 17,
+              "checks": 19,
+              "elapsedMs": 1.1377619999998387,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 2.03425500000003,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.1439740000000711,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.12464499999987311,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.055840999999873,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.14256199999999808,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.1969899999999143,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.17761400000017602,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.17501000000038403,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 4,
+              "elapsedMs": 0.44798599999967337,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 12,
+              "elapsedMs": 0.22153000000025713,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 5,
+              "elapsedMs": 0.3737949999999728,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.13717399999995905,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.12713899999971545,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.39272399999981644,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.19066299999985858,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.105985000000146,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.19824500000004264,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.18011799999976574,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.4651619999999639,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.9220820000000458,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.43030999999973574,
+              "scoreCalls": 8,
+              "solved": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 71,
+      "trainingMs": 170.4015129999998,
+      "validationAuc": 0.8138191844278034,
+      "testAuc": 0.6640457635838839,
+      "summary": {
+        "lex": {
+          "positiveNodes": 1478,
+          "allNodes": 1693,
+          "checks": 1767,
+          "scoreCalls": 0,
+          "positiveMs": 12.646547000000737,
+          "allMs": 13.73075000000108,
+          "solvedByNodeBudget": [
+            9,
+            9,
+            19,
+            19,
+            20,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            14,
+            18,
+            21,
+            21,
+            21
+          ]
+        },
+        "mrv": {
+          "positiveNodes": 474,
+          "allNodes": 689,
+          "checks": 753,
+          "scoreCalls": 0,
+          "positiveMs": 8.19188499999882,
+          "allMs": 9.383888999999726,
+          "solvedByNodeBudget": [
+            9,
+            10,
+            20,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            16,
+            19,
+            21,
+            21,
+            21
+          ]
+        },
+        "symbolic": {
+          "positiveNodes": 71,
+          "allNodes": 286,
+          "checks": 342,
+          "scoreCalls": 1976,
+          "positiveMs": 31.58683400000109,
+          "allMs": 36.85575700000027,
+          "solvedByNodeBudget": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            4,
+            10,
+            21,
+            21,
+            21
+          ]
+        },
+        "random": {
+          "positiveNodes": 760,
+          "allNodes": 975,
+          "checks": 1026,
+          "scoreCalls": 2184,
+          "positiveMs": 8.544817000001785,
+          "allMs": 12.547440000002098,
+          "solvedByNodeBudget": [
+            7,
+            10,
+            18,
+            19,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            17,
+            18,
+            21,
+            21,
+            21
+          ]
+        },
+        "neural": {
+          "positiveNodes": 405,
+          "allNodes": 620,
+          "checks": 671,
+          "scoreCalls": 2172,
+          "positiveMs": 75.9601630000011,
+          "allMs": 81.73121500000116,
+          "solvedByNodeBudget": [
+            11,
+            17,
+            19,
+            20,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            3,
+            5,
+            16,
+            18,
+            21
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "rack:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.2464270000000397,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 1.1909859999996115,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 5,
+              "checks": 5,
+              "elapsedMs": 1.8055050000002666,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 30,
+              "checks": 30,
+              "elapsedMs": 0.33075200000030236,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 15,
+              "checks": 15,
+              "elapsedMs": 3.1444360000000415,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 981,
+              "checks": 988,
+              "elapsedMs": 4.360875000000306,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 61,
+              "checks": 61,
+              "elapsedMs": 0.39920299999994313,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 6,
+              "checks": 6,
+              "elapsedMs": 4.4301889999997,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 36,
+              "checks": 36,
+              "elapsedMs": 0.3257340000000113,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 14,
+              "checks": 14,
+              "elapsedMs": 4.949060000000372,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.2504030000000057,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.21279599999979837,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 1.3630769999999757,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 11,
+              "checks": 11,
+              "elapsedMs": 0.2628210000002582,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 28,
+              "checks": 28,
+              "elapsedMs": 1.22749500000009,
+              "scoreCalls": 36,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 101,
+              "checks": 104,
+              "elapsedMs": 0.5053820000002816,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 17,
+              "checks": 17,
+              "elapsedMs": 0.18891099999973449,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.5674439999997958,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 26,
+              "checks": 26,
+              "elapsedMs": 0.20220000000017535,
+              "scoreCalls": 36,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 11,
+              "checks": 11,
+              "elapsedMs": 0.933618000000024,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.30234999999993306,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.26496399999996356,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 5,
+              "elapsedMs": 1.4174870000001647,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 11,
+              "checks": 12,
+              "elapsedMs": 0.24150900000040565,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 19,
+              "checks": 20,
+              "elapsedMs": 5.413821000000098,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.2697910000001684,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.2162209999996776,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.5939029999999548,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 10,
+              "checks": 11,
+              "elapsedMs": 0.15476000000035128,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 28,
+              "checks": 30,
+              "elapsedMs": 2.4236650000002555,
+              "scoreCalls": 36,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.16577700000016193,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.18863100000044142,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.8148909999999887,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 3.1027039999999033,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 1.1192540000001827,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.18246099999987564,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.16043900000022404,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.6064919999998892,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.16746999999986656,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.4674449999997705,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.1356909999999516,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.10397400000010748,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 0.8428830000002563,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 153,
+              "checks": 149,
+              "elapsedMs": 0.3981020000001081,
+              "scoreCalls": 200,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 12,
+              "checks": 11,
+              "elapsedMs": 3.49211299999979,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.1379650000003494,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.13888600000018414,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 1.0266570000003412,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 33,
+              "checks": 32,
+              "elapsedMs": 0.2434819999998581,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 100,
+              "checks": 97,
+              "elapsedMs": 10.812930999999935,
+              "scoreCalls": 160,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.30785800000012387,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.19137499999987995,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 1.9059349999997721,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 32,
+              "checks": 29,
+              "elapsedMs": 0.43362500000012005,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 8,
+              "elapsedMs": 1.6656870000001618,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.6861400000002504,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.11016399999971327,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.983161999999993,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.12303299999985029,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 5,
+              "elapsedMs": 0.7735499999998865,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 5,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.1553409999996802,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.135211000000254,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 4,
+              "elapsedMs": 2.162967000000208,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 78,
+              "checks": 78,
+              "elapsedMs": 0.2638220000003457,
+              "scoreCalls": 120,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 101,
+              "checks": 101,
+              "elapsedMs": 5.605727000000115,
+              "scoreCalls": 160,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.18822999999974854,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.16732900000033624,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.49303299999974115,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 28,
+              "checks": 28,
+              "elapsedMs": 0.22595600000022387,
+              "scoreCalls": 36,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 23,
+              "checks": 23,
+              "elapsedMs": 1.0176830000000336,
+              "scoreCalls": 36,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.12419500000032713,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.3049839999998767,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 1.9656039999999848,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.13587199999983568,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 1.084002000000055,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.13258700000005774,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.12270200000011755,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.725123999999596,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.13833500000009735,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.3831100000002152,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "heap:group:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.2076790000000983,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.33886400000028516,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.522186000000147,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.1930370000000039,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 7,
+              "elapsedMs": 3.7952540000001136,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.2547989999998208,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.10475599999972474,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.31457799999998315,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.10494599999992715,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 7,
+              "elapsedMs": 1.6751509999999143,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.9695619999997689,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.8863579999997455,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 4.238072000000102,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 193,
+              "checks": 196,
+              "elapsedMs": 1.2327230000000782,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 7,
+              "elapsedMs": 13.534346999999798,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 1.0172229999998308,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.8974450000000616,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 2.9819240000001628,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 45,
+              "checks": 46,
+              "elapsedMs": 1.141458000000057,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 6,
+              "checks": 7,
+              "elapsedMs": 10.928222000000005,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.18929099999968457,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.17999699999973018,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.4120130000001154,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.19966699999986304,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.3469959999997627,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.19881500000019514,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.19032300000026225,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.3729950000001736,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.16893200000004072,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.4461340000002565,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 1.1437000000000808,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 1.1747669999999744,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 2.3979659999999967,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 30,
+              "checks": 31,
+              "elapsedMs": 1.1708709999998064,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 1.6703240000001642,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.929262000000108,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.9300329999996393,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 2.2098970000001827,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 4,
+              "checks": 5,
+              "elapsedMs": 0.9559520000002522,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 1.7213200000001052,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.12234199999966222,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.11890700000003562,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.33714199999985794,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.13567200000034063,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.0718839999999545,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.18976300000031188,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.16932200000019293,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 4,
+              "elapsedMs": 0.5449610000000575,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 6,
+              "checks": 8,
+              "elapsedMs": 0.17143499999974665,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 5,
+              "elapsedMs": 0.3826290000001791,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.16477500000019063,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.12311300000010306,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.3639619999999013,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.1390070000002197,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.2828279999998813,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.19206600000006802,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.1732280000001083,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.4557079999999587,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.18356300000004921,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.362528999999995,
+              "scoreCalls": 8,
+              "solved": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "trainingMs": 120.86823599999934,
+      "validationAuc": 0.7669519849270353,
+      "testAuc": 0.6937060538501115,
+      "summary": {
+        "lex": {
+          "positiveNodes": 1478,
+          "allNodes": 1693,
+          "checks": 1767,
+          "scoreCalls": 0,
+          "positiveMs": 10.816006000000016,
+          "allMs": 11.887841000001572,
+          "solvedByNodeBudget": [
+            9,
+            9,
+            19,
+            19,
+            20,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            15,
+            17,
+            21,
+            21,
+            21
+          ]
+        },
+        "mrv": {
+          "positiveNodes": 474,
+          "allNodes": 689,
+          "checks": 753,
+          "scoreCalls": 0,
+          "positiveMs": 8.706170999996175,
+          "allMs": 9.777804999996988,
+          "solvedByNodeBudget": [
+            9,
+            10,
+            20,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            1,
+            16,
+            20,
+            21,
+            21,
+            21
+          ]
+        },
+        "symbolic": {
+          "positiveNodes": 71,
+          "allNodes": 286,
+          "checks": 342,
+          "scoreCalls": 1976,
+          "positiveMs": 27.71923500000139,
+          "allMs": 32.982842000002165,
+          "solvedByNodeBudget": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            5,
+            16,
+            21,
+            21,
+            21
+          ]
+        },
+        "random": {
+          "positiveNodes": 623,
+          "allNodes": 838,
+          "checks": 900,
+          "scoreCalls": 2000,
+          "positiveMs": 10.9580939999978,
+          "allMs": 12.103626999997687,
+          "solvedByNodeBudget": [
+            6,
+            17,
+            20,
+            20,
+            20,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            16,
+            17,
+            21,
+            21,
+            21
+          ]
+        },
+        "neural": {
+          "positiveNodes": 373,
+          "allNodes": 588,
+          "checks": 641,
+          "scoreCalls": 2068,
+          "positiveMs": 70.72498900000119,
+          "allMs": 76.41305000000102,
+          "solvedByNodeBudget": [
+            10,
+            16,
+            19,
+            21,
+            21,
+            21
+          ],
+          "solvedByWallBudget": [
+            0,
+            3,
+            7,
+            17,
+            19,
+            21
+          ]
+        }
+      },
+      "records": [
+        {
+          "id": "rack:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.23979700000018056,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.7496849999997721,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 5,
+              "checks": 5,
+              "elapsedMs": 4.4286060000004,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 12,
+              "checks": 12,
+              "elapsedMs": 0.22155999999995402,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 21,
+              "checks": 21,
+              "elapsedMs": 5.843499999999949,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 981,
+              "checks": 988,
+              "elapsedMs": 2.6530359999997017,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 61,
+              "checks": 61,
+              "elapsedMs": 0.23443800000040937,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 6,
+              "checks": 6,
+              "elapsedMs": 0.9329980000002251,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 17,
+              "checks": 17,
+              "elapsedMs": 0.5085570000001098,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 19,
+              "checks": 19,
+              "elapsedMs": 4.070322999999917,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.25106400000004214,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.20698799999991024,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.5583900000001449,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 24,
+              "checks": 24,
+              "elapsedMs": 0.22152900000037334,
+              "scoreCalls": 36,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 15,
+              "checks": 15,
+              "elapsedMs": 0.7870700000003126,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "rack:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 101,
+              "checks": 104,
+              "elapsedMs": 0.9781450000000405,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 17,
+              "checks": 17,
+              "elapsedMs": 0.18117999999958556,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.534085000000232,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 11,
+              "checks": 11,
+              "elapsedMs": 0.14807999999993626,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 29,
+              "checks": 29,
+              "elapsedMs": 1.773497000000134,
+              "scoreCalls": 36,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 3,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.17294700000002194,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 47,
+              "elapsedMs": 0.14914200000021083,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 5,
+              "elapsedMs": 0.8157430000001114,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 42,
+              "checks": 43,
+              "elapsedMs": 0.18338300000050367,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 20,
+              "checks": 21,
+              "elapsedMs": 4.0007299999997485,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.21095400000012887,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 35,
+              "elapsedMs": 0.22837999999956082,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.5508389999995416,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 23,
+              "checks": 25,
+              "elapsedMs": 0.2095819999995001,
+              "scoreCalls": 36,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 15,
+              "checks": 16,
+              "elapsedMs": 0.7986680000003616,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.16206099999999424,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.15071400000033464,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.7940310000003592,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 0.1920460000001185,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 46,
+              "elapsedMs": 1.0357000000003609,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-quandle:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.16416400000071008,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.16281199999957607,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.5574090000000069,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.16243200000008073,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 16,
+              "elapsedMs": 0.46727499999997235,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.21554999999989377,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.32170899999982794,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 0.8490620000002309,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 23,
+              "checks": 22,
+              "elapsedMs": 0.15523099999973056,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 69,
+              "checks": 67,
+              "elapsedMs": 4.865385999999489,
+              "scoreCalls": 120,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:group:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 24,
+          "result": {
+            "lex": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.10679900000013731,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.09385999999994965,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 3,
+              "elapsedMs": 0.7421339999991687,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 6,
+              "checks": 5,
+              "elapsedMs": 0.13257700000031036,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 10,
+              "checks": 9,
+              "elapsedMs": 3.2565029999996113,
+              "scoreCalls": 80,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.11080399999991641,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.11354899999969348,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.8963130000001911,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 8,
+              "elapsedMs": 0.14608699999917008,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 8,
+              "elapsedMs": 1.0438730000005307,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "left-division-magma:abelian:3:renamed-opposite",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 8,
+          "result": {
+            "lex": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.10285299999941344,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.10861099999965518,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.6289860000006229,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 5,
+              "checks": 4,
+              "elapsedMs": 0.15570200000001932,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 2,
+              "elapsedMs": 0.6576679999998305,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 5,
+          "result": {
+            "lex": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.18094900000050984,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 46,
+              "checks": 46,
+              "elapsedMs": 0.14851099999941653,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 4,
+              "elapsedMs": 0.8131899999998495,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "random": {
+              "nodes": 37,
+              "checks": 37,
+              "elapsedMs": 0.1888809999991281,
+              "scoreCalls": 80,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 57,
+              "checks": 57,
+              "elapsedMs": 4.325242000000799,
+              "scoreCalls": 120,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.16807999999946333,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 33,
+              "checks": 33,
+              "elapsedMs": 0.218445000000429,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 3,
+              "checks": 3,
+              "elapsedMs": 0.5948850000004313,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "random": {
+              "nodes": 12,
+              "checks": 12,
+              "elapsedMs": 0.19060300000001007,
+              "scoreCalls": 24,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 11,
+              "checks": 11,
+              "elapsedMs": 0.7395299999998315,
+              "scoreCalls": 24,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:group:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.15309799999977258,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.1822810000003301,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.9168230000004769,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "random": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 0.1352920000008453,
+              "scoreCalls": 40,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 41,
+              "checks": 50,
+              "elapsedMs": 1.0782039999994595,
+              "scoreCalls": 40,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "commutative-idempotent-division:abelian:3",
+          "family": "rack-quandle-division",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.14559600000029604,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.1199880000003759,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.6126610000001165,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "random": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.12225099999977829,
+              "scoreCalls": 12,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 13,
+              "checks": 14,
+              "elapsedMs": 0.43853300000046147,
+              "scoreCalls": 12,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "heap:group:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.10986299999967741,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.10211199999957898,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.28355199999987235,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 19,
+              "checks": 20,
+              "elapsedMs": 0.10952300000008108,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 11,
+              "elapsedMs": 1.6204900000002453,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.10742000000027474,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.10204200000043784,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 0.29375700000036886,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "random": {
+              "nodes": 25,
+              "checks": 31,
+              "elapsedMs": 0.11624300000039511,
+              "scoreCalls": 48,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 10,
+              "elapsedMs": 1.026506000000154,
+              "scoreCalls": 48,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.9795170000006692,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.8873800000001211,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 2.8277450000005047,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 29,
+              "checks": 31,
+              "elapsedMs": 1.1828190000005634,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 29,
+              "checks": 31,
+              "elapsedMs": 11.986054999999396,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:group:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 2,
+          "result": {
+            "lex": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 1.185142000000269,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 27,
+              "checks": 30,
+              "elapsedMs": 0.8941399999994246,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 4,
+              "checks": 6,
+              "elapsedMs": 4.104945000000043,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "random": {
+              "nodes": 288,
+              "checks": 291,
+              "elapsedMs": 1.71951799999988,
+              "scoreCalls": 480,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 29,
+              "checks": 30,
+              "elapsedMs": 14.295189000000391,
+              "scoreCalls": 480,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.2215889999997671,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 0.2143289999994522,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.42917800000032,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 8,
+              "checks": 10,
+              "elapsedMs": 0.21712299999944662,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.39663999999993393,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:3:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.17578099999991537,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.18577599999935046,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 0.42966900000010355,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.37097199999971053,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 4,
+              "elapsedMs": 0.49658799999997427,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 1.3992709999993167,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 9,
+              "elapsedMs": 2.406648999999561,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 3.5575709999993705,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 12,
+              "checks": 13,
+              "elapsedMs": 2.2365359999994325,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 5,
+              "checks": 6,
+              "elapsedMs": 5.368284000000131,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "heap:abelian:4:renamed-opposite",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 1.066106000000218,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 8,
+              "elapsedMs": 0.985396000000037,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 3,
+              "elapsedMs": 2.994562999999289,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "random": {
+              "nodes": 16,
+              "checks": 17,
+              "elapsedMs": 2.3680569999996806,
+              "scoreCalls": 32,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 5,
+              "checks": 6,
+              "elapsedMs": 2.9822350000004008,
+              "scoreCalls": 32,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.1269590000001699,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.14854099999956816,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.7319290000004912,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.17267599999922822,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.1542970000000423,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": true,
+          "solutionCount": 1,
+          "result": {
+            "lex": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.18033900000045833,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "mrv": {
+              "nodes": 7,
+              "checks": 10,
+              "elapsedMs": 0.17384899999979098,
+              "scoreCalls": 0,
+              "solved": true
+            },
+            "symbolic": {
+              "nodes": 2,
+              "checks": 4,
+              "elapsedMs": 0.4530240000003687,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "random": {
+              "nodes": 2,
+              "checks": 4,
+              "elapsedMs": 0.17553099999986443,
+              "scoreCalls": 8,
+              "solved": true
+            },
+            "neural": {
+              "nodes": 3,
+              "checks": 5,
+              "elapsedMs": 0.3910120000000461,
+              "scoreCalls": 8,
+              "solved": true
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:group:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.1367340000006152,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.12460600000031263,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.39445599999999104,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "random": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 0.137894999999844,
+              "scoreCalls": 48,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 49,
+              "checks": 60,
+              "elapsedMs": 1.0788050000001022,
+              "scoreCalls": 48,
+              "solved": false
+            }
+          }
+        },
+        {
+          "id": "fully-symmetric-heap:abelian:3",
+          "family": "heap",
+          "exists": false,
+          "solutionCount": 0,
+          "result": {
+            "lex": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.18322299999999814,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "mrv": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.1826920000003156,
+              "scoreCalls": 0,
+              "solved": false
+            },
+            "symbolic": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 1.2562979999993331,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "random": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.22294099999999162,
+              "scoreCalls": 8,
+              "solved": false
+            },
+            "neural": {
+              "nodes": 9,
+              "checks": 13,
+              "elapsedMs": 0.4352469999994355,
+              "scoreCalls": 8,
+              "solved": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "availableParallelism": 9,
+    "execution": "single Node process on Dot cloud; elapsed wall time, not cycle counts"
+  }
+}

@@ -36,7 +36,11 @@ Node 24.24.0, Dot cloud computer. The test suite compared both orderings (with a
 
 Rack: 1,600 full candidate pairs before constraints. Recovered actions are x⁻¹yx, xy⁻¹x (the core operation), and xyx⁻¹, with their respective left inverses. All are known constructions, not mathematically novel discoveries. Semigroup: multiplication and opposite multiplication. The negative commutative-semigroup instance is scoped to the grammar.
 
-The generated Lean file constructs a rack presentation over an arbitrary group for each recovered pair, discharges the axioms using Mathlib's `group` tactic, and proves three translated four-variable identities by calling the same generic source theorem `rackNested`. `#print axioms` exposes dependencies. The generator and deterministic test suite ran locally; Lean compilation was unavailable locally at commit time and is requested by CI. No Lean certification or ATP speedup should be claimed until the run passes.
+The generated Lean file constructs a rack presentation over an arbitrary group for each recovered pair, discharges the axioms using Mathlib's `group` tactic, and proves three translated four-variable identities by calling the same generic source theorem `rackNested`. `#print axioms` exposes dependencies. The generator and deterministic test suite ran locally; Lean compilation then passed in [GitHub Actions](https://github.com/555tery/conjecture-truth-prediction/actions/runs/51740978692). All three transported declarations depend only on `propext`; no `sorryAx`. This establishes those three transfers, not an ATP speedup.
+
+## Learned ordering
+
+[First neural A/B experiment](NEURAL_AB_2026-12-25.md): seeded 127-feature MLP, 62 grouped cases, exact solution-set parity, fewer search nodes than MRV but no elapsed-time advantage. Run `node learning_test.mjs` and `node benchmark.mjs`.
 
 ## Next
 

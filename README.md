@@ -21,6 +21,7 @@ Success requires reproducible gains in the number of distinct certified bridges 
 - [Central research plan](docs/MORPHISM_RESEARCH_PLAN.md) — task definition, architecture, training data, bounded guarantees, and Lean proof-utility benchmark.
 - [Focused novelty audit](docs/MORPHISM_NOVELTY_AUDIT.md) — strong precedents that narrow the claim.
 - [Symbolic and learned morphism review](docs/SYMBOLIC_MORPHISMS.md) — prior art, Left to Solve integration, deterministic search and learned ordering.
+- [First neural A/B results](experiments/morphism_pilot/NEURAL_AB_2026-12-25.md) — negative elapsed-time result on simple group-word search; complete search coverage preserved.
 - [Exact bounded interpretation pilot](experiments/morphism_pilot/README.md) — generic equational input, exact group and abelian group normal forms, partial mapping search, scalar ordering interface and generated Lean transport.
 - [Experiment log](experiments/README.md) and [bounded rack enumeration](experiments/rack_bridge_enumeration.mjs) — the latter is a reproducible toy operation-recovery experiment, not a general theory-morphism solver.
 
@@ -30,4 +31,4 @@ The original question remains active as a longer-term motivation: can a model es
 
 ## Status
 
-The [exact bounded interpretation pilot](experiments/morphism_pilot/README.md) now performs complete search over a small group-word grammar, produces exact partial-state labels, and generates Lean proof-transport examples. Node tests passed; Lean CI verification is pending. No neural model has been trained, model accuracy and Lean goal-closing gains have not been measured, and no open conjecture has been resolved by this proposed system. The evidence for relevance to Lean motivates the experiment; it does not establish that the new architecture works.
+The [exact bounded interpretation pilot](experiments/morphism_pilot/README.md) now performs complete search over a small group-word grammar, produces exact partial-state labels, and generates Lean proof-transport examples. Node tests and all three generated Lean rack transports passed. The first small neural MLP was trained and compared with symbolic ordering; it reduced node counts against MRV but did not improve wall time. Broader Lean goal-closing gains have not been measured, and no open conjecture has been resolved by the proposed system. The evidence for relevance to Lean motivates the experiment; it does not establish that the new architecture works.

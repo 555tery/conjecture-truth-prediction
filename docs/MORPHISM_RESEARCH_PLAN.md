@@ -1,6 +1,6 @@
 # Research question: probability-guided discovery of mathematical bridges
 
-Central repository direction, decided 25 December 2026. The universal conjecture truth-prediction project remains a longer-term motivation; the current research specializes the idea to theory morphisms for automated theorem proving in Lean. No model training has begun.
+Central repository direction, decided 25 December 2026. The universal conjecture truth-prediction project remains a longer-term motivation; the current research specializes the idea to theory morphisms for automated theorem proving in Lean. The first small feature-based model has been trained; the graph encoder and downstream Lean benchmark remain unimplemented.
 
 ## Primary research question
 
@@ -78,4 +78,4 @@ Compare matched time and candidate budgets for:
 4. identical solver with learned existence/ranking only added;
 5. optional oracle known bridge for a ceiling on attainable proof-reuse gains, clearly excluded from discovery claims.
 
-Report **distinct nontrivial held-out Lean goals closed by genuine certified transfer within a fixed wall-clock budget** as the main downstream metric alongside certified bridge yield, proof dependencies, time and nodes per proof including extraction/model inference, and bounded exhaustive coverage when feasible. Report prospective previously unresolved goals separately. A meaningful positive result requires improved actual proof closure or time, with preserved semantics and no loss of eventual finite search coverage. If the method merely finds attractive map candidates without improving proofs over ordinary tactics or symbolic search, it does not establish practical ATP value. No Lean benchmark for this new prototype has been run yet.
+Report **distinct nontrivial held-out Lean goals closed by genuine certified transfer within a fixed wall-clock budget** as the main downstream metric alongside certified bridge yield, proof dependencies, time and nodes per proof including extraction/model inference, and bounded exhaustive coverage when feasible. Report prospective previously unresolved goals separately. A meaningful positive result requires improved actual proof closure or time, with preserved semantics and no loss of eventual finite search coverage. If the method merely finds attractive map candidates without improving proofs over ordinary tactics or symbolic search, it does not establish practical ATP value. The first [neural ordering experiment](../experiments/morphism_pilot/NEURAL_AB_2026-12-25.md) is complete and did not demonstrate wall-clock acceleration. Three generated rack transports passed Lean, but the held-out Lean ATP benchmark has not been run.
