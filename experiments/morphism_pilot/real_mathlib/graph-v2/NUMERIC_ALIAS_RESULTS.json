@@ -1,0 +1,32 @@
+{
+  "schema": "real-lean-obligation-numeric-regression-v1",
+  "run": 51782986861,
+  "head": "296f68ef600a83a4e305f50804d36dde3ad970de",
+  "artifact": 17848085050,
+  "artifactSHA256": "717b9058abd67ef95b5b13ef2edc6cda4714b33312e284dec4fedd40eae97bea",
+  "actualGraphs": 16,
+  "groups": [
+    8,
+    8
+  ],
+  "nodeDim": 55,
+  "edgeKinds": 21,
+  "labelFree": true,
+  "trained": false,
+  "rejected": 2,
+  "runs": [
+    {
+      "withContext": false,
+      "permutations": 10,
+      "maxScoreDifference": 2.384185791015625e-7,
+      "parameters": 36930
+    },
+    {
+      "withContext": true,
+      "permutations": 10,
+      "maxScoreDifference": 1.7881393432617188e-7,
+      "parameters": 70210
+    }
+  ],
+  "interpretation": "Untrained numerical equivariance on actual Lean goal-candidate graphs, not evidence of ranking accuracy, proof discovery or speed."
+}
