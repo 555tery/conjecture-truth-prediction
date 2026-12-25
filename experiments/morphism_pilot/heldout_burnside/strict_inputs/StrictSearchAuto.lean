@@ -52,8 +52,8 @@ def makeIndex (prefixes : Array Name) : CoreM Index := do
       let entry : Entry := ⟨name, body.getUsedConstants, arity, index.size⟩
       index := match headConst body with
       | some head =>
-        { index with byHead := index.byHead.insert head
-          (((index.byHead.get? head).getD #[]).push entry), size := index.size + 1 }
+        let bucket := (index.byHead.get? head).getD #[]
+        { index with byHead := index.byHead.insert head (bucket.push entry), size := index.size + 1 }
       | none => {index with wildcard := index.wildcard.push entry, size := index.size + 1}
     | _ => pure ()
   return index
@@ -160,18 +160,21 @@ def solve (modulePrefixes : Array Name) (limit depth budget : Nat) : TacticM Uni
 syntax (name := strictAutoTac) "strict_auto" "[" ident,* "]"
   "limit" num "depth" num "budget" num : tactic
 
-elab_rules : tactic
+@[tactic strictAutoTac] def evalStrictAuto : Tactic := fun stx =>
+  match stx with
   | `(tactic| strict_auto [$mods:ident,*] limit $l:num depth $d:num budget $b:num) => do
     let prefixes := mods.getElems.map (fun id => id.getId)
     solve prefixes l.getNat d.getNat b.getNat
+  | _ => throwUnsupportedSyntax
 
+set_option maxHeartbeats 2000000 in
 theorem demoAutoEquality {α : Type} (a b : α) (h : a = b) : b = a := by
   strict_auto [Init.Prelude] limit 128 depth 8 budget 2000
 
 theorem demoUnitWitness : ∃ T : Type, Nonempty T := by
   strict_auto [] limit 0 depth 8 budget 300
 
-theorem demoProductWitness : ∃ T : Type, T = Unit × Unit := by
+theorem demoProductWitness : ∃ T : Type, T = (Unit × Unit) := by
   strict_auto [] limit 0 depth 6 budget 1000
 
 theorem demoSumWitness : ∃ T : Type, T = Sum Unit Unit := by
