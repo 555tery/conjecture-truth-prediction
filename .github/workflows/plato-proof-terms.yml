@@ -1,0 +1,49 @@
+name: Fixed proof-term geometry on Mathlib
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/plato-proof-terms.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/ProofCorpus.tail.lean'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/prepare_proof_corpus.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/geometric_proof_terms.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/test_geometric_proof_terms.py'
+permissions:
+  contents: read
+jobs:
+  proof-term-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          lint: false
+      - name: Export elaborated theorem bodies and referenced declaration types only
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD | cut -c1-8)" = b19a33db
+          python3 real_mathlib/plato-dual/prepare_proof_corpus.py
+          lake env lean /tmp/ActualProofCorpus.lean
+      - name: Evaluate untrained WL and frozen random relational GNN on heldout validation families
+        working-directory: experiments/morphism_pilot
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/plato-proof-venv
+          /tmp/plato-proof-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/plato-proof-venv/bin/python real_mathlib/plato-dual/test_geometric_proof_terms.py
+          /tmp/plato-proof-venv/bin/python real_mathlib/plato-dual/geometric_proof_terms.py /tmp/plato-proofs --split validation --gnn | tee /tmp/plato-proofs/geometric-validation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-proof-term-geometry
+          path: /tmp/plato-proofs/
