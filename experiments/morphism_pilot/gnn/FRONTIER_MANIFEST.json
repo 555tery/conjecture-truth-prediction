@@ -1,0 +1,415 @@
+{
+  "version": "sibling-frontier-v1",
+  "scope": "All 84,825 frozen source rows. Exact local table support for each individual axiom plus nondegeneracy feasibility. A sound filter, not global joint satisfiability.",
+  "states": {
+    "file": "state-local-filter.jsonl.gz",
+    "sha256": "0a57b598e274cc3baa11dca1a1ca2bcdd44355bf64f4629a419a305dbcbcc037",
+    "total": 84825,
+    "families": {
+      "equational-order-boolean": {
+        "states": 11018,
+        "positive": 4353,
+        "negative": 6665,
+        "survivors": 5242,
+        "positiveSurvivors": 4353,
+        "negativeSurvivors": 889
+      },
+      "equational-word-monoid": {
+        "states": 13903,
+        "positive": 4903,
+        "negative": 9000,
+        "survivors": 5654,
+        "positiveSurvivors": 4903,
+        "negativeSurvivors": 751
+      },
+      "equational-commutative-semiring": {
+        "states": 14181,
+        "positive": 5181,
+        "negative": 9000,
+        "survivors": 6423,
+        "positiveSurvivors": 5181,
+        "negativeSurvivors": 1242
+      },
+      "equational-acyclic-category": {
+        "states": 22072,
+        "positive": 5272,
+        "negative": 16800,
+        "survivors": 7292,
+        "positiveSurvivors": 5272,
+        "negativeSurvivors": 2020
+      },
+      "equational-free-constructor-products": {
+        "states": 23651,
+        "positive": 8516,
+        "negative": 15135,
+        "survivors": 9503,
+        "positiveSurvivors": 8516,
+        "negativeSurvivors": 987
+      }
+    }
+  },
+  "frontiers": {
+    "file": "sibling-frontiers.jsonl.gz",
+    "sha256": "394e302606246a11c2039e7e7d4e0424428b7a567a895f305100864537c3cdb1",
+    "total": 115242,
+    "families": {
+      "equational-order-boolean": {
+        "groups": 4477,
+        "children": 20610,
+        "completeObserved": 1823,
+        "completeSurvivorObserved": 3476,
+        "mixedObservedSurvivors": 376,
+        "mixedCompleteSurvivor": 233,
+        "positiveNegativePairs": 1740,
+        "pairsCompleteSurvivor": 774,
+        "parentObserved": 2842
+      },
+      "equational-word-monoid": {
+        "groups": 6901,
+        "children": 26635,
+        "completeObserved": 8,
+        "completeSurvivorObserved": 4509,
+        "mixedObservedSurvivors": 473,
+        "mixedCompleteSurvivor": 15,
+        "positiveNegativePairs": 4222,
+        "pairsCompleteSurvivor": 24,
+        "parentObserved": 2300
+      },
+      "equational-commutative-semiring": {
+        "groups": 6755,
+        "children": 27075,
+        "completeObserved": 27,
+        "completeSurvivorObserved": 3821,
+        "mixedObservedSurvivors": 693,
+        "mixedCompleteSurvivor": 25,
+        "positiveNegativePairs": 5101,
+        "pairsCompleteSurvivor": 80,
+        "parentObserved": 2525
+      },
+      "equational-acyclic-category": {
+        "groups": 44979,
+        "children": 57501,
+        "completeObserved": 366,
+        "completeSurvivorObserved": 30607,
+        "mixedObservedSurvivors": 566,
+        "mixedCompleteSurvivor": 139,
+        "positiveNegativePairs": 896,
+        "pairsCompleteSurvivor": 282,
+        "parentObserved": 12697
+      },
+      "equational-free-constructor-products": {
+        "groups": 52130,
+        "children": 61893,
+        "completeObserved": 1084,
+        "completeSurvivorObserved": 35924,
+        "mixedObservedSurvivors": 205,
+        "mixedCompleteSurvivor": 24,
+        "positiveNegativePairs": 900,
+        "pairsCompleteSurvivor": 104,
+        "parentObserved": 13367
+      }
+    }
+  },
+  "policies": {
+    "original": {
+      "train": {
+        "states": {
+          "states": 11018,
+          "positive": 4353,
+          "negative": 6665,
+          "survivors": 5242,
+          "positiveSurvivors": 4353,
+          "negativeSurvivors": 889
+        },
+        "frontiers": {
+          "groups": 4477,
+          "children": 20610,
+          "completeObserved": 1823,
+          "completeSurvivorObserved": 3476,
+          "mixedObservedSurvivors": 376,
+          "mixedCompleteSurvivor": 233,
+          "positiveNegativePairs": 1740,
+          "pairsCompleteSurvivor": 774,
+          "parentObserved": 2842
+        }
+      },
+      "validation": {
+        "states": {
+          "states": 13903,
+          "positive": 4903,
+          "negative": 9000,
+          "survivors": 5654,
+          "positiveSurvivors": 4903,
+          "negativeSurvivors": 751
+        },
+        "frontiers": {
+          "groups": 6901,
+          "children": 26635,
+          "completeObserved": 8,
+          "completeSurvivorObserved": 4509,
+          "mixedObservedSurvivors": 473,
+          "mixedCompleteSurvivor": 15,
+          "positiveNegativePairs": 4222,
+          "pairsCompleteSurvivor": 24,
+          "parentObserved": 2300
+        }
+      },
+      "test": {
+        "states": {
+          "states": 14181,
+          "positive": 5181,
+          "negative": 9000,
+          "survivors": 6423,
+          "positiveSurvivors": 5181,
+          "negativeSurvivors": 1242
+        },
+        "frontiers": {
+          "groups": 6755,
+          "children": 27075,
+          "completeObserved": 27,
+          "completeSurvivorObserved": 3821,
+          "mixedObservedSurvivors": 693,
+          "mixedCompleteSurvivor": 25,
+          "positiveNegativePairs": 5101,
+          "pairsCompleteSurvivor": 80,
+          "parentObserved": 2525
+        }
+      },
+      "reserved": {
+        "states": {
+          "states": 45723,
+          "positive": 13788,
+          "negative": 31935,
+          "survivors": 16795,
+          "positiveSurvivors": 13788,
+          "negativeSurvivors": 3007
+        },
+        "frontiers": {
+          "groups": 97109,
+          "children": 119394,
+          "completeObserved": 1450,
+          "completeSurvivorObserved": 66531,
+          "mixedObservedSurvivors": 771,
+          "mixedCompleteSurvivor": 163,
+          "positiveNegativePairs": 1796,
+          "pairsCompleteSurvivor": 386,
+          "parentObserved": 26064
+        }
+      }
+    },
+    "augmented-original": {
+      "train": {
+        "states": {
+          "states": 56741,
+          "positive": 18141,
+          "negative": 38600,
+          "survivors": 22037,
+          "positiveSurvivors": 18141,
+          "negativeSurvivors": 3896
+        },
+        "frontiers": {
+          "groups": 101586,
+          "children": 140004,
+          "completeObserved": 3273,
+          "completeSurvivorObserved": 70007,
+          "mixedObservedSurvivors": 1147,
+          "mixedCompleteSurvivor": 396,
+          "positiveNegativePairs": 3536,
+          "pairsCompleteSurvivor": 1160,
+          "parentObserved": 28906
+        }
+      },
+      "validation": {
+        "states": {
+          "states": 13903,
+          "positive": 4903,
+          "negative": 9000,
+          "survivors": 5654,
+          "positiveSurvivors": 4903,
+          "negativeSurvivors": 751
+        },
+        "frontiers": {
+          "groups": 6901,
+          "children": 26635,
+          "completeObserved": 8,
+          "completeSurvivorObserved": 4509,
+          "mixedObservedSurvivors": 473,
+          "mixedCompleteSurvivor": 15,
+          "positiveNegativePairs": 4222,
+          "pairsCompleteSurvivor": 24,
+          "parentObserved": 2300
+        }
+      },
+      "test": {
+        "states": {
+          "states": 14181,
+          "positive": 5181,
+          "negative": 9000,
+          "survivors": 6423,
+          "positiveSurvivors": 5181,
+          "negativeSurvivors": 1242
+        },
+        "frontiers": {
+          "groups": 6755,
+          "children": 27075,
+          "completeObserved": 27,
+          "completeSurvivorObserved": 3821,
+          "mixedObservedSurvivors": 693,
+          "mixedCompleteSurvivor": 25,
+          "positiveNegativePairs": 5101,
+          "pairsCompleteSurvivor": 80,
+          "parentObserved": 2525
+        }
+      },
+      "reserved": {
+        "states": {},
+        "frontiers": {}
+      }
+    },
+    "fresh-expanded-strict": {
+      "train": {
+        "states": {
+          "states": 59626,
+          "positive": 18691,
+          "negative": 40935,
+          "survivors": 22449,
+          "positiveSurvivors": 18691,
+          "negativeSurvivors": 3758
+        },
+        "frontiers": {
+          "groups": 104010,
+          "children": 146029,
+          "completeObserved": 1458,
+          "completeSurvivorObserved": 71040,
+          "mixedObservedSurvivors": 1244,
+          "mixedCompleteSurvivor": 178,
+          "positiveNegativePairs": 6018,
+          "pairsCompleteSurvivor": 410,
+          "parentObserved": 28364
+        }
+      },
+      "validation": {
+        "states": {
+          "states": 11018,
+          "positive": 4353,
+          "negative": 6665,
+          "survivors": 5242,
+          "positiveSurvivors": 4353,
+          "negativeSurvivors": 889
+        },
+        "frontiers": {
+          "groups": 4477,
+          "children": 20610,
+          "completeObserved": 1823,
+          "completeSurvivorObserved": 3476,
+          "mixedObservedSurvivors": 376,
+          "mixedCompleteSurvivor": 233,
+          "positiveNegativePairs": 1740,
+          "pairsCompleteSurvivor": 774,
+          "parentObserved": 2842
+        }
+      },
+      "test": {
+        "states": {
+          "states": 14181,
+          "positive": 5181,
+          "negative": 9000,
+          "survivors": 6423,
+          "positiveSurvivors": 5181,
+          "negativeSurvivors": 1242
+        },
+        "frontiers": {
+          "groups": 6755,
+          "children": 27075,
+          "completeObserved": 27,
+          "completeSurvivorObserved": 3821,
+          "mixedObservedSurvivors": 693,
+          "mixedCompleteSurvivor": 25,
+          "positiveNegativePairs": 5101,
+          "pairsCompleteSurvivor": 80,
+          "parentObserved": 2525
+        }
+      },
+      "reserved": {
+        "states": {},
+        "frontiers": {}
+      }
+    },
+    "fresh-composition-heldout": {
+      "train": {
+        "states": {
+          "states": 11018,
+          "positive": 4353,
+          "negative": 6665,
+          "survivors": 5242,
+          "positiveSurvivors": 4353,
+          "negativeSurvivors": 889
+        },
+        "frontiers": {
+          "groups": 4477,
+          "children": 20610,
+          "completeObserved": 1823,
+          "completeSurvivorObserved": 3476,
+          "mixedObservedSurvivors": 376,
+          "mixedCompleteSurvivor": 233,
+          "positiveNegativePairs": 1740,
+          "pairsCompleteSurvivor": 774,
+          "parentObserved": 2842
+        }
+      },
+      "validation": {
+        "states": {
+          "states": 14181,
+          "positive": 5181,
+          "negative": 9000,
+          "survivors": 6423,
+          "positiveSurvivors": 5181,
+          "negativeSurvivors": 1242
+        },
+        "frontiers": {
+          "groups": 6755,
+          "children": 27075,
+          "completeObserved": 27,
+          "completeSurvivorObserved": 3821,
+          "mixedObservedSurvivors": 693,
+          "mixedCompleteSurvivor": 25,
+          "positiveNegativePairs": 5101,
+          "pairsCompleteSurvivor": 80,
+          "parentObserved": 2525
+        }
+      },
+      "test": {
+        "states": {
+          "states": 59626,
+          "positive": 18691,
+          "negative": 40935,
+          "survivors": 22449,
+          "positiveSurvivors": 18691,
+          "negativeSurvivors": 3758
+        },
+        "frontiers": {
+          "groups": 104010,
+          "children": 146029,
+          "completeObserved": 1458,
+          "completeSurvivorObserved": 71040,
+          "mixedObservedSurvivors": 1244,
+          "mixedCompleteSurvivor": 178,
+          "positiveNegativePairs": 6018,
+          "pairsCompleteSurvivor": 410,
+          "parentObserved": 28364
+        }
+      },
+      "reserved": {
+        "states": {},
+        "frontiers": {}
+      }
+    }
+  },
+  "notes": [
+    "Child records exist in original sampled corpus. Unobserved candidate sound-survivor status is exact, but global labels absent; never infer negatives from missing rows.",
+    "A child can belong to several parents; group/presentation correlated. Use mixed survivor siblings only; weight per frontier/presentation, not raw pair counts.",
+    "For strict complete-survivor listwise evaluation require completeSurvivorObserved=true; sampled incomplete groups can train pairwise but label coverage is not exhaustive.",
+    "The filter rejects only mathematically excluded local assignments and impossible nontriviality. Positive states all passed (asserted).",
+    "No coupled/Burnside evaluation data accessed."
+  ]
+}
