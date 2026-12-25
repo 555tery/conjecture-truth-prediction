@@ -6,7 +6,9 @@ namespace JespersInput
 
 /-! Independent input specification for Jespers et al., arXiv:2606.27056v2.
 The extra universal quantifier over equational subclasses is a separately
-specified stronger interpretation, not attributed as the authors' intended scope. -/
+specified stronger interpretation, not attributed as the authors' intended scope.
+The term signature is the four local operations used in Proposition 3.26.
+The global inverse coordinates witness bijectivity, not extra term symbols. -/
 
 structure Ops (X : Type u) where
   sigma : X → X → X
@@ -46,7 +48,7 @@ structure Solution (X : Type u) where
     ops.switch23 (ops.switch12 (ops.switch23 p))
 
 inductive Symbol where
-  | sigma | tau | sigmaInv | tauInv | rinv1 | rinv2
+  | sigma | tau | sigmaInv | tauInv
   deriving DecidableEq
 
 def Symbol.interpret (o : Ops X) : Symbol → X → X → X
@@ -54,8 +56,6 @@ def Symbol.interpret (o : Ops X) : Symbol → X → X → X
   | .tau => o.tau
   | .sigmaInv => o.sigmaInv
   | .tauInv => o.tauInv
-  | .rinv1 => o.rinv1
-  | .rinv2 => o.rinv2
 
 inductive Term where
   | var : Nat → Term
@@ -73,7 +73,7 @@ structure Identity where
 def Satisfies (M : Solution X) (e : Identity) : Prop :=
   ∀ v : Nat → X, e.lhs.eval M.ops v = e.rhs.eval M.ops v
 
-def Theory := Set Identity
+abbrev Theory := Set Identity
 
 def Models (M : Solution X) (T : Theory) : Prop :=
   ∀ e : Identity, e ∈ T → Satisfies M e
