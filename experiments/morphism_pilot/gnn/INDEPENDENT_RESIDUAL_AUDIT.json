@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "train": {
+      "parents": 420,
+      "states": 649,
+      "positive": 264,
+      "negative": 385,
+      "rootTies": 60,
+      "candidate0Hit": 30,
+      "presentations": 60
+    },
+    "validation": {
+      "parents": 162,
+      "states": 176,
+      "positive": 108,
+      "negative": 68,
+      "rootTies": 30,
+      "candidate0Hit": 15,
+      "presentations": 30
+    },
+    "test": {
+      "parents": 136,
+      "states": 133,
+      "positive": 81,
+      "negative": 52,
+      "rootTies": 30,
+      "candidate0Hit": 15,
+      "presentations": 30
+    }
+  },
+  "uniqueInstances": 120,
+  "uniqueComponents": 240,
+  "uniqueGraphPayloads": 958,
+  "trainRegretPairs": 154,
+  "allAliasesReplay": "exact invariant match after variable/value/argument/constraint permutation for every retained instance; equal fingerprints rejected globally",
+  "sourceScope": "No old heldout files read. New selector-gated arity4 extensional CSP tables differ structurally from earlier term-equation families and fixed marked relational list/NAE task. Three splits disjoint by predicate-table cardinality/domain semantics, but shared gating architecture disclosed.",
+  "scope": "Independent direct complete membership enumeration, set-domain GAC, fixed eager DFS and symbolic fractions; all labels/costs/coverage and graph derived features checked without generator import"
+}
