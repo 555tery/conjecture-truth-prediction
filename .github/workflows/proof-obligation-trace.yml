@@ -1,0 +1,49 @@
+name: Actual Lean candidate trace pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/proof_trace/**'
+      - '.github/workflows/proof-obligation-trace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Collect independent train and validation candidate proofs
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          timeout 180s lake env lean --root=proof_trace proof_trace/ProofObligationTrace.lean > /tmp/proof-trace.log 2>&1 || { rc=$?; cat /tmp/proof-trace.log; exit "$rc"; }
+          cat /tmp/proof-trace.log
+          python - <<'PY'
+          import json,pathlib
+          rows=[];queries=[]
+          for l in pathlib.Path('/tmp/proof-trace.log').read_text().splitlines():
+              for prefix,out in [('TRACE_ROW ',rows),('TRACE_QUERY ',queries)]:
+                  if prefix in l:
+                      out.append(json.loads(l.split(prefix,1)[1]))
+          assert queries and rows, 'no completed trace rows'
+          for name,data in [('rows',rows),('queries',queries)]:
+              pathlib.Path('/tmp/trace-'+name+'.jsonl').write_text(''.join(json.dumps(x)+'\n' for x in data))
+          print('queries',len(queries),'rows',len(rows))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-proof-trace
+          path: |
+            /tmp/proof-trace.log
+            /tmp/trace-*.jsonl
