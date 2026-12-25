@@ -1,0 +1,30 @@
+{
+  "run": 51777917167,
+  "sourceCommit": "10cb8c99c2f55daa604dc43b5fe27b1890756510",
+  "modelLock": "21a3c9a82cd884ba1b463059bca2236c69d3bca2",
+  "validationLock": "ff2dcd442b3cce6ddfb663cc2f593f4703e6a051",
+  "dynamicProtocolCommit": "539992e9163d1749f6ec96713985dd28d834e8e3",
+  "scope": "Post-lock blind exact test64, no model fitting, selection or test tuning. Same audited labels for all 21×2 dynamic methods and native baselines, three fixed reps.",
+  "report": {
+    "id": 17845787456,
+    "name": "diverse-blind-static-report",
+    "archiveSha256": "2e25ed2888b7c393a06426d990e2eddaec726fa0a6e9e8058e14b7b2eec8fca5"
+  },
+  "dataset": {
+    "id": 17844764439,
+    "name": "diverse-blind-exact-dataset",
+    "archiveSha256": "8cfe10b76e5723fd203e2246641ee9e0ef018383e2561d9ded23a10d314159ce",
+    "tarSha256": "9487004b3fe35b9cfb30b855486c28b01c2a412bf6e8573f485dde5b7215d4bb"
+  },
+  "receiptSha256": {
+    "blind-model-proof.json": "016a1195db0a8c975b2bb287e8a9908719c4b89d2530f0ddcecc9fd9e128aaf5",
+    "blind-prelabel-proof.json": "b205ce648e13d73ac4015f8fd75b29fb6fbcda71971e1a477fae4c619046405b",
+    "blind-audit-proof.json": "7217ed2f2fb39bedab6b7b01d8bec5ccc9ba2f7b93865549e8158552857ff00b",
+    "independent-audit.json": "3673e75052e7f39fb82ce977f0fd9f18595079848e8f4109ee9c93302ac7c392",
+    "blind-static-results.json": "415680a8494c62ace0a3d039c97b8d940496424b8ec6a343c4a24650d179799b"
+  },
+  "labelManifestSha256": {
+    "test-a": "7804c7af566167425e7d7e0fa6ec351979f8b7de1f5ce7ef40ad9c5538b01b9c",
+    "test-b": "37eb262b984fcd71e1fc3d871c2ab4dca1aa137288cf13e798d5c30f62ad1cae"
+  }
+}

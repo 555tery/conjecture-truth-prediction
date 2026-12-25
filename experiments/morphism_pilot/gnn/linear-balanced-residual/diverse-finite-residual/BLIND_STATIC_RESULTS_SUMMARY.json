@@ -1,0 +1,67 @@
+{
+  "run": 51777917167,
+  "scope": "Frozen static heldout exact scratch subtree work; no ML timing claim",
+  "counts": {
+    "roots": 64,
+    "satisfiable": 16,
+    "solutions": 48,
+    "stateGraphs": 138,
+    "positive": 68,
+    "negative": 70,
+    "structuralParents": 171,
+    "nonterminalFrontiers": 140,
+    "verifiedCandidateGacChecks": 334,
+    "directMembershipChecks": 46670,
+    "informativePairs": 16,
+    "positiveNegativePairs": 9,
+    "positivePositivePairs": 7
+  },
+  "work": {
+    "grammar": 534,
+    "scalar": 515,
+    "pair": 511,
+    "oracle": 507
+  },
+  "strongPair": {
+    "positiveNegativeWins": 9,
+    "positivePositiveWins": 6,
+    "informativeTies": 0
+  },
+  "all21": {
+    "residualMetricsObjectEqualsScalar": true,
+    "tieOnlyMetricsObjectEqualsPair": true,
+    "rows": [
+      "mlp 17 515 511",
+      "mlp 271 515 511",
+      "mlp 71 515 511",
+      "v2 17 515 511",
+      "v2 271 515 511",
+      "v2 71 515 511",
+      "v3 17 515 511",
+      "v3 271 515 511",
+      "v3 71 515 511",
+      "v3-absolute-batch 17 515 511",
+      "v3-absolute-batch 271 515 511",
+      "v3-absolute-batch 71 515 511",
+      "v3-absolute-group 17 515 511",
+      "v3-absolute-group 271 515 511",
+      "v3-absolute-group 71 515 511",
+      "v3context 17 515 511",
+      "v3context 271 515 511",
+      "v3context 71 515 511",
+      "v3context-absolute-batch 17 515 511",
+      "v3context-absolute-batch 271 515 511",
+      "v3context-absolute-batch 71 515 511"
+    ]
+  },
+  "medianForwardOnlySeconds": {
+    "mlp": 0.001791,
+    "v2": 1.0528,
+    "v3": 1.2931,
+    "v3-absolute-group": 1.2965,
+    "v3-absolute-batch": 1.2636,
+    "v3context": 1.3124,
+    "v3context-absolute-batch": 1.2966
+  },
+  "interpretation": "No validated transfer advantage. Pair tie-only has zero opportunity on informative pairs; expected best cannot improve these comparisons. Test lacks headroom; no inference on broader mathematical tasks."
+}
