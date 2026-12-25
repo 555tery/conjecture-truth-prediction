@@ -49,7 +49,7 @@ for key, mode in itertools.product(keys,pre):
     allowed={'propext','Classical.choice','Quot.sound'}
     clean=(('does not depend on any axioms' in log) or (ax and set(x.strip() for x in ax.group(1).split(','))<=allowed)) and not re.search(r'sorryAx|Lean\.trustCompiler|declaration uses .sorry.',log)
     hb=re.search(r'RAW_HB=(\d+)',log)
-    status='kernel-certified' if rc==0 and clean and 'STOCK_OK=true' in log else 'unknown-timeout' if rc==124 else 'unknown-resource' if 'maximum number of heartbeats' in log or 'maximum recursion depth' in log else 'unknown-unresolved' if 'STOCK_UNRESOLVED' in log else 'engine-error'
+    status='kernel-certified' if rc==0 and clean and 'STOCK_OK=true' in log else 'unknown-partial-admitted' if key=='apply' and rc==0 and re.search(r'sorryAx|declaration uses .sorry.',log) else 'unknown-timeout' if rc==124 else 'unknown-resource' if 'maximum number of heartbeats' in log or 'maximum recursion depth' in log else 'unknown-unresolved' if 'STOCK_UNRESOLVED' in log else 'engine-error'
     row={'method':key,'mode':mode,'status':status,'exitCode':rc,'coldElapsedMs':1000*(time.monotonic()-t),'rawHeartbeats':int(hb.group(1)) if hb else None,'axioms':ax.group(1) if ax else None}
     path=pathlib.Path('/tmp/strict-stock-'+key+'-'+mode)
     path.with_suffix('.log').write_text(log)

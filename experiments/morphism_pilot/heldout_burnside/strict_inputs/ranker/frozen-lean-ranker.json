@@ -350,6 +350,11 @@
     "sourceRun": 51776741977,
     "sourceArtifact": 17844298572,
     "sourceArtifactZipSha256": "3c5903d3848107c2fd8e51f7e4970ae58637f4e99319d196d6023dc71054830b",
-    "sourceRows": "repeat=0 and split=train only; deduplicated pair; stable repeat outcomes"
+    "sourceRows": "repeat=0 and split=train only; deduplicated pair; stable repeat outcomes",
+    "quantization": {
+      "withinTrainingQueryPairs": 1932,
+      "orderingDisagreements": 0,
+      "maxAbsoluteLogitError": 0.00007515709936933845
+    }
   }
 }
