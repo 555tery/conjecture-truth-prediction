@@ -1,0 +1,58 @@
+name: Historical deeper proof closure (feasibility)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/morphism_pilot/persistent/PersistentChronologicalDeepTrace.lean'
+      - 'experiments/morphism_pilot/persistent/PersistentGaloisDeepTrace.lean'
+      - 'experiments/morphism_pilot/persistent/PersistentGaloisCap100kTrace.lean'
+      - 'experiments/morphism_pilot/persistent/compare_closure.py'
+      - '.github/workflows/deep-historical-trace.yml'
+permissions:
+  contents: read
+jobs:
+  same-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 196c5943d1af9553dc818e99a03e8e0646b12e32
+          path: historical-A
+          persist-credentials: false
+      - name: Pin historical toolchain
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = '196c5943d1af9553dc818e99a03e8e0646b12e32'
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.37.0-rc1'
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact historical Mathlib dependencies
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          lake exe cache get Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+          lake build Mathlib.FieldTheory.Galois.IsGaloisGroup Mathlib.Data.Nat.Basic
+      - name: Compile independent closure engines and compare on same worker host
+        working-directory: historical-A
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/deep-historical/{stock,deep}
+          lane="$GITHUB_WORKSPACE/experiments/morphism_pilot/persistent"
+          cp "$lane/PersistentChronologicalProofTrace.lean" "$lane/PersistentChronologicalDeepTrace.lean" "$lane/PersistentGaloisCap100kTrace.lean" "$lane/PersistentGaloisDeepTrace.lean" .
+          lake env lean -o .lake/build/lib/lean/PersistentChronologicalProofTrace.olean PersistentChronologicalProofTrace.lean 2>&1 | tee /tmp/deep-historical/stock/adapter.log
+          lake env lean -o .lake/build/lib/lean/PersistentChronologicalDeepTrace.olean PersistentChronologicalDeepTrace.lean 2>&1 | tee /tmp/deep-historical/deep/adapter.log
+          export PROOF_TRACE_ENV_FINGERPRINT="$(lean --version) / $(git rev-parse HEAD)"
+          timeout 300s lake env lean PersistentGaloisCap100kTrace.lean 2>&1 | tee /tmp/deep-historical/stock/lean.log
+          timeout 300s lake env lean PersistentGaloisDeepTrace.lean 2>&1 | tee /tmp/deep-historical/deep/lean.log
+          python "$lane/parse_persistent.py" /tmp/deep-historical/stock/lean.log /tmp/deep-historical/stock
+          python "$lane/parse_persistent.py" /tmp/deep-historical/deep/lean.log /tmp/deep-historical/deep
+          python "$lane/compare_closure.py" /tmp/deep-historical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: historical-closure-comparison
+          path: /tmp/deep-historical
