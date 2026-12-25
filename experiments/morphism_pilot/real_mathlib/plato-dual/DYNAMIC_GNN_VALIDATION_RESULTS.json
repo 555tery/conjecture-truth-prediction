@@ -1,0 +1,3708 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51788743608",
+  "testedCommit": "0598abfba7dfbe16c338518c75e2a7c92c4c3037",
+  "artifact": 17849906757,
+  "artifactSha256": "aa0f08936229fc7bcde63d77d5ae94d9e64c35bdcdab2225bc3f2f9bb6a1d29f",
+  "report": {
+    "experiment": "real proof-state paired transitions",
+    "n_train": 10,
+    "n_validation": 3,
+    "seeds": [
+      17,
+      41,
+      73
+    ],
+    "train_families": [
+      "congr",
+      "monotone"
+    ],
+    "validation_families": [
+      "bound"
+    ],
+    "train_modules": 2,
+    "validation_modules": 1,
+    "cross_split_wl_signature_overlap": 0,
+    "terminal_pairs_validation": 1,
+    "test_features_not_used_in_this_run": true,
+    "input_hashes": {
+      "transitions": "9e29f7d74ec8ef13079bb7bb7f098e14d109964c31eb369bc2f513cddba4b12a",
+      "manifest": "b7cf5dab58f2a4114e83de8cf23a4ef93d4fccf58534504600b03e1fc5a37d6a"
+    },
+    "results": {
+      "wl": {
+        "delta": {
+          "all": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "structurally_changed": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "nonterminal": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          }
+        },
+        "before_only": {
+          "all": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.8333333333333334,
+              "top3": 1,
+              "mrr": 0.9166666666666666,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.8333333333333334,
+              "top3": 1,
+              "mrr": 0.9166666666666666,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.8333333333333334,
+              "top3": 1,
+              "mrr": 0.9166666666666666,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "structurally_changed": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.75,
+              "top3": 1,
+              "mrr": 0.875,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.75,
+              "top3": 1,
+              "mrr": 0.875,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 0.75,
+              "top3": 1,
+              "mrr": 0.875,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "nonterminal": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          }
+        },
+        "joint": {
+          "all": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 6
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "structurally_changed": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          },
+          "nonterminal": {
+            "global": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "family": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "module": {
+              "chance_top1": 0.3333333333333333,
+              "top1": 1,
+              "top3": 1,
+              "mrr": 1,
+              "tied_gold": 0,
+              "queries": 4
+            },
+            "kind": {
+              "queries": 0
+            }
+          }
+        },
+        "mean_pair_distance": 0.026217037811875343,
+        "zero_delta_sides": 0,
+        "structurally_changed_count": 2
+      },
+      "frozen_random": [
+        {
+          "seed": 17,
+          "training": {
+            "epochs": 0
+          },
+          "validation_reconstruction_error": 0.4220455586910248,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0008288118988275528,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 41,
+          "training": {
+            "epochs": 0
+          },
+          "validation_reconstruction_error": 0.42116010189056396,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00048790674190968275,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 73,
+          "training": {
+            "epochs": 0
+          },
+          "validation_reconstruction_error": 0.42246535420417786,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0005009379237890244,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        }
+      ],
+      "reconstruction_only": [
+        {
+          "seed": 17,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42571717500686646,
+            "final_reconstruction": 0.3768557906150818,
+            "final_alignment": null,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.3824511766433716,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0000393396221625153,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 41,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.4248245358467102,
+            "final_reconstruction": 0.3770274221897125,
+            "final_alignment": null,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.38193023204803467,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00013359419244807214,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 73,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42389434576034546,
+            "final_reconstruction": 0.3758813738822937,
+            "final_alignment": null,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.38432347774505615,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00006178474723128602,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        }
+      ],
+      "aligned": [
+        {
+          "seed": 17,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42571717500686646,
+            "final_reconstruction": 0.384007066488266,
+            "final_alignment": 1.0130531787872314,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.38806089758872986,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.8333333333333334,
+                  "top3": 1,
+                  "mrr": 0.9166666666666666,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.75,
+                  "top3": 1,
+                  "mrr": 0.875,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0005858313525095582,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 41,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.4248245358467102,
+            "final_reconstruction": 0.38319700956344604,
+            "final_alignment": 0.7918878793716431,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.3860236704349518,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00009357913950225338,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 73,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42389434576034546,
+            "final_reconstruction": 0.380942165851593,
+            "final_alignment": 1.0203312635421753,
+            "changed_shuffled_anchors": 0
+          },
+          "validation_reconstruction_error": 0.3885592222213745,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00018665764946490526,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        }
+      ],
+      "shuffled_correspondence": [
+        {
+          "seed": 17,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42571717500686646,
+            "final_reconstruction": 0.38174623250961304,
+            "final_alignment": 1.2762515544891357,
+            "changed_shuffled_anchors": 7
+          },
+          "validation_reconstruction_error": 0.3868582248687744,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0003199373895768076,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 41,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.4248245358467102,
+            "final_reconstruction": 0.3787139058113098,
+            "final_alignment": 1.272606611251831,
+            "changed_shuffled_anchors": 7
+          },
+          "validation_reconstruction_error": 0.3828994929790497,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.0008470544125884771,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        },
+        {
+          "seed": 73,
+          "training": {
+            "epochs": 16,
+            "steps": 16,
+            "initial_reconstruction": 0.42389434576034546,
+            "final_reconstruction": 0.378004252910614,
+            "final_alignment": 1.2606713771820068,
+            "changed_shuffled_anchors": 7
+          },
+          "validation_reconstruction_error": 0.38634178042411804,
+          "retrieval": {
+            "delta": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "before_only": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.6666666666666666,
+                  "top3": 1,
+                  "mrr": 0.8333333333333334,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 0.5,
+                  "top3": 1,
+                  "mrr": 0.75,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "joint": {
+              "all": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 6
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "structurally_changed": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              },
+              "nonterminal": {
+                "global": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "family": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "module": {
+                  "chance_top1": 0.3333333333333333,
+                  "top1": 1,
+                  "top3": 1,
+                  "mrr": 1,
+                  "tied_gold": 0,
+                  "queries": 4
+                },
+                "kind": {
+                  "queries": 0
+                }
+              }
+            },
+            "mean_pair_distance": 0.00045974491513334215,
+            "zero_delta_sides": 0,
+            "structurally_changed_count": 2
+          }
+        }
+      ]
+    }
+  },
+  "interpretation": "Ceiling on only 3 validation pairs, known prescribed focused transitions, not contiguous trajectories or novel theory transfer. All methods including random and shuffled have delta MRR 1, no advantage. Different-family validation slates do not have competing same-action kinds."
+}
