@@ -1,0 +1,39 @@
+{
+  "schema": "real-lean-obligation-graph-regression-results-v1",
+  "run": 51781596461,
+  "head": "9385fe1500c9d83b3e7e9f4270066f5d3404d831",
+  "artifact": 17847106618,
+  "artifactSHA256": "42570f86b4b3b860dc7c1ce28da1b8f71c49b8809142e9422cb9e3d4fc176d39",
+  "graphRows": 16,
+  "encodedNodes": 4016,
+  "typedEdges": 5431,
+  "aliasIsomorphisms": 80,
+  "sharedConstantRefs": 35,
+  "nonNullDeclarationValues": 0,
+  "training": false,
+  "labels": false,
+  "executedCandidates": 0,
+  "rows": [
+    {
+      "query": "List.length_pos_iff_ne_nil",
+      "records": 8,
+      "rawNodes": 719,
+      "encodedNodes": 1839,
+      "edges": 2417,
+      "aliases": 40,
+      "sharedConstants": 21,
+      "sha256": "6cf208dce257273685fdd1ec2c8419d5e602855a3fb9a8f37fe424f99b887077"
+    },
+    {
+      "query": "Finset.disjoint_union_left",
+      "records": 8,
+      "rawNodes": 894,
+      "encodedNodes": 2177,
+      "edges": 3014,
+      "aliases": 40,
+      "sharedConstants": 14,
+      "sha256": "4400e3b39e9e43cf47c57dcfc704b6c78f77550e761f4aab67ac98b0265ad4de"
+    }
+  ],
+  "note": "Initial goal/candidate graphs, not general open metavariable search states, no proof outcomes or proof bodies, no Jespers or Burnside held-out task used."
+}
