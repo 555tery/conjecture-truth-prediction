@@ -83,10 +83,9 @@ theorem witness : target = shifted := by
     fin_cases s <;> decide
 
 theorem certificate : target.accepts = List.map alphabetMap ⁻¹' source.accepts := by
-  calc
-    target.accepts = shifted.accepts := congrArg DFA.accepts witness
-    _ = (source.comap alphabetMap).accepts := DFA.accepts_reindex (source.comap alphabetMap) stateIso
-    _ = List.map alphabetMap ⁻¹' source.accepts := DFA.accepts_comap source alphabetMap
+  rw [witness]
+  change (DFA.reindex stateIso (source.comap alphabetMap)).accepts = _
+  rw [DFA.accepts_reindex, DFA.accepts_comap]
 
 end DfaPilot
 
