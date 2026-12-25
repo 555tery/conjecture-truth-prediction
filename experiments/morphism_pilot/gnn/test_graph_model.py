@@ -80,7 +80,7 @@ class GraphModelTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "frontier.jsonl.gz"
             with gzip.open(path, "wt", encoding="utf-8") as f:
-                f.write(json.dumps(unseen)+"\\n")
+                f.write(json.dumps(unseen)+"\n")
             self.assertIsNone(load_graphs(path, allow_unlabeled=True)[0].label)
 
     def test_sparse_role_and_empty_edges(self):
