@@ -1,0 +1,83 @@
+name: Locked diverse blind test evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diverse-blind-validation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  blind-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot/gnn/linear-balanced-residual
+    env:
+      PYTHONPATH: ..
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Same frozen model runtime
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Download all 21 pretest-locked model archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/locked-models
+          python -c 'import json; d=json.load(open("diverse-finite-residual/FROZEN_MODEL_ARCHIVES.json")); assert len(d["archives"])==21; print("\n".join(" ".join(map(str,r)) for r in d["archives"]))' > /tmp/archives.txt
+          while read -r name id sha; do
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id" > /tmp/one-meta.json
+            python -c 'import json,sys; d=json.load(open("/tmp/one-meta.json")); assert d["name"]==sys.argv[1] and d["id"]==int(sys.argv[2]) and d["digest"]=="sha256:"+sys.argv[3] and d["workflow_run"]["id"]==51775004965 and not d["expired"]' "$name" "$id" "$sha"
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "/tmp/locked-models/$name.zip"
+            echo "$sha  /tmp/locked-models/$name.zip" | sha256sum -c -
+          done < /tmp/archives.txt
+      - name: Verify all archived protocol/checkpoint/source hashes before any test labels
+        run: python blind_diverse_evaluation.py verify-models --archives /tmp/locked-models --lock-dir diverse-finite-residual --model-proof /tmp/blind-model-proof.json
+      - name: Reproduce only locked test prelabels, no labels yet
+        run: |
+          mkdir /tmp/blind
+          cp diverse-finite-residual/{PRELABEL_GLOBAL_AUDIT,V3_PRELABEL_ALIAS_COUNT_AUDIT}.json /tmp/blind/
+          for f in test-a test-b; do
+            python physical-diverse-finite-csp.py prelabel /tmp/blind --cohort "$f"
+          done
+          python blind_diverse_evaluation.py prelabel --archives /tmp/locked-models --lock-dir diverse-finite-residual --root /tmp/blind --model-proof /tmp/blind-model-proof.json --prelabel-proof /tmp/blind-prelabel-proof.json
+      - name: Label frozen test64 after lock gate only
+        run: |
+          for f in test-a test-b; do
+            python physical-diverse-finite-csp.py label /tmp/blind --cohort "$f"
+          done
+      - name: Independently audit all frozen test outcomes and full frontier coverage before inference
+        run: |
+          python blind_diverse_evaluation.py audit --archives /tmp/locked-models --lock-dir diverse-finite-residual --root /tmp/blind --model-proof /tmp/blind-model-proof.json --prelabel-proof /tmp/blind-prelabel-proof.json --audit-proof /tmp/blind-audit-proof.json
+          python audit_blind_diverse.py --root /tmp/blind --model-proof /tmp/blind-model-proof.json --prelabel-proof /tmp/blind-prelabel-proof.json --archive-lock diverse-finite-residual/FROZEN_MODEL_ARCHIVES.json --validation-lock diverse-finite-residual/FROZEN_VALIDATION_RESULTS.json --out /tmp/independent-audit.json
+          python -c 'import json; assert json.load(open("/tmp/independent-audit.json"))["pass"] is True'
+      - name: Evaluate all 21 locked checkpoints, both fixed policies, no fitting
+        run: |
+          python blind_diverse_evaluation.py evaluate --archives /tmp/locked-models --lock-dir diverse-finite-residual --root /tmp/blind --model-proof /tmp/blind-model-proof.json --prelabel-proof /tmp/blind-prelabel-proof.json --audit-proof /tmp/blind-audit-proof.json --out /tmp/blind-static-results.json
+      - name: Freeze exact blinded labels and audit receipts for separate native evaluation
+        run: |
+          tar -C /tmp/blind -czf /tmp/blind-test.tar.gz PRELABEL_GLOBAL_AUDIT.json V3_PRELABEL_ALIAS_COUNT_AUDIT.json test-a test-b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diverse-blind-static-report
+          path: |
+            /tmp/blind-model-proof.json
+            /tmp/blind-prelabel-proof.json
+            /tmp/blind-audit-proof.json
+            /tmp/independent-audit.json
+            /tmp/blind-static-results.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diverse-blind-exact-dataset
+          path: /tmp/blind-test.tar.gz
