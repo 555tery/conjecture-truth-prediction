@@ -572,7 +572,8 @@ theorem refutes_bad_color (p : Fin 12) (q : Fin 4) (hq : q.val < 3) :
   change f u ≠ f v at hh
   apply hh
   apply Fin.ext
-  exact congrArg Fin.val heq
+  have hv := congrArg (fun z : Fin 3 => z.val) heq
+  exact hv
 
 #print axioms certificate
 #print axioms positive_extension

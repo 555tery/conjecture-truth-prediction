@@ -79,7 +79,8 @@ def injectFour : Fin 4 ↪ Fin 7 where
   toFun x := ⟨x.val, by omega⟩
   inj' := by
     intro x y h
-    exact Fin.ext (congrArg Fin.val h)
+    have hv : x.val = y.val := congrArg (fun z : Fin 7 => z.val) h
+    exact Fin.ext hv
 
 def mapPoint (x : Fin 11) : Fin 7 := injectFour (color x)
 

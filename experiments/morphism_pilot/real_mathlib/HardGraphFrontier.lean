@@ -16,7 +16,8 @@ def injectFour : Fin 4 ↪ Fin 7 where
   toFun x := ⟨x.val, by omega⟩
   inj' := by
     intro x y h
-    exact Fin.ext (congrArg Fin.val h)
+    have hv : x.val = y.val := congrArg (fun z : Fin 7 => z.val) h
+    exact Fin.ext hv
 
 def witness : source →g target where
   toFun := injectFour
@@ -62,7 +63,7 @@ theorem refutes_bad_component (a : Fin 4) (q : Fin 7) (hq : 4 ≤ q.val) :
     · simpa [hx, h0] using hq
     · have hax : source.Adj a x := by
         change a ≠ x
-        exact hx.symm
+        exact fun hax => hx hax.symm
       have hh := h a x hax
       change f a ≠ f x ∧ ((f a).val < 4 ↔ (f x).val < 4) at hh
       rw [h0] at hh
