@@ -1,7 +1,13 @@
 export function encodeObligationDAG(dag) {
- if(dag.schema!=="lean-obligation-dag-v1"||dag.definitionValues!==false)throw Error("bad obligation schema");
- if(!Array.isArray(dag.rootRecords)||dag.rootRecords.length!==2)throw Error("need goal and candidate roots");
- if(new Set(dag.rootRecords.map(r=>r.role)).size!==2||!dag.rootRecords.some(r=>r.role==="goal")||!dag.rootRecords.some(r=>r.role==="candidate"))throw Error("bad root roles");
+ const proofState=dag.schema==="lean-proof-state-dag-v1";
+ if((!proofState&&dag.schema!=="lean-obligation-dag-v1")||dag.definitionValues!==false)throw Error("bad obligation schema");
+ if(!Array.isArray(dag.rootRecords))throw Error("need root records");
+ if(proofState){
+  if(dag.rootRecords.some(r=>r.role!=="goal"||r.orientation!==0))throw Error("bad proof-state roots");
+ }else{
+  if(dag.rootRecords.length!==2)throw Error("need goal and candidate roots");
+  if(new Set(dag.rootRecords.map(r=>r.role)).size!==2||!dag.rootRecords.some(r=>r.role==="goal")||!dag.rootRecords.some(r=>r.role==="candidate"))throw Error("bad root roles");
+ }
  const nodes=[],edges=[],memo=new Map(),symbols=[],universe=[],rootIds=[],strings=new Map();
  const add=(tag,role,attrs={})=>{let i=nodes.length;nodes.push({tag,role,...attrs});return i};
  const edge=(a,b,kind,index=undefined)=>edges.push(index===undefined?{a,b,kind}:{a,b,kind,index});
@@ -55,6 +61,7 @@ export function encodeObligationDAG(dag) {
   if(decl.type!==null&&decl.type!==undefined)edge(n,go(decl.type,[],us,"shared"),"declarationType");
  }
  for(const r of dag.rootRecords){
+  if(proofState)memo.clear();
   if(!Number.isInteger(r.localBinderCount)||r.localBinderCount<0||![0,1,2].includes(r.orientation))throw Error("bad root attrs");
   let t=r.expr;for(let j=0;j<r.localBinderCount;j++){
    const node=dag.nodes[t];if(!node||!["forall","let"].includes(node[0]))throw Error("missing advertised local telescope");t=node[0]==="forall"?node[3]:node[4];

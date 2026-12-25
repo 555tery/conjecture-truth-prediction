@@ -1,0 +1,44 @@
+name: Export paired OrderDual proof-state graphs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/ProofStateGraph.tail.lean'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/build_order_dual_graph.py'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/encode-proof-states.mjs'
+      - '.github/workflows/order-dual-proof-state-graphs.yml'
+permissions:
+  contents: read
+jobs:
+  graph-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Kernel-check and export paired states
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          D=/tmp/order-dual-proof-graphs
+          mkdir -p "$D"
+          python3 real_mathlib/plato-dual/build_order_dual_graph.py "$D/OrderDualProofGraphs.lean"
+          export KEY_GRAPH_OUT="$D/raw.jsonl"
+          lake env lean "$D/OrderDualProofGraphs.lean" | tee "$D/lean.log"
+          ! grep -E 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "$D/lean.log"
+          test "$(grep -c 'does not depend on any axioms' "$D/lean.log")" = 4
+          node real_mathlib/plato-dual/encode-proof-states.mjs "$D/raw.jsonl" "$D"
+          sha256sum "$D/OrderDualProofGraphs.lean" lake-manifest.json > "$D/provenance.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order-dual-proof-state-graphs
+          path: /tmp/order-dual-proof-graphs
