@@ -44,6 +44,12 @@ jobs:
       - name: Exact real attributed graph alias checks
         run: |
           node real_mathlib/graph-v2/test-real-obligation-graphs.mjs /tmp/lean-obligation-graphs/lattice-graph.json /tmp/lean-obligation-graphs/list-pos.jsonl /tmp/lean-obligation-graphs/finset-disjoint.jsonl | tee /tmp/lean-obligation-graphs/report.jsonl
+      - name: Tensorize real graph slates and test untrained numerical alias invariance
+        run: |
+          python3 -m venv /tmp/lean-graph-venv
+          /tmp/lean-graph-venv/bin/python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          node real_mathlib/graph-v2/encode-obligation-corpus.mjs /tmp/lean-obligation-graphs/list-pos.jsonl /tmp/lean-obligation-graphs/finset-disjoint.jsonl
+          /tmp/lean-graph-venv/bin/python real_mathlib/graph-v2/test-obligation-graph-model.py /tmp/lean-obligation-graphs/list-pos.encoded.jsonl /tmp/lean-obligation-graphs/finset-disjoint.encoded.jsonl | tee /tmp/lean-obligation-graphs/numeric-alias-report.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
