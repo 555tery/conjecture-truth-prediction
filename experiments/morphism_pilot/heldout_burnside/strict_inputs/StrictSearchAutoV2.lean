@@ -294,7 +294,7 @@ theorem demoBacktrack (P Q : Prop) (q : Q) : P ∨ Q := by
 structure Box (α : Type) where
   elem : α
 
-theorem demoProjection (α : Type) (b : Box α) : α := by
+def demoProjection (α : Type) (b : Box α) : α := by
   strict_auto_v2 [] limit 0 depth 6 budget 300
 
 theorem demoCases (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
