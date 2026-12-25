@@ -1,0 +1,68 @@
+name: Frozen graph edit semantic analogy retrieval
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/graph-edit/**'
+      - '.github/workflows/edit-analogy.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/edit_analogy.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analogy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Fetch pinned V2 train-validation only and make fixed graph features
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=/tmp/edit-analogy
+          mkdir -p "$D/raw" "$D/encoded" "$D/edits" "$D/results"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17850668112/zip" > "$D/input.zip"
+          echo "db2140a1a61ac787109a8db88a1b255c2e6339ee7c92cd2abde1a03d247c890d  $D/input.zip" | sha256sum -c -
+          for f in trace-train.jsonl trace-validation.jsonl evaluator-events-train.jsonl evaluator-events-validation.jsonl audit.json; do
+            unzip -p "$D/input.zip" "$f" > "$D/raw/$f"
+            test -s "$D/raw/$f"
+          done
+          python3 - <<'PY'
+          import json,pathlib
+          d=pathlib.Path('/tmp/edit-analogy/raw')
+          assert json.loads((d/'audit.json').read_text())['cohort']==json.loads(pathlib.Path('real_mathlib/trace-corpus-v2/cohort.json').read_text())
+          assert sum(1 for s in (d/'trace-train.jsonl').open() if s.strip())==228
+          assert sum(1 for s in (d/'trace-validation.jsonl').open() if s.strip())==344
+          PY
+          node real_mathlib/plato-dual/encode-shape-traces.mjs "$D/raw" "$D/encoded"
+          node real_mathlib/graph-edit/test.mjs
+          node real_mathlib/graph-edit/encode-edits.mjs "$D/raw" "$D/edits" 256
+          cp "$D/edits/edit-audit.json" "$D/results/edit-audit.json"
+      - name: Fixed cross-family edit analogy retrieval with matched controls
+        env:
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          D=/tmp/edit-analogy
+          python3 -m venv /tmp/edit-analogy-venv
+          /tmp/edit-analogy-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/edit-analogy-venv/bin/python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/edit-analogy-venv/bin/python real_mathlib/plato-dual/test_edit_analogy.py
+          /tmp/edit-analogy-venv/bin/python real_mathlib/plato-dual/edit_analogy.py "$D/raw" "$D/encoded" "$D/edits" real_mathlib/trace-corpus-v2/cohort.json > "$D/results/analogy.json"
+          python3 - <<'PY'
+          import json,pathlib
+          r=json.loads(pathlib.Path('/tmp/edit-analogy/results/analogy.json').read_text())
+          r.pop('query_details')
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frozen-cross-family-edit-analogy
+          path: /tmp/edit-analogy/results/
