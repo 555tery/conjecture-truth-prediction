@@ -1,0 +1,3633 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51793260300",
+  "testedCommit": "34ab104b405c8978eed1092a67a0697b4747cf07",
+  "artifact": 17851294916,
+  "artifactSha256": "848b333ddeec9678fa602a93ad3f1d1db750f5164f994e101e068f0f9a2b2060",
+  "report": {
+    "queries": 344,
+    "scored_queries": 123,
+    "excluded": {
+      "terminal_query": 216,
+      "pool_below_3": 5
+    },
+    "query_family_counts": {
+      "finset": 64,
+      "filter": 27,
+      "metric": 32
+    },
+    "pool_size_min": 3,
+    "pool_size_median": 15,
+    "permutation_group_sizes": [
+      53,
+      1,
+      13,
+      3,
+      1,
+      5,
+      2,
+      5,
+      6,
+      6,
+      10,
+      2,
+      12,
+      21,
+      6,
+      12,
+      1,
+      1,
+      2,
+      12,
+      7,
+      1,
+      12,
+      11,
+      3,
+      2,
+      2,
+      4,
+      7,
+      1,
+      1,
+      2,
+      1
+    ],
+    "zero_vector_audit": {
+      "wl_before": {
+        "reference": 0,
+        "query": 0
+      },
+      "wl_delta": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_17_before": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_17_delta": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_41_before": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_41_delta": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_73_before": {
+        "reference": 0,
+        "query": 0
+      },
+      "gnn_73_delta": {
+        "reference": 0,
+        "query": 0
+      },
+      "edit_global": {
+        "reference": 0,
+        "query": 0
+      },
+      "edit_local": {
+        "reference": 0,
+        "query": 0
+      }
+    },
+    "exact_vector_collision_audit": {
+      "wl_before": {
+        "reference_unique": 201,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "wl_delta": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_17_before": {
+        "reference_unique": 201,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_17_delta": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_41_before": {
+        "reference_unique": 201,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_41_delta": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_73_before": {
+        "reference_unique": 201,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "gnn_73_delta": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "edit_global": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      },
+      "edit_local": {
+        "reference_unique": 205,
+        "query_unique": 337,
+        "cross_identical": 0
+      }
+    },
+    "reference_reuse": {
+      "wl_before": {
+        "distinct": 27,
+        "max": 38
+      },
+      "wl_delta": {
+        "distinct": 52,
+        "max": 11
+      },
+      "gnn_17_before": {
+        "distinct": 29,
+        "max": 36
+      },
+      "gnn_17_delta": {
+        "distinct": 39,
+        "max": 11
+      },
+      "gnn_41_before": {
+        "distinct": 27,
+        "max": 38
+      },
+      "gnn_41_delta": {
+        "distinct": 38,
+        "max": 17
+      },
+      "gnn_73_before": {
+        "distinct": 26,
+        "max": 34
+      },
+      "gnn_73_delta": {
+        "distinct": 36,
+        "max": 16
+      },
+      "edit_global": {
+        "distinct": 39,
+        "max": 25
+      },
+      "edit_local": {
+        "distinct": 39,
+        "max": 24
+      },
+      "size_only": {
+        "distinct": 45,
+        "max": 15
+      },
+      "size_delta_only": {
+        "distinct": 49,
+        "max": 9
+      },
+      "frequency_kind": {
+        "distinct": 51,
+        "max": 56
+      },
+      "frequency_family": {
+        "distinct": 65,
+        "max": 49
+      },
+      "matched_random": {
+        "distinct": 88,
+        "max": 67
+      }
+    },
+    "metrics": {
+      "wl_before": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2601626016260163,
+              "macro_query_family": 0.22646604938271606,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.34375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.14814814814814814
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.1875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.21507760532150777,
+                "p95": 0.2682926829268293,
+                "fraction_ge_observed_plus_one": 0.12
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.3950617283950617,
+              "macro_query_family": 0.3450980392156863,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.23529411764705882
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3983739837398374,
+              "macro_query_family": 0.38580246913580246,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4074074074074074
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.34610330951794377,
+                "p95": 0.41280487804878047,
+                "fraction_ge_observed_plus_one": 0.12
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4298245614035088,
+              "macro_query_family": 0.4283154121863799,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.45161290322580644
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3333333333333333
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.25745257452574527,
+              "macro_query_family": 0.22775205761316872,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.3333333333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.1728395061728395
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.17708333333333331
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.22801182557280122,
+                "p95": 0.26246612466124664,
+                "fraction_ge_observed_plus_one": 0.08
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.39094650205761317,
+              "macro_query_family": 0.34756387403446226,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.4848484848484849
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.2745098039215686
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.2833333333333333
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.40650406504065034,
+              "macro_query_family": 0.37930812757201643,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.48437499999999994
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3827160493827161
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.2708333333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3688921737702227,
+                "p95": 0.39837398373983746,
+                "fraction_ge_observed_plus_one": 0.05
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4385964912280701,
+              "macro_query_family": 0.4195286195286195,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.49999999999999994
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.46969696969696967
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.28888888888888886
+                }
+              }
+            }
+          }
+        }
+      },
+      "wl_delta": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.35772357723577236,
+              "macro_query_family": 0.33641975308641975,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.40625
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.25925925925925924
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.34375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.24628397799129512,
+                "p95": 0.30162601626016255,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5432098765432098,
+              "macro_query_family": 0.5175579322638146,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5909090909090909
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4117647058823529
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.55
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.5040650406504065,
+              "macro_query_family": 0.48148148148148145,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5625
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4444444444444444
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.4375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.40075552270674225,
+                "p95": 0.4723577235772357,
+                "fraction_ge_observed_plus_one": 0.03
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.543859649122807,
+              "macro_query_family": 0.5309221244705116,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5806451612903226
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5454545454545454
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.4666666666666667
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3143631436314363,
+              "macro_query_family": 0.2889017489711934,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.3802083333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.24691358024691357
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.23958333333333334
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2352248775013002,
+                "p95": 0.26585365853658544,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4773662551440329,
+              "macro_query_family": 0.44284016636957807,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.553030303030303
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.392156862745098
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3833333333333333
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.48509485094850946,
+              "macro_query_family": 0.4595550411522633,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5572916666666666
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4567901234567901
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.36458333333333337
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3978812515397882,
+                "p95": 0.4420054200542006,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5233918128654971,
+              "macro_query_family": 0.5082545888997502,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.575268817204301
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5606060606060607
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.388888888888889
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_17_before": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2845528455284553,
+              "macro_query_family": 0.24729938271604937,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.14814814814814814
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.21875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2384413238071775,
+                "p95": 0.2847560975609756,
+                "fraction_ge_observed_plus_one": 0.07
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.43209876543209874,
+              "macro_query_family": 0.3769162210338681,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5454545454545454
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.23529411764705882
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.35
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3983739837398374,
+              "macro_query_family": 0.3572530864197531,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.25925925925925924
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.35464400098546434,
+                "p95": 0.3989837398373983,
+                "fraction_ge_observed_plus_one": 0.07
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4298245614035088,
+              "macro_query_family": 0.3892147279244053,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5161290322580645
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.3181818181818182
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3333333333333333
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.27371273712737126,
+              "macro_query_family": 0.24054783950617278,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.359375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.18518518518518517
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.17708333333333331
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.22932577810626598,
+                "p95": 0.258130081300813,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4156378600823045,
+              "macro_query_family": 0.3667260843731432,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5227272727272727
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.29411764705882354
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.2833333333333333
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.40108401084010836,
+              "macro_query_family": 0.37107767489711935,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.484375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.35802469135802467
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.2708333333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3574772111357478,
+                "p95": 0.3849593495934959,
+                "fraction_ge_observed_plus_one": 0.02
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.43274853801169594,
+              "macro_query_family": 0.4094276094276094,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5000000000000001
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4393939393939394
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.2888888888888888
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_17_delta": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3902439024390244,
+              "macro_query_family": 0.3591820987654321,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.46875
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2962962962962963
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.21622731378828944,
+                "p95": 0.2764227642276423,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5925925925925926,
+              "macro_query_family": 0.5508021390374331,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6818181818181818
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.47058823529411764
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.5
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.5528455284552846,
+              "macro_query_family": 0.5146604938271605,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.65625
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.48148148148148145
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.40625
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.35936601790260325,
+                "p95": 0.43170731707317067,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5964912280701754,
+              "macro_query_family": 0.5672205930270446,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6774193548387096
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5909090909090909
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.43333333333333335
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.34688346883468835,
+              "macro_query_family": 0.3179655349794238,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.421875
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.27160493827160487
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.26041666666666663
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.21220333415455364,
+                "p95": 0.25230352303523035,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5267489711934156,
+              "macro_query_family": 0.487225193107546,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6136363636363636
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4313725490196078
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.41666666666666663
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.49051490514905144,
+              "macro_query_family": 0.4554398148148148,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5885416666666667
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4444444444444444
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3333333333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3440091976677343,
+                "p95": 0.39620596205962055,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5292397660818713,
+              "macro_query_family": 0.502845660910177,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6075268817204301
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5454545454545454
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3555555555555555
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_41_before": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3008130081300813,
+              "macro_query_family": 0.2648533950617284,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.390625
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.18518518518518517
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.21875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2308860967397553,
+                "p95": 0.28252032520325204,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4567901234567901,
+              "macro_query_family": 0.4040998217468806,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5681818181818182
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.29411764705882354
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.35
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.45528455284552843,
+              "macro_query_family": 0.42746913580246915,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.53125
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4074074074074074
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.34375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.34803317730147004,
+                "p95": 0.406910569105691,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.49122807017543857,
+              "macro_query_family": 0.47168458781362005,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5483870967741935
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.36666666666666664
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2710027100271003,
+              "macro_query_family": 0.24292695473251028,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.34375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.19753086419753085
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.1875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2262598888615149,
+                "p95": 0.25704607046070466,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4115226337448559,
+              "macro_query_family": 0.3712418300653595,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3137254901960784
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4200542005420054,
+              "macro_query_family": 0.3955761316872428,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.48958333333333337
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3950617283950617
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.30208333333333337
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3685910596479702,
+                "p95": 0.39850948509485096,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.45321637426900585,
+              "macro_query_family": 0.4374823503855762,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5053763440860215
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4848484848484848
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3222222222222222
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_41_delta": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3170731707317073,
+              "macro_query_family": 0.2700617283950617,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.18518518518518517
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.1875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2232898086556623,
+                "p95": 0.2845528455284553,
+                "fraction_ge_observed_plus_one": 0.02
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.48148148148148145,
+              "macro_query_family": 0.4101604278074866,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6363636363636364
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.29411764705882354
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4715447154471545,
+              "macro_query_family": 0.41840277777777773,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.609375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3333333333333333
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.36881005173688103,
+                "p95": 0.43902439024390244,
+                "fraction_ge_observed_plus_one": 0.03
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5087719298245614,
+              "macro_query_family": 0.45715216682958615,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6290322580645161
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4090909090909091
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3333333333333333
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.31165311653116534,
+              "macro_query_family": 0.2830504115226337,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.38541666666666663
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2345679012345679
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.22916666666666663
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.24543538364676565,
+                "p95": 0.2772357723577235,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4732510288065843,
+              "macro_query_family": 0.4332739156268568,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5606060606060606
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.37254901960784315
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.36666666666666664
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.45799457994579945,
+              "macro_query_family": 0.4285622427983539,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5364583333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3950617283950617
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.35416666666666663
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3850154663162795,
+                "p95": 0.4260162601626016,
+                "fraction_ge_observed_plus_one": 0.02
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4941520467836257,
+              "macro_query_family": 0.4721299011621592,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5537634408602151
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4848484848484848
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3777777777777779
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_73_before": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3008130081300813,
+              "macro_query_family": 0.275270061728395,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.359375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.18518518518518517
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.28125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.19101584955243492,
+                "p95": 0.24390243902439024,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4567901234567901,
+              "macro_query_family": 0.42228163992869877,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5227272727272727
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.29411764705882354
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.45
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4634146341463415,
+              "macro_query_family": 0.45216049382716045,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.48148148148148145
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3287755604828775,
+                "p95": 0.3882113821138211,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5,
+              "macro_query_family": 0.5023460410557185,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5161290322580645
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5909090909090909
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.4
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2926829268292683,
+              "macro_query_family": 0.2672325102880658,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.35416666666666663
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.19753086419753085
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.25
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.21629574881607402,
+                "p95": 0.2516260162601625,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.44444444444444453,
+              "macro_query_family": 0.40962566844919784,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5151515151515151
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3137254901960784
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3999999999999999
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.43089430894308944,
+              "macro_query_family": 0.4124871399176955,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.484375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4197530864197531
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3333333333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.354726123018806,
+                "p95": 0.39092140921409224,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.46491228070175433,
+              "macro_query_family": 0.4569023569023569,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5151515151515151
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3555555555555555
+                }
+              }
+            }
+          }
+        }
+      },
+      "gnn_73_delta": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.35772357723577236,
+              "macro_query_family": 0.3350694444444444,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.421875
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3333333333333333
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.25
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.19635378171963536,
+                "p95": 0.2447154471544715,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5432098765432098,
+              "macro_query_family": 0.5143493761140819,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6136363636363636
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.5294117647058824
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.4
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.5447154471544715,
+              "macro_query_family": 0.5217978395061729,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.609375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.5185185185185185
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.4375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.33448304180011496,
+                "p95": 0.4089430894308942,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5877192982456141,
+              "macro_query_family": 0.5773541870316063,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6290322580645161
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.6363636363636364
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.4666666666666667
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3279132791327913,
+              "macro_query_family": 0.304076646090535,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.390625
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2716049382716049
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.25
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.19966603706441102,
+                "p95": 0.2336043360433605,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4979423868312757,
+              "macro_query_family": 0.4665181224004753,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5681818181818182
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.43137254901960775
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.39999999999999997
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4823848238482385,
+              "macro_query_family": 0.4554398148148148,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5572916666666666
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4444444444444444
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3645833333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3281322712217023,
+                "p95": 0.3826558265582657,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5204678362573099,
+              "macro_query_family": 0.5032040838492451,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.575268817204301
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5454545454545454
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3888888888888889
+                }
+              }
+            }
+          }
+        }
+      },
+      "edit_global": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3008130081300813,
+              "macro_query_family": 0.27199074074074076,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2222222222222222
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.21875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.16646136158331282,
+                "p95": 0.22032520325203248,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4567901234567901,
+              "macro_query_family": 0.41613190730837796,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5454545454545454
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.35294117647058826
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.35
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.5203252032520326,
+              "macro_query_family": 0.4886188271604938,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.609375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.48148148148148145
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.32906298759957303,
+                "p95": 0.3983739837398374,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5614035087719298,
+              "macro_query_family": 0.5399804496578691,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6290322580645161
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5909090909090909
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.4
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3062330623306233,
+              "macro_query_family": 0.283886316872428,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.36979166666666663
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2839506172839506
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.19791666666666669
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.1880047083299116,
+                "p95": 0.22547425474254743,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4650205761316873,
+              "macro_query_family": 0.43517528223410573,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.537878787878788
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4509803921568627
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3166666666666666
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.47425474254742545,
+              "macro_query_family": 0.4391718106995885,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5729166666666666
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.43209876543209874
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.35112644055733494,
+                "p95": 0.3986449864498645,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5116959064327485,
+              "macro_query_family": 0.485011404366243,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5913978494623655
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5303030303030302
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3333333333333333
+                }
+              }
+            }
+          }
+        }
+      },
+      "edit_local": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3170731707317073,
+              "macro_query_family": 0.30574845679012347,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.359375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.37037037037037035
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.1875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.15504639894883798,
+                "p95": 0.20406504065040645,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.48148148148148145,
+              "macro_query_family": 0.4703208556149732,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5227272727272727
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.5882352941176471
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.5040650406504065,
+              "macro_query_family": 0.47492283950617287,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.59375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.5185185185185185
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3125
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3183871232651721,
+                "p95": 0.3821138211382114,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.543859649122807,
+              "macro_query_family": 0.5275333985011404,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.6129032258064516
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.6363636363636364
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3333333333333333
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3089430894308943,
+              "macro_query_family": 0.28800154320987653,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.36979166666666663
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2962962962962963
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.19791666666666666
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.17576852536202128,
+                "p95": 0.21680216802168017,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4691358024691358,
+              "macro_query_family": 0.441711229946524,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5378787878787878
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.47058823529411764
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.31666666666666665
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4796747967479675,
+              "macro_query_family": 0.43614969135802467,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5989583333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.4074074074074074
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3020833333333333
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.34677397279023303,
+                "p95": 0.39105691056910574,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5175438596491229,
+              "macro_query_family": 0.48016726403823173,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.618279569892473
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.32222222222222224
+                }
+              }
+            }
+          }
+        }
+      },
+      "size_only": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2845528455284553,
+              "macro_query_family": 0.25636574074074076,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.359375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2222222222222222
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.1875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.24546275765787956,
+                "p95": 0.2845528455284553,
+                "fraction_ge_observed_plus_one": 0.07
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.43209876543209874,
+              "macro_query_family": 0.39188948306595367,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5227272727272727
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.35294117647058826
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.42276422764227645,
+              "macro_query_family": 0.3838734567901234,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.53125
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.37037037037037035
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.25
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3936930278393693,
+                "p95": 0.43983739837398367,
+                "fraction_ge_observed_plus_one": 0.2
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.45614035087719296,
+              "macro_query_family": 0.4231997393287716,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5483870967741935
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.45454545454545453
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.26666666666666666
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2818428184281843,
+              "macro_query_family": 0.25745884773662553,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.34375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.20987654320987653
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.21875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2510196819139908,
+                "p95": 0.2712737127371274,
+                "fraction_ge_observed_plus_one": 0.03
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4279835390946502,
+              "macro_query_family": 0.3944444444444444,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3333333333333333
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3499999999999999
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4065040650406504,
+              "macro_query_family": 0.37326388888888884,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.49479166666666663
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3333333333333333
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.29166666666666663
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3939941419616218,
+                "p95": 0.4149051490514905,
+                "fraction_ge_observed_plus_one": 0.23
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4385964912280701,
+              "macro_query_family": 0.41031823612468776,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.510752688172043
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4090909090909091
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3111111111111111
+                }
+              }
+            }
+          }
+        }
+      },
+      "size_delta_only": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2682926829268293,
+              "macro_query_family": 0.2478780864197531,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.328125
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.25925925925925924
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.15625
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.1972571240863924,
+                "p95": 0.24430894308943085,
+                "fraction_ge_observed_plus_one": 0.02
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.4074074074074074,
+              "macro_query_family": 0.37967914438502676,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.4772727272727273
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4117647058823529
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.25
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4146341463414634,
+              "macro_query_family": 0.40760030864197533,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.42592592592592593
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.359375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.33238892994990554,
+                "p95": 0.3943089430894309,
+                "fraction_ge_observed_plus_one": 0.02
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.4473684210526316,
+              "macro_query_family": 0.45255783642880415,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.45161290322580644
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5227272727272727
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.38333333333333336
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.28184281842818426,
+              "macro_query_family": 0.25051440329218105,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.36458333333333326
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.20987654320987653
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.17708333333333331
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.20968492513207962,
+                "p95": 0.2493224932249322,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.42798353909465026,
+              "macro_query_family": 0.38232323232323234,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5303030303030303
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3333333333333333
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.2833333333333333
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4363143631436314,
+              "macro_query_family": 0.4105581275720165,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5052083333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3827160493827161
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.34375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.35380909364649216,
+                "p95": 0.3986449864498647,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.47076023391812866,
+              "macro_query_family": 0.45262300423590746,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5215053763440859
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.4696969696969697
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.36666666666666675
+                }
+              }
+            }
+          }
+        }
+      },
+      "frequency_kind": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.3604336043360433,
+              "macro_query_family": 0.33391203703703703,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.42708333333333326
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2777777777777778
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.296875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.35006843502778473,
+                "p95": 0.36449864498644985,
+                "fraction_ge_observed_plus_one": 0.15
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5473251028806584,
+              "macro_query_family": 0.5124628639334522,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6212121212121212
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4411764705882353
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.475
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.48238482384823844,
+              "macro_query_family": 0.46170910493827155,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5442708333333333
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.48148148148148145
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.359375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.47236867318168135,
+                "p95": 0.49065040650406505,
+                "fraction_ge_observed_plus_one": 0.15
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.52046783625731,
+              "macro_query_family": 0.5120234604105572,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5618279569892474
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5909090909090909
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.38333333333333336
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.35591689250225833,
+              "macro_query_family": 0.3310185185185185,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4184027777777777
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2777777777777778
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.296875
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.34509853123222595,
+                "p95": 0.359349593495935,
+                "fraction_ge_observed_plus_one": 0.14
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.5404663923182441,
+              "macro_query_family": 0.5082541097246979,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.6085858585858586
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4411764705882353
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.475
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4832881662149955,
+              "macro_query_family": 0.4622878086419753,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5460069444444444
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.48148148148148145
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.359375
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.47021449058486103,
+                "p95": 0.4868292682926829,
+                "fraction_ge_observed_plus_one": 0.12
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5214424951267056,
+              "macro_query_family": 0.5126208319756707,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5636200716845878
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.5909090909090909
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.38333333333333336
+                }
+              }
+            }
+          }
+        }
+      },
+      "frequency_family": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.30220407946376376,
+              "macro_query_family": 0.2824993642004126,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.35349702380952375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2521483902202856
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.24185267857142856
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3043236227132217,
+                "p95": 0.3193306041691982,
+                "fraction_ge_observed_plus_one": 0.59
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.45890249103756725,
+              "macro_query_family": 0.43387091586486043,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5141774891774892
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.40047097270280657
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.38696428571428576
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.47560975609756095,
+              "macro_query_family": 0.4600694444444444,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5260416666666665
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.5
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3541666666666667
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.47878651008732304,
+                "p95": 0.4959349593495935,
+                "fraction_ge_observed_plus_one": 0.63
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5131578947368421,
+              "macro_query_family": 0.5114749647007711,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.543010752688172
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.6136363636363636
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3777777777777778
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.30220407946376376,
+              "macro_query_family": 0.2824993642004126,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.35349702380952375
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2521483902202856
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.24185267857142856
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.30153603591479483,
+                "p95": 0.3152709359560148,
+                "fraction_ge_observed_plus_one": 0.51
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.45890249103756725,
+              "macro_query_family": 0.43387091586486054,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.5141774891774892
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.4004709727028066
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.38696428571428576
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.47560975609756095,
+              "macro_query_family": 0.4600694444444444,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.5260416666666665
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.5
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3541666666666667
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.47572062084257205,
+                "p95": 0.49200542005420056,
+                "fraction_ge_observed_plus_one": 0.51
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.5131578947368421,
+              "macro_query_family": 0.5114749647007711,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.543010752688172
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.6136363636363636
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3777777777777778
+                }
+              }
+            }
+          }
+        }
+      },
+      "matched_random": {
+        "1": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2733803345013403,
+              "macro_query_family": 0.2473976699442091,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.33994716465194297
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2005408879682774
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.20170495721240692
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2246687002176132,
+                "p95": 0.2423061879373091,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.41513310053907243,
+              "macro_query_family": 0.3785675502849537,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.49446860313009894
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3185061161849112
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3227279315398511
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4132159110773329,
+              "macro_query_family": 0.3848557410706614,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4880678441679741
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.34775301872934467
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3187463603146653
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3656839006059863,
+                "p95": 0.38357955607773353,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.445838219846596,
+              "macro_query_family": 0.42353196051855174,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5038119681733927
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.42678779571328657
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3399961176689762
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "exact": {
+            "all": {
+              "queries": 123,
+              "micro": 0.2733803345013403,
+              "macro_query_family": 0.2473976699442091,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.33994716465194297
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.2005408879682774
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.20170495721240692
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.2246687002176132,
+                "p95": 0.2423061879373091,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 81,
+              "micro": 0.41513310053907243,
+              "macro_query_family": 0.3785675502849537,
+              "by_query_family": {
+                "finset": {
+                  "queries": 44,
+                  "mean": 0.49446860313009894
+                },
+                "filter": {
+                  "queries": 17,
+                  "mean": 0.3185061161849112
+                },
+                "metric": {
+                  "queries": 20,
+                  "mean": 0.3227279315398511
+                }
+              }
+            }
+          },
+          "family": {
+            "all": {
+              "queries": 123,
+              "micro": 0.4132159110773329,
+              "macro_query_family": 0.3848557410706614,
+              "by_query_family": {
+                "finset": {
+                  "queries": 64,
+                  "mean": 0.4880678441679741
+                },
+                "filter": {
+                  "queries": 27,
+                  "mean": 0.3477530187293446
+                },
+                "metric": {
+                  "queries": 32,
+                  "mean": 0.3187463603146653
+                }
+              },
+              "label_permutation": {
+                "draws": 99,
+                "mean": 0.3656839006059863,
+                "p95": 0.38357955607773353,
+                "fraction_ge_observed_plus_one": 0.01
+              }
+            },
+            "supported": {
+              "queries": 114,
+              "micro": 0.445838219846596,
+              "macro_query_family": 0.42353196051855174,
+              "by_query_family": {
+                "finset": {
+                  "queries": 62,
+                  "mean": 0.5038119681733927
+                },
+                "filter": {
+                  "queries": 22,
+                  "mean": 0.42678779571328657
+                },
+                "metric": {
+                  "queries": 30,
+                  "mean": 0.3399961176689762
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audit_candidates": [
+      {
+        "method": "edit_global",
+        "same_exact_kind": true,
+        "distance": 0.1844392285401956,
+        "query": {
+          "id": "417294dc1e47ae06b78be077e2a505f4c8ed0fc3deb9febece778c4ba6f7c671",
+          "module": "Mathlib.Order.Filter.Basic",
+          "theorem": "Filter.iInf_sets_induct",
+          "family": "filter",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 14545,
+          "sourceEnd": 14628,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 415,
+          "nodesAfter": 869,
+          "edgesBefore": 605,
+          "edgesAfter": 1269,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bb775626ef9d89be683522eb52f8ddadde5f770a069f0a6eb77a838f817bbf3",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8056,
+          "sourceEnd": 8105,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 491,
+          "nodesAfter": 965,
+          "edgesBefore": 700,
+          "edgesAfter": 1434,
+          "focusOnly": false,
+          "distance": 0.1844392285401956,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_global",
+        "same_exact_kind": false,
+        "distance": 0.26599597819041715,
+        "query": {
+          "id": "886105349b8eea5544ca4a1cd4455d201e95902bc59c65f198e1199b6fd59c3f",
+          "module": "Mathlib.Order.Filter.Basic",
+          "theorem": "Filter.eq_top_of_neBot",
+          "family": "filter",
+          "tacticKind": "Lean.Parser.Tactic.refine",
+          "weakFamily": "apply_construct",
+          "sourceStart": 19637,
+          "sourceEnd": 19669,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 158,
+          "nodesAfter": 434,
+          "edgesBefore": 216,
+          "edgesAfter": 609,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "b0b0538ef1f08fba4939dfb8f97bce4b09b3b782eaf0b73972d5bd2993d464c2",
+          "module": "Mathlib.Data.Nat.GCD.Basic",
+          "theorem": "Nat.coprime_iff_isRelPrime",
+          "family": "nat",
+          "tacticKind": "Mathlib.Tactic.tacticSimp_rw___",
+          "weakFamily": "kind:Mathlib.Tactic.tacticSimp_rw___",
+          "sourceStart": 9142,
+          "sourceEnd": 9236,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 97,
+          "nodesAfter": 367,
+          "edgesBefore": 124,
+          "edgesAfter": 490,
+          "focusOnly": false,
+          "distance": 0.26599597819041715,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_global",
+        "same_exact_kind": true,
+        "distance": 0.10542386656139813,
+        "query": {
+          "id": "590158e35aae969fad9e0777872c1e0c82f44630306f0fc35a2d18e0f2b7c4a8",
+          "module": "Mathlib.Data.Finset.Card",
+          "theorem": "Finset.image_iterate_stabilises_lt_card",
+          "family": "finset",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 40343,
+          "sourceEnd": 40494,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 742,
+          "nodesAfter": 1707,
+          "edgesBefore": 1052,
+          "edgesAfter": 2544,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bb775626ef9d89be683522eb52f8ddadde5f770a069f0a6eb77a838f817bbf3",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8056,
+          "sourceEnd": 8105,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 491,
+          "nodesAfter": 965,
+          "edgesBefore": 700,
+          "edgesAfter": 1434,
+          "focusOnly": false,
+          "distance": 0.10542386656139813,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_global",
+        "same_exact_kind": false,
+        "distance": 0.2994410176062015,
+        "query": {
+          "id": "52681e413220319a5582fc5aa2822fa6735040a44d6f1701cf9130edc1df794e",
+          "module": "Mathlib.Data.Finset.Card",
+          "theorem": "Finset.image_iterate_stabilises_le_card",
+          "family": "finset",
+          "tacticKind": "Lean.Parser.Tactic.obtain",
+          "weakFamily": "branch_eliminate",
+          "sourceStart": 41340,
+          "sourceEnd": 41384,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 470,
+          "nodesAfter": 753,
+          "edgesBefore": 656,
+          "edgesAfter": 1099,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "9bbff9b5a1b6143cc5db036b190a3db4e75800214e317840881d5e6a99648c58",
+          "module": "Mathlib.Data.Nat.GCD.Basic",
+          "theorem": "Nat.pow_sub_one_mod_pow_sub_one",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.rcases",
+          "weakFamily": "branch_eliminate",
+          "sourceStart": 1990,
+          "sourceEnd": 2020,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 570,
+          "nodesAfter": 919,
+          "edgesBefore": 829,
+          "edgesAfter": 1387,
+          "focusOnly": false,
+          "distance": 0.2994410176062015,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_global",
+        "same_exact_kind": true,
+        "distance": 0.15662601732536777,
+        "query": {
+          "id": "c1484c344dae14e2181c785f6619354dfb42466f74e6b86a84efb6bf4ab0fb7f",
+          "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+          "theorem": "Topology.IsInducing.isSeparable_preimage",
+          "family": "metric",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 10538,
+          "sourceEnd": 10647,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 901,
+          "nodesAfter": 1555,
+          "edgesBefore": 1318,
+          "edgesAfter": 2327,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bb775626ef9d89be683522eb52f8ddadde5f770a069f0a6eb77a838f817bbf3",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8056,
+          "sourceEnd": 8105,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 491,
+          "nodesAfter": 965,
+          "edgesBefore": 700,
+          "edgesAfter": 1434,
+          "focusOnly": false,
+          "distance": 0.15662601732536777,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_global",
+        "same_exact_kind": false,
+        "distance": 0.2930748198967506,
+        "query": {
+          "id": "f86b038ec5c7cddcced87a8455ab0d5579dfa5f6c631379ac6d862f7470200b0",
+          "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+          "theorem": "Metric.secondCountable_of_almost_dense_set",
+          "family": "metric",
+          "tacticKind": "Lean.Parser.Tactic.refine",
+          "weakFamily": "apply_construct",
+          "sourceStart": 11353,
+          "sourceEnd": 11420,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 527,
+          "nodesAfter": 833,
+          "edgesBefore": 725,
+          "edgesAfter": 1168,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bb775626ef9d89be683522eb52f8ddadde5f770a069f0a6eb77a838f817bbf3",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8056,
+          "sourceEnd": 8105,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 491,
+          "nodesAfter": 965,
+          "edgesBefore": 700,
+          "edgesAfter": 1434,
+          "focusOnly": false,
+          "distance": 0.2930748198967506,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": true,
+        "distance": 0.3190520450634038,
+        "query": {
+          "id": "fbb923d4397955e3fe9ced5102b7578738cca3537ecc9a769a90ca2c963ee2b0",
+          "module": "Mathlib.Order.Filter.Basic",
+          "theorem": "Filter.iInf_sets_induct",
+          "family": "filter",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 14835,
+          "sourceEnd": 15191,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 1496,
+          "nodesAfter": 2432,
+          "edgesBefore": 2261,
+          "edgesAfter": 3796,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "a03c0cc3441f70f1dfd9f6594baf5d8d367f977f4e6b0e3921ef3de1ec305b35",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8500,
+          "sourceEnd": 8594,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 1079,
+          "nodesAfter": 1760,
+          "edgesBefore": 1623,
+          "edgesAfter": 2739,
+          "focusOnly": false,
+          "distance": 0.3190520450634038,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": false,
+        "distance": 0.4078533873010955,
+        "query": {
+          "id": "e7f5fdb2e4914befcf74864817127dbf22541fb380eb7b83ed61fe371a6d99c5",
+          "module": "Mathlib.Order.Filter.Basic",
+          "theorem": "Filter.exists_mem_and_iff",
+          "family": "filter",
+          "tacticKind": "Lean.Parser.Tactic.constructor",
+          "weakFamily": "apply_construct",
+          "sourceStart": 6241,
+          "sourceEnd": 6252,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 625,
+          "nodesAfter": 1014,
+          "edgesBefore": 947,
+          "edgesAfter": 1606,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bcca9920cb8e3e0a4455dccef2dd582c95c1248d0af8615d7ebbdc59ad889a2",
+          "module": "Mathlib.Data.Nat.GCD.Basic",
+          "theorem": "Nat.pow_sub_one_mod_pow_sub_one",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.rcases",
+          "weakFamily": "branch_eliminate",
+          "sourceStart": 1939,
+          "sourceEnd": 1977,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 552,
+          "nodesAfter": 759,
+          "edgesBefore": 802,
+          "edgesAfter": 1164,
+          "focusOnly": false,
+          "distance": 0.4078533873010955,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": true,
+        "distance": 0.18429640847914086,
+        "query": {
+          "id": "338f1ea45dc4da362fb8281e7b27cc4c51f8e5ba35246583c844bfaae534dce5",
+          "module": "Mathlib.Data.Finset.Card",
+          "theorem": "Finset.image_iterate_stabilises_lt_card",
+          "family": "finset",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 40497,
+          "sourceEnd": 40699,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 1707,
+          "nodesAfter": 2758,
+          "edgesBefore": 2544,
+          "edgesAfter": 4203,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "a03c0cc3441f70f1dfd9f6594baf5d8d367f977f4e6b0e3921ef3de1ec305b35",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8500,
+          "sourceEnd": 8594,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 1079,
+          "nodesAfter": 1760,
+          "edgesBefore": 1623,
+          "edgesAfter": 2739,
+          "focusOnly": false,
+          "distance": 0.18429640847914086,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": false,
+        "distance": 0.3331785820794583,
+        "query": {
+          "id": "f264b32c765688c16e8d7b6eb9f2358041bc6e6614e0b0aee41b6e070b5460d2",
+          "module": "Mathlib.Data.Finset.Card",
+          "theorem": "Finset.exists_eq_insert_iff",
+          "family": "finset",
+          "tacticKind": "Lean.Parser.Tactic.constructor",
+          "weakFamily": "apply_construct",
+          "sourceStart": 28015,
+          "sourceEnd": 28026,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 632,
+          "nodesAfter": 867,
+          "edgesBefore": 908,
+          "edgesAfter": 1314,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bcca9920cb8e3e0a4455dccef2dd582c95c1248d0af8615d7ebbdc59ad889a2",
+          "module": "Mathlib.Data.Nat.GCD.Basic",
+          "theorem": "Nat.pow_sub_one_mod_pow_sub_one",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.rcases",
+          "weakFamily": "branch_eliminate",
+          "sourceStart": 1939,
+          "sourceEnd": 1977,
+          "beforeGoals": 1,
+          "afterGoals": 2,
+          "nodesBefore": 552,
+          "nodesAfter": 759,
+          "edgesBefore": 802,
+          "edgesAfter": 1164,
+          "focusOnly": false,
+          "distance": 0.3331785820794583,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": true,
+        "distance": 0.35424446569069085,
+        "query": {
+          "id": "c1484c344dae14e2181c785f6619354dfb42466f74e6b86a84efb6bf4ab0fb7f",
+          "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+          "theorem": "Topology.IsInducing.isSeparable_preimage",
+          "family": "metric",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 10538,
+          "sourceEnd": 10647,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 901,
+          "nodesAfter": 1555,
+          "edgesBefore": 1318,
+          "edgesAfter": 2327,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "a03c0cc3441f70f1dfd9f6594baf5d8d367f977f4e6b0e3921ef3de1ec305b35",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8500,
+          "sourceEnd": 8594,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 1079,
+          "nodesAfter": 1760,
+          "edgesBefore": 1623,
+          "edgesAfter": 2739,
+          "focusOnly": false,
+          "distance": 0.35424446569069085,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      },
+      {
+        "method": "edit_local",
+        "same_exact_kind": false,
+        "distance": 0.5012462915376735,
+        "query": {
+          "id": "226ecc5487613050315ca4f4d96bdb7643bb5cddbe48beeba60285620141db56",
+          "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+          "theorem": "Metric.finite_approx_of_totallyBounded",
+          "family": "metric",
+          "tacticKind": "Lean.Parser.Tactic.rwSeq",
+          "weakFamily": "rewrite_normalize",
+          "sourceStart": 5241,
+          "sourceEnd": 5277,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 555,
+          "nodesAfter": 780,
+          "edgesBefore": 781,
+          "edgesAfter": 1136,
+          "focusOnly": false
+        },
+        "reference": {
+          "id": "4bb775626ef9d89be683522eb52f8ddadde5f770a069f0a6eb77a838f817bbf3",
+          "module": "Mathlib.Data.Nat.Prime.Basic",
+          "theorem": "Nat.Prime.mul_eq_prime_sq_iff",
+          "family": "nat",
+          "tacticKind": "Lean.Parser.Tactic.tacticHave__",
+          "weakFamily": "local_claim",
+          "sourceStart": 8056,
+          "sourceEnd": 8105,
+          "beforeGoals": 1,
+          "afterGoals": 1,
+          "nodesBefore": 491,
+          "nodesAfter": 965,
+          "edgesBefore": 700,
+          "edgesAfter": 1434,
+          "focusOnly": false,
+          "distance": 0.5012462915376735,
+          "top1Weight": 1,
+          "top3Weight": 0.3333333333333333
+        }
+      }
+    ],
+    "experiment": "Cross-family fixed transition edit retrieval; exploratory, V2 train-to-validation only",
+    "reserved_test_read": false,
+    "direct_edit_feature_input": "actual accepted before/after graph; after side requires charged tactic preview in a real search",
+    "reference_count": 228,
+    "tactic_kind_map": {
+      "Aesop.Frontend.Parser.aesopTactic": "kind:Aesop.Frontend.Parser.aesopTactic",
+      "Batteries.Tactic.byContra": "branch_eliminate",
+      "Batteries.Tactic.exacts": "kind:Batteries.Tactic.exacts",
+      "Lean.Elab.Tactic.Ext.ext": "kind:Lean.Elab.Tactic.Ext.ext",
+      "Lean.Parser.Tactic.apply": "apply_construct",
+      "Lean.Parser.Tactic.cases": "branch_eliminate",
+      "Lean.Parser.Tactic.classical": "kind:Lean.Parser.Tactic.classical",
+      "Lean.Parser.Tactic.congr": "apply_construct",
+      "Lean.Parser.Tactic.constructor": "apply_construct",
+      "Lean.Parser.Tactic.decide": "automation",
+      "Lean.Parser.Tactic.dsimp": "rewrite_normalize",
+      "Lean.Parser.Tactic.exact": "apply_construct",
+      "Lean.Parser.Tactic.grind": "automation",
+      "Lean.Parser.Tactic.induction": "branch_eliminate",
+      "Lean.Parser.Tactic.intro": "introduce_context",
+      "Lean.Parser.Tactic.intros": "introduce_context",
+      "Lean.Parser.Tactic.obtain": "branch_eliminate",
+      "Lean.Parser.Tactic.rcases": "branch_eliminate",
+      "Lean.Parser.Tactic.refine": "apply_construct",
+      "Lean.Parser.Tactic.revert": "introduce_context",
+      "Lean.Parser.Tactic.rintro": "introduce_context",
+      "Lean.Parser.Tactic.rwSeq": "rewrite_normalize",
+      "Lean.Parser.Tactic.rwa": "kind:Lean.Parser.Tactic.rwa",
+      "Lean.Parser.Tactic.rwaAt": "kind:Lean.Parser.Tactic.rwaAt",
+      "Lean.Parser.Tactic.simp": "rewrite_normalize",
+      "Lean.Parser.Tactic.simpAll": "rewrite_normalize",
+      "Lean.Parser.Tactic.simpa": "kind:Lean.Parser.Tactic.simpa",
+      "Lean.Parser.Tactic.simpaUsingBang": "kind:Lean.Parser.Tactic.simpaUsingBang",
+      "Lean.Parser.Tactic.tacticHave__": "local_claim",
+      "Lean.Parser.Tactic.tacticLet__": "local_claim",
+      "Lean.Parser.Tactic.tacticRfl": "apply_construct",
+      "Lean.Parser.Tactic.tacticSuffices_": "local_claim",
+      "Lean.Parser.Tactic.«tactic_<;>_»": "kind:Lean.Parser.Tactic.«tactic_<;>_»",
+      "Lean.calcTactic": "kind:Lean.calcTactic",
+      "Lean.cdot": "kind:Lean.cdot",
+      "Mathlib.Tactic.ByContra.byContra!": "branch_eliminate",
+      "Mathlib.Tactic.Choose.choose": "kind:Mathlib.Tactic.Choose.choose",
+      "Mathlib.Tactic.Choose.tacticChoose!___Using_": "kind:Mathlib.Tactic.Choose.tacticChoose!___Using_",
+      "Mathlib.Tactic.Contrapose.contrapose": "branch_eliminate",
+      "Mathlib.Tactic.Contrapose.contrapose!": "branch_eliminate",
+      "Mathlib.Tactic.GCongr.gcongr": "kind:Mathlib.Tactic.GCongr.gcongr",
+      "Mathlib.Tactic.Push.pushStx": "kind:Mathlib.Tactic.Push.pushStx",
+      "Mathlib.Tactic.convert": "rewrite_normalize",
+      "Mathlib.Tactic.filterUpwards": "kind:Mathlib.Tactic.filterUpwards",
+      "Mathlib.Tactic.tacticSimp_rw___": "kind:Mathlib.Tactic.tacticSimp_rw___",
+      "«tacticBy_cases_:_»": "branch_eliminate"
+    },
+    "weak_labels": "coarse parser tactic groups and exact parser kinds; not independent semantic correspondence",
+    "caution": "No verified semantic equivalence, no trained estimator, no proof-search benefit. Conditional label permutations are descriptive, not independent-event p-values; proof/event clustering and multiple comparisons remain.",
+    "input_graph_sha256": {
+      "train": "2fbe28d2bc5ce66a83ee0f1250312af90a2a85107e801ad7b9e30722623474c7",
+      "validation": "de1c5ab664e087f027788f8e7b4e173d36eabace24ed10def1d5cb516ffe8918"
+    },
+    "edit_sha256": {
+      "train": "fd906af90ebabf7b8dd4ef04a5a3670e854a27c68a53d6941e754aa1d65377a1",
+      "validation": "8915cdd9470e18aab36474980a530cf22493586ea691fa347d95a02a2e2e9c20"
+    }
+  },
+  "interpretation": "Matched nonterminal weak tactic-family retrieval shows direct edit codes carry signal beyond before-state/size controls but do not surpass best frozen GNN delta on inspected V2. Frequency and conditional random controls also strong; permutation p-values are descriptive and confounded by query/pool conditioning. No semantic equivalence or search speed measured."
+}

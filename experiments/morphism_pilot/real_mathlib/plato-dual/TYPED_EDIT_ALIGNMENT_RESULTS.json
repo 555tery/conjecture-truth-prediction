@@ -1,0 +1,2666 @@
+{
+  "run": "https://github.com/555tery/conjecture-truth-prediction/actions/runs/51792926293",
+  "testedCommit": "e8e0808da0d1f479f71a84fcdf431d55cc2c0c2e",
+  "artifact": 17851596058,
+  "artifactSha256": "111e810fb0ffd5d99542f49cf7be649bea37ae69cd28371dfdc6a139ed84368d",
+  "encoderAudit": {
+    "dimension": 256,
+    "rounds": 2,
+    "representation": "direct-typed-graph-motif-edit-v1",
+    "training": false,
+    "reserveRead": false,
+    "splits": {
+      "train": {
+        "rows": 228,
+        "sourceSha256": "2fbe28d2bc5ce66a83ee0f1250312af90a2a85107e801ad7b9e30722623474c7",
+        "terminal": 136,
+        "nonterminal": 92,
+        "permutationChecks": 228,
+        "alphaMetadataChecks": 228,
+        "maxPermutationError": 0,
+        "maxAlphaMetadataError": 0,
+        "alignment": {
+          "uniqueCanonicalCandidates": 13386,
+          "ambiguousCommonNodes": 19156,
+          "unmatchedBefore": 57618,
+          "unmatchedAfter": 17074,
+          "certifiedNodeCorrespondence": false
+        },
+        "metrics": {
+          "global": {
+            "all": {
+              "rows": 228,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 205,
+              "repeatedExactEditRows": 23,
+              "distinctRawVectors": 205,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 206409,
+              "ambiguousAlignmentRows": 92,
+              "addedMass": 105231,
+              "removedMass": 399492
+            },
+            "terminal": {
+              "rows": 136,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 113,
+              "repeatedExactEditRows": 23,
+              "distinctRawVectors": 113,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 130870,
+              "ambiguousAlignmentRows": 0,
+              "addedMass": 0,
+              "removedMass": 336009
+            },
+            "nonterminal": {
+              "rows": 92,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 92,
+              "repeatedExactEditRows": 0,
+              "distinctRawVectors": 92,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 75539,
+              "ambiguousAlignmentRows": 92,
+              "addedMass": 105231,
+              "removedMass": 63483
+            }
+          },
+          "local": {
+            "all": {
+              "rows": 228,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 205,
+              "repeatedExactEditRows": 23,
+              "distinctRawVectors": 205,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 86297,
+              "ambiguousAlignmentRows": 92,
+              "addedMass": 42784.38854852145,
+              "removedMass": 138731.88007287445
+            },
+            "terminal": {
+              "rows": 136,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 113,
+              "repeatedExactEditRows": 23,
+              "distinctRawVectors": 113,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 45117,
+              "ambiguousAlignmentRows": 0,
+              "addedMass": 0,
+              "removedMass": 106061.41075088456
+            },
+            "nonterminal": {
+              "rows": 92,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 92,
+              "repeatedExactEditRows": 0,
+              "distinctRawVectors": 92,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 41180,
+              "ambiguousAlignmentRows": 92,
+              "addedMass": 42784.38854852145,
+              "removedMass": 32670.469321989905
+            }
+          }
+        }
+      },
+      "validation": {
+        "rows": 344,
+        "sourceSha256": "de1c5ab664e087f027788f8e7b4e173d36eabace24ed10def1d5cb516ffe8918",
+        "terminal": 216,
+        "nonterminal": 128,
+        "permutationChecks": 344,
+        "alphaMetadataChecks": 344,
+        "maxPermutationError": 0,
+        "maxAlphaMetadataError": 0,
+        "alignment": {
+          "uniqueCanonicalCandidates": 39146,
+          "ambiguousCommonNodes": 37440,
+          "unmatchedBefore": 122234,
+          "unmatchedAfter": 42580,
+          "certifiedNodeCorrespondence": false
+        },
+        "metrics": {
+          "global": {
+            "all": {
+              "rows": 344,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 337,
+              "repeatedExactEditRows": 7,
+              "distinctRawVectors": 337,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 505922,
+              "ambiguousAlignmentRows": 128,
+              "addedMass": 262939,
+              "removedMass": 843778
+            },
+            "terminal": {
+              "rows": 216,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 209,
+              "repeatedExactEditRows": 7,
+              "distinctRawVectors": 209,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 289574,
+              "ambiguousAlignmentRows": 0,
+              "addedMass": 0,
+              "removedMass": 714051
+            },
+            "nonterminal": {
+              "rows": 128,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 128,
+              "repeatedExactEditRows": 0,
+              "distinctRawVectors": 128,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 216348,
+              "ambiguousAlignmentRows": 128,
+              "addedMass": 262939,
+              "removedMass": 129727
+            }
+          },
+          "local": {
+            "all": {
+              "rows": 344,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 337,
+              "repeatedExactEditRows": 7,
+              "distinctRawVectors": 337,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 260637,
+              "ambiguousAlignmentRows": 128,
+              "addedMass": 120426.35714344334,
+              "removedMass": 336118.630110231
+            },
+            "terminal": {
+              "rows": 216,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 209,
+              "repeatedExactEditRows": 7,
+              "distinctRawVectors": 209,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 123733,
+              "ambiguousAlignmentRows": 0,
+              "addedMass": 0,
+              "removedMass": 261195.56209257568
+            },
+            "nonterminal": {
+              "rows": 128,
+              "zeroVectors": 0,
+              "exactMotifZero": 0,
+              "distinctExactEdits": 128,
+              "repeatedExactEditRows": 0,
+              "distinctRawVectors": 128,
+              "vectorCollisionClasses": 0,
+              "distinctEditsLostToHash": 0,
+              "withinEditMotifHashCollisions": 136904,
+              "ambiguousAlignmentRows": 128,
+              "addedMass": 120426.35714344334,
+              "removedMass": 74923.06801765536
+            }
+          }
+        }
+      }
+    }
+  },
+  "alignmentReport": {
+    "experiment": "fixed typed edit-vector family distribution alignment with matched contiguous paths; no training or semantic correspondence labels",
+    "family_direction": [
+      "list",
+      "nat"
+    ],
+    "encoded_train_digest": "c06c6cf21cabaca9d6d4b745b0578a67c7ea651c5e88f5d2132296df88a60cd3",
+    "heldout_split_within_train": true,
+    "validation_features_used_by_alignment": false,
+    "reserve_read": false,
+    "representation_audit": {
+      "typed_global": {
+        "dimension": 256,
+        "zero_edits": 0,
+        "mean_norm": 1
+      },
+      "typed_local": {
+        "dimension": 256,
+        "zero_edits": 0,
+        "mean_norm": 1
+      },
+      "signed_wl_counts": {
+        "dimension": 384,
+        "zero_edits": 0,
+        "mean_norm": 1
+      },
+      "old_wl_state_delta": {
+        "dimension": 384,
+        "zero_edits": 0,
+        "mean_norm": 0.9116479451853245
+      },
+      "old_frozen_gnn_delta_17": {
+        "dimension": 64,
+        "zero_edits": 0,
+        "mean_norm": 0.7503294671147093
+      },
+      "old_frozen_gnn_delta_41": {
+        "dimension": 64,
+        "zero_edits": 0,
+        "mean_norm": 0.7378166556313833
+      },
+      "old_frozen_gnn_delta_73": {
+        "dimension": 64,
+        "zero_edits": 0,
+        "mean_norm": 0.7601224822578518
+      }
+    },
+    "hashed_proof_group_counts": [
+      54,
+      16,
+      52,
+      12
+    ],
+    "size_factor": 2,
+    "null_draws": 64,
+    "views": {
+      "internal": {
+        "typed_global": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.7512937572370736,
+          "source_eigenvalues": [
+            0.20462023915101873,
+            0.12158357677925202,
+            0.0737552631797179,
+            0.002078433778171153,
+            0.00004798839428682952,
+            0.0000016307770967098547
+          ],
+          "target_eigenvalues": [
+            0.10352906961051217,
+            0.07097225819433833,
+            0.04012763376828293,
+            0.01006612785429281,
+            0.001945574447895727,
+            0.0003143256302986657
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.4836998419076037,
+              "heldout_proof_mean_centroid_distance": 0.7490772901852192,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.23501070254479767,
+              "heldout_proof_mean_centroid_distance": 0.41050173853079774,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.21438901739751465,
+              "heldout_proof_mean_centroid_distance": 0.36390145669141194,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.19266209456507694,
+              "heldout_proof_mean_centroid_distance": 0.43215595373931326,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.5917529679174078,
+              "heldout_proof_mean_centroid_distance": 0.915428093257568,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.34872110417881125,
+              "heldout_proof_mean_centroid_distance": 0.5804493998729076,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.173795321507827,
+              "heldout_proof_mean_centroid_distance": 0.3822737183613783,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.15606413093414495,
+              "q05": 0.11572584510479514,
+              "q95": 0.19640811575039227
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.2703964658072778,
+              "q05": 0.15637820238114322,
+              "q95": 0.3512700932164939
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.4396945105905802,
+              "q05": 0.268965971346324,
+              "q95": 0.6624799398811055
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.7085391432526583,
+              "q05": 0.51439036243085,
+              "q95": 0.9944165361724346
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "typed_local": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.6966077344700163,
+          "source_eigenvalues": [
+            0.2674110883990618,
+            0.14927365234814363,
+            0.08713260035791882,
+            0.000048662945360047266,
+            0.000015435713541070163,
+            0.0000032944037377643584
+          ],
+          "target_eigenvalues": [
+            0.158662286353815,
+            0.04137547549773661,
+            0.03655532553933478,
+            0.0065404199338515035,
+            0.000991788079039245,
+            0.0003909876338607138
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.3872883629385563,
+              "heldout_proof_mean_centroid_distance": 0.7551550556366802,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.1932513505566325,
+              "heldout_proof_mean_centroid_distance": 0.42964014381460763,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.16587408122075392,
+              "heldout_proof_mean_centroid_distance": 0.3805723707761144,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.20164674066629718,
+              "heldout_proof_mean_centroid_distance": 0.4457627335262231,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.4349036664484247,
+              "heldout_proof_mean_centroid_distance": 0.8213831213123483,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.2702679869707455,
+              "heldout_proof_mean_centroid_distance": 0.5840443449292663,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.17489164252760453,
+              "heldout_proof_mean_centroid_distance": 0.3932773636613094,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.1489064723087708,
+              "q05": 0.12171644695220366,
+              "q95": 0.17572696440642663
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.3232524598331694,
+              "q05": 0.24850239410314656,
+              "q95": 0.3970857804479452
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.3858345415214536,
+              "q05": 0.19291497897297094,
+              "q95": 0.6673201100328556
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.7178749350795934,
+              "q05": 0.4109777103738201,
+              "q95": 1.0319311027190619
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "signed_wl_counts": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.7708607450363335,
+          "source_eigenvalues": [
+            0.20244006789415409,
+            0.11448743596093303,
+            0.08310262760137122,
+            0.002261290725043313,
+            0.000032075386632153255,
+            0.000004837311932049482
+          ],
+          "target_eigenvalues": [
+            0.11399795978892344,
+            0.07342942127715893,
+            0.03684341251123782,
+            0.01209305579174892,
+            0.002295275825776115,
+            0.0004149478938998121
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.4954371503876788,
+              "heldout_proof_mean_centroid_distance": 0.767280549395907,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.24772600312373916,
+              "heldout_proof_mean_centroid_distance": 0.44246810270980735,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.2229954784169062,
+              "heldout_proof_mean_centroid_distance": 0.3920708499950967,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.1857178216536669,
+              "heldout_proof_mean_centroid_distance": 0.4323725774871929,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.5959274161998687,
+              "heldout_proof_mean_centroid_distance": 0.9276743356413828,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.36778311337687325,
+              "heldout_proof_mean_centroid_distance": 0.6108224870841819,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.16670514066520897,
+              "heldout_proof_mean_centroid_distance": 0.38329013514394766,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.1656138973116549,
+              "q05": 0.12272962577540981,
+              "q95": 0.21163423302442536
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.292722922495362,
+              "q05": 0.1678864470155858,
+              "q95": 0.39777203768470876
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.4604466620726366,
+              "q05": 0.28209268695801093,
+              "q95": 0.6615146916555854
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.728527878180947,
+              "q05": 0.505286165990895,
+              "q95": 0.9641754682282977
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "old_wl_state_delta": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.8624995619365357,
+          "source_eigenvalues": [
+            0.048427775515431086,
+            0.012043911525236291,
+            0.000078576131898442,
+            0.0000717198189087013,
+            0.000027176024416913013,
+            0.0000032881257620626575
+          ],
+          "target_eigenvalues": [
+            0.019319241317048957,
+            0.015234764045927421,
+            0.005772120605940145,
+            0.004705189036303459,
+            0.00006104083132267537,
+            0.00002733283734322449
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.06729156574640041,
+              "heldout_proof_mean_centroid_distance": 0.1912562384437406,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.09472555020322579,
+              "heldout_proof_mean_centroid_distance": 0.12664671649984827,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.08605224421481344,
+              "heldout_proof_mean_centroid_distance": 0.12177096751169038,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.0673472621719731,
+              "heldout_proof_mean_centroid_distance": 0.09257536842082871,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.04363651331089072,
+              "heldout_proof_mean_centroid_distance": 0.11930965775161145,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.06324712538131802,
+              "heldout_proof_mean_centroid_distance": 0.18059225954331992,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.058835791333217674,
+              "heldout_proof_mean_centroid_distance": 0.09157507157266845,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.08381655922768153,
+              "q05": 0.06987860142281507,
+              "q95": 0.09732065894937411
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.12430433019108017,
+              "q05": 0.07973221426928725,
+              "q95": 0.1566028198947101
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.09695319305980368,
+              "q05": 0.05778310568388806,
+              "q95": 0.15097123917203503
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.18364453679418957,
+              "q05": 0.06153808121031024,
+              "q95": 0.28097821394707967
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "old_frozen_gnn_delta_17": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.7172755132753771,
+          "source_eigenvalues": [
+            0.0032753685672373763,
+            0.00016821720823352956,
+            0.00003251156114483989,
+            0.000004072703740667666,
+            1.0365974546455578e-7,
+            4.845412268123875e-9
+          ],
+          "target_eigenvalues": [
+            0.0011715859167266023,
+            0.00040484428815532926,
+            0.00015005546564849962,
+            0.00004629807315488284,
+            0.000010808786546121024,
+            0.000006955660590679558
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.018590577161475726,
+              "heldout_proof_mean_centroid_distance": 0.04942850809062476,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.017949137329400462,
+              "heldout_proof_mean_centroid_distance": 0.017638370997478326,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.013538984267966243,
+              "heldout_proof_mean_centroid_distance": 0.016756153648296416,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.0184194300665858,
+              "heldout_proof_mean_centroid_distance": 0.016946446889159292,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.027712112220949887,
+              "heldout_proof_mean_centroid_distance": 0.06347784305059805,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.01516724569360623,
+              "heldout_proof_mean_centroid_distance": 0.03976183806442679,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.01408784468892025,
+              "heldout_proof_mean_centroid_distance": 0.0162358933342616,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.013333312685660861,
+              "q05": 0.011661523845318184,
+              "q95": 0.014828749682982551
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.017627268100829672,
+              "q05": 0.013153497498081118,
+              "q95": 0.020833406984662392
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.024607021948350162,
+              "q05": 0.013265567870232132,
+              "q95": 0.04320129882362443
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.0536495348920893,
+              "q05": 0.01950590591928199,
+              "q95": 0.08777147931082102
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "old_frozen_gnn_delta_41": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.9259748162836364,
+          "source_eigenvalues": [
+            0.0018821436262380148,
+            0.0002786815599931793,
+            0.00005116918083653895,
+            0.0000010439762859290977,
+            1.2839437787379635e-8,
+            2.650233730240392e-9
+          ],
+          "target_eigenvalues": [
+            0.000976620300475517,
+            0.0006801555938498512,
+            0.0001499776393341739,
+            0.000053981461025695,
+            0.00003193479717692821,
+            0.000004867540700603606
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.01949733017925695,
+              "heldout_proof_mean_centroid_distance": 0.049080187979984355,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.017271023591735594,
+              "heldout_proof_mean_centroid_distance": 0.02568037510280662,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.016475298630638617,
+              "heldout_proof_mean_centroid_distance": 0.025202692221648292,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.012910789714053121,
+              "heldout_proof_mean_centroid_distance": 0.013779557265281862,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.012290542706063959,
+              "heldout_proof_mean_centroid_distance": 0.031182035184409665,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.01867569645839702,
+              "heldout_proof_mean_centroid_distance": 0.04714625381729976,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.01223686568427769,
+              "heldout_proof_mean_centroid_distance": 0.014153899080955696,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.01567951486553119,
+              "q05": 0.013782181962186642,
+              "q95": 0.01740049874323058
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.025207451550821814,
+              "q05": 0.017883500358086734,
+              "q95": 0.03149897950787424
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.0193679246437478,
+              "q05": 0.011116402160671782,
+              "q95": 0.03202607436271577
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.04115680179510524,
+              "q05": 0.014376957192658812,
+              "q95": 0.0651195212627292
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        },
+        "old_frozen_gnn_delta_73": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            7,
+            3,
+            22,
+            6
+          ],
+          "dimension": 6,
+          "anchor_rank": 28,
+          "isotropic_scale": 0.9527799944091021,
+          "source_eigenvalues": [
+            0.0021988779930033533,
+            0.000054602350423264025,
+            0.000007787255844390903,
+            0.0000032016789300897764,
+            1.2202306366209733e-7,
+            2.3156959238568062e-10
+          ],
+          "target_eigenvalues": [
+            0.001231625226547985,
+            0.0005871117046772355,
+            0.00014691164291363035,
+            0.000046694540192550756,
+            0.000037145307989836045,
+            0.000006284486080912895
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 0,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 0,
+            "target_paths": 4,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 0,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.018919205401588198,
+              "heldout_proof_mean_centroid_distance": 0.04522015922198579,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.014283830455313017,
+              "heldout_proof_mean_centroid_distance": 0.01744407169682348,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.013767191141285221,
+              "heldout_proof_mean_centroid_distance": 0.017328984670474785,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.01440361368002033,
+              "heldout_proof_mean_centroid_distance": 0.01686502998125823,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.02500411927258855,
+              "heldout_proof_mean_centroid_distance": 0.05571138641907005,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.01854121062245467,
+              "heldout_proof_mean_centroid_distance": 0.04404815323076606,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.013887620982733283,
+              "heldout_proof_mean_centroid_distance": 0.01677395004717602,
+              "matched_path_geometry": {
+                "queries": 0,
+                "query_proofs": 0
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.013998645151855772,
+              "q05": 0.012231431010012771,
+              "q95": 0.015239018372713868
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.018814154591699408,
+              "q05": 0.013939168700055755,
+              "q95": 0.023270578878804148
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.02450378834367751,
+              "q05": 0.014575771931620022,
+              "q95": 0.036589695568523414
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.049436178143195245,
+              "q05": 0.03185331974548002,
+              "q95": 0.07765643214689148
+            },
+            "edit_nearest": null,
+            "cumulative_at_edit_nearest": null
+          }
+        }
+      },
+      "full": {
+        "typed_global": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 88,
+          "isotropic_scale": 1.368121122679188,
+          "source_eigenvalues": [
+            0.07540393438432043,
+            0.019597469399802687,
+            0.012840751565225557,
+            0.0071795408780802065,
+            0.0019300136097811828,
+            0.0017998572975478895,
+            0.0008889194416891933,
+            0.00045539045855199766
+          ],
+          "target_eigenvalues": [
+            0.18341713627011172,
+            0.01893719732344103,
+            0.012039643817654893,
+            0.006000236456541204,
+            0.0025729399599419746,
+            0.0008765324739931532,
+            0.0005705199220392285,
+            0.00037590089339387567
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 5,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.1242615416558514,
+              "heldout_proof_mean_centroid_distance": 0.31564596625355346,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.30309347729257263,
+                  "edit_random": 0.3059217606657537,
+                  "edit_size_baseline": 0.3087500440389348,
+                  "cumulative_at_edit_nearest": 0.378732651048899,
+                  "cumulative_random": 0.38365255399596226,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.05412231533235384,
+              "heldout_proof_mean_centroid_distance": 0.10151746255963537,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3416876674867761,
+                  "edit_random": 0.3449901494689412,
+                  "edit_size_baseline": 0.34829263145110634,
+                  "cumulative_at_edit_nearest": 0.4674678249629376,
+                  "cumulative_random": 0.47322332022991814,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.05941994406255252,
+              "heldout_proof_mean_centroid_distance": 0.1261903746215918,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.4658457752352297,
+                  "edit_random": 0.46941817120949875,
+                  "edit_size_baseline": 0.4729905671837678,
+                  "cumulative_at_edit_nearest": 0.6510013425397182,
+                  "cumulative_random": 0.6568617897092924,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.04579097428661888,
+              "heldout_proof_mean_centroid_distance": 0.08148852002519834,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.34491412446934855,
+                  "edit_random": 0.3478716581318029,
+                  "edit_size_baseline": 0.35082919179425737,
+                  "cumulative_at_edit_nearest": 0.46772570194673585,
+                  "cumulative_random": 0.47287447133732147,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.06254595674855273,
+              "heldout_proof_mean_centroid_distance": 0.22940971937150342,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.30205854127398735,
+                  "edit_random": 0.30480496648319894,
+                  "edit_size_baseline": 0.30755139169241047,
+                  "cumulative_at_edit_nearest": 0.37365011109836627,
+                  "cumulative_random": 0.3785935953731748,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.2682579653047255,
+              "heldout_proof_mean_centroid_distance": 0.5745486909144627,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3714424379217329,
+                  "edit_random": 0.37429243441945875,
+                  "edit_size_baseline": 0.3771424309171845,
+                  "cumulative_at_edit_nearest": 0.4162957617688218,
+                  "cumulative_random": 0.4211194461245726,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.05143221543895782,
+              "heldout_proof_mean_centroid_distance": 0.10444748523473933,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.46906270804551303,
+                  "edit_random": 0.47228960613904897,
+                  "edit_size_baseline": 0.4755165042325849,
+                  "cumulative_at_edit_nearest": 0.6512152019319721,
+                  "cumulative_random": 0.6564726606893501,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.07210311939887223,
+              "q05": 0.06606125660565978,
+              "q95": 0.07983726849401551
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.11781252345117754,
+              "q05": 0.09090323228460954,
+              "q95": 0.14177417863135544
+            },
+            "edit_nearest": {
+              "mean": 0.5893381639893062,
+              "q05": 0.45843882342277054,
+              "q95": 0.7276263688457592
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.7707901085436601,
+              "q05": 0.638469607207881,
+              "q95": 0.9236926515586109
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.12393080435722403,
+              "q05": 0.09237053695756428,
+              "q95": 0.15907573166008937
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.31091544316611885,
+              "q05": 0.24109472617729974,
+              "q95": 0.3792521812854006
+            },
+            "edit_nearest": {
+              "mean": 0.30130099219238193,
+              "q05": 0.2521830067595426,
+              "q95": 0.36427926518960063
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.3750802154230982,
+              "q05": 0.29366779668302506,
+              "q95": 0.4797362157523672
+            }
+          }
+        },
+        "typed_local": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 88,
+          "isotropic_scale": 1.2608208294382048,
+          "source_eigenvalues": [
+            0.0648700372820914,
+            0.023562458632648102,
+            0.019797967217088312,
+            0.013060110259454706,
+            0.00562429455240918,
+            0.001640679054292918,
+            0.001250362441204278,
+            0.0003512988866328892
+          ],
+          "target_eigenvalues": [
+            0.1544471142602024,
+            0.020657253210107494,
+            0.016437912894389714,
+            0.009371798604873582,
+            0.002929780168878129,
+            0.0020191877866886448,
+            0.0005834777143245143,
+            0.00046037590129142844
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 5,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.1572193849965702,
+              "heldout_proof_mean_centroid_distance": 0.34890127147236655,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.34862286248116453,
+                  "edit_random": 0.35033152102555914,
+                  "edit_size_baseline": 0.34862286248116453,
+                  "cumulative_at_edit_nearest": 0.47132385430561596,
+                  "cumulative_random": 0.47296207365490384,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.05307872177995451,
+              "heldout_proof_mean_centroid_distance": 0.10519864614706526,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.38185798369381313,
+                  "edit_random": 0.38343333254081075,
+                  "edit_size_baseline": 0.38185798369381313,
+                  "cumulative_at_edit_nearest": 0.5531781449831628,
+                  "cumulative_random": 0.55434030914415,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.05474923261485273,
+              "heldout_proof_mean_centroid_distance": 0.12407865556203015,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.46999449518253744,
+                  "edit_random": 0.47117343898078284,
+                  "edit_size_baseline": 0.46999449518253744,
+                  "cumulative_at_edit_nearest": 0.6728277066149966,
+                  "cumulative_random": 0.6736629321768651,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.04459147789555731,
+              "heldout_proof_mean_centroid_distance": 0.09640073552704874,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3954116111229919,
+                  "edit_random": 0.397497812971213,
+                  "edit_size_baseline": 0.3954116111229919,
+                  "cumulative_at_edit_nearest": 0.5787792635337415,
+                  "cumulative_random": 0.5808151407831905,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.04545767550928245,
+              "heldout_proof_mean_centroid_distance": 0.18040687964534782,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.34005089336121763,
+                  "edit_random": 0.341931461067799,
+                  "edit_size_baseline": 0.34005089336121763,
+                  "cumulative_at_edit_nearest": 0.46237494416548336,
+                  "cumulative_random": 0.4639795442527416,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.2430564820156241,
+              "heldout_proof_mean_centroid_distance": 0.5061047735085183,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.39490695652678803,
+                  "edit_random": 0.3963432480252675,
+                  "edit_size_baseline": 0.39490695652678803,
+                  "cumulative_at_edit_nearest": 0.48701517350408263,
+                  "cumulative_random": 0.4886501591399619,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.04593506116833693,
+              "heldout_proof_mean_centroid_distance": 0.11471379031973856,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.48392734001251414,
+                  "edit_random": 0.485655502192996,
+                  "edit_size_baseline": 0.48392734001251414,
+                  "cumulative_at_edit_nearest": 0.6994831814700783,
+                  "cumulative_random": 0.7012541577193149,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.06897015337335488,
+              "q05": 0.051997270205215905,
+              "q95": 0.07854236417430448
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.10263135946457513,
+              "q05": 0.07593207901741249,
+              "q95": 0.12662939768914633
+            },
+            "edit_nearest": {
+              "mean": 0.45144917863948725,
+              "q05": 0.4106642466233557,
+              "q95": 0.49807945882379484
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.6051163890365076,
+              "q05": 0.5155127620847317,
+              "q95": 0.6851653546346751
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.15990708434232068,
+              "q05": 0.12014245239332962,
+              "q95": 0.2029451238620332
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.35067630504331615,
+              "q05": 0.2869982321873355,
+              "q95": 0.4119612375948532
+            },
+            "edit_nearest": {
+              "mean": 0.3478134705836436,
+              "q05": 0.29583375121307914,
+              "q95": 0.4120580417073101
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.4721638076412782,
+              "q05": 0.38021543118055856,
+              "q95": 0.5838023117837597
+            }
+          }
+        },
+        "signed_wl_counts": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 88,
+          "isotropic_scale": 1.287894318471086,
+          "source_eigenvalues": [
+            0.0749504282127861,
+            0.03174609429977644,
+            0.015487605464699801,
+            0.009043311843840251,
+            0.00278479271591759,
+            0.0020428130086100854,
+            0.00139715741976318,
+            0.0004947869160210521
+          ],
+          "target_eigenvalues": [
+            0.18217443857525753,
+            0.020050516597873155,
+            0.013540166808555472,
+            0.00872397453431583,
+            0.0020280649720994816,
+            0.0011784819485106323,
+            0.0007241045001698036,
+            0.0003890307016159769
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 5,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.12723534560099514,
+              "heldout_proof_mean_centroid_distance": 0.32102462246920743,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.30776072305863483,
+                  "edit_random": 0.309880092675566,
+                  "edit_size_baseline": 0.31199946229249714,
+                  "cumulative_at_edit_nearest": 0.38556576971870576,
+                  "cumulative_random": 0.3901702650974281,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.05525295957797316,
+              "heldout_proof_mean_centroid_distance": 0.11594548322209486,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.35063960324779614,
+                  "edit_random": 0.3528273569198886,
+                  "edit_size_baseline": 0.35501511059198093,
+                  "cumulative_at_edit_nearest": 0.4842745930633648,
+                  "cumulative_random": 0.4886565167777725,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.06304149686291849,
+              "heldout_proof_mean_centroid_distance": 0.13845908151999503,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.4497111404381134,
+                  "edit_random": 0.45218292611136146,
+                  "edit_size_baseline": 0.45465471178460953,
+                  "cumulative_at_edit_nearest": 0.6297636642464549,
+                  "cumulative_random": 0.6342663269617951,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.040913983378186525,
+              "heldout_proof_mean_centroid_distance": 0.06859867173131433,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3244233134332845,
+                  "edit_random": 0.32686774984278744,
+                  "edit_size_baseline": 0.32931218625229036,
+                  "cumulative_at_edit_nearest": 0.4540851216413628,
+                  "cumulative_random": 0.4588608974914448,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.09090623103205753,
+              "heldout_proof_mean_centroid_distance": 0.2825620232451839,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2867922364645668,
+                  "edit_random": 0.2892935856488295,
+                  "edit_size_baseline": 0.2917949348330924,
+                  "cumulative_at_edit_nearest": 0.3815960823707578,
+                  "cumulative_random": 0.38642808151223224,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.22640913955163544,
+              "heldout_proof_mean_centroid_distance": 0.5110926189863805,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3619425839337261,
+                  "edit_random": 0.36411608395412426,
+                  "edit_size_baseline": 0.36628958397452244,
+                  "cumulative_at_edit_nearest": 0.41594264334115655,
+                  "cumulative_random": 0.42049026192741384,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.04787434103614985,
+              "heldout_proof_mean_centroid_distance": 0.08898225144651194,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.42369159125932315,
+                  "edit_random": 0.4263918706101042,
+                  "edit_size_baseline": 0.4290921499608851,
+                  "cumulative_at_edit_nearest": 0.6001764057905178,
+                  "cumulative_random": 0.6050033688589854,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.07157307615763348,
+              "q05": 0.06153204660711442,
+              "q95": 0.0812292599173255
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.12295043598639499,
+              "q05": 0.08822222464807125,
+              "q95": 0.15096606405391022
+            },
+            "edit_nearest": {
+              "mean": 0.5660509173644668,
+              "q05": 0.43801671504955264,
+              "q95": 0.6686675968250197
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.7351860114981899,
+              "q05": 0.5994272758889319,
+              "q95": 0.8475887093592634
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.12475791670189218,
+              "q05": 0.08789364940234867,
+              "q95": 0.1617735542711038
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.3142397629369881,
+              "q05": 0.24391878290876748,
+              "q95": 0.38524497313503453
+            },
+            "edit_nearest": {
+              "mean": 0.3063362357645036,
+              "q05": 0.24693288621923565,
+              "q95": 0.36810851203721995
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.3849502502876104,
+              "q05": 0.29865779329914066,
+              "q95": 0.4924317454434925
+            }
+          }
+        },
+        "old_wl_state_delta": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 86,
+          "isotropic_scale": 1.457456783770932,
+          "source_eigenvalues": [
+            0.06296579373728663,
+            0.029732387685106897,
+            0.01891654122270005,
+            0.01255165056566541,
+            0.003335609542089029,
+            0.0017956137773933601,
+            0.000797196365681851,
+            0.00012755416080289974
+          ],
+          "target_eigenvalues": [
+            0.2193633223992965,
+            0.025820204686360034,
+            0.019378892311520044,
+            0.008772069871050617,
+            0.002307019110235312,
+            0.0005101400370966614,
+            0.00039909755632104837,
+            0.00006499521335680782
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 6,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.17736573366618763,
+              "heldout_proof_mean_centroid_distance": 0.41962443364232327,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.11734292969299842,
+                  "edit_random": 0.11786302207557935,
+                  "edit_size_baseline": 0.11771919343525776,
+                  "cumulative_at_edit_nearest": 0.12290267167216307,
+                  "cumulative_random": 0.12339395443719396,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.06554428733552459,
+              "heldout_proof_mean_centroid_distance": 0.11599063370310257,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.14895468884825855,
+                  "edit_random": 0.14940937351814151,
+                  "edit_size_baseline": 0.14950092202684162,
+                  "cumulative_at_edit_nearest": 0.20876989603217436,
+                  "cumulative_random": 0.20934123750992475,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.06371085790225028,
+              "heldout_proof_mean_centroid_distance": 0.1387674865537678,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2568245137808122,
+                  "edit_random": 0.25723398012988924,
+                  "edit_size_baseline": 0.25738703782729794,
+                  "cumulative_at_edit_nearest": 0.3817503414545475,
+                  "cumulative_random": 0.38223535789937046,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.061292814522636185,
+              "heldout_proof_mean_centroid_distance": 0.11917008688564557,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.12409902226896345,
+                  "edit_random": 0.1250084120694334,
+                  "edit_size_baseline": 0.12453281227048096,
+                  "cumulative_at_edit_nearest": 0.1873826402434563,
+                  "cumulative_random": 0.1886151143714999,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.1558270161986433,
+              "heldout_proof_mean_centroid_distance": 0.4012442809580176,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.07698831698264001,
+                  "edit_random": 0.07826979725339385,
+                  "edit_size_baseline": 0.07919013248344293,
+                  "cumulative_at_edit_nearest": 0.10554590439037577,
+                  "cumulative_random": 0.10725933034174462,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.4842836688763685,
+              "heldout_proof_mean_centroid_distance": 0.9227747558605173,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2035874488140367,
+                  "edit_random": 0.204062018279636,
+                  "edit_size_baseline": 0.20378217678171776,
+                  "cumulative_at_edit_nearest": 0.20461445635916353,
+                  "cumulative_random": 0.2051438343436295,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.059858004700639234,
+              "heldout_proof_mean_centroid_distance": 0.14263986209452892,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2368468360898429,
+                  "edit_random": 0.23751425424767944,
+                  "edit_size_baseline": 0.2372358950400645,
+                  "cumulative_at_edit_nearest": 0.365295718417677,
+                  "cumulative_random": 0.3661909429014347,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.07993211946863775,
+              "q05": 0.06952523627160799,
+              "q95": 0.08830448198072957
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.1323626955415262,
+              "q05": 0.08057947816992787,
+              "q95": 0.1682005931615134
+            },
+            "edit_nearest": {
+              "mean": 0.49647448382941395,
+              "q05": 0.37443097943082615,
+              "q95": 0.6203042486326826
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.6368224166975863,
+              "q05": 0.5055394934371907,
+              "q95": 0.770470204887402
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.17452083639575294,
+              "q05": 0.12710951260749231,
+              "q95": 0.2241893764720844
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.4147357229744548,
+              "q05": 0.32760948031633846,
+              "q95": 0.49041767092717015
+            },
+            "edit_nearest": {
+              "mean": 0.12212645292590371,
+              "q05": 0.09870578040807207,
+              "q95": 0.15224690871878474
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.13463103220639444,
+              "q05": 0.11245022222309442,
+              "q95": 0.15654645440843054
+            }
+          }
+        },
+        "old_frozen_gnn_delta_17": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 64,
+          "isotropic_scale": 1.8404126129632632,
+          "source_eigenvalues": [
+            0.052702064303537674,
+            0.0020427247813228837,
+            0.0013156564962312108,
+            0.0005745700616353223,
+            0.0002616724284839816,
+            0.00009984932545190216,
+            0.00004457913343028783,
+            0.000028811255189791284
+          ],
+          "target_eigenvalues": [
+            0.18885163073982905,
+            0.002204299173064402,
+            0.0009182054129026553,
+            0.000621061926654266,
+            0.0005603588406916123,
+            0.00009905176125643885,
+            0.000028671753206089222,
+            0.000019333492995521782
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 6,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.11801139327763283,
+              "heldout_proof_mean_centroid_distance": 0.3091409938807051,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.039088600314199945,
+                  "edit_random": 0.03931391331443868,
+                  "edit_size_baseline": 0.03953922631467741,
+                  "cumulative_at_edit_nearest": 0.039543912128653165,
+                  "cumulative_random": 0.0396758326423879,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.08033890119408343,
+              "heldout_proof_mean_centroid_distance": 0.05469629069021147,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.10017557305605113,
+                  "edit_random": 0.10027120085620156,
+                  "edit_size_baseline": 0.100366828656352,
+                  "cumulative_at_edit_nearest": 0.15580191709262384,
+                  "cumulative_random": 0.15589681018020693,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.06885126884149761,
+              "heldout_proof_mean_centroid_distance": 0.06911565798315306,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3174978368775277,
+                  "edit_random": 0.3176164634999994,
+                  "edit_size_baseline": 0.3177350901224711,
+                  "cumulative_at_edit_nearest": 0.47206045733457275,
+                  "cumulative_random": 0.4721754475112547,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.0791368808530542,
+              "heldout_proof_mean_centroid_distance": 0.05558009469041137,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.09533532713272895,
+                  "edit_random": 0.09544943283019978,
+                  "edit_size_baseline": 0.09556353852767059,
+                  "cumulative_at_edit_nearest": 0.15049812426273154,
+                  "cumulative_random": 0.1506377445158171,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.09499677096357512,
+              "heldout_proof_mean_centroid_distance": 0.2964156699033275,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.025705518516496908,
+                  "edit_random": 0.025882086622165013,
+                  "edit_size_baseline": 0.026037535796458636,
+                  "cumulative_at_edit_nearest": 0.029017126739514777,
+                  "cumulative_random": 0.029079321234668765,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.7941448116915758,
+              "heldout_proof_mean_centroid_distance": 1.2301762390272157,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2687373895858933,
+                  "edit_random": 0.2688240382863389,
+                  "edit_size_baseline": 0.26891068698678433,
+                  "cumulative_at_edit_nearest": 0.2608439757218058,
+                  "cumulative_random": 0.2608039129081888,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.06830399198093345,
+              "heldout_proof_mean_centroid_distance": 0.07040131944922363,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3147382910904968,
+                  "edit_random": 0.31486584639390575,
+                  "edit_size_baseline": 0.3149934016973146,
+                  "cumulative_at_edit_nearest": 0.4688850293464106,
+                  "cumulative_random": 0.46902523592203665,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.10770973816224455,
+              "q05": 0.09702832255819621,
+              "q95": 0.11387137853500999
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.08880152345316472,
+              "q05": 0.0586902640943333,
+              "q95": 0.11550665237955063
+            },
+            "edit_nearest": {
+              "mean": 0.5571382182296489,
+              "q05": 0.4408776734293221,
+              "q95": 0.6778383494522784
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.731043328801164,
+              "q05": 0.6085964535459679,
+              "q95": 0.8716843527847052
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.11929263093180587,
+              "q05": 0.08345367208799456,
+              "q95": 0.1570620553441631
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.30402644208042445,
+              "q05": 0.21643716949757943,
+              "q95": 0.3796330900470728
+            },
+            "edit_nearest": {
+              "mean": 0.06031264354957211,
+              "q05": 0.03730899571490859,
+              "q95": 0.10303845784914265
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.07888155934118862,
+              "q05": 0.03897185261898141,
+              "q95": 0.1454981607477609
+            }
+          }
+        },
+        "old_frozen_gnn_delta_41": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 64,
+          "isotropic_scale": 1.8682692325493437,
+          "source_eigenvalues": [
+            0.05064205355332908,
+            0.0017947864761737816,
+            0.001399831121778693,
+            0.00044199953736402464,
+            0.0003686529389519086,
+            0.00018199262751624417,
+            0.00004492269576218177,
+            0.000030312318624952757
+          ],
+          "target_eigenvalues": [
+            0.1857814029817506,
+            0.0023670864610961777,
+            0.001711575058317954,
+            0.0012696035752113983,
+            0.00038917723606832666,
+            0.00007946541406044988,
+            0.0000337350669689728,
+            0.00000844299223924351
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 6,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.11427386235872461,
+              "heldout_proof_mean_centroid_distance": 0.2998800741346027,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.04575198763515916,
+                  "edit_random": 0.045852594108533894,
+                  "edit_size_baseline": 0.04575198763515916,
+                  "cumulative_at_edit_nearest": 0.042753317940123846,
+                  "cumulative_random": 0.04282181478232152,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.07986432119531728,
+              "heldout_proof_mean_centroid_distance": 0.06078179390194142,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.10056802685946072,
+                  "edit_random": 0.10064529821040026,
+                  "edit_size_baseline": 0.10072256956133985,
+                  "cumulative_at_edit_nearest": 0.15468255094241554,
+                  "cumulative_random": 0.15481600398035747,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.06712435953504292,
+              "heldout_proof_mean_centroid_distance": 0.07578827390835274,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.3201768344447477,
+                  "edit_random": 0.32020156811041234,
+                  "edit_size_baseline": 0.3201806584931726,
+                  "cumulative_at_edit_nearest": 0.4723766891258694,
+                  "cumulative_random": 0.47234354906249854,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.07578258143278271,
+              "heldout_proof_mean_centroid_distance": 0.0431627115087598,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.09254326860277572,
+                  "edit_random": 0.09260523245799344,
+                  "edit_size_baseline": 0.09266719631321117,
+                  "cumulative_at_edit_nearest": 0.14515451883157965,
+                  "cumulative_random": 0.14531136216376064,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.09639547137645571,
+              "heldout_proof_mean_centroid_distance": 0.28968818147592656,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.03151300444937156,
+                  "edit_random": 0.03183106764127713,
+                  "edit_size_baseline": 0.03151300444937156,
+                  "cumulative_at_edit_nearest": 0.03631099178607084,
+                  "cumulative_random": 0.03652677031544957,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.7985550490509574,
+              "heldout_proof_mean_centroid_distance": 1.2340722166351845,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2755953422126449,
+                  "edit_random": 0.27584732238941556,
+                  "edit_size_baseline": 0.2755953422126449,
+                  "cumulative_at_edit_nearest": 0.26588182613033423,
+                  "cumulative_random": 0.26609520965568767,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.06233794358091471,
+              "heldout_proof_mean_centroid_distance": 0.04819026328694355,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.31560441959732816,
+                  "edit_random": 0.3156377776256262,
+                  "edit_size_baseline": 0.31560441959732816,
+                  "cumulative_at_edit_nearest": 0.4668105744365995,
+                  "cumulative_random": 0.4666753453225753,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.10457060753233903,
+              "q05": 0.08966943357553503,
+              "q95": 0.11062591513488228
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.08727676076715929,
+              "q05": 0.06141142047201498,
+              "q95": 0.11323139515739136
+            },
+            "edit_nearest": {
+              "mean": 0.5476817839797083,
+              "q05": 0.4360152966921686,
+              "q95": 0.6668585993190885
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.722396281534389,
+              "q05": 0.596849079827677,
+              "q95": 0.8642251478479749
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.11552932954940608,
+              "q05": 0.08256860345414832,
+              "q95": 0.15228252108020088
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.29473796342525216,
+              "q05": 0.21027883912212103,
+              "q95": 0.36971674655263
+            },
+            "edit_nearest": {
+              "mean": 0.06392599214914314,
+              "q05": 0.042073310528858994,
+              "q95": 0.10446869637444474
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.07887819550243352,
+              "q05": 0.04190903497766642,
+              "q95": 0.1411324197804583
+            }
+          }
+        },
+        "old_frozen_gnn_delta_73": {
+          "status": "exploratory_unpaired",
+          "n_proofs": [
+            54,
+            16,
+            52,
+            12
+          ],
+          "dimension": 8,
+          "anchor_rank": 64,
+          "isotropic_scale": 1.8199453805173758,
+          "source_eigenvalues": [
+            0.05485549485786125,
+            0.0017292416869106935,
+            0.001036263468372068,
+            0.000653513251668065,
+            0.0001873609437487732,
+            0.00008039966098194611,
+            0.00005710188636750201,
+            0.00005036686685663691
+          ],
+          "target_eigenvalues": [
+            0.1885136440813232,
+            0.0024916356259981802,
+            0.0016405761308604981,
+            0.0007871896192852293,
+            0.0006141899330586613,
+            0.00013392791650493482,
+            0.00006406196352060606,
+            0.000014521924373868801
+          ],
+          "exact_heldout_proof_mean_overlap_anchor": 6,
+          "raw_nonterminal_state_hash_overlap_anchor_heldout": 7,
+          "matched_path_audit": {
+            "source_paths": 3,
+            "target_paths": 6,
+            "zero_candidates": 0,
+            "singleton_candidates": 0,
+            "multi_candidates": 3,
+            "overlap_excluded": 0
+          },
+          "controls": {
+            "identity": {
+              "heldout_proof_mean_energy_distance": 0.12018751781524462,
+              "heldout_proof_mean_centroid_distance": 0.3218068003671976,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.050123819842524175,
+                  "edit_random": 0.0503149746566195,
+                  "edit_size_baseline": 0.050123819842524175,
+                  "cumulative_at_edit_nearest": 0.04630738499779705,
+                  "cumulative_random": 0.04620081868254281,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation": {
+              "heldout_proof_mean_energy_distance": 0.08070211388867093,
+              "heldout_proof_mean_centroid_distance": 0.04754409722574526,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.10937995015347884,
+                  "edit_random": 0.10949052972524546,
+                  "edit_size_baseline": 0.10937995015347884,
+                  "cumulative_at_edit_nearest": 0.1668752896470562,
+                  "cumulative_random": 0.16693162942190454,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_scale": {
+              "heldout_proof_mean_energy_distance": 0.0683424671058257,
+              "heldout_proof_mean_centroid_distance": 0.06349028910588253,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.32318378233230144,
+                  "edit_random": 0.323340998920113,
+                  "edit_size_baseline": 0.32318378233230144,
+                  "cumulative_at_edit_nearest": 0.4816741754113414,
+                  "cumulative_random": 0.4817445100957125,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "translation_rotation": {
+              "heldout_proof_mean_energy_distance": 0.07900215262837601,
+              "heldout_proof_mean_centroid_distance": 0.04436105075516914,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.10287447647644804,
+                  "edit_random": 0.1029587783465043,
+                  "edit_size_baseline": 0.10289011946334725,
+                  "cumulative_at_edit_nearest": 0.16111197949494835,
+                  "cumulative_random": 0.16113730352784153,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "rotation_only": {
+              "heldout_proof_mean_energy_distance": 0.09824807514838291,
+              "heldout_proof_mean_centroid_distance": 0.3094845712370831,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.02864640701080327,
+                  "edit_random": 0.028980282510888366,
+                  "edit_size_baseline": 0.02864640701080327,
+                  "cumulative_at_edit_nearest": 0.025530498408162513,
+                  "cumulative_random": 0.025716862803049665,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "scale_only": {
+              "heldout_proof_mean_energy_distance": 0.7999934582438666,
+              "heldout_proof_mean_centroid_distance": 1.2389323751110666,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.2717302606541268,
+                  "edit_random": 0.27193224363147644,
+                  "edit_size_baseline": 0.2717302606541268,
+                  "cumulative_at_edit_nearest": 0.265258589043593,
+                  "cumulative_random": 0.2652678875434198,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            },
+            "shared_map": {
+              "heldout_proof_mean_energy_distance": 0.06804487060247327,
+              "heldout_proof_mean_centroid_distance": 0.05914907420635517,
+              "matched_path_geometry": {
+                "queries": 3,
+                "query_proofs": 3,
+                "proof_macro_average": {
+                  "edit_nearest": 0.31928017135177755,
+                  "edit_random": 0.31941083177509955,
+                  "edit_size_baseline": 0.31928017135177755,
+                  "cumulative_at_edit_nearest": 0.4780801513625623,
+                  "cumulative_random": 0.4781410061743876,
+                  "same_tactic_sequence_best": 0,
+                  "same_tactic_sequence_random": 0,
+                  "unique_best": 1
+                }
+              }
+            }
+          },
+          "random_rotation": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.10721050584371916,
+              "q05": 0.09745437141149138,
+              "q95": 0.11337955182101872
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.09308720289715294,
+              "q05": 0.06065329893354949,
+              "q95": 0.1156153133606404
+            },
+            "edit_nearest": {
+              "mean": 0.5590832337962475,
+              "q05": 0.43815280438144605,
+              "q95": 0.6806015498554197
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.7382587219622696,
+              "q05": 0.604096343565513,
+              "q95": 0.8759911943914158
+            }
+          },
+          "shuffled_domain_assignment": {
+            "heldout_proof_mean_energy_distance": {
+              "mean": 0.12172874398563088,
+              "q05": 0.08583113848014194,
+              "q95": 0.1618116457039
+            },
+            "heldout_proof_mean_centroid_distance": {
+              "mean": 0.3156571831018158,
+              "q05": 0.22907621194705244,
+              "q95": 0.3910888152251094
+            },
+            "edit_nearest": {
+              "mean": 0.06876294546519565,
+              "q05": 0.04672398062082884,
+              "q95": 0.1104264334979663
+            },
+            "cumulative_at_edit_nearest": {
+              "mean": 0.08328457204991219,
+              "q05": 0.046226151079566194,
+              "q95": 0.14501002317501877
+            }
+          }
+        }
+      }
+    },
+    "notes": [
+      "One shared affine similarity map per fixed representation and predeclared view, fitted only on proof-mean anchor edit vectors.",
+      "Primary internal view excludes terminal transitions; full diagnostic retains them. Individual paths are never stitched across proof blocks.",
+      "Trajectory candidate pools cross family, match step count, original termination status and size factor two, exclude shared raw nonterminal state hashes. Scores are unlabeled nearest-neighbor distances, NOT proof/morphism accuracy.",
+      "Signed WL baseline subtracts raw typed neighborhood histograms then unit normalizes the edit, unlike old normalized-state embedding subtraction.",
+      "Pooled anchor PCA provides basis only; edit vectors are linearly projected without subtracting state/step means, preserving zero edit origin.",
+      "Distribution distances across representations have different units; compare controls within a representation, not raw values across embeddings."
+    ]
+  },
+  "interpretation": "No robust advantage for direct edit maps over signed WL counts; internal heldout proof count 3/6, no eligible internal trajectory path test; full incl closure only 3 source/6 target matched paths and all shared maps worsen nearest and cumulative error vs identity. 352/572 terminal events dominate, exact zero invariance checks, not a certified graph-node alignment."
+}
