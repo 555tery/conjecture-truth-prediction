@@ -1,0 +1,15 @@
+{
+  "parentFreezeCommit": "d5b6d7a014087661a7cbdf356d26c544b74b97a8",
+  "status": "prelabel freeze, no validation extension outcomes inspected",
+  "split": "validation-extra-48",
+  "presentations": 48,
+  "seed": 3812147,
+  "domain": 3,
+  "variables": 9,
+  "constraints": "8 affine-plane F3² linear triples; union of three disjoint matchings, at least one nonfunctional pair projection; unary pin, uniform unary marginals",
+  "manifestSHA256": "01b986bb7bbd87d987cf3ebc46afbb22504160765181137484c9f41863dd3a9c",
+  "ledgerSHA256": "2ebcf5e55bf91b06c35a2870fe28a65052679ad07f1a04ec4f9ae60668becb17",
+  "independentAudit": "48 unique fingerprints disjoint from all existing 1288; exact occurrence-local-v2 alias checks all pass",
+  "reason": "original validation40 degenerate after GAC: 8 survivor rows, 0 mixed frontiers; all policies 11 work. Retain and report original, no outcome-based selection in extension, no replacement of test or training.",
+  "scope": "Additional validation only. No test labels until all models frozen; original train cohorts and fixed updates/seeds unchanged."
+}
