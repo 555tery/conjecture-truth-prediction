@@ -1,0 +1,38 @@
+name: Freeze real Mathlib query inventory before graph labels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/real-obligation-inventory.yml'
+      - 'experiments/morphism_pilot/real_mathlib/real-corpus/RealObligationInventory.lean'
+      - 'experiments/morphism_pilot/real_mathlib/real-corpus/select_real_obligations.py'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          lint: false
+      - name: Inventory only theorem types and freeze deterministic query split
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/real-corpus-inventory
+          lane=real_mathlib/real-corpus
+          lake env lean "$lane/RealObligationInventory.lean" > /tmp/real-corpus-inventory/inventory.log 2>&1 || { tail -100 /tmp/real-corpus-inventory/inventory.log; exit 1; }
+          python3 "$lane/select_real_obligations.py" freeze --log /tmp/real-corpus-inventory/inventory.log --inventory-source "$lane/RealObligationInventory.lean" --mathlib-commit "$(git -C .lake/packages/mathlib rev-parse HEAD)" --lean-toolchain "$(cat lean-toolchain)" --out /tmp/real-corpus-inventory/query-lock.json
+          sha256sum /tmp/real-corpus-inventory/query-lock.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-mathlib-query-inventory-before-labels
+          path: /tmp/real-corpus-inventory/
