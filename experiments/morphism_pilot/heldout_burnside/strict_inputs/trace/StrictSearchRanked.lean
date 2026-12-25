@@ -214,7 +214,7 @@ private def libraryCandidates (index : Index) (target : Expr) (hints featureHint
   if policy == "learned" && (← traceEnabled) then
     let mut rows : Array Json := #[]
     for j in [:sorted.size] do
-      let r := sorted[j]!
+      let some r := sorted[j]? | throwError "trace index out of bounds"
       let ci ← getConstInfo r.entry.name
       let f := proofCandidateFeatures target ci.type featureHints r.entry.orient
       rows := rows.push (Json.mkObj [("name",toJson (toString r.entry.name)),
@@ -484,7 +484,9 @@ private partial def dfs (index : Index) (policy : String) (limit depth fuel path
       after.restore true
       snapshot.restore true
       let before ← try
-        let texts ← preGoals.mapM debugGoal
+        let texts ← preGoals.mapM fun g => do
+          let t ← debugGoal g
+          pure t
         pure texts.toArray
       catch _ => pure #["<goal diagnostic failed>"]
       after.restore true

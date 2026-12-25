@@ -48,7 +48,7 @@ jobs:
           s=(lane/"StrictAttemptRanked.lean").read_text()
           assert s.count("budget 5000")==1 and s.count("theorem StrictBenchmark.discoveredRanked")==1
           s=s.replace("__POLICY__",sys.argv[1]).replace("budget 5000","budget 10000")
-          s=s.replace("theorem StrictBenchmark.discoveredRanked","set_option strictRankedTrace true in\ntheorem StrictBenchmark.discoveredRanked")
+          s=s.replace("theorem StrictBenchmark.discoveredRanked","set_option StrictSearchRanked.strictRankedTrace true in\ntheorem StrictBenchmark.discoveredRanked")
           (lane/"RankedTraceRun.lean").write_text(s)
           PY
             set +e
