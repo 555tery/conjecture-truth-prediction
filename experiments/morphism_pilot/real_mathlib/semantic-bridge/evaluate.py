@@ -53,7 +53,7 @@ def rank_result(M):
     for i in range(len(M)):
         less=np.count_nonzero(M[i]<M[i,i]-1e-10)
         tied=np.count_nonzero(np.abs(M[i]-M[i,i])<=1e-10)
-        ranks.append((less+1,less+tied))
+        ranks.append((int(less+1),int(less+tied)))
     return {'expectedMRR':float(np.mean([np.mean(1/np.arange(a,b+1)) for a,b in ranks])),
             'expectedTop1':float(np.mean([1/b if a==1 else 0 for a,b in ranks])),
             'rankIntervals':ranks}
