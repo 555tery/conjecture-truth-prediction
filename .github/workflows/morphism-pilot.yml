@@ -1,0 +1,37 @@
+name: Morphism pilot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  symbolic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: node experiments/morphism_pilot/test.mjs
+      - run: |
+          node experiments/morphism_pilot/generate_lean.mjs > /tmp/MorphismPilot.lean
+          diff -u experiments/morphism_pilot/MorphismPilot.lean /tmp/MorphismPilot.lean
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: true
+      - working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          lake env lean MorphismPilot.lean | tee /tmp/morphism-axioms.txt
+          if grep -q 'sorryAx' /tmp/morphism-axioms.txt; then exit 1; fi
