@@ -1,0 +1,50 @@
+name: Real Mathlib morphism pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/**'
+      - '.github/workflows/real-mathlib-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mathlib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        id: setup
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Extract anonymous Mathlib graphs
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          mkdir -p /tmp/mathlib-morphism-report
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/torsor-graph.json /tmp/mathlib-morphism-report/torsor-metadata.json 1 Mathlib.Algebra.Torsor.Defs MulAction Torsor
+          lake env lean --run real_mathlib/ExtractGraph.lean /tmp/mathlib-morphism-report/lattice-graph.json /tmp/mathlib-morphism-report/lattice-metadata.json 1 Mathlib.Order.Defs.Lattice SemilatticeInf SemilatticeSup
+      - name: Check actual theorem transfers and compare ordering
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: node real_mathlib/run.mjs /tmp/mathlib-morphism-report
+      - name: Verify held-out Schreier gold proof
+        if: ${{ always() && steps.setup.outcome == 'success' }}
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/mathlib-morphism-report
+          lake env lean real_mathlib/gold/SchreierBridge.lean | tee /tmp/mathlib-morphism-report/schreier-axioms.txt
+          if grep -q 'sorryAx' /tmp/mathlib-morphism-report/schreier-axioms.txt; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mathlib-morphism-report
+          path: /tmp/mathlib-morphism-report
+          if-no-files-found: ignore

@@ -21,6 +21,7 @@ Success requires reproducible gains in the number of distinct certified bridges 
 - [Central research plan](docs/MORPHISM_RESEARCH_PLAN.md) — task definition, architecture, training data, bounded guarantees, and Lean proof-utility benchmark.
 - [Focused novelty audit](docs/MORPHISM_NOVELTY_AUDIT.md) — strong precedents that narrow the claim.
 - [Symbolic and learned morphism review](docs/SYMBOLIC_MORPHISMS.md) — prior art, Left to Solve integration, deterministic search and learned ordering.
+- [Real Mathlib pilot](experiments/morphism_pilot/real_mathlib/README.md) — actual structure instances and source theorem calls, anonymized Lean type graphs, compiler-checked candidates and held-out Schreier gold proof (CI pending).
 - [First neural A/B results](experiments/morphism_pilot/NEURAL_AB_2026-12-25.md) — negative elapsed-time result on simple group-word search; complete search coverage preserved.
 - [Exact bounded interpretation pilot](experiments/morphism_pilot/README.md) — generic equational input, exact group and abelian group normal forms, partial mapping search, scalar ordering interface and generated Lean transport.
 - [Experiment log](experiments/README.md) and [bounded rack enumeration](experiments/rack_bridge_enumeration.mjs) — the latter is a reproducible toy operation-recovery experiment, not a general theory-morphism solver.
