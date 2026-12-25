@@ -1,0 +1,77 @@
+[
+  {
+    "seed": 17,
+    "summary": {
+      "symbolic-filter": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1529,
+        "checks": 2024,
+        "scoreCalls": 23400,
+        "pruned": 20916,
+        "ms": 1137.6343259999994
+      },
+      "hybrid": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1570,
+        "checks": 2176,
+        "scoreCalls": 23016,
+        "pruned": 20506,
+        "ms": 1289.5570379999917
+      }
+    }
+  },
+  {
+    "seed": 71,
+    "summary": {
+      "symbolic-filter": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1529,
+        "checks": 2024,
+        "scoreCalls": 23400,
+        "pruned": 20916,
+        "ms": 868.9041849999958
+      },
+      "hybrid": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1306,
+        "checks": 1731,
+        "scoreCalls": 20072,
+        "pruned": 17801,
+        "ms": 814.8373750000064
+      }
+    }
+  },
+  {
+    "seed": 271,
+    "summary": {
+      "symbolic-filter": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1529,
+        "checks": 2024,
+        "scoreCalls": 23400,
+        "pruned": 20916,
+        "ms": 558.9519160000018
+      },
+      "hybrid": {
+        "found": 15,
+        "exhausted": 5,
+        "unknown": 0,
+        "nodes": 1323,
+        "checks": 1834,
+        "scoreCalls": 19768,
+        "pruned": 17481,
+        "ms": 628.3120649999983
+      }
+    }
+  }
+]
