@@ -5,15 +5,15 @@ on:
       artifact_id:
         description: Verified raw train-validation artifact ID
         type: string
-        default: '17861503313'
+        default: '17863891511'
       sha256:
         description: Exact input artifact ZIP SHA256
         type: string
-        default: '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc'
+        default: 'a4bc21e5946101b1adbc18b1ad25456fd201d7885ced679cb4d6f9283d14abde'
       cohort_path:
         description: Versioned cohort relative to experiments/morphism_pilot
         type: string
-        default: real_mathlib/trace-corpus-v3/cohort.json
+        default: real_mathlib/trace-corpus-v4/cohort.json
   push:
     branches: [main]
     paths:
@@ -35,9 +35,9 @@ jobs:
       - name: Fetch verified train-validation artifact only and make fixed graph features
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ inputs.artifact_id || '17861503313' }}
-          ARTIFACT_SHA: ${{ inputs.sha256 || '61abb446881b26b32e85cbc87eda9650e3f1b2080be65d638a4b9e252c2b5cdc' }}
-          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '17863891511' }}
+          ARTIFACT_SHA: ${{ inputs.sha256 || 'a4bc21e5946101b1adbc18b1ad25456fd201d7885ced679cb4d6f9283d14abde' }}
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v4/cohort.json' }}
         run: |
           set -euo pipefail
           D=/tmp/causal-prefix
@@ -54,11 +54,11 @@ jobs:
           assert json.loads((d/'audit.json').read_text())['cohort']==json.loads(pathlib.Path(os.environ['COHORT_PATH']).read_text())
           PY
           node real_mathlib/plato-dual/encode-shape-traces.mjs "$D/raw" "$D/encoded"
-      - name: Fixed ordered composition retrieval with matched controls
+      - name: Causal prefix prediction with matched controls
         env:
           OMP_NUM_THREADS: 1
           OPENBLAS_NUM_THREADS: 1
-          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v3/cohort.json' }}
+          COHORT_PATH: ${{ inputs.cohort_path || 'real_mathlib/trace-corpus-v4/cohort.json' }}
         run: |
           set -euo pipefail
           D=/tmp/causal-prefix

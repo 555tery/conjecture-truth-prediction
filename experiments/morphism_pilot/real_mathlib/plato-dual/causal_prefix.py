@@ -134,9 +134,9 @@ def main():
     assert {r["family"] for r in ts[1]}.isdisjoint(r["family"] for r in vs[1])
     assert {r["theorem"] for r in ts[1]}.isdisjoint(r["theorem"] for r in vs[1])
     torch.set_num_threads(1);torch.use_deterministic_algorithms(True)
-    report={"experiment":"Exploratory causal prefix-only next-action and direction forecast, V3 family-separated",
+    report={"experiment":"Exploratory causal prefix-only next-action and direction forecast, V4 family-separated frozen V3 prototype",
             "reserve_read":False,"metric_order":["weak_family_top1","weak_family_top3","weak_family_mrr","gold_mass","direction_cosine_zero_for_undefined","squared_error","zero_motion_squared_error","nonzero_truth"],
-            "limits":"One observed action is not unique correct; no online proof search. Terminal status used only after prediction for reporting. Family-separated V3 already inspected; no new heldout claim.","history":{}}
+            "limits":"One observed action is not unique correct; no online proof search. Terminal status used only after prediction for reporting. Independent V4 sample, excluding two frozen extraction failures; no estimator tuning after V3 engineering smoke.","history":{}}
     vectors={s:(features(ts[2],s),features(vs[2],s)) for s in (None,*SEEDS)}
     for h in HISTORIES:
         report["history"][str(h)]={}
