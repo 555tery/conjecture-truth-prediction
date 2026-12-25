@@ -1,0 +1,54 @@
+name: Known OrderDual proof-step transport and displacement calibration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/OrderDualProofStepTransport.lean'
+      - 'experiments/morphism_pilot/real_mathlib/plato-dual/action_delta_pilot.py'
+      - '.github/workflows/order-dual-proof-step-transport.yml'
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Kernel-check source and dual steps
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          D=/tmp/order-dual-probe
+          mkdir -p "$D"
+          lake env lean real_mathlib/OrderDualProofStepTransport.lean | tee "$D/lean.log"
+          ! grep -E 'sorryAx|declaration uses .sorry.|Lean.trustCompiler' "$D/lean.log"
+          sha256sum real_mathlib/OrderDualProofStepTransport.lean lake-manifest.json > "$D/provenance.sha256"
+          python3 - "$D" <<'PY'
+          import pathlib,sys,json
+          p=pathlib.Path(sys.argv[1])
+          lines=[x.split("KEY_STEP ",1)[1] for x in (p/"lean.log").read_text().splitlines() if "KEY_STEP " in x]
+          records=[json.loads(x) for x in lines]
+          assert len(records)==18, len(records)
+          (p/"records.jsonl").write_text("\n".join(map(lambda x:json.dumps(x,separators=(",",":")),records))+"\n")
+          PY
+      - name: Compare displacement structure and frozen maps
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/order-dual-venv
+          /tmp/order-dual-venv/bin/python -m pip install numpy==2.3.5
+          /tmp/order-dual-venv/bin/python real_mathlib/plato-dual/action_delta_pilot.py congr_left source target /tmp/order-dual-probe/records.jsonl | tee /tmp/order-dual-probe/displacement.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: order-dual-proof-step-calibration
+          path: /tmp/order-dual-probe
