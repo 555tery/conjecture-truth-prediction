@@ -1,0 +1,362 @@
+{
+  "cross_cov_rank": 8,
+  "cross_split_identical_feature_vectors": 0,
+  "dimension": 8,
+  "evaluation_modules": 15,
+  "evaluation_pairs": 98,
+  "graphs_sha256": "2dcf44dc2851c7e658124e3f04a3e6e4383859855c3a922e83fd3222270f39cf",
+  "mean_squared_error_pca_identity": 0.0005514819403609596,
+  "mean_squared_error_pca_procrustes": 0.0005624366512962751,
+  "metrics": {
+    "centroid_translation": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8588435374149659,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8724489795918368,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7653061224489796,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8579931972789115,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8698979591836735,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7653061224489796,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.888888888888889,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8020833333333334,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.9010416666666666,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8229166666666666,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        }
+      }
+    },
+    "identity_pca": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8588435374149659,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8673469387755102,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7551020408163265,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8579931972789115,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8647959183673469,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7551020408163265,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.888888888888889,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8020833333333334,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.8958333333333334,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8125,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        }
+      }
+    },
+    "identity_raw": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8605442176870749,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8605442176870749,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8605442176870749,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8605442176870749,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.8836805555555555,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.7916666666666666,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.8836805555555555,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.7916666666666666,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        }
+      }
+    },
+    "procrustes": {
+      "family": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8588435374149659,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.030612244897959183,
+          "mrr": 0.8724489795918368,
+          "pool_size_median": 42,
+          "pool_size_min": 14,
+          "queries": 98,
+          "top1": 0.7653061224489796,
+          "top3": 0.9795918367346939,
+          "top5": 1
+        }
+      },
+      "global": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8579931972789115,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7448979591836735,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.2653061224489796,
+          "chance_top1": 0.01020408163265306,
+          "mrr": 0.8698979591836735,
+          "pool_size_median": 98,
+          "pool_size_min": 98,
+          "queries": 98,
+          "top1": 0.7653061224489796,
+          "top3": 0.9693877551020408,
+          "top5": 1
+        }
+      },
+      "module": {
+        "a_to_b": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.888888888888889,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8020833333333334,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        },
+        "b_to_a": {
+          "ambiguous_gold_rank": 0.16666666666666666,
+          "chance_top1": 0.13541666666666666,
+          "mrr": 0.9010416666666666,
+          "pool_size_median": 8,
+          "pool_size_min": 2,
+          "queries": 96,
+          "top1": 0.8229166666666666,
+          "top3": 0.9791666666666666,
+          "top5": 1
+        }
+      }
+    }
+  },
+  "note": "Expected tie-aware hits and MRR; same-module/family pools conditional on known group, singletons excluded. Fixed global MRR is exploratory and proof-free.",
+  "pairs_sha256": "a2dce1fdd5a1cee729826334eb385d66d416e3186c71d2b559a77b59d9060d1d",
+  "pca_rank": 131,
+  "raw_identical_pair_fraction": 0.5408163265306123,
+  "shared_modules": 0,
+  "shuffled_anchor_controls": {
+    "global": {
+      "draws": 99,
+      "fraction_ge_observed_plus_one": 0.01,
+      "mean_global_mrr": 0.06202674440831111,
+      "p95_global_mrr": 0.11173427605406158
+    },
+    "within_family": {
+      "draws": 99,
+      "fraction_ge_observed_plus_one": 0.01,
+      "mean_global_mrr": 0.062351964578617185,
+      "p95_global_mrr": 0.11029994144436515
+    }
+  },
+  "split": "test",
+  "train_modules": 26,
+  "train_pairs": 96,
+  "train_singular_values": [
+    3.0785528548064276,
+    1.8193136932632972,
+    1.1895656971817743,
+    1.0976964809412362,
+    1.086282286348935,
+    0.9876245992399502,
+    0.85429619260931,
+    0.7723179859477516
+  ],
+  "artifact": 17847494256,
+  "validatedLocalSourceCommit": "a1085a744c4d1662725b9a5a7f779206293f77bf",
+  "posthocDescriptiveNonidenticalPairs": {
+    "validation": {
+      "n": 60,
+      "rawTop1": 0.7833333333333333,
+      "identityPcaTop1": 0.7416666666666667,
+      "centroidTop1": 0.75,
+      "procrustesTop1": 0.7416666666666667
+    },
+    "test": {
+      "n": 45,
+      "rawTop1": 0.6,
+      "identityPcaTop1": 0.6111111111111112,
+      "centroidTop1": 0.6222222222222222,
+      "procrustesTop1": 0.6222222222222222
+    },
+    "rotationFrobeniusDistanceFromIdentity": 0.040007705769027915,
+    "centroidShiftNorm": 0.0030952210450477576,
+    "note": "Descriptive slice after evaluating the frozen model, no refit or altered cohort. Full original candidate pool retained."
+  },
+  "interpretation": "Held-out test from pinned artifact, frozen prior code; raw structural identity remains strong, learned rotation does not improve on centroid-only. Tiny differences are not proof transfer."
+}
