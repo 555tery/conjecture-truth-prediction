@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: node experiments/morphism_pilot/test.mjs
+      - run: node experiments/morphism_pilot/learning_test.mjs
+      - run: node experiments/morphism_pilot/benchmark.mjs > /tmp/morphism-learning-report.json
       - run: |
           node experiments/morphism_pilot/generate_lean.mjs > /tmp/MorphismPilot.lean
           diff -u experiments/morphism_pilot/MorphismPilot.lean /tmp/MorphismPilot.lean

@@ -48,6 +48,10 @@ assert.equal(first.complete, false);
 assert.equal(first.solutions.length, 1);
 assert.ok(canonical(r.solutions).includes(canonical(first.solutions)[0]));
 assert.ok(first.stats.nodes < r.stats.nodes);
+for (const state of first.states) {
+  const expected = r.solutions.some(solution => Object.entries(state.mapping).every(([k,w]) => JSON.stringify(solution[k]) === JSON.stringify(w)));
+  assert.equal(state.exists,expected);
+}
 const absent = solve(commutativeSemigroup, { firstOnly: true });
 assert.equal(absent.complete, true);
 assert.equal(absent.exists, false);
