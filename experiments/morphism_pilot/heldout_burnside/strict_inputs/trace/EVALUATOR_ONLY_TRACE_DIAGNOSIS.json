@@ -1,0 +1,123 @@
+{
+  "schema": "strict-10k-evaluator-only-trace-diagnosis-v1",
+  "run": 51784704373,
+  "artifact": 17848401758,
+  "artifactSHA256": "1021e3b21f792205132f9e8d6630f5bd13aced2cdb5387d263b1f4e5f6817bb0",
+  "trainingAllowed": false,
+  "exactCounterReplay": {
+    "baseline": [
+      804,
+      799,
+      9201,
+      213,
+      3,
+      102,
+      2362
+    ],
+    "learned": [
+      822,
+      817,
+      9183,
+      212,
+      9,
+      101,
+      2333
+    ],
+    "fields": [
+      "nodes",
+      "advances",
+      "tacticFailures",
+      "stockCalls",
+      "stockClosed",
+      "rankCalls",
+      "rankedCandidates"
+    ]
+  },
+  "baseline": {
+    "stockClosureInvocations": 3,
+    "prettyGoals": [
+      "True",
+      "True",
+      "True"
+    ],
+    "proofs": [
+      "trivial",
+      "trivial",
+      "trivial"
+    ],
+    "rounds": [
+      3,
+      4,
+      5
+    ],
+    "sameLocalPattern": true
+  },
+  "learned": {
+    "stockClosureInvocations": 9,
+    "repeatedBaselinePattern": 3,
+    "extraClosures": 6,
+    "extraProofsWithResidualMVars": 4,
+    "extraImmediateGoalProofs": [
+      "trivial",
+      "fun l => trivial",
+      "fun i => trivial",
+      "rfl",
+      "fun i => ?m",
+      "fun k => ?m"
+    ],
+    "allBacktracked": true,
+    "allRootCertified": false,
+    "extraClosureCommonAncestor": {
+      "attempt": 2688,
+      "name": "not_iff_false_intro",
+      "baselineRank": 19,
+      "learnedRank": 2,
+      "scoreScaled": -1.17697994799,
+      "residualState": "Unassigned proposition P and not P among residual obligations; unknown theory, identity, carrier and solution also remain."
+    }
+  },
+  "learnedScoreAudit": {
+    "groupsWithCandidates": 101,
+    "candidates": 2333,
+    "changedOrdinals": 2170,
+    "changedGroups": 98,
+    "changedTop1": 84,
+    "uniqueFeatureVectors": 719,
+    "uniqueRawScores": 680,
+    "identicalFeatureInconsistentScoreCount": 0,
+    "groupsOneScore": 2,
+    "rawMin": "-4161761783399",
+    "rawMax": "19613964193202",
+    "attempted": 802,
+    "advanced": 241,
+    "advancedBacktracked": 241,
+    "descriptiveAttemptedApplicability": {
+      "promoted": [
+        74,
+        333
+      ],
+      "unchanged": [
+        40,
+        107
+      ],
+      "demoted": [
+        127,
+        362
+      ],
+      "topRank": [
+        14,
+        43
+      ],
+      "rank2to5": [
+        32,
+        147
+      ],
+      "rank6Plus": [
+        195,
+        612
+      ]
+    },
+    "note": "Conditioning on actually attempted candidates is selection-biased and does not identify causal action preference; no ground-truth complete continuations."
+  },
+  "conclusion": "MLP changes ordering substantially and reproducibly, but the six extra successful local calls are on a speculative contradiction branch introduced by a boosted premise on an unresolved proposition. Repeated or partially instantiated local goals are not evidence of a discovered mathematical bridge. Improve whole-state continuation target and typed witness grammar; do not train or tune on this evaluator-only observed held-out endpoint."
+}
