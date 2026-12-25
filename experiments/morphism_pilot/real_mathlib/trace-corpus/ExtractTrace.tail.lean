@@ -76,7 +76,7 @@ def isAtomic (s : String) : Bool :=
    "Lean.Parser.Tactic.right", "Lean.Parser.Tactic.refine", "Lean.Parser.Tactic.change"].contains s
 
 def isContainer (s : String) : Bool :=
-  s.startsWith "Lean.Parser.Tactic.tacticSeq" || s == "Lean.Parser.Term.byTactic" ||
+  s.startsWith "Lean.Parser.Tactic.tacticSeq" || s == "Lean.Parser.Term.byTactic" || s == "Lean.Parser.Term.byTactic'" || s == "by" ||
   s == "Lean.Parser.Tactic.nestedTactic" || s == "null" || s == "[anonymous]"
 
 def theoremOK (env : Environment) (n : Name) : Bool := match env.find? n with
