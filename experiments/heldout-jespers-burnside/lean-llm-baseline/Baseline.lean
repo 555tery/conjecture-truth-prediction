@@ -139,8 +139,7 @@ theorem finiteTransfer {X : Type u} [Finite X] (n : Nat) (w : Word Nat)
       _ = (transGroup P).subtype (eval (fun i => generator P (f i)) w) :=
         eval_map (transGroup P).subtype (fun i => generator P (f i)) w
       _ = 1 := by rw [hw, map_one]
-  rw [run_eq_eval, hp]
-  rfl
+  rw [run_eq_eval, hp] <;> rfl
 
 def actionPerm {G : Type*} [Group G] (g : G) : Equiv.Perm (G ⊕ G) where
   toFun := fun x => match x with
@@ -199,17 +198,16 @@ def witnessRack (G : Type*) [Group G] : RackSolution (G ⊕ G) where
     rw [aug_action]
     have h : aug z * aug y = (aug z * aug y * (aug z)⁻¹) * aug z := by group
     calc
-      _ = actionHom G (aug z * aug y) x := by rw [map_mul]; rfl
+      _ = actionHom G (aug z * aug y) x := by rw [map_mul] <;> rfl
       _ = actionHom G ((aug z * aug y * (aug z)⁻¹) * aug z) x := by rw [← h]
-      _ = _ := by rw [map_mul]; rfl
+      _ = _ := by rw [map_mul] <;> rfl
 
 theorem witnessClass {G : Type*} [Group G] (n : Nat) (hexp : ∀ g : G, g^n=1) :
     ClassLaw n (witnessRack G) := by
   intro l x
   rw [powerTerm_eq_eval]
   change (eval (fun y => actionHom G (aug y)) l ^ n) x = x
-  rw [eval_map, ← map_pow, hexp, map_one]
-  rfl
+  rw [eval_map, ← map_pow, hexp, map_one] <;> rfl
 
 theorem witnessFailure {G : Type*} [Group G] (w : Word Nat) (f : Nat → G)
     (bad : eval f w ≠ 1) : ¬ TargetLaw (witnessRack G) w := by
