@@ -103,6 +103,7 @@ structure Premise where
   arity : Nat
   resultHead : String
   priority : Nat
+  deriving Inhabited
 
 def premise (label : String) (isLocal : Bool) (ty target : Expr) : Option Premise := Id.run do
   let (res, arity) := conclusion ty
@@ -130,6 +131,7 @@ structure Candidate where
   fs : Array Int
   priority : Nat
   exactMatch : Nat
+  deriving Inhabited
 
 def bit (b : Bool) : Int := if b then 1 else 0
 
@@ -152,7 +154,7 @@ def candidateBank (fs : Array Int) : TacticM (Array Candidate) := do
           | none => acc
           | some p =>
             if acc.size < 12 then (acc.push p).qsort better
-            else if better p acc.back! then (acc.pop.push p).qsort better else acc
+            else if better p acc[acc.size-1]! then (acc.pop.push p).qsort better else acc
       | _ => acc) #[]
     let ps := ((ls.qsort better).toList.take 8 ++ gs.toList.take 8)
     let mut out : Array Candidate := #[]
