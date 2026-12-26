@@ -177,7 +177,9 @@ theorem model_failure {G : Type u} [Group G] (m : Representation G)
     ¬ Satisfies m.ops (separatingEquation w) := by
   classical
   let f : Nat → G := fun i => if h : i < 2 then v ⟨i,h⟩ else 1
-  have hf (i : Fin 2) : f i.val = v i := by simp [f, i.isLt]
+  have hf (i : Fin 2) : f i.val = v i := by
+    change (if h : i.val < 2 then v ⟨i.val,h⟩ else 1) = v i
+    rw [dif_pos i.isLt]
   let g : Nat → m.A := fun i => m.anchor (f i)
   have hp : wordEval (fun i => fiberPerm m.ops m.lawful (g i)) w.toWord =
       m.action (w.eval v) := by
