@@ -1,0 +1,10 @@
+{
+  "frozen_manifest": "f6b26179586d965384a379f0044bf47534578838",
+  "missing": [
+    "Option.none_ne_some",
+    "le_or_lt",
+    "Nat.zero_or_eq_succ"
+  ],
+  "replacement": false,
+  "failed_run": 51898147866
+}
