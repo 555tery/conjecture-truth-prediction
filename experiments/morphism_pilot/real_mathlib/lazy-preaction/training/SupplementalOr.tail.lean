@@ -354,6 +354,3 @@ example : decl_type% Or.symm := by
   collect_intro_path "orcore_6/Or.symm"
   exact Or.symm
 
-example : decl_type% Or.assoc := by
-  collect_intro_path "orcore_7/Or.assoc"
-  exact Or.assoc
