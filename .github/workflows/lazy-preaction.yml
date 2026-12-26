@@ -49,7 +49,7 @@ jobs:
           echo "$ARTIFACT_SHA  $D/input.zip" | sha256sum -c -
           for label in weights applicability_weights; do
             unzip -p "$D/input.zip" "$label.json" > "$D/$label.json"
-            for cohort in ExistingHard NewRoots; do
+            for cohort in ExistingHard NewRoots TieDiagnostic CollisionDiagnostic; do
               python3 "$P/render.py" "$D/$label.json" "$P/$cohort.tail.lean" > "$D/Run.lean"
               lake env lean "$D/Run.lean" | tee "$D/$cohort-$label.log"
               python3 "$P/evaluate.py" "$D/$cohort-$label.log" | tee "$D/$cohort-$label.json"
