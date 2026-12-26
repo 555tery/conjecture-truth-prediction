@@ -1,0 +1,987 @@
+{
+  "source_manifest": "f6b26179586d965384a379f0044bf47534578838",
+  "missing": [
+    "Option.none_ne_some",
+    "le_or_lt",
+    "Nat.zero_or_eq_succ"
+  ],
+  "supplement_manifest": "7d3acf3e4957c41f4875e8a2d205df0ec41c19d9",
+  "supplement_missing": [
+    "Or.assoc"
+  ],
+  "cohort_embargo": "No held-out root labels or test outputs used for fitting; excluded Set/Ring/Graph/Group, Finset/LinearMap/Polynomial/Matrix/OrderIso/Prod source families and Jespers/Burnside",
+  "base": {
+    "commit": "d38f927c20d991208977353b5b29a7a8d2598210",
+    "run": 51898422766,
+    "artifact": 17892541957,
+    "sha256": "03b7bb79799fb3017b6f7fcfa12c0dfe7878084f5064c1e0b16efba9b4780ae6",
+    "report": {
+      "rows": 3132,
+      "states": 261,
+      "first_applicable": 310,
+      "bounded_two_step_closed": 54,
+      "offline_continuation_checks": 3432,
+      "charged_collection_heartbeats": 21894525,
+      "diagnostics": {
+        "applicable": {
+          "train": {
+            "states": 261,
+            "top1_success": 246,
+            "oracle_success": 258
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 52,
+              "top1_success": 50,
+              "oracle_success": 52
+            },
+            "int": {
+              "states": 35,
+              "top1_success": 32,
+              "oracle_success": 34
+            },
+            "list": {
+              "states": 54,
+              "top1_success": 51,
+              "oracle_success": 54
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 40,
+              "oracle_success": 42
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 26,
+              "oracle_success": 27
+            },
+            "order": {
+              "states": 21,
+              "top1_success": 16,
+              "oracle_success": 21
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 26,
+              "oracle_success": 28
+            }
+          }
+        },
+        "bounded": {
+          "train": {
+            "states": 261,
+            "top1_success": 30,
+            "oracle_success": 36
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 52,
+              "top1_success": 6,
+              "oracle_success": 6
+            },
+            "int": {
+              "states": 35,
+              "top1_success": 7,
+              "oracle_success": 8
+            },
+            "list": {
+              "states": 54,
+              "top1_success": 2,
+              "oracle_success": 2
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 8,
+              "oracle_success": 10
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 5,
+              "oracle_success": 6
+            },
+            "order": {
+              "states": 21,
+              "top1_success": 0,
+              "oracle_success": 0
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 2,
+              "oracle_success": 4
+            }
+          }
+        }
+      },
+      "family_counts": {
+        "function": 624,
+        "int": 420,
+        "list": 648,
+        "nat": 528,
+        "option": 324,
+        "order": 252,
+        "sum": 336
+      },
+      "sibling": {
+        "train": {
+          "groups": {
+            "zero_fallback": {
+              "count": 260,
+              "learned_correct": 251,
+              "learned_ties": 0,
+              "bank_correct": 200,
+              "feature_conflicts": 0
+            }
+          },
+          "feature_pair_patterns": 81,
+          "conflicting_patterns": 6
+        },
+        "leave_family_out": {
+          "function": {
+            "groups": {
+              "zero_fallback": {
+                "count": 54,
+                "learned_correct": 46,
+                "learned_ties": 0,
+                "bank_correct": 52,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 1
+          },
+          "int": {
+            "groups": {
+              "zero_fallback": {
+                "count": 25,
+                "learned_correct": 14,
+                "learned_ties": 3,
+                "bank_correct": 16,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 23,
+            "conflicting_patterns": 2
+          },
+          "list": {
+            "groups": {
+              "zero_fallback": {
+                "count": 36,
+                "learned_correct": 31,
+                "learned_ties": 0,
+                "bank_correct": 22,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 22,
+            "conflicting_patterns": 0
+          },
+          "nat": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 34,
+                "learned_ties": 0,
+                "bank_correct": 26,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 34,
+            "conflicting_patterns": 0
+          },
+          "option": {
+            "groups": {
+              "zero_fallback": {
+                "count": 17,
+                "learned_correct": 17,
+                "learned_ties": 0,
+                "bank_correct": 13,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          },
+          "order": {
+            "groups": {
+              "zero_fallback": {
+                "count": 60,
+                "learned_correct": 50,
+                "learned_ties": 0,
+                "bank_correct": 45,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 12,
+            "conflicting_patterns": 0
+          },
+          "sum": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 34,
+                "learned_ties": 0,
+                "bank_correct": 26,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          }
+        }
+      }
+    }
+  },
+  "candidate": {
+    "commit": "c2fa80aa777e83a145054e9b62cbc09edbd430d8",
+    "run": 51898427014,
+    "artifact": 17892826859,
+    "sha256": "978fcb9c598a770dbf0df928b5f112dac5339365855167f15b2540b6bda4d2bd",
+    "report": {
+      "rows": 3372,
+      "states": 281,
+      "first_applicable": 322,
+      "bounded_two_step_closed": 54,
+      "offline_continuation_checks": 3576,
+      "charged_collection_heartbeats": 22450102,
+      "diagnostics": {
+        "applicable": {
+          "train": {
+            "states": 281,
+            "top1_success": 257,
+            "oracle_success": 269
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 52,
+              "oracle_success": 54
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 33,
+              "oracle_success": 35
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 54,
+              "oracle_success": 57
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 40,
+              "oracle_success": 42
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 26,
+              "oracle_success": 27
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 21,
+              "oracle_success": 26
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 26,
+              "oracle_success": 28
+            }
+          }
+        },
+        "bounded": {
+          "train": {
+            "states": 281,
+            "top1_success": 30,
+            "oracle_success": 36
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 6,
+              "oracle_success": 6
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 7,
+              "oracle_success": 8
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 2,
+              "oracle_success": 2
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 8,
+              "oracle_success": 10
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 5,
+              "oracle_success": 6
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 0,
+              "oracle_success": 0
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 2,
+              "oracle_success": 4
+            }
+          }
+        }
+      },
+      "family_counts": {
+        "function": 648,
+        "int": 432,
+        "list": 684,
+        "nat": 528,
+        "option": 324,
+        "order": 420,
+        "sum": 336
+      },
+      "sibling": {
+        "train": {
+          "groups": {
+            "zero_fallback": {
+              "count": 276,
+              "learned_correct": 267,
+              "learned_ties": 0,
+              "bank_correct": 212,
+              "cheap_correct": 0,
+              "cheap_ties": 276
+            }
+          },
+          "feature_pair_patterns": 81,
+          "conflicting_patterns": 6
+        },
+        "leave_family_out": {
+          "function": {
+            "groups": {
+              "zero_fallback": {
+                "count": 54,
+                "learned_correct": 46,
+                "learned_ties": 0,
+                "bank_correct": 52,
+                "cheap_correct": 0,
+                "cheap_ties": 54
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 1
+          },
+          "int": {
+            "groups": {
+              "zero_fallback": {
+                "count": 25,
+                "learned_correct": 14,
+                "learned_ties": 3,
+                "bank_correct": 16,
+                "cheap_correct": 0,
+                "cheap_ties": 25
+              }
+            },
+            "feature_pair_patterns": 23,
+            "conflicting_patterns": 2
+          },
+          "list": {
+            "groups": {
+              "zero_fallback": {
+                "count": 36,
+                "learned_correct": 31,
+                "learned_ties": 0,
+                "bank_correct": 22,
+                "cheap_correct": 0,
+                "cheap_ties": 36
+              }
+            },
+            "feature_pair_patterns": 22,
+            "conflicting_patterns": 0
+          },
+          "nat": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 34,
+                "learned_ties": 0,
+                "bank_correct": 26,
+                "cheap_correct": 0,
+                "cheap_ties": 34
+              }
+            },
+            "feature_pair_patterns": 34,
+            "conflicting_patterns": 0
+          },
+          "option": {
+            "groups": {
+              "zero_fallback": {
+                "count": 17,
+                "learned_correct": 17,
+                "learned_ties": 0,
+                "bank_correct": 13,
+                "cheap_correct": 0,
+                "cheap_ties": 17
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          },
+          "order": {
+            "groups": {
+              "zero_fallback": {
+                "count": 76,
+                "learned_correct": 66,
+                "learned_ties": 0,
+                "bank_correct": 57,
+                "cheap_correct": 0,
+                "cheap_ties": 76
+              }
+            },
+            "feature_pair_patterns": 28,
+            "conflicting_patterns": 0
+          },
+          "sum": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 32,
+                "learned_ties": 2,
+                "bank_correct": 26,
+                "cheap_correct": 0,
+                "cheap_ties": 34
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          }
+        }
+      }
+    }
+  },
+  "supplement": {
+    "commit": "d6ae6d3945b986d8cf0959ba6da93972558d4d06",
+    "run": 51898782147,
+    "artifact": 17892931249,
+    "sha256": "f3d39df5ad58aa049356da43694a1a63367d17abbe213a9d9d04910e9734bcc0",
+    "report12": {
+      "rows": 4068,
+      "states": 339,
+      "first_applicable": 400,
+      "bounded_two_step_closed": 63,
+      "offline_continuation_checks": 4476,
+      "charged_collection_heartbeats": 26073972,
+      "diagnostics": {
+        "applicable": {
+          "train": {
+            "states": 339,
+            "top1_success": 306,
+            "oracle_success": 323
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 52,
+              "oracle_success": 54
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 33,
+              "oracle_success": 35
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 54,
+              "oracle_success": 57
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 40,
+              "oracle_success": 42
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 26,
+              "oracle_success": 27
+            },
+            "orcore": {
+              "states": 58,
+              "top1_success": 40,
+              "oracle_success": 54
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 26,
+              "oracle_success": 26
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 26,
+              "oracle_success": 28
+            }
+          }
+        },
+        "bounded": {
+          "train": {
+            "states": 339,
+            "top1_success": 32,
+            "oracle_success": 44
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 6,
+              "oracle_success": 6
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 7,
+              "oracle_success": 8
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 2,
+              "oracle_success": 2
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 7,
+              "oracle_success": 10
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 5,
+              "oracle_success": 6
+            },
+            "orcore": {
+              "states": 58,
+              "top1_success": 0,
+              "oracle_success": 8
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 0,
+              "oracle_success": 0
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 2,
+              "oracle_success": 4
+            }
+          }
+        }
+      },
+      "family_counts": {
+        "function": 648,
+        "int": 432,
+        "list": 684,
+        "nat": 528,
+        "option": 324,
+        "orcore": 696,
+        "order": 420,
+        "sum": 336
+      },
+      "sibling": {
+        "train": {
+          "groups": {
+            "zero_fallback": {
+              "count": 346,
+              "learned_correct": 328,
+              "learned_ties": 10,
+              "bank_correct": 263,
+              "cheap_correct": 0,
+              "cheap_ties": 346
+            },
+            "left_right": {
+              "count": 2,
+              "learned_correct": 2,
+              "learned_ties": 0,
+              "bank_correct": 1,
+              "cheap_correct": 2,
+              "cheap_ties": 0
+            }
+          },
+          "feature_pair_patterns": 143,
+          "conflicting_patterns": 6
+        },
+        "leave_family_out": {
+          "function": {
+            "groups": {
+              "zero_fallback": {
+                "count": 54,
+                "learned_correct": 46,
+                "learned_ties": 0,
+                "bank_correct": 52,
+                "cheap_correct": 0,
+                "cheap_ties": 54
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 1
+          },
+          "int": {
+            "groups": {
+              "zero_fallback": {
+                "count": 25,
+                "learned_correct": 14,
+                "learned_ties": 4,
+                "bank_correct": 16,
+                "cheap_correct": 0,
+                "cheap_ties": 25
+              }
+            },
+            "feature_pair_patterns": 23,
+            "conflicting_patterns": 2
+          },
+          "list": {
+            "groups": {
+              "zero_fallback": {
+                "count": 36,
+                "learned_correct": 31,
+                "learned_ties": 0,
+                "bank_correct": 22,
+                "cheap_correct": 0,
+                "cheap_ties": 36
+              }
+            },
+            "feature_pair_patterns": 22,
+            "conflicting_patterns": 0
+          },
+          "nat": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 32,
+                "learned_ties": 2,
+                "bank_correct": 26,
+                "cheap_correct": 0,
+                "cheap_ties": 34
+              }
+            },
+            "feature_pair_patterns": 34,
+            "conflicting_patterns": 0
+          },
+          "option": {
+            "groups": {
+              "zero_fallback": {
+                "count": 17,
+                "learned_correct": 16,
+                "learned_ties": 0,
+                "bank_correct": 13,
+                "cheap_correct": 0,
+                "cheap_ties": 17
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          },
+          "orcore": {
+            "groups": {
+              "zero_fallback": {
+                "count": 70,
+                "learned_correct": 69,
+                "learned_ties": 0,
+                "bank_correct": 51,
+                "cheap_correct": 0,
+                "cheap_ties": 70
+              },
+              "left_right": {
+                "count": 2,
+                "learned_correct": 0,
+                "learned_ties": 2,
+                "bank_correct": 1,
+                "cheap_correct": 2,
+                "cheap_ties": 0
+              }
+            },
+            "feature_pair_patterns": 62,
+            "conflicting_patterns": 0
+          },
+          "order": {
+            "groups": {
+              "zero_fallback": {
+                "count": 76,
+                "learned_correct": 76,
+                "learned_ties": 0,
+                "bank_correct": 57,
+                "cheap_correct": 0,
+                "cheap_ties": 76
+              }
+            },
+            "feature_pair_patterns": 28,
+            "conflicting_patterns": 0
+          },
+          "sum": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 32,
+                "learned_ties": 2,
+                "bank_correct": 26,
+                "cheap_correct": 0,
+                "cheap_ties": 34
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          }
+        }
+      }
+    },
+    "report10": {
+      "rows": 4068,
+      "states": 339,
+      "first_applicable": 400,
+      "bounded_two_step_closed": 63,
+      "offline_continuation_checks": 4476,
+      "charged_collection_heartbeats": 26073972,
+      "diagnostics": {
+        "applicable": {
+          "train": {
+            "states": 339,
+            "top1_success": 306,
+            "oracle_success": 323
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 52,
+              "oracle_success": 54
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 33,
+              "oracle_success": 35
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 54,
+              "oracle_success": 57
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 40,
+              "oracle_success": 42
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 26,
+              "oracle_success": 27
+            },
+            "orcore": {
+              "states": 58,
+              "top1_success": 40,
+              "oracle_success": 54
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 26,
+              "oracle_success": 26
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 26,
+              "oracle_success": 28
+            }
+          }
+        },
+        "bounded": {
+          "train": {
+            "states": 339,
+            "top1_success": 31,
+            "oracle_success": 44
+          },
+          "leave_family_out": {
+            "function": {
+              "states": 54,
+              "top1_success": 6,
+              "oracle_success": 6
+            },
+            "int": {
+              "states": 36,
+              "top1_success": 7,
+              "oracle_success": 8
+            },
+            "list": {
+              "states": 57,
+              "top1_success": 2,
+              "oracle_success": 2
+            },
+            "nat": {
+              "states": 44,
+              "top1_success": 7,
+              "oracle_success": 10
+            },
+            "option": {
+              "states": 27,
+              "top1_success": 5,
+              "oracle_success": 6
+            },
+            "orcore": {
+              "states": 58,
+              "top1_success": 0,
+              "oracle_success": 8
+            },
+            "order": {
+              "states": 35,
+              "top1_success": 0,
+              "oracle_success": 0
+            },
+            "sum": {
+              "states": 28,
+              "top1_success": 2,
+              "oracle_success": 4
+            }
+          }
+        }
+      },
+      "family_counts": {
+        "function": 648,
+        "int": 432,
+        "list": 684,
+        "nat": 528,
+        "option": 324,
+        "orcore": 696,
+        "order": 420,
+        "sum": 336
+      },
+      "sibling": {
+        "train": {
+          "groups": {
+            "zero_fallback": {
+              "count": 346,
+              "learned_correct": 328,
+              "learned_ties": 9,
+              "bank_correct": 263,
+              "feature_conflicts": 0
+            },
+            "left_right": {
+              "count": 2,
+              "learned_correct": 0,
+              "learned_ties": 2,
+              "bank_correct": 1,
+              "feature_conflicts": 0
+            }
+          },
+          "feature_pair_patterns": 106,
+          "conflicting_patterns": 7
+        },
+        "leave_family_out": {
+          "function": {
+            "groups": {
+              "zero_fallback": {
+                "count": 54,
+                "learned_correct": 46,
+                "learned_ties": 0,
+                "bank_correct": 52,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 1
+          },
+          "int": {
+            "groups": {
+              "zero_fallback": {
+                "count": 25,
+                "learned_correct": 14,
+                "learned_ties": 4,
+                "bank_correct": 16,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 23,
+            "conflicting_patterns": 2
+          },
+          "list": {
+            "groups": {
+              "zero_fallback": {
+                "count": 36,
+                "learned_correct": 31,
+                "learned_ties": 0,
+                "bank_correct": 22,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 22,
+            "conflicting_patterns": 0
+          },
+          "nat": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 32,
+                "learned_ties": 2,
+                "bank_correct": 26,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 34,
+            "conflicting_patterns": 0
+          },
+          "option": {
+            "groups": {
+              "zero_fallback": {
+                "count": 17,
+                "learned_correct": 16,
+                "learned_ties": 0,
+                "bank_correct": 13,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          },
+          "orcore": {
+            "groups": {
+              "zero_fallback": {
+                "count": 70,
+                "learned_correct": 69,
+                "learned_ties": 0,
+                "bank_correct": 51,
+                "feature_conflicts": 0
+              },
+              "left_right": {
+                "count": 2,
+                "learned_correct": 0,
+                "learned_ties": 2,
+                "bank_correct": 1,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 37,
+            "conflicting_patterns": 1
+          },
+          "order": {
+            "groups": {
+              "zero_fallback": {
+                "count": 76,
+                "learned_correct": 76,
+                "learned_ties": 0,
+                "bank_correct": 57,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 28,
+            "conflicting_patterns": 0
+          },
+          "sum": {
+            "groups": {
+              "zero_fallback": {
+                "count": 34,
+                "learned_correct": 32,
+                "learned_ties": 2,
+                "bank_correct": 26,
+                "feature_conflicts": 0
+              }
+            },
+            "feature_pair_patterns": 17,
+            "conflicting_patterns": 0
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Coverage failure: preexecution intro prefixes and one structural child do not produce nontrivial Or-side supervision. Both informative left/right pairs in 339 states are trivial exact-local matches in Or.inl and Or.inr. 12-feature ranker only fits those in sample; neither informative decision is generalized when Or family held out. Deterministic exact-side rule solves both. Fallback pair signal is real but mostly applicability prediction and not a proof search improvement. Next collect actual replayable proof trajectories, not further theorem-intro samples."
+}
