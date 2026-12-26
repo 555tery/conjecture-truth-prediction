@@ -1,0 +1,163 @@
+{
+  "run": 51908922526,
+  "commit": "4de70b22f87bab1e0a76c7dadd5b07f99734052f",
+  "input_artifact": 17895858886,
+  "artifact": {
+    "id": 17896319866,
+    "sha256": "240e420a4b2fca554afda08f371ad2a6a98d297bed9af447315c461ca4d8aa63"
+  },
+  "results": {
+    "scope": "fixed-pool offline first-witness schedule evaluation only (not online proof search)",
+    "features": "anonymized structural goal/context and candidate features; fixed action category and origin; no declaration IDs",
+    "splits": {
+      "train": {
+        "states": 12,
+        "actions": 417,
+        "bounded": 5,
+        "applicable": 41,
+        "families": [
+          "MeasureTheory",
+          "Probability"
+        ],
+        "typed_rows": 417
+      },
+      "valid": {
+        "states": 12,
+        "actions": 380,
+        "bounded": 10,
+        "applicable": 75,
+        "families": [
+          "Combinatorics",
+          "Geometry"
+        ],
+        "typed_rows": 380
+      },
+      "test": {
+        "states": 6,
+        "actions": 205,
+        "bounded": 0,
+        "applicable": 33,
+        "families": [
+          "NumberTheory"
+        ],
+        "typed_rows": 205
+      }
+    },
+    "applicable": {
+      "train_pairs": 166,
+      "train_informative_states": 11,
+      "test": {
+        "NumberTheory": {
+          "states": 6,
+          "candidates": 205,
+          "generation_hb": 49217004,
+          "baseline": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101769688,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55726377,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 65021337,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 93902130,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101769688,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60579135
+          },
+          "learned": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101769688,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55755926,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 66616938,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 100390153,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101769688,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60579135
+          },
+          "states_with_ties": 6,
+          "states_with_informative_bounded_tie": 0
+        }
+      }
+    },
+    "bounded": {
+      "train_pairs": 42,
+      "train_informative_states": 2,
+      "test": {
+        "NumberTheory": {
+          "states": 6,
+          "candidates": 205,
+          "generation_hb": 49217004,
+          "baseline": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101769688,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55726377,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 65021337,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 93902130,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101769688,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60579135
+          },
+          "learned": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101769688,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55755926,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 66616938,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 95754729,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101769688,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60579135
+          },
+          "states_with_ties": 6,
+          "states_with_informative_bounded_tie": 0
+        }
+      }
+    },
+    "source_sha256": "7094bb9c90da4c1a60a24b9cfb1acba4a39fd37549909c7761677dbb373fb8f1"
+  },
+  "limitation": "Technically stricter rerun still 30/42 accepted. Six retained test states have zero bounded witness and zero informative bounded ties. No practical proof-ranking gain claim. Capped offline cost usually worse; no online solver comparison. Generation heartbeat counted once per state."
+}
