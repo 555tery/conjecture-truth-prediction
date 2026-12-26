@@ -1,0 +1,31 @@
+name: LeanDojo observed action replication v3
+on:
+  push:
+    branches: [research/dojo-counterfactual-ranking]
+    paths:
+      - ".github/workflows/leandojo-observed-v3.yml"
+      - "experiments/morphism_pilot/real_mathlib/leandojo/rank/observed.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          gh api /repos/$GITHUB_REPOSITORY/actions/artifacts/17895507075/zip > /tmp/corpus.zip
+          echo 'f0781a2cc0eb43ffa33697cf901e570f90a351bd293355694bc2fa99db0e8fc0  /tmp/corpus.zip' | sha256sum -c -
+          mkdir /tmp/dojo-corpus /tmp/dojo-observed
+          unzip -q /tmp/corpus.zip -d /tmp/dojo-corpus
+          P="$(find /tmp/dojo-corpus -name train.jsonl -printf '%h\n')"
+          test -f "$P/validation.jsonl" && test -f "$P/test.jsonl"
+          python3 -m pip install numpy==2.2.6
+          OPENBLAS_NUM_THREADS=1 python3 experiments/morphism_pilot/real_mathlib/leandojo/rank/observed.py "$P" /tmp/dojo-observed/results.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-observed-action-v3
+          path: /tmp/dojo-observed/results.json
