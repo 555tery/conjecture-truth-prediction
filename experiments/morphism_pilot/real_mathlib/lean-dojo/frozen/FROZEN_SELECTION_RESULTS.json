@@ -1,0 +1,135 @@
+{
+  "source_artifact": 17895710764,
+  "source_commit": "29dcec074de168ac2bf835a77ef68bbe069194c5",
+  "domains": {
+    "train": [
+      "Analysis",
+      "Probability",
+      "MeasureTheory"
+    ],
+    "validation": [
+      "Geometry",
+      "Combinatorics"
+    ],
+    "test": [
+      "NumberTheory",
+      "Topology"
+    ]
+  },
+  "target": 126,
+  "selected": 126,
+  "by_split": {
+    "train": 54,
+    "validation": 36,
+    "test": 36
+  },
+  "modulecounts": {
+    "Analysis": {
+      "available_modules": 28,
+      "selected_modules": [
+        "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+        "Mathlib/Analysis/NormedSpace/lpSpace.lean",
+        "Mathlib/Analysis/MellinTransform.lean"
+      ]
+    },
+    "Probability": {
+      "available_modules": 20,
+      "selected_modules": [
+        "Mathlib/Probability/Martingale/BorelCantelli.lean",
+        "Mathlib/Probability/Martingale/Convergence.lean",
+        "Mathlib/Probability/StrongLaw.lean"
+      ]
+    },
+    "MeasureTheory": {
+      "available_modules": 17,
+      "selected_modules": [
+        "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean",
+        "Mathlib/MeasureTheory/Constructions/Polish.lean",
+        "Mathlib/MeasureTheory/Integral/Lebesgue.lean"
+      ]
+    },
+    "Geometry": {
+      "available_modules": 5,
+      "selected_modules": [
+        "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+        "Mathlib/Geometry/Euclidean/Circumcenter.lean",
+        "Mathlib/Geometry/Manifold/IntegralCurve.lean"
+      ]
+    },
+    "Combinatorics": {
+      "available_modules": 9,
+      "selected_modules": [
+        "Mathlib/Combinatorics/SetFamily/Compression/Down.lean",
+        "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+        "Mathlib/Combinatorics/SetFamily/FourFunctions.lean"
+      ]
+    },
+    "NumberTheory": {
+      "available_modules": 36,
+      "selected_modules": [
+        "Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean",
+        "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean",
+        "Mathlib/NumberTheory/DiophantineApproximation.lean"
+      ]
+    },
+    "Topology": {
+      "available_modules": 42,
+      "selected_modules": [
+        "Mathlib/Topology/LocallyFinite.lean",
+        "Mathlib/Topology/GDelta.lean",
+        "Mathlib/Topology/Basic.lean"
+      ]
+    }
+  },
+  "shortfalls": [],
+  "rejections": {
+    "nonintermediate": 2185,
+    "small_state": 490,
+    "excluded": 1066,
+    "not_unique": 473,
+    "not_single_line": 767,
+    "continuation_risk": 1
+  },
+  "excluded_modules": [
+    "Mathlib/Analysis/Asymptotics/Asymptotics.lean",
+    "Mathlib/Analysis/Convolution.lean",
+    "Mathlib/Analysis/Seminorm.lean",
+    "Mathlib/Combinatorics/Configuration.lean",
+    "Mathlib/Combinatorics/Enumerative/Composition.lean",
+    "Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+    "Mathlib/NumberTheory/Divisors.lean",
+    "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "Mathlib/NumberTheory/Pell.lean",
+    "Mathlib/NumberTheory/PellMatiyasevic.lean",
+    "Mathlib/NumberTheory/Zsqrtd/Basic.lean",
+    "Mathlib/Probability/Process/Stopping.lean",
+    "Mathlib/Topology/EMetricSpace/Basic.lean",
+    "Mathlib/Topology/Separation.lean",
+    "Mathlib/Topology/StoneCech.lean"
+  ],
+  "run": 51907763490,
+  "artifact": {
+    "id": 17896695654,
+    "sha256": "a4cb3915d89b72653479e81f4ee8684af9311124f6f6a773d4f2565dc9917b95"
+  },
+  "selector_commit": "4847e1f749d835ac2ef692c1b347602752aeb362",
+  "prior_strict": {
+    "run": 51906234410,
+    "artifact": {
+      "id": 17896295882,
+      "sha256": "7c9e6b4cd4ff904ed4b5679b10969fc878201e520eb1c1033909a59ddbd03f92"
+    },
+    "states": 60,
+    "selected": 72,
+    "rows": 960,
+    "applicable": 159,
+    "bounded": 18,
+    "timeout": "Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+    "scope": "5 successful modules, 12 exact state matches each; 1 timed out, no replacements"
+  },
+  "baseline": {
+    "run": 51907876954,
+    "commit": "669a965e1d9b6d74eceea4a2c385e52ab8447b4e",
+    "status": "in progress"
+  }
+}

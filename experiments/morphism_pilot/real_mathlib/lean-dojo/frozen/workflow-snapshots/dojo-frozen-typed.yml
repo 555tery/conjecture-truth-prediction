@@ -1,0 +1,27 @@
+name: Freeze typed lemma benchmark
+on:
+  push:
+    branches: [research/dojo-frozen-typed-v1]
+    paths: ['.github/workflows/dojo-frozen-typed.yml','experiments/morphism_pilot/real_mathlib/lean-dojo/frozen/select.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17895710764/zip > /tmp/input.zip
+          echo '386fd43c665f995dacf998a1c5bce338eda2c1b4ec92d9ffaaa10e10bdaaceb8  /tmp/input.zip' | sha256sum -c -
+          git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git /tmp/mathlib
+          git -C /tmp/mathlib checkout 29dcec074de168ac2bf835a77ef68bbe069194c5
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/frozen/select.py /tmp/input.zip /tmp/mathlib /tmp/dojo-frozen
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-frozen-typed-v1
+          path: /tmp/dojo-frozen/
