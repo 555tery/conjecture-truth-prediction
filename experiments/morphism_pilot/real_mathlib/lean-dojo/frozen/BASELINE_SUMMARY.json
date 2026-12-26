@@ -1,0 +1,551 @@
+{
+  "freeze_artifact": 17896695654,
+  "baseline_run": 51907876954,
+  "artifacts": {
+    "Analysis": "25bf1f932c923f59aeb591e7bbbca548a275f1d4ad8d46ad6f48ec7e57703f26",
+    "Combinatorics": "561f512f1165129982c43e9f3f14e87550fc9f39de2122c7f51781a0cc1bf739",
+    "Geometry": "a0b787c4da42c39f4310b485c7bb1dddb708bac67e1ed5cbd676fdefe6348110",
+    "MeasureTheory": "8baf33eb0ba85a33d6ca6b6a6d5889d65048df318fcceb995ab585830310f7d4",
+    "NumberTheory": "27866601dea8f084816a7bdf83c9c4f9b2b496ee7577f72d03f7cd8a22d17d9c",
+    "Probability": "909f66cba010c63b14a7b369af023abcabba24777fdb0633fbd709c94b363f66",
+    "Topology": "c85564dcd37badaf98f3e89f131881d26ec4780d269555dd79ab02f9373d540e"
+  },
+  "statuses": [
+    {
+      "path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Analysis/NormedSpace/lpSpace.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Analysis/MellinTransform.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Combinatorics/SetFamily/Compression/Down.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Combinatorics/SetFamily/FourFunctions.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Geometry/Euclidean/Circumcenter.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/IntegralCurve.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 5
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Integral/Lebesgue.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/NumberTheory/DiophantineApproximation.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Probability/Martingale/Convergence.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Probability/StrongLaw.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Topology/LocallyFinite.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Topology/GDelta.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    },
+    {
+      "path": "Mathlib/Topology/Basic.lean",
+      "returncode": 0,
+      "probes": 6,
+      "exact_matched": 6
+    }
+  ],
+  "first_module_subset": {
+    "Analysis": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+    "Combinatorics": "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+    "Geometry": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+    "MeasureTheory": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+    "NumberTheory": "Mathlib/NumberTheory/DiophantineApproximation.lean",
+    "Probability": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+    "Topology": "Mathlib/Topology/Basic.lean"
+  },
+  "full": {
+    "all": {
+      "selected": 126,
+      "matched": 125,
+      "actions": 2000,
+      "witness_states": 11,
+      "applicable": 400,
+      "bounded": 34,
+      "tests": 1856,
+      "offline_hb": 971739376,
+      "missing_ids": [
+        "frozen-37"
+      ]
+    },
+    "train": {
+      "selected": 54,
+      "matched": 53,
+      "actions": 848,
+      "witness_states": 5,
+      "applicable": 192,
+      "bounded": 17,
+      "tests": 779,
+      "offline_hb": 478188627,
+      "missing_ids": [
+        "frozen-37"
+      ]
+    },
+    "validation": {
+      "selected": 36,
+      "matched": 36,
+      "actions": 576,
+      "witness_states": 3,
+      "applicable": 98,
+      "bounded": 8,
+      "tests": 540,
+      "offline_hb": 161940198,
+      "missing_ids": []
+    },
+    "test": {
+      "selected": 36,
+      "matched": 36,
+      "actions": 576,
+      "witness_states": 3,
+      "applicable": 110,
+      "bounded": 9,
+      "tests": 537,
+      "offline_hb": 331610551,
+      "missing_ids": []
+    }
+  },
+  "paired_42_subset": {
+    "all": {
+      "selected": 42,
+      "matched": 42,
+      "actions": 672,
+      "witness_states": 3,
+      "applicable": 132,
+      "bounded": 8,
+      "tests": 632,
+      "offline_hb": 246728424,
+      "missing_ids": []
+    },
+    "train": {
+      "selected": 18,
+      "matched": 18,
+      "actions": 288,
+      "witness_states": 1,
+      "applicable": 59,
+      "bounded": 3,
+      "tests": 273,
+      "offline_hb": 140609982,
+      "missing_ids": []
+    },
+    "validation": {
+      "selected": 12,
+      "matched": 12,
+      "actions": 192,
+      "witness_states": 1,
+      "applicable": 33,
+      "bounded": 2,
+      "tests": 182,
+      "offline_hb": 43485936,
+      "missing_ids": []
+    },
+    "test": {
+      "selected": 12,
+      "matched": 12,
+      "actions": 192,
+      "witness_states": 1,
+      "applicable": 40,
+      "bounded": 3,
+      "tests": 177,
+      "offline_hb": 62632506,
+      "missing_ids": []
+    }
+  },
+  "aggregate": {
+    "run": 51908151477,
+    "artifact": {
+      "id": 17896059651,
+      "sha256": "83e2686b738ecda6425244f8ee7c46efa66e4205ff477aa5a84c7851873e3d90"
+    },
+    "member": "BASELINE_RESULTS.json",
+    "note": "Artifact contains per-state keys omitted from CI stdout. offline_hb is sum of bounded offline collection cost, not production runtime."
+  },
+  "domain_details": [
+    {
+      "name": "replay (MeasureTheory)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 5
+          },
+          {
+            "path": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/MeasureTheory/Integral/Lebesgue.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 272,
+        "states": 17,
+        "by_split": {
+          "train": 272
+        },
+        "families": [
+          [
+            "train",
+            "MeasureTheory"
+          ]
+        ],
+        "applicable": 69,
+        "bounded": 10
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is 8baf33eb0ba85a33d6ca6b6a6d5889d65048df318fcceb995ab585830310f7d4",
+        "Artifact frozen-bank-MeasureTheory.zip successfully finalized. Artifact ID 17895892767"
+      ]
+    },
+    {
+      "name": "replay (Geometry)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Geometry/Euclidean/Circumcenter.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Geometry/Manifold/IntegralCurve.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "validation": 288
+        },
+        "families": [
+          [
+            "validation",
+            "Geometry"
+          ]
+        ],
+        "applicable": 55,
+        "bounded": 6
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is a0b787c4da42c39f4310b485c7bb1dddb708bac67e1ed5cbd676fdefe6348110",
+        "Artifact frozen-bank-Geometry.zip successfully finalized. Artifact ID 17896606790"
+      ]
+    },
+    {
+      "name": "replay (Combinatorics)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/Combinatorics/SetFamily/Compression/Down.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Combinatorics/SetFamily/FourFunctions.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "validation": 288
+        },
+        "families": [
+          [
+            "validation",
+            "Combinatorics"
+          ]
+        ],
+        "applicable": 43,
+        "bounded": 2
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is 561f512f1165129982c43e9f3f14e87550fc9f39de2122c7f51781a0cc1bf739",
+        "Artifact frozen-bank-Combinatorics.zip successfully finalized. Artifact ID 17896416346"
+      ]
+    },
+    {
+      "name": "replay (Probability)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Probability/Martingale/Convergence.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Probability/StrongLaw.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "train": 288
+        },
+        "families": [
+          [
+            "train",
+            "Probability"
+          ]
+        ],
+        "applicable": 57,
+        "bounded": 7
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is 909f66cba010c63b14a7b369af023abcabba24777fdb0633fbd709c94b363f66",
+        "Artifact frozen-bank-Probability.zip successfully finalized. Artifact ID 17896586852"
+      ]
+    },
+    {
+      "name": "replay (Analysis)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Analysis/NormedSpace/lpSpace.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Analysis/MellinTransform.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "train": 288
+        },
+        "families": [
+          [
+            "train",
+            "Analysis"
+          ]
+        ],
+        "applicable": 66,
+        "bounded": 0
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is 25bf1f932c923f59aeb591e7bbbca548a275f1d4ad8d46ad6f48ec7e57703f26",
+        "Artifact frozen-bank-Analysis.zip successfully finalized. Artifact ID 17896059510"
+      ]
+    },
+    {
+      "name": "replay (NumberTheory)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/NumberTheory/DiophantineApproximation.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "test": 288
+        },
+        "families": [
+          [
+            "test",
+            "NumberTheory"
+          ]
+        ],
+        "applicable": 63,
+        "bounded": 3
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is 27866601dea8f084816a7bdf83c9c4f9b2b496ee7577f72d03f7cd8a22d17d9c",
+        "Artifact frozen-bank-NumberTheory.zip successfully finalized. Artifact ID 17896127279"
+      ]
+    },
+    {
+      "name": "replay (Topology)",
+      "data": {
+        "status": [
+          {
+            "path": "Mathlib/Topology/LocallyFinite.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Topology/GDelta.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          },
+          {
+            "path": "Mathlib/Topology/Basic.lean",
+            "returncode": 0,
+            "probes": 6,
+            "exact_matched": 6
+          }
+        ],
+        "rows": 288,
+        "states": 18,
+        "by_split": {
+          "test": 288
+        },
+        "families": [
+          [
+            "test",
+            "Topology"
+          ]
+        ],
+        "applicable": 47,
+        "bounded": 6
+      },
+      "artifact": [
+        "SHA256 digest of uploaded artifact zip is c85564dcd37badaf98f3e89f131881d26ec4780d269555dd79ab02f9373d540e",
+        "Artifact frozen-bank-Topology.zip successfully finalized. Artifact ID 17895853078"
+      ]
+    }
+  ]
+}
