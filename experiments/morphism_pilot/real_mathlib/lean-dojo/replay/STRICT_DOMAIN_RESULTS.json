@@ -1,0 +1,76 @@
+{
+  "run": 51906234410,
+  "commit": "72b156bb1b0890fef7aabc7914eba983c11ed656",
+  "artifact": 17896295882,
+  "sha256": "7c9e6b4cd4ff904ed4b5679b10969fc878201e520eb1c1033909a59ddbd03f92",
+  "source_dataset": 17895710764,
+  "source_mathlib": "29dcec074de168ac2bf835a77ef68bbe069194c5",
+  "status": [
+    {
+      "path": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+      "returncode": 0,
+      "probes": 12,
+      "exact_matched": 12
+    },
+    {
+      "path": "Mathlib/Topology/StoneCech.lean",
+      "returncode": 0,
+      "probes": 12,
+      "exact_matched": 12
+    },
+    {
+      "path": "Mathlib/Analysis/Seminorm.lean",
+      "returncode": 0,
+      "probes": 12,
+      "exact_matched": 12
+    },
+    {
+      "path": "Mathlib/Probability/Process/Stopping.lean",
+      "returncode": 0,
+      "probes": 12,
+      "exact_matched": 12
+    },
+    {
+      "path": "Mathlib/Combinatorics/Configuration.lean",
+      "returncode": 0,
+      "probes": 12,
+      "exact_matched": 12
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+      "timeout": true
+    }
+  ],
+  "rows": 960,
+  "states": 60,
+  "by_split": {
+    "test": 384,
+    "train": 384,
+    "validation": 192
+  },
+  "families": [
+    [
+      "test",
+      "NumberTheory"
+    ],
+    [
+      "test",
+      "Topology"
+    ],
+    [
+      "train",
+      "Analysis"
+    ],
+    [
+      "train",
+      "Probability"
+    ],
+    [
+      "validation",
+      "Combinatorics"
+    ]
+  ],
+  "applicable": 159,
+  "bounded": 18,
+  "limitation": "Automatically triggered corrected selector after earlier report commit; no replacement of timed-out MeasureTheory module. All train/validation/test surviving top-level domains disjoint. Bounded results are witnesses, unclosed candidates not mathematical false. One timed-out module (12 states), no accepted rows from it."
+}

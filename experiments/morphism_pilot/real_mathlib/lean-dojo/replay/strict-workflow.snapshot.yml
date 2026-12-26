@@ -1,0 +1,62 @@
+name: LeanDojo exact replay
+on:
+  push:
+    branches: [research/dojo-replay-20261226]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          P="$PWD/experiments/morphism_pilot/real_mathlib/dojo-replay"
+          D=/tmp/dojo-replay
+          mkdir -p "$D"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.10.0-rc1
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          cd "$D"
+          cp "$P/DojoProbe.lean" .
+          lean -o DojoProbe.olean DojoProbe.lean
+          cat > Smoke.lean <<'EOF'
+          import DojoProbe
+          example (a b : Prop) (h : b) : a ∨ b := by
+            dojo_probe "smoke"
+            exact Or.inr h
+          EOF
+          LEAN_PATH="$PWD" lean Smoke.lean | tee smoke.log
+          grep -q 'DOJO_ROW smoke 3 .* true false true' smoke.log
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$PWD/experiments/morphism_pilot/real_mathlib/dojo-replay"
+          D=/tmp/dojo-replay
+          export PATH="$HOME/.elan/bin:$PATH"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17895710764/zip" > "$D/input.zip"
+          echo "386fd43c665f995dacf998a1c5bce338eda2c1b4ec92d9ffaaa10e10bdaaceb8  $D/input.zip" | sha256sum -c -
+          python - "$D" <<'PY'
+          import pathlib,zipfile,json,sys
+          p=pathlib.Path(sys.argv[1])
+          z=zipfile.ZipFile(p/"input.zip")
+          rows=[dict(json.loads(l),split=split) for split in ["train","validation","test"] for l in z.read(split+".jsonl").decode().splitlines() if l]
+          (p/"manifest.json").write_text(json.dumps(rows))
+          PY
+          git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git "$D/mathlib4"
+          cd "$D/mathlib4"
+          git checkout 29dcec074de168ac2bf835a77ef68bbe069194c5
+          cat lean-toolchain
+          lake exe cache get
+          python "$P/replay.py" "$D/manifest.json" "$PWD" "$D/results" --modules 6 --states 72 --family-disjoint
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dojo-replay
+          path: |
+            /tmp/dojo-replay/*.log
+            /tmp/dojo-replay/results/
