@@ -128,11 +128,11 @@ theorem exponent_transfer {G X : Type*} [Group G] (h : G →* Equiv.Perm X)
 
 theorem failure_transfer {G X : Type*} [Group G] (h : G →* Equiv.Perm X)
     (inj : Function.Injective h) (label : X → G) (sec : G → X)
-    (section : ∀ g, label (sec g) = g)
+    (section_law : ∀ g, label (sec g) = g)
     {k : ℕ} (w : Word (Fin k)) (a : Fin k → G) (bad : eval a w ≠ 1) :
     ∃ b : Fin k → X, eval (fun i => h (label (b i))) w ≠ 1 := by
   refine ⟨fun i => sec (a i), ?_⟩
-  simp only [section]
+  simp only [section_law]
   rw [← eval_hom]
   intro hw
   apply bad
