@@ -63,7 +63,9 @@ for path in modules:
         result=subprocess.run(["lake","env","bash","-c",'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DmaxHeartbeats=0 "$1"',"probe",path],cwd=root,capture_output=True,text=True,timeout=240)
         log=result.stdout+"\n"+result.stderr
         (out/(path.replace("/","_")+".log")).write_text(log)
-        if result.returncode: status.append(dict(path=path,returncode=result.returncode));continue
+        if result.returncode:
+            print(path, log[-12000:], flush=True)
+            status.append(dict(path=path,returncode=result.returncode));continue
         states={}; emitted=collections.defaultdict(list)
         for l in result.stdout.splitlines():
             if l.startswith("DOJO_STATE "):

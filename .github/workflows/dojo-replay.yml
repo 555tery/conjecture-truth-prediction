@@ -34,6 +34,17 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17894668389/zip" > /tmp/prior.zip
+          unzip -l /tmp/prior.zip
+          python - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile('/tmp/prior.zip')
+          for n in z.namelist():
+              if 'Mathlib' in n and n.endswith('.log'):print(n,z.read(n).decode()[-10000:])
+          PY
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           set -euo pipefail
           P="$PWD/experiments/morphism_pilot/real_mathlib/dojo-replay"
           D=/tmp/dojo-replay
