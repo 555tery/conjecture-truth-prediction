@@ -95,6 +95,7 @@ def stock (roots : List MVarId) : TacticM (Bool × Nat) := do
   let origin ← Tactic.saveState
   let mut attempts := 0
   for a in bank do
+    Core.checkMaxHeartbeats "stock"
     origin.restore
     attempts := attempts + 1
     if ← tryAction a then
@@ -110,6 +111,7 @@ def stock (roots : List MVarId) : TacticM (Bool × Nat) := do
 
 def exactSearch (roots : List MVarId) : TacticM Bool := do
   for _ in [:roots.length] do
+    Core.checkMaxHeartbeats "exactSearch"
     if (← getUnsolvedGoals).isEmpty then break
     unless ← tryAction "exact?" do return false
   allCertified roots
@@ -121,6 +123,7 @@ def indexedSearch (roots : List MVarId) : TacticM (Bool × Nat × Nat) := do
     Lean.Meta.LibrarySearch.libSearchFindDecls (← goal.getType)
   let mut tried := 0
   for cand in candidates do
+    Core.checkMaxHeartbeats "indexed"
     if tried >= 32 then break
     origin.restore
     tried := tried + 1
@@ -171,7 +174,8 @@ elab "dojo_probe " id:str : tactic => do
         timeout.set ex.isMaxHeartbeat
         pure false
     let cost := (← IO.getNumHeartbeats) - h
+    if cost > 50000000 then timeout.set true
     let elapsed := (← IO.monoMsNow) - t
-    IO.println s!"DOJO_INDEX {id.getString} {m} {ok} {← count.get} {← found.get} {cost} {elapsed} {← timeout.get}"
+    IO.println s!"DOJO_INDEX {id.getString} {m} {ok && cost <= 50000000} {← count.get} {← found.get} {cost} {elapsed} {← timeout.get}"
   orig.restore
 end DojoReplay
