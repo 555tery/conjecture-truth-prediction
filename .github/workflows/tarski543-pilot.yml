@@ -1,0 +1,394 @@
+name: Tarski543 bounded interpretation pilot
+on:
+  push:
+    branches: [research/tarski543-pilot]
+    paths:
+      - 'experiments/constraint-interpretation-pilot/tarski543/**'
+      - '.github/workflows/tarski543-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tarski543-pilot-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PILOT_ROOT: experiments/constraint-interpretation-pilot/tarski543
+  LEAN_TOOLCHAIN: leanprover/lean4:v4.37.0
+  PYTHONHASHSEED: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  synthesis:
+    name: Generate and freeze candidate cohort
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EVIDENCE_DIR: /tmp/tarski543-synthesis
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require implemented candidate synthesis
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          printf 'commit=%s\n' "$GITHUB_SHA" > "$EVIDENCE_DIR/status.txt"
+          if [[ ! -f "$PILOT_ROOT/synthesis/run.py" ]]; then
+            echo 'PENDING: missing synthesis/run.py' | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Recompute candidates
+        working-directory: ${{ env.PILOT_ROOT }}/synthesis
+        run: |
+          set -o pipefail
+          python3 run.py | tee "$EVIDENCE_DIR/search.log"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("top_candidates.json", "survivors.json", "models.json", "obligations.json", "report.json"):
+              assert Path(name).is_file() and Path(name).stat().st_size, f"Missing generated artifact: {name}"
+              json.loads(Path(name).read_text())
+          cohort = json.loads(Path("top_candidates.json").read_text())
+          assert len(cohort) == 20
+          assert [x["id"] for x in cohort] == [f"candidate{i:03}" for i in range(1,21)]
+          report = json.loads(Path("report.json").read_text())
+          assert report["total_labeled_models"] == 51
+          assert report["finite_group_survivor_syntax_count"] == 144
+          assert report["finite_recovery_survivor_syntax_count"] == 144
+          assert report["top_candidates"] == 20
+          import hashlib
+          assert report["top_sha256"] == hashlib.sha256(Path("top_candidates.json").read_bytes()).hexdigest()
+          PY
+          expected=$(git rev-parse "HEAD:$PILOT_ROOT/synthesis/top_candidates.json")
+          observed=$(git hash-object top_candidates.json)
+          [[ "$expected" == "$observed" ]]
+          sha256sum top_candidates.json > "$EVIDENCE_DIR/cohort.sha256"
+          cp top_candidates.json "$EVIDENCE_DIR/"
+          cp report.json "$EVIDENCE_DIR/"
+          echo 'CANDIDATES_ONLY: frozen top20 finite-model cohort, no proof claim' | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tarski543-synthesis
+          path: |
+            ${{ env.EVIDENCE_DIR }}
+            ${{ env.PILOT_ROOT }}/synthesis
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tarski543-frozen-cohort
+          path: |
+            ${{ env.EVIDENCE_DIR }}/top_candidates.json
+            ${{ env.EVIDENCE_DIR }}/cohort.sha256
+          if-no-files-found: error
+  prove:
+    name: Bounded proof search (${{ matrix.arm }})
+    needs: synthesis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [lean-baseline, rewrite, atp]
+    env:
+      EVIDENCE_DIR: /tmp/tarski543-${{ matrix.arm }}
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require implemented proof arm
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          printf 'commit=%s\narm=%s\n' "$GITHUB_SHA" "$ARM" > "$EVIDENCE_DIR/status.txt"
+          if [[ ! -f "$PILOT_ROOT/$ARM/run.py" ]]; then
+            echo 'PENDING: missing proof run.py' | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tarski543-frozen-cohort
+          path: ${{ env.PILOT_ROOT }}/synthesis
+      - name: Verify identical frozen input cohort
+        working-directory: ${{ env.PILOT_ROOT }}/synthesis
+        run: |
+          sha256sum -c cohort.sha256
+          [[ "$(git hash-object top_candidates.json)" == "$(git rev-parse "HEAD:$PILOT_ROOT/synthesis/top_candidates.json")" ]]
+          cp cohort.sha256 "$EVIDENCE_DIR/"
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$LEAN_TOOLCHAIN"
+          "$HOME/.elan/bin/elan" default "$LEAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" +"$LEAN_TOOLCHAIN" --version | tee "$EVIDENCE_DIR/lean-version.txt"
+          grep -F 'version 4.37.0' "$EVIDENCE_DIR/lean-version.txt"
+      - name: Install pinned E prover
+        if: matrix.arm == 'atp'
+        run: |
+          set -o pipefail
+          sudo apt-get update
+          sudo apt-get install -y eprover=3.0.03+ds-1
+          eprover --version | tee "$EVIDENCE_DIR/eprover-version.txt"
+      - name: Execute bounded proof search
+        working-directory: ${{ env.PILOT_ROOT }}/${{ matrix.arm }}
+        run: |
+          set -o pipefail
+          touch "$EVIDENCE_DIR/search-started"
+          case "$ARM" in
+            lean-baseline) python3 run.py ../synthesis/top_candidates.json --lean lean
+                           python3 close.py ../synthesis/top_candidates.json --lean lean ;;
+            rewrite) python3 run.py --candidates ../synthesis/top_candidates.json --max-candidates 20 --max-ops 10 --max-rules 50 --max-pairs 2500 --max-states 1000 --lean lean --out out
+                     if python3 -c 'import json,sys; p=json.load(open("out/report.json"))["cases"][0]["obligations"]; sys.exit(not all(v["completion"]["status"]=="trace" for k,v in p.items() if not k.endswith("_independent")))' ; then cat out/positive.lean bundle_tail.lean > out/bundled.lean; else echo "BUNDLE SKIPPED: incomplete fixed-anchor obligations"; fi
+                     python3 run.py --candidates ../synthesis/top_candidates.json --max-candidates 20 --max-ops 10 --max-rules 50 --max-pairs 2500 --max-states 1000 --direct-goal-match --lean lean --out out/direct
+                     if python3 -c 'import json,sys; p=json.load(open("out/direct/report.json"))["cases"][0]["obligations"]; sys.exit(not all(v["completion"]["status"]=="trace" for v in p.values()))' ; then cat out/direct/positive.lean bundle_auto_tail.lean > out/direct/bundled.lean; else echo "BUNDLE SKIPPED: incomplete ten obligations"; fi ;;
+            atp) python3 run.py --candidates ../synthesis/top_candidates.json --eprover eprover --lean lean --budget 10 --limit 3 --output-dir out
+                 python3 run_external_cohort.py --candidates ../synthesis/top_candidates.json --eprover eprover --budget 10 --out out/external_cohort.json ;;
+          esac | tee "$EVIDENCE_DIR/search.log"
+          (cd ../synthesis && sha256sum -c cohort.sha256)
+      - name: Audit report and generated proof evidence
+        working-directory: ${{ env.PILOT_ROOT }}/${{ matrix.arm }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          
+          arm = os.environ["ARM"]
+          out = Path(os.environ["EVIDENCE_DIR"])
+          started = (out / "search-started").stat().st_mtime_ns
+          cohort_digest = hashlib.sha256(Path("../synthesis/top_candidates.json").read_bytes()).hexdigest()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          pattern = re.compile(r"(?m)^'(.+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
+          source_shape = re.compile(r"x\s*=\s*\(?op\s+y\s*\(op\s+z\s*\(op\s+x\s*\(op\s+y\s+z\)\s*\)\s*\)\s*\)?|op\s+Y\s*\(op\s+Z\s*\(op\s+X\s*\(op\s+Y\s+Z\)\s*\)\s*\)\s*=\s*X")
+          failures = []
+          rows = []
+          all_audits = {}
+          fresh_certificates = 0
+          rejected_controls = 0
+          expected = set()
+          expected_by_file = {}
+          metrics = {}
+          discovered = set()
+          extra_report_files = []
+          static_fragment_hashes = {}
+          status = "UNKNOWN"
+          target_complete = False
+          
+          if arm == "lean-baseline":
+              report_file = Path("baseline_report.json")
+          elif arm == "rewrite":
+              report_file = Path("out/report.json")
+          elif arm == "atp":
+              report_file = Path("out/report.json")
+          else:
+              raise SystemExit("Unknown proof arm")
+          assert report_file.is_file(), f"Missing generated report: {report_file}"
+          assert report_file.stat().st_mtime_ns >= started, "Report was not freshly generated"
+          report = json.loads(report_file.read_text())
+          if "input_sha256" in report and report["input_sha256"] != cohort_digest:
+              failures.append("Report used a different candidate cohort")
+          
+          if arm == "lean-baseline":
+              assert report["candidate_count"] == 20
+              assert report["obligation_count"] == len(report["details"]) == 200
+              assert report["status"] in {"PROVED", "PARTIAL", "UNKNOWN"}
+              assert report["target_complete"] == bool(report["full_candidates"])
+              assert report["proved_obligations"] == sum(row["status"] == "PROVED" for row in report["details"])
+              expected = set(report["verified_declarations"])
+              discovered = set(report["discovery_declarations"])
+              assert expected == discovered | {report["input_only_control"]}
+              assert {row["declaration"] for row in report["details"] if row["status"] == "PROVED"} <= discovered
+              expected_by_file["positive.lean"] = set(expected)
+              metrics["raw"] = {k: report[k] for k in ("status", "target_complete", "candidate_count", "obligation_count", "proved_obligations", "full_candidates")}
+              closure_path = Path("closure_report.json")
+              assert closure_path.stat().st_mtime_ns >= started
+              closure = json.loads(closure_path.read_text())
+              assert closure["input_sha256"] == cohort_digest
+              assert closure["raw_proved_obligations"] == report["proved_obligations"]
+              assert closure["closure_proved_obligations"] == report["proved_obligations"] + len(closure["derived"])
+              assert closure["target_complete"] == bool(closure["full_candidates"])
+              closure_expected = set(closure["verified_declarations"])
+              assert expected <= closure_expected
+              expected_by_file["closure.lean"] = closure_expected
+              expected |= closure_expected
+              metrics["generic_closure"] = {k: closure[k] for k in ("status", "target_complete", "raw_proved_obligations", "closure_proved_obligations", "full_candidates", "new_models")}
+              status = "GENERIC_CLOSURE_CERTIFIED" if closure["target_complete"] else closure["status"]
+              target_complete = closure["target_complete"]
+          elif arm == "rewrite":
+              def rewrite_expectations(r):
+                  assert r["candidates"] == len(r["cases"]) == 20
+                  found = set()
+                  source_count = 0
+                  complete = []
+                  fixed_anchor_complete = []
+                  for i, case in enumerate(r["cases"]):
+                      assert len(case["obligations"]) == 10
+                      won = set()
+                      for name, result in case["obligations"].items():
+                          assert result["completion"]["status"] in {"trace", "unknown"}
+                          assert result["source_only"]["status"] in {"trace", "unknown"}
+                          if result["source_only"]["status"] == "trace":
+                              source_count += 1
+                          if result["completion"]["status"] == "trace":
+                              won.add(name)
+                              found.add(f"candidate_{i}_{name}")
+                      if len(won) == 10:
+                          complete.append(case["id"])
+                      if len(won - {"zero_independent", "neg_independent", "add_independent"}) == 7:
+                          fixed_anchor_complete.append(case["id"])
+                  assert r["lean"]["exit"] == 0
+                  return found, {"source_only": source_count, "autonomous_obligations": len(found),
+                                 "complete_candidates": complete, "fixed_anchor_complete": fixed_anchor_complete}
+              bundle_expected = {"tarski_exists_recovered_commutative_group", "candidate001_anchor_independent"}
+              for mode, directory, tail in (("ordinary_completion", Path("out"), Path("bundle_tail.lean")),
+                                            ("direct_goal_match", Path("out/direct"), Path("bundle_auto_tail.lean"))):
+                  case_report = directory / "report.json"
+                  assert case_report.stat().st_mtime_ns >= started
+                  r = json.loads(case_report.read_text())
+                  found, stats = rewrite_expectations(r)
+                  metrics[mode] = stats
+                  positive = directory / "positive.lean"
+                  bundled = directory / "bundled.lean"
+                  static_fragment_hashes[str(tail)] = hashlib.sha256(tail.read_bytes()).hexdigest()
+                  expected_by_file[str(positive)] = found | {"rule_0"}
+                  expected |= expected_by_file[str(positive)]
+                  eligible = r["cases"][0]["id"] in stats["fixed_anchor_complete" if mode == "ordinary_completion" else "complete_candidates"]
+                  if eligible:
+                      assert bundled.read_bytes() == positive.read_bytes() + tail.read_bytes()
+                      expected_by_file[str(bundled)] = found | {"rule_0"} | bundle_expected
+                      expected |= expected_by_file[str(bundled)]
+                      target_complete = True
+                  else:
+                      assert not bundled.exists()
+                  metrics[mode]["bundle_eligible"] = eligible
+                  if mode == "direct_goal_match":
+                      discovered = found
+              status = "BUNDLE_CERTIFIED" if target_complete else ("PARTIAL" if discovered else "UNKNOWN")
+          elif arm == "atp":
+              counts = report["status_counts"]
+              assert sum(counts.values()) == len(report["results"]) == 30
+              assert set(counts) <= {"UNKNOWN", "PROVED_EXTERNAL", "LEAN_CERTIFIED"}
+              assert report["aggregate_lean"]["ok"]
+              assert report["candidate_sha256"] == cohort_digest
+              expected = {"TarskiATP." + name for name in report["verified_declarations"]}
+              assert len(expected) == counts["LEAN_CERTIFIED"]
+              expected_by_file["out/Generated.lean"] = set(expected)
+              for static in (Path("Generated.lean"), Path("GeneratedCorrupt.lean")):
+                  if static.is_file():
+                      static_fragment_hashes[str(static)] = hashlib.sha256(static.read_bytes()).hexdigest()
+              discovered = set(expected)
+              metrics["atp"] = {"status_counts": counts, "direct_lean_certified": report["direct_lean_certified"]}
+              external_path = Path("out/external_cohort.json")
+              assert external_path.stat().st_mtime_ns >= started
+              external = json.loads(external_path.read_text())
+              assert external["candidate_sha256"] == cohort_digest
+              assert len(external["rows"]) == 200 and sum(external["counts"].values()) == 200
+              assert external["e_version_exit"] == 0
+              metrics["full_external_cohort_no_lean_claim"] = external["counts"]
+              status = "PARTIAL" if discovered else ("PROVED_EXTERNAL" if counts.get("PROVED_EXTERNAL", 0) else "UNKNOWN")
+              target_complete = False
+          
+          for path in sorted(Path(".").rglob("*.lean")):
+              if str(path) in static_fragment_hashes:
+                  continue
+              raw = path.read_bytes()
+              src = re.sub(r"/-.*?-/|--[^\n]*", "", raw.decode(), flags=re.S)
+              negative = bool(re.search(r"corrupt|invalid", path.stem, re.I))
+              fresh = path.stat().st_mtime_ns >= started
+              errors = []
+              audit = {}
+              if not fresh:
+                  errors.append("Lean file was not regenerated by this run")
+              imports = []
+              for line in re.findall(r"(?m)^\s*(?:public\s+)?import\s+([^\n]+)", src):
+                  imports.extend(line.split())
+              if not all(name.split(".")[0] in {"Lean", "Std", "Init"} for name in imports):
+                  errors.append("Disallowed nonstandard or known-proof imports: " + repr(imports))
+              p = subprocess.run(["lean", "+" + os.environ["LEAN_TOOLCHAIN"], str(path)], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              (out / (str(path).replace("/", "__") + ".log")).write_text(p.stdout)
+              print(f"{path}: {'expected rejection' if negative else 'certificate'}; Lean exit={p.returncode}")
+              print(p.stdout, end="" if p.stdout.endswith("\n") else "\n")
+              if negative:
+                  blocks = re.split(r"(?m)^[^\n]*\.lean:\d+:\d+: error(?:\([^)]*\))?:\s*", p.stdout)[1:]
+                  valid_negative = p.returncode != 0 and len(blocks) == 1 and bool(re.search(r"Tactic `decide` proved that the proposition[\s\S]*?is false|Tactic `rfl` failed:[\s\S]*?not definitionally equal", blocks[0]))
+                  if not valid_negative:
+                      errors.append("Corrupt control did not fail for the expected proof-obligation reason")
+                  elif not errors:
+                      rejected_controls += 1
+              else:
+                  if p.returncode != 0:
+                      errors.append("Lean compilation failed")
+                  if re.search(r"\b(?:sorry|admit|sorryAx|native_decide|ofReduceBool|trustCompiler)\b|(?m:^\s*(?:private\s+)?axiom\s+)", src):
+                      errors.append("Forbidden proof shortcut or axiom declaration")
+                  if re.search(r"uses 'sorry'|\bsorryAx\b", p.stdout):
+                      errors.append("Lean reported a sorry dependency")
+                  for name, axes in pattern.findall(p.stdout):
+                      used = {x.strip() for x in axes.split(",") if x.strip()}
+                      if not used <= allowed:
+                          errors.append(f"{name}: forbidden axioms {sorted(used-allowed)}")
+                      audit[name] = sorted(used)
+                  requested = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", src)
+                  if expected_by_file.get(str(path), set()) and (not requested or not audit):
+                      errors.append("Missing parsed axiom audit")
+                  for decl in requested:
+                      if not any(name == decl or name.endswith("." + decl) for name in audit):
+                          errors.append("Missing axiom report for " + decl)
+                  if str(path) not in expected_by_file:
+                      errors.append("Unexpected positive Lean file: no corresponding report manifest")
+                  elif set(audit) != expected_by_file[str(path)]:
+                      errors.append("File audit names differ from its own report manifest: missing=" + repr(sorted(expected_by_file[str(path)] - set(audit))) + "; extra=" + repr(sorted(set(audit) - expected_by_file[str(path)])))
+                  if not source_shape.search(src) and any(name in discovered for name in audit):
+                      errors.append("Discovered theorem source does not contain the specified Tarski543 axiom")
+                  if not errors:
+                      fresh_certificates += int(bool(audit))
+                      for name, axes in audit.items():
+                          if name in all_audits and all_audits[name] != axes:
+                              errors.append("Conflicting axiom reports for " + name)
+                          all_audits[name] = axes
+              rows.append({"file": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+                           "fresh_after_search_start": fresh, "expected_rejection": negative,
+                           "exit": p.returncode, "audits": audit, "errors": errors})
+              failures.extend(f"{path}: {msg}" for msg in errors)
+          
+          for name in expected_by_file:
+              if not any(row["file"] == name for row in rows):
+                  failures.append("Expected manifest file not generated: " + name)
+          missing = expected - set(all_audits)
+          if missing:
+              failures.append("Missing required declarations: " + ", ".join(sorted(missing)))
+          if arm in {"lean-baseline", "atp"} and rejected_controls != 1:
+              failures.append("Expected one confirmed corrupt-control rejection")
+          if expected and not fresh_certificates:
+              failures.append("No fresh audited positive certificate")
+          if discovered and not discovered <= set(all_audits):
+              failures.append("Reported discovery declarations absent in Lean audit")
+          if target_complete and not discovered:
+              failures.append("Target completion claimed without certified declarations")
+          result = {"commit": os.environ["GITHUB_SHA"], "arm": arm, "cohort_sha256": cohort_digest,
+                    "research_status": "INVALID_RUN" if failures else status, "target_complete": bool(target_complete and not failures),
+                    "proof_scope": "bounded autonomous obligations + separate generic manual bundling" if arm == "rewrite" else "bounded proof search",
+                    "static_fragment_hashes": static_fragment_hashes,
+                    "proof_counts": metrics,
+                    "audited_positive_files": fresh_certificates,
+                    "verified_discovery_declarations": sorted(discovered & set(all_audits)),
+                    "audited_declarations": all_audits, "rejected_controls": rejected_controls,
+                    "negative_control_status": "checked" if rejected_controls else "none supplied",
+                    "files": rows, "failures": failures}
+          (out / "audit.json").write_text(json.dumps(result, indent=2))
+          summary = f"Execution audit: {'FAIL' if failures else 'PASS'}; scientific status: {status}; target complete: {target_complete}; discovered declarations: {len(result['verified_discovery_declarations'])}; corrupt control rejections: {rejected_controls}"
+          print(summary)
+          with (out / "status.txt").open("a") as f:
+              f.write(summary + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### {arm}\n{summary}\n")
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tarski543-${{ matrix.arm }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}
+            ${{ env.PILOT_ROOT }}/${{ matrix.arm }}
+          if-no-files-found: warn
