@@ -41,3 +41,19 @@ lean out/bundled.lean
 ```
 
 The two final theorem declarations are tarski_exists_recovered_commutative_group (for every type with source operation and anchor) and candidate001_anchor_independent (all three operation definitions independent of anchor). Both are Lean-checked; #print axioms reports no dependencies on any axioms. This is a fixed-carrier recovered group in explicit algebraic axioms; no Mathlib dependency is needed. It proves the expected one-way Tarski characterization on every nonempty carrier. See the separate ATP/replay arm for stronger baselines.
+
+## Enhanced generic proof matcher (second variant)
+
+An audit of failed obligations found that the original completion had already derived equations with different variable sets on their two sides. The decreasing rewrite engine correctly refused to orient those as unrestricted rewrite rules, but then missed instances of them that were directly entailed when **both sides of the goal** are known. The opt-in matcher unifies neither side with a new conjecture: it simply matches both sides of each already-proven equation against the target pair, sharing one substitution. It is also attempted after reduction. This is a general proof tactic, not special handling of independence or Tarski.
+
+```sh
+python3 run.py --candidates ../synthesis/top_candidates.json \
+  --max-candidates 20 --max-ops 10 --max-rules 50 --max-pairs 2500 \
+  --max-states 1000 --direct-goal-match --lean lean --out out/direct
+cat out/direct/positive.lean bundle_auto_tail.lean > out/direct/bundled.lean
+lean out/direct/bundled.lean
+```
+
+With identical completion budgets and the identical candidate cohort, this second variant yields **194/200** Lean-checked obligations, including all ten for 14/20 candidates; all 20 have nine obligations and six still fail associativity. The source-only baseline stays at 9/200, while completion takes 3.14 s and the 200 enhanced proof queries took 0.282 s in aggregate. The exact output and report are kept under out/direct; the original report is untouched. All 194 terminal proof certificates and the initial rule are axiom-free. Candidate001's zero, negation, and addition independence are now explicitly proved by the engine (as instances of already generated equations), rather than requiring the previous generic authored uniqueness argument.
+
+The enhanced bundle tail only assembles the ten automatically certified candidate001 obligations into the recovered group and an anchor-independence conjunction. It contains no new mathematical derivation. Both final declarations are kernel-checked and axiom-free.
