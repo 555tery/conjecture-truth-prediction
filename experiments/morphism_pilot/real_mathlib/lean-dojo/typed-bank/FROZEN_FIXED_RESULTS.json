@@ -299,5 +299,14 @@
       "bounded": 15
     }
   ],
-  "limitation": "Same 30/42 exact after disabling recovery and restoring info state; same Analysis/Topology errors persisted. 8 formerly recovered applicable cases removed; bounded witness count unchanged. no test witness and missing half test cohort. No further retry."
+  "limitation": "Same 30/42 exact after disabling recovery and restoring info state; same Analysis/Topology errors persisted. 8 formerly recovered applicable cases removed; bounded witness count unchanged. no test witness and missing half test cohort. No further retry.",
+  "failureAudit": {
+    "run": 51908910430,
+    "artifact": 17896153190,
+    "sha256": "54945b4ccc9912e21962ac9cb7265b1c09182aba5d9dee0ae2ece9d69cd4b0d7",
+    "errors": [
+      "Mathlib/Analysis/Analytic/IsolatedZeros.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000) has been reached",
+      "Mathlib/Topology/Basic.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000) has been reached"
+    ]
+  }
 }
