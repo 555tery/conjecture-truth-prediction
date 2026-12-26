@@ -1,0 +1,211 @@
+{
+  "grammar": {
+    "actionMaxLength": 3,
+    "labelMaxLength": 2,
+    "maxTags": 2,
+    "maxCoordDepth": 1
+  },
+  "actionWords": 53,
+  "labelWords": 5,
+  "pairsChecked": 265,
+  "reject": {
+    "unit": 200,
+    "composition": 45,
+    "equivariance": 12
+  },
+  "accepted": [
+    {
+      "a": [
+        1
+      ],
+      "l": [],
+      "faithful": false,
+      "onto": false
+    },
+    {
+      "a": [
+        1,
+        2
+      ],
+      "l": [],
+      "faithful": true,
+      "onto": false
+    },
+    {
+      "a": [
+        -2,
+        1
+      ],
+      "l": [],
+      "faithful": true,
+      "onto": false
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [],
+      "faithful": false,
+      "onto": false
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [
+        1
+      ],
+      "faithful": false,
+      "onto": true
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [
+        -1
+      ],
+      "faithful": false,
+      "onto": true
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [
+        1,
+        1
+      ],
+      "faithful": false,
+      "onto": false
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [
+        -1,
+        -1
+      ],
+      "faithful": false,
+      "onto": false
+    }
+  ],
+  "carrierChecks": [
+    {
+      "k": 1,
+      "count": 8,
+      "winners": 0
+    },
+    {
+      "k": 2,
+      "count": 64,
+      "winners": 8
+    }
+  ],
+  "carrier": [
+    {
+      "a": [
+        1,
+        2
+      ],
+      "l": [],
+      "faithful": true,
+      "onto": false
+    },
+    {
+      "a": [
+        -2,
+        1,
+        2
+      ],
+      "l": [
+        1
+      ],
+      "faithful": false,
+      "onto": true
+    }
+  ],
+  "stats": {
+    "pairs": 36,
+    "coordinateBijections": 9,
+    "nontrivialTranslation": 8,
+    "braid": 4,
+    "pairInverse": 4
+  },
+  "solutions": [
+    {
+      "r": [
+        "y",
+        "+x"
+      ],
+      "inverse": [
+        "-y",
+        "x"
+      ],
+      "lawCoordinate": 2,
+      "lawAction": "+x"
+    },
+    {
+      "r": [
+        "y",
+        "-x"
+      ],
+      "inverse": [
+        "+y",
+        "x"
+      ],
+      "lawCoordinate": 2,
+      "lawAction": "-x"
+    },
+    {
+      "r": [
+        "+y",
+        "x"
+      ],
+      "inverse": [
+        "y",
+        "-x"
+      ],
+      "lawCoordinate": 1,
+      "lawAction": "+y"
+    },
+    {
+      "r": [
+        "-y",
+        "x"
+      ],
+      "inverse": [
+        "y",
+        "+x"
+      ],
+      "lawCoordinate": 1,
+      "lawAction": "-y"
+    }
+  ],
+  "selected": {
+    "r": [
+      "y",
+      "+x"
+    ],
+    "inverse": [
+      "-y",
+      "x"
+    ],
+    "lawCoordinate": 2,
+    "lawAction": "+x"
+  },
+  "status": "CONDITIONAL",
+  "sourceAssumption": "All finite groups of exponent dividing n satisfy w=1; some group of exponent dividing n violates w=1",
+  "proofAssistantVerified": false
+}
