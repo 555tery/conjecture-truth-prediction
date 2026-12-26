@@ -240,10 +240,11 @@ jobs:
           target_checks = []
           if arm == "blind-synth":
               report = json.loads((out/"search.json").read_text())
-              paths = [Path("Candidate.lean"), Path("Separation.lean")] if report["status"] != "UNKNOWN" else []
+              paths = [Path("Candidate.lean"), Path("CoreCandidate.lean"), Path("Separation.lean")] if report["status"] != "UNKNOWN" else []
               required = {
                   "Candidate.lean": {"BlindSynth.rack","BlindSynth.action","BlindSynth.witness_observation","BlindSynth.ybe"},
-                  "Separation.lean": {"BlindSynth.Transfer.finite_transfer","BlindSynth.Transfer.exponent_transfer","BlindSynth.Transfer.failure_transfer","BlindSynth.inverse_right_translation","BlindSynth.global_bijection","BlindSynth.infinite_witness"}
+                  "Separation.lean": {"BlindSynth.Transfer.finite_transfer","BlindSynth.Transfer.exponent_transfer","BlindSynth.Transfer.failure_transfer","BlindSynth.inverse_right_translation","BlindSynth.global_bijection","BlindSynth.infinite_witness","BlindSynth.conditional_end_to_end"},
+                  "CoreCandidate.lean": {"BlindSynthCore.rack","BlindSynthCore.action","BlindSynthCore.witness_observation","BlindSynthCore.ybe","BlindSynthCore.inverse_right_translation","BlindSynthCore.global_inverse"}
               }
               scope = "Fresh candidate-search output plus separately authored transfer lemmas; exact Target requires independent type check"
           elif arm == "evaluator":
@@ -278,7 +279,7 @@ jobs:
                       errors.append("Could not audit declaration types")
                   if input_code == 0:
                       for n in sorted(a):
-                          if not re.search(r"transfer|witness|separat|target|gap", n, re.I):
+                          if not re.search(r"transfer|witness|separat|target|gap|conditional|complete|end_to_end", n, re.I):
                               continue
                           targetfile = Path("AuditExactTarget.lean")
                           targetfile.write_text("import Input\nimport " + path.stem + "\nuniverse u\nset_option autoImplicit false\ntheorem heldout_exact_audit (uDummy : Type u) : Heldout.BurnsideSeparation uDummy → Heldout.Target uDummy := by\n  first | exact " + n + " uDummy | exact " + n + "\n#print axioms heldout_exact_audit\n")
