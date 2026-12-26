@@ -1,0 +1,28 @@
+name: LeanDojo v3 actual corpus inspection
+on:
+  push:
+    branches: [research/dojo-data-v3-20261226]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          D=/tmp/dojo
+          mkdir -p "$D/sample"
+          curl -fL --retry 2 --max-time 120 https://zenodo.org/api/records/18815372 -o "$D/sample/metadata.json" || true
+          curl -fL --retry 2 --max-time 240 https://zenodo.org/records/18815372/files/mathlib4.tar.gz -o "$D/source.tar.gz"
+          echo 'b58af89599d5bbc792abc3744e5d37d9  /tmp/dojo/source.tar.gz' | md5sum -c -
+          sha256sum "$D/source.tar.gz"
+          tar -tzf "$D/source.tar.gz" > "$D/sample/inventory.txt"
+          head -100 "$D/sample/inventory.txt"
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/sample_v3.py "$D/source.tar.gz" "$D/sample"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-dojo-v3-corpus
+          path: /tmp/dojo/sample/
