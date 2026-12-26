@@ -25,10 +25,10 @@ selected=[]; misses=[]; modules=[]; completed_splits=set();used_domains=set();sp
 for path, rs in sorted(byfile.items(),key=lambda kv:(kv[1][0].get("split",""),-len(kv[1]),kv[0])):
     if len(modules)>=args.modules or len(selected)>=args.states: break
     split=rs[0].get("split","train")
-    domain=rs[0].get("domain",path.split("/")[1])
+    domain=path.split("/")[1]
     if args.family_disjoint:
         if domain in used_domains or split_counts[split]>=args.modules//3: continue
-        if path in {"Mathlib/NumberTheory/PellMatiyasevic.lean","Mathlib/Topology/Separation.lean","Mathlib/NumberTheory/Pell.lean"}:continue
+        if path in {"Mathlib/NumberTheory/PellMatiyasevic.lean","Mathlib/Topology/Separation.lean","Mathlib/NumberTheory/Pell.lean","Mathlib/NumberTheory/Divisors.lean","Mathlib/Topology/EMetricSpace/Basic.lean","Mathlib/Analysis/Convolution.lean","Mathlib/Analysis/Asymptotics/Asymptotics.lean","Mathlib/Combinatorics/Enumerative/Composition.lean","Mathlib/NumberTheory/Zsqrtd/Basic.lean"}:continue
     elif split in completed_splits: continue
     f=root/path
     if not f.is_file(): continue
@@ -88,7 +88,7 @@ for path in modules:
             for i,x,app,close,two,n,hb in emitted[sid]:
                 f0,f1,f2,f3,f4,f5,f6,f7,f8,f9,lft,rgt=x
                 tier=[85*f0,80*f1+18*f3,60*f2,60*f2,100*f4+10,75*f3,32*f3,9,55*f5,49*f6,36*f7,37*f8,20,5,5,5][i]
-                rows.append(dict(state_id=sid,theorem_id=r.get("full_name"),family=r.get("domain",path.split("/")[1]),split=r.get("split","train"),action=i,priority=tier,features=x,applicable=int(app),bounded=int(close or two),cost=hb,censored=not(close or two),exact_match=(lft if i==2 else rgt if i==3 else 0),source_line=r["source_line"],path=path))
+                rows.append(dict(state_id=sid,theorem_id=r.get("full_name"),family=path.split("/")[1],subfamily=r.get("domain"),split=r.get("split","train"),action=i,priority=tier,features=x,applicable=int(app),bounded=int(close or two),cost=hb,censored=not(close or two),exact_match=(lft if i==2 else rgt if i==3 else 0),source_line=r["source_line"],path=path))
         status.append(dict(path=path,returncode=0,probes=len(states),exact_matched=len({r["state_id"] for r in rows if r["path"]==path})))
     except subprocess.TimeoutExpired:status.append(dict(path=path,timeout=True))
     finally:f.write_text(original)
