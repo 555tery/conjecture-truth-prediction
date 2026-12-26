@@ -1,0 +1,67 @@
+{
+  "accepted_assignments_each": 1,
+  "coefficient_bit_vectors": {
+    "o0": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "o1": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "o2": [
+      1,
+      1
+    ]
+  },
+  "coefficient_order": "monomial bit masks, bit i means variable i present (0=constant)",
+  "constraints": {
+    "affine_rows": 18,
+    "coefficient_variables": 10,
+    "complete_assignments": 1,
+    "consistent": true,
+    "law_evaluations": 64,
+    "rank": 10,
+    "row_xors": 8
+  },
+  "contradictory_constraints": {
+    "affine_rows": 19,
+    "coefficient_variables": 10,
+    "complete_assignments": 0,
+    "consistent": false,
+    "rank": 10,
+    "row_xors": 9
+  },
+  "corrupted_coefficients_rejected": {
+    "inputs": [
+      0,
+      0,
+      1
+    ],
+    "law": "join_assoc",
+    "lhs": 0,
+    "rhs": 1
+  },
+  "exhaustive": {
+    "complete_assignments": 1024,
+    "law_evaluations": 8182
+  },
+  "frozen_candidates_sha256": "81ac6cdc0467f5633973fac6e1376b9a729315198b8d3214f6a4e72b6f662bb0",
+  "gf4_control_rejected": {
+    "inputs": [
+      2
+    ],
+    "law": "join_idem",
+    "lhs": 3,
+    "rhs": 2
+  },
+  "held_out_law_evaluations": 10,
+  "held_out_verified": true,
+  "nontrivial_finite_model": true,
+  "renamed_and_reordered_synthesis": true,
+  "scope": "known-map calibration, full finite ANF grammar on fixed Boolean-ring carrier; no theorem discovery claim"
+}
