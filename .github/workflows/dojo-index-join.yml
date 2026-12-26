@@ -1,0 +1,19 @@
+name: Join typed and native exact states
+on:
+  push:
+    branches: [research/dojo-index-join]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 experiments/morphism_pilot/real_mathlib/lean-dojo/index-baseline/join.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-index-typed-join
+          path: JOIN_RESULTS.json
