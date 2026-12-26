@@ -1,0 +1,3 @@
+# LeanDojo Benchmark 4 data intake
+
+Source: Kaiyu Yang et al., LeanDojo: Theorem Proving with Retrieval-Augmented Language Models (NeurIPS 2023), https://arxiv.org/abs/2306.15626. Official data archive https://doi.org/10.5281/zenodo.12740403. Authors describe original Bench 4 dataset as CC BY 2.0; retain archive license notices and citation. The sample is a deterministic subset of only the official random train split, with our separate file/subdomain-disjoint split. The raw data is not committed; see CI run 51905118817 / artifact 17895710764, hash and counts in V10_RESULTS.json. This is a recorded positive trajectory corpus; it does not contain negative labels or certify a replay. No validation/test observations should guide hyperparameter selection.
