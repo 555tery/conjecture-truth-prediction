@@ -1,0 +1,25 @@
+name: LeanDojo real trajectory corpus
+on:
+  push:
+    branches: [research/dojo-data-20261226]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          D=/tmp/dojo
+          mkdir -p "$D"
+          curl -fL --retry 3 --max-time 240 https://zenodo.org/records/12740403/files/leandojo_benchmark_4.tar.gz -o "$D/source.tar.gz"
+          echo '25e1ee60cd8925b9d2e8673ddcc34b4c  /tmp/dojo/source.tar.gz' | md5sum -c -
+          sha256sum "$D/source.tar.gz"
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/sample.py "$D/source.tar.gz" "$D/sample"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-dojo-real-corpus
+          path: /tmp/dojo/sample/
