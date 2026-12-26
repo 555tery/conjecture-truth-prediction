@@ -47,12 +47,26 @@ def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
     | none => pure ()
   return out
 
+unsafe def sameMCtx (a b : MetavarContext) : Bool :=
+  a.depth == b.depth && a.levelAssignDepth == b.levelAssignDepth &&
+  a.lmvarCounter == b.lmvarCounter && a.mvarCounter == b.mvarCounter &&
+  ptrEq a.lDecls b.lDecls && ptrEq a.decls b.decls &&
+  ptrEq a.userNames b.userNames && ptrEq a.lAssignment b.lAssignment &&
+  ptrEq a.eAssignment b.eAssignment && ptrEq a.dAssignment b.dAssignment &&
+  ptrEq a.instanceTypedMVars b.instanceTypedMVars
+
+unsafe def sameTermState (a b : Term.State) : Bool :=
+  ptrEq a.levelNames b.levelNames && ptrEq a.syntheticMVars b.syntheticMVars &&
+  ptrEq a.pendingMVars b.pendingMVars && ptrEq a.mvarErrorInfos b.mvarErrorInfos &&
+  ptrEq a.levelMVarErrorInfos b.levelMVarErrorInfos && ptrEq a.mvarArgNames b.mvarArgNames &&
+  ptrEq a.letRecsToLift b.letRecsToLift && ptrEq a.stuckTCMVars b.stuckTCMVars
+
 unsafe def sameLogicalStateImpl (a b : Tactic.SavedState) : Bool :=
   a.tactic.goals == b.tactic.goals &&
-  ptrEq a.term.meta.meta.mctx b.term.meta.meta.mctx &&
+  sameMCtx a.term.meta.meta.mctx b.term.meta.meta.mctx &&
   ptrEq a.term.meta.meta.postponed b.term.meta.meta.postponed &&
   ptrEq a.term.meta.meta.zetaDeltaFVarIds b.term.meta.meta.zetaDeltaFVarIds &&
-  ptrEq a.term.elab b.term.elab &&
+  sameTermState a.term.elab b.term.elab &&
   ptrEq a.term.meta.core.env b.term.meta.core.env
 
 @[implemented_by sameLogicalStateImpl]
@@ -111,6 +125,13 @@ elab "compare_lazy_preaction " id:str : tactic => do
   let root ← getMainGoal
   let origin ← Tactic.saveState
   let tactics ← bank
+  let before ← Tactic.saveState
+  unless sameLogicalState before before do
+    throwError "same state must compare equal"
+  evalTactic (← `(tactic| skip))
+  let after ← Tactic.saveState
+  IO.println s!"NOOP_POSITIVE_CONTROL {id.getString} {sameLogicalState before after}"
+  origin.restore
   for budget in [104,260] do
     let modes := if (id.getString.length + budget / 104) % 2 == 0 then [1,3] else [3,1]
     for mode in modes do
