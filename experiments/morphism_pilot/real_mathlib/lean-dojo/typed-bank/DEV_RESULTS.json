@@ -1,0 +1,233 @@
+{
+  "source": {
+    "run": 51907825577,
+    "artifact": 17896343128,
+    "sha256": "050fda3aa176d9a4bb1bb7ff8b2923ec3bb29c3fdecebcd63812833de4c47375",
+    "commit": "52636802ecb28d55c74f9128df65e862175f4264"
+  },
+  "audit": {
+    "run": 51908087736,
+    "artifact": 17895658402,
+    "sha256": "92a2a87a6cdfd624af2be459b882de6099829aac61f0ec81b74cc9821c12ebc1"
+  },
+  "status": "16/24 exact states; Topology/Separation compile failed after logged isDefEq and whnf 4000 heartbeat timeout; no train rows",
+  "summary": {
+    "train": {
+      "states": 0,
+      "direct": {
+        "static": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "all": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "all_cap16": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        }
+      },
+      "bounded": {
+        "static": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "all": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        },
+        "all_cap16": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 0,
+          "offline_hb": 0,
+          "first_action_hb": 0,
+          "total_candidates": 0,
+          "generation_hb": 0
+        }
+      }
+    },
+    "validation": {
+      "states": 8,
+      "direct": {
+        "static": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 117,
+          "offline_hb": 12489814,
+          "first_action_hb": 4579586,
+          "total_candidates": 128,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 130,
+          "offline_hb": 13631151,
+          "first_action_hb": 5720819,
+          "total_candidates": 141,
+          "generation_hb": 65747684
+        },
+        "all": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 257,
+          "offline_hb": 19934947,
+          "first_action_hb": 6249726,
+          "total_candidates": 268,
+          "generation_hb": 65747684
+        },
+        "all_cap16": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 128,
+          "offline_hb": 9094414,
+          "first_action_hb": 2270771,
+          "total_candidates": 128,
+          "generation_hb": 65747684
+        }
+      },
+      "bounded": {
+        "static": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 117,
+          "offline_hb": 12489814,
+          "first_action_hb": 4579586,
+          "total_candidates": 128,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 130,
+          "offline_hb": 13631151,
+          "first_action_hb": 5720819,
+          "total_candidates": 141,
+          "generation_hb": 65747684
+        },
+        "all": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 257,
+          "offline_hb": 19934947,
+          "first_action_hb": 6249726,
+          "total_candidates": 268,
+          "generation_hb": 65747684
+        },
+        "all_cap16": {
+          "witness_states": 0,
+          "checks_to_witness_or_end": 128,
+          "offline_hb": 9094414,
+          "first_action_hb": 2270771,
+          "total_candidates": 128,
+          "generation_hb": 65747684
+        }
+      }
+    },
+    "test": {
+      "states": 8,
+      "direct": {
+        "static": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 116,
+          "offline_hb": 44561780,
+          "first_action_hb": 8588707,
+          "total_candidates": 128,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 139,
+          "offline_hb": 45275096,
+          "first_action_hb": 9301839,
+          "total_candidates": 151,
+          "generation_hb": 62186919
+        },
+        "all": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 249,
+          "offline_hb": 66927816,
+          "first_action_hb": 12331471,
+          "total_candidates": 261,
+          "generation_hb": 62186919
+        },
+        "all_cap16": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 124,
+          "offline_hb": 34702264,
+          "first_action_hb": 5559172,
+          "total_candidates": 128,
+          "generation_hb": 62186919
+        }
+      },
+      "bounded": {
+        "static": {
+          "witness_states": 2,
+          "checks_to_witness_or_end": 99,
+          "offline_hb": 35614306,
+          "first_action_hb": 6520717,
+          "total_candidates": 128,
+          "generation_hb": 0
+        },
+        "local": {
+          "witness_states": 2,
+          "checks_to_witness_or_end": 118,
+          "offline_hb": 36293413,
+          "first_action_hb": 7199672,
+          "total_candidates": 151,
+          "generation_hb": 62186919
+        },
+        "all": {
+          "witness_states": 2,
+          "checks_to_witness_or_end": 213,
+          "offline_hb": 49622807,
+          "first_action_hb": 10061712,
+          "total_candidates": 261,
+          "generation_hb": 62186919
+        },
+        "all_cap16": {
+          "witness_states": 1,
+          "checks_to_witness_or_end": 113,
+          "offline_hb": 22886362,
+          "first_action_hb": 4840843,
+          "total_candidates": 128,
+          "generation_hb": 62186919
+        }
+      }
+    },
+    "total_rows": 529,
+    "applicable": 88,
+    "direct": 4,
+    "bounded": 12
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "source": {
+    "run": 51908408209,
+    "artifact": 17895858886,
+    "sha256": "6ec4c73759501c4fb11a0fe55f741608eae569b0ee56bc1df14adee82b0c4148",
+    "commit": "c5dabc583d9f49d28cb544c94d1e9cead452e17e"
+  },
+  "runs": [
+    {
+      "status": [
+        {
+          "path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+          "returncode": 1
+        },
+        {
+          "path": "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+          "returncode": 0,
+          "probes": 6,
+          "exact_matched": 6
+        },
+        {
+          "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+          "returncode": 0,
+          "probes": 6,
+          "exact_matched": 6
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+          "returncode": 0,
+          "probes": 6,
+          "exact_matched": 6
+        },
+        {
+          "path": "Mathlib/NumberTheory/DiophantineApproximation.lean",
+          "returncode": 0,
+          "probes": 6,
+          "exact_matched": 6
+        },
+        {
+          "path": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+          "returncode": 0,
+          "probes": 6,
+          "exact_matched": 6
+        },
+        {
+          "path": "Mathlib/Topology/Basic.lean",
+          "returncode": 1
+        }
+      ],
+      "rows": 1002,
+      "states": 30,
+      "by_split": {
+        "validation": 380,
+        "train": 417,
+        "test": 205
+      },
+      "families": [
+        [
+          "test",
+          "NumberTheory"
+        ],
+        [
+          "train",
+          "MeasureTheory"
+        ],
+        [
+          "train",
+          "Probability"
+        ],
+        [
+          "validation",
+          "Combinatorics"
+        ],
+        [
+          "validation",
+          "Geometry"
+        ]
+      ],
+      "applicable": 149,
+      "bounded": 15
+    },
+    {
+      "train": {
+        "states": 12,
+        "direct": {
+          "static": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 181,
+            "offline_hb": 59362574,
+            "first_action_hb": 11395077,
+            "total_candidates": 192,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 198,
+            "offline_hb": 60714479,
+            "first_action_hb": 11674591,
+            "total_candidates": 209,
+            "generation_hb": 100854862
+          },
+          "all": {
+            "witness_states": 2,
+            "checks_to_witness_or_end": 379,
+            "offline_hb": 58320356,
+            "first_action_hb": 12380618,
+            "total_candidates": 417,
+            "generation_hb": 100854862
+          },
+          "all_cap16": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 183,
+            "offline_hb": 2683016,
+            "first_action_hb": 2180027,
+            "total_candidates": 192,
+            "generation_hb": 100854862
+          }
+        },
+        "bounded": {
+          "static": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 177,
+            "offline_hb": 59121628,
+            "first_action_hb": 11154161,
+            "total_candidates": 192,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 194,
+            "offline_hb": 60473533,
+            "first_action_hb": 11433675,
+            "total_candidates": 209,
+            "generation_hb": 100854862
+          },
+          "all": {
+            "witness_states": 2,
+            "checks_to_witness_or_end": 375,
+            "offline_hb": 58079410,
+            "first_action_hb": 12139702,
+            "total_candidates": 417,
+            "generation_hb": 100854862
+          },
+          "all_cap16": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 183,
+            "offline_hb": 2683016,
+            "first_action_hb": 2180027,
+            "total_candidates": 192,
+            "generation_hb": 100854862
+          }
+        }
+      },
+      "validation": {
+        "states": 12,
+        "direct": {
+          "static": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 183,
+            "offline_hb": 43719897,
+            "first_action_hb": 12136186,
+            "total_candidates": 192,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 194,
+            "offline_hb": 44901033,
+            "first_action_hb": 12260443,
+            "total_candidates": 203,
+            "generation_hb": 100198888
+          },
+          "all": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 371,
+            "offline_hb": 76639177,
+            "first_action_hb": 13506429,
+            "total_candidates": 380,
+            "generation_hb": 100198888
+          },
+          "all_cap16": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 191,
+            "offline_hb": 49684470,
+            "first_action_hb": 8234844,
+            "total_candidates": 192,
+            "generation_hb": 100198888
+          }
+        },
+        "bounded": {
+          "static": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 182,
+            "offline_hb": 43489288,
+            "first_action_hb": 11905583,
+            "total_candidates": 192,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 193,
+            "offline_hb": 44670424,
+            "first_action_hb": 12029840,
+            "total_candidates": 203,
+            "generation_hb": 100198888
+          },
+          "all": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 359,
+            "offline_hb": 67842487,
+            "first_action_hb": 12912346,
+            "total_candidates": 380,
+            "generation_hb": 100198888
+          },
+          "all_cap16": {
+            "witness_states": 1,
+            "checks_to_witness_or_end": 179,
+            "offline_hb": 40887780,
+            "first_action_hb": 7640761,
+            "total_candidates": 192,
+            "generation_hb": 100198888
+          }
+        }
+      },
+      "test": {
+        "states": 6,
+        "direct": {
+          "static": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 96,
+            "offline_hb": 42107600,
+            "first_action_hb": 10067449,
+            "total_candidates": 96,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 110,
+            "offline_hb": 42399947,
+            "first_action_hb": 10359684,
+            "total_candidates": 110,
+            "generation_hb": 49217004
+          },
+          "all": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 205,
+            "offline_hb": 52552684,
+            "first_action_hb": 11362131,
+            "total_candidates": 205,
+            "generation_hb": 49217004
+          },
+          "all_cap16": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 96,
+            "offline_hb": 15804333,
+            "first_action_hb": 4146357,
+            "total_candidates": 96,
+            "generation_hb": 49217004
+          }
+        },
+        "bounded": {
+          "static": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 96,
+            "offline_hb": 42107600,
+            "first_action_hb": 10067449,
+            "total_candidates": 96,
+            "generation_hb": 0
+          },
+          "local": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 110,
+            "offline_hb": 42399947,
+            "first_action_hb": 10359684,
+            "total_candidates": 110,
+            "generation_hb": 49217004
+          },
+          "all": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 205,
+            "offline_hb": 52552684,
+            "first_action_hb": 11362131,
+            "total_candidates": 205,
+            "generation_hb": 49217004
+          },
+          "all_cap16": {
+            "witness_states": 0,
+            "checks_to_witness_or_end": 96,
+            "offline_hb": 15804333,
+            "first_action_hb": 4146357,
+            "total_candidates": 96,
+            "generation_hb": 49217004
+          }
+        }
+      },
+      "total_rows": 1002,
+      "applicable": 149,
+      "direct": 4,
+      "bounded": 15
+    }
+  ],
+  "limitation": "Same 30/42 exact after disabling recovery and restoring info state; same Analysis/Topology errors persisted. 8 formerly recovered applicable cases removed; bounded witness count unchanged. no test witness and missing half test cohort. No further retry."
+}
