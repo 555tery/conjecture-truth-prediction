@@ -63,8 +63,6 @@ jobs:
           git checkout 29dcec074de168ac2bf835a77ef68bbe069194c5
           cat lean-toolchain
           lake exe cache get
-          cp "$D/DojoProbe.lean" .
-          lake env lean -o DojoProbe.olean DojoProbe.lean
           python "$P/replay.py" "$D/manifest.json" "$PWD" "$D/results" --modules 3 --states 24
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
