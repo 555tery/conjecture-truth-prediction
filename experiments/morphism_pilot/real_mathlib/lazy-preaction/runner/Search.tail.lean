@@ -30,7 +30,21 @@ def residual (f : Array Int) (i : Nat) : Int := Id.run do
     z := z + w[j+1]! * f[j]!
   return max (-50) (min 50 z)
 
-def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
+def sideMatch : TacticM (Bool × Bool) := do
+  let g ← getMainGoal
+  g.withContext do
+    let t ← instantiateMVars (← g.getType)
+    if headName t != `Or then return (false,false)
+    let xs := t.getAppArgs
+    let mut l := false
+    let mut r := false
+    for d in ← getLCtx do
+      let ty ← instantiateMVars d.type
+      l := l || ty == xs[0]!
+      r := r || ty == xs[1]!
+    return (l,r)
+
+def order (mode : Nat) (f : Array Int) (n : Nat) (sides : Bool × Bool) : List Nat := Id.run do
   let indices := List.range n
   let rank (learn : Bool) (i : Nat) := symbolicScore f i + (if learn then residual f i else 0)
   let sorted (learn : Bool) := indices.mergeSort fun a b =>
@@ -38,6 +52,16 @@ def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
   if mode == 0 then return indices
   let symbolic := sorted false
   if mode == 1 then return symbolic
+  if mode == 3 then
+    return indices.mergeSort fun a b =>
+      symbolicScore f a > symbolicScore f b ||
+      (symbolicScore f a == symbolicScore f b &&
+        (residual f a > residual f b || (residual f a == residual f b && a ≤ b)))
+  if mode == 4 then
+    let sideRank (i : Nat) := symbolicScore f i +
+      (if i == 2 && sides.1 then 2 else if i == 3 && sides.2 then 2 else 0)
+    return indices.mergeSort fun a b => sideRank a > sideRank b ||
+        (sideRank a == sideRank b && a ≤ b)
   let learned := sorted true
   let mut out : List Nat := []
   for k in [:n] do
@@ -52,6 +76,9 @@ structure Stats where
   rejected : Nat := 0
   expanded : Nat := 0
   maxDepth : Nat := 0
+  ties : Nat := 0
+  zeroScore : Nat := 0
+  sideDecisions : Nat := 0
 
 partial def search (tactics : Array Syntax) (mode : Nat) (stats : IO.Ref Stats)
     (budget depth : Nat) : TacticM Bool := do
@@ -59,12 +86,18 @@ partial def search (tactics : Array Syntax) (mode : Nat) (stats : IO.Ref Stats)
   if depth == 0 || (← stats.get).attempts >= budget then return false
   stats.modify fun s => {s with expanded := s.expanded + 1, maxDepth := max s.maxDepth (16-depth)}
   let f ← features
-  let ranked := order mode f tactics.size
+  let sides ← sideMatch
+  let ranked := order mode f tactics.size sides
+  if sides.1 != sides.2 then stats.modify fun s => {s with sideDecisions := s.sideDecisions + 1}
   let origin ← Tactic.saveState
+  let mut remaining := ranked
   for i in ranked do
     if (← stats.get).attempts >= budget then break
     origin.restore
-    stats.modify fun s => {s with attempts := s.attempts + 1}
+    let score := symbolicScore f i
+    let tied := remaining.any fun j => j != i && symbolicScore f j == score
+    remaining := remaining.filter (· != i)
+    stats.modify fun s => {s with attempts := s.attempts + 1, ties := s.ties + (if tied then 1 else 0), zeroScore := s.zeroScore + (if score == 0 then 1 else 0)}
     let accepted ← try
       evalTactic tactics[i]!
       pure true
@@ -97,7 +130,7 @@ elab "compare_lazy_preaction " id:str : tactic => do
   let origin ← Tactic.saveState
   let tactics ← bank
   for budget in [104,260] do
-    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2] else [2,1,0]
+    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2,3,4] else [4,3,2,1,0]
     for mode in modes do
       origin.restore
       let stats ← IO.mkRef ({} : Stats)
@@ -109,6 +142,7 @@ elab "compare_lazy_preaction " id:str : tactic => do
       let hearts ← IO.getNumHeartbeats
       let s ← stats.get
       IO.println s!"LAZY_PREACTION_RESULT {id.getString} {budget} {mode} {solved} {s.attempts} {s.rejected} {s.expanded} {s.maxDepth} {hearts-h} {elapsed-t}"
+      IO.println s!"TIE_TRACE {id.getString} {budget} {mode} {s.ties} {s.zeroScore} {s.sideDecisions}"
   origin.restore
 
 end LazyPreaction
