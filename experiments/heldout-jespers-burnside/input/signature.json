@@ -1,0 +1,317 @@
+{
+  "format": "challenge-v1",
+  "terms": "a variable string or array [operator,arg1,...]; a nullary symbol uses [operator]",
+  "source": {
+    "signature": {
+      "mul": 2,
+      "inv": 1,
+      "unit": 0
+    },
+    "variables": [
+      "x",
+      "y",
+      "z"
+    ],
+    "axioms": [
+      [
+        [
+          "mul",
+          [
+            "mul",
+            "x",
+            "y"
+          ],
+          "z"
+        ],
+        [
+          "mul",
+          "x",
+          [
+            "mul",
+            "y",
+            "z"
+          ]
+        ]
+      ],
+      [
+        [
+          "mul",
+          [
+            "unit"
+          ],
+          "x"
+        ],
+        "x"
+      ],
+      [
+        [
+          "mul",
+          "x",
+          [
+            "unit"
+          ]
+        ],
+        "x"
+      ],
+      [
+        [
+          "mul",
+          [
+            "inv",
+            "x"
+          ],
+          "x"
+        ],
+        [
+          "unit"
+        ]
+      ],
+      [
+        [
+          "mul",
+          "x",
+          [
+            "inv",
+            "x"
+          ]
+        ],
+        [
+          "unit"
+        ]
+      ]
+    ],
+    "exponent": 1009,
+    "sourceSeparation": {
+      "wordVariables": [
+        "x",
+        "y"
+      ],
+      "word": "existential group term",
+      "finite": "all finite groups satisfying exponent condition satisfy w=unit for every valuation",
+      "countermodel": "some group satisfying exponent condition has valuation violating w=unit"
+    }
+  },
+  "target": {
+    "signature": {
+      "lam": 2,
+      "rho": 2,
+      "lamInv": 2,
+      "rhoInv": 2,
+      "invLeft": 2,
+      "invRight": 2
+    },
+    "variables": "countably many",
+    "carrier": "nonempty",
+    "axioms": [
+      [
+        [
+          "lam",
+          [
+            "lam",
+            "x",
+            "y"
+          ],
+          [
+            "lam",
+            [
+              "rho",
+              "x",
+              "y"
+            ],
+            "z"
+          ]
+        ],
+        [
+          "lam",
+          "x",
+          [
+            "lam",
+            "y",
+            "z"
+          ]
+        ]
+      ],
+      [
+        [
+          "rho",
+          [
+            "lam",
+            "x",
+            "y"
+          ],
+          [
+            "lam",
+            [
+              "rho",
+              "x",
+              "y"
+            ],
+            "z"
+          ]
+        ],
+        [
+          "lam",
+          [
+            "rho",
+            "x",
+            [
+              "lam",
+              "y",
+              "z"
+            ]
+          ],
+          [
+            "rho",
+            "y",
+            "z"
+          ]
+        ]
+      ],
+      [
+        [
+          "rho",
+          [
+            "rho",
+            "x",
+            [
+              "lam",
+              "y",
+              "z"
+            ]
+          ],
+          [
+            "rho",
+            "y",
+            "z"
+          ]
+        ],
+        [
+          "rho",
+          [
+            "rho",
+            "x",
+            "y"
+          ],
+          "z"
+        ]
+      ],
+      [
+        [
+          "lamInv",
+          "x",
+          [
+            "lam",
+            "x",
+            "y"
+          ]
+        ],
+        "y"
+      ],
+      [
+        [
+          "lam",
+          "x",
+          [
+            "lamInv",
+            "x",
+            "y"
+          ]
+        ],
+        "y"
+      ],
+      [
+        [
+          "rhoInv",
+          [
+            "rho",
+            "x",
+            "y"
+          ],
+          "y"
+        ],
+        "x"
+      ],
+      [
+        [
+          "rho",
+          [
+            "rhoInv",
+            "x",
+            "y"
+          ],
+          "y"
+        ],
+        "x"
+      ],
+      [
+        [
+          "invLeft",
+          [
+            "lam",
+            "x",
+            "y"
+          ],
+          [
+            "rho",
+            "x",
+            "y"
+          ]
+        ],
+        "x"
+      ],
+      [
+        [
+          "invRight",
+          [
+            "lam",
+            "x",
+            "y"
+          ],
+          [
+            "rho",
+            "x",
+            "y"
+          ]
+        ],
+        "y"
+      ],
+      [
+        [
+          "lam",
+          [
+            "invLeft",
+            "x",
+            "y"
+          ],
+          [
+            "invRight",
+            "x",
+            "y"
+          ]
+        ],
+        "x"
+      ],
+      [
+        [
+          "rho",
+          [
+            "invLeft",
+            "x",
+            "y"
+          ],
+          [
+            "invRight",
+            "x",
+            "y"
+          ]
+        ],
+        "y"
+      ]
+    ],
+    "goal": {
+      "quantification": "there exist set Sigma of equations and equation e",
+      "finite": "all finite nonempty target models satisfying Sigma satisfy e",
+      "countermodel": "some nonempty target model satisfying Sigma violates e"
+    }
+  }
+}
