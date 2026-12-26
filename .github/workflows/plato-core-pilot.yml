@@ -1,0 +1,89 @@
+name: Plato core and certificate pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/plato-core-pilot]
+    paths:
+      - '.github/workflows/plato-core-pilot.yml'
+      - 'experiments/morphism_pilot/real_mathlib/plato-core-pilot/**'
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reproduce bounded exact-arithmetic experiments
+        working-directory: experiments/morphism_pilot/real_mathlib/plato-core-pilot
+        run: |
+          set -euo pipefail
+          python3 -B certificate.py
+          python3 -B core.py
+          python3 -B core_integration_test.py
+          python3 -B invariant.py
+          python3 -B test_hypotheses.py
+          python3 -B benchmark.py --out /tmp/benchmark.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plato-core-benchmark
+          path: /tmp/benchmark.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          lint: false
+      - name: Replay compact matrix certificates
+        working-directory: experiments/morphism_pilot
+        run: |
+          set -euo pipefail
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+          lean --version | tee /tmp/lean-version.txt
+          grep -F 'version 4.37.0' /tmp/lean-version.txt
+          project_path="$(lake env printenv LEAN_PATH)"
+          cd real_mathlib/plato-core-pilot/lean
+          export LEAN_PATH=".:$project_path"
+          : > audit.log
+          for file in LatticeCalculus LatticeMachine DualKey Routes MatrixKey RouteBasis Universal; do
+            lean -o "$file.olean" "$file.lean" 2>&1 | tee -a audit.log
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from itertools import chain
+          files = ('certificate_cases.json', 'core_transfer_cases.json', 'bridge_transfer_cases.json')
+          cases = list(chain.from_iterable(json.loads((Path('..') / f).read_text()) for f in files))
+          Path('combined.json').write_text(json.dumps(cases))
+          PY
+          python3 generate.py combined.json > Generated.lean
+          lean Generated.lean 2>&1 | tee -a audit.log
+          python3 audit.py combined.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          c = json.loads(Path('combined.json').read_text())[0]
+          c['matrix'][0][1] += 1
+          Path('corrupt.json').write_text(json.dumps([c]))
+          PY
+          python3 generate.py corrupt.json > Rejected.lean
+          if lean Rejected.lean > rejected.log 2>&1; then
+            echo 'ERROR: corrupt certificate accepted'
+            exit 1
+          fi
+          cat rejected.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: plato-compact-certificate-audit
+          path: |
+            experiments/morphism_pilot/real_mathlib/plato-core-pilot/lean/Generated.lean
+            experiments/morphism_pilot/real_mathlib/plato-core-pilot/lean/audit.log
+            experiments/morphism_pilot/real_mathlib/plato-core-pilot/lean/rejected.log

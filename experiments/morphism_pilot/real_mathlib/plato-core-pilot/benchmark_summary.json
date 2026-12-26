@@ -1,0 +1,64 @@
+{
+  "decisions": {
+    "n": 47,
+    "valid": 24,
+    "invalid": 23,
+    "expected_labels": 19,
+    "all_methods_agree": true,
+    "core_certified_both": 47,
+    "either_dim_reduced": 30,
+    "equations_full": 1092,
+    "equations_compact": 385,
+    "median_ms": {
+      "full_ms": 0.116326,
+      "compact_ms": 0.091538,
+      "hom_ms": 0.216817,
+      "reduced_ms": 0.811836
+    },
+    "total_ms": {
+      "full_ms": 17.842306,
+      "compact_ms": 8.615139,
+      "hom_ms": 14.309972,
+      "reduced_ms": 97.277378
+    }
+  },
+  "transfer": {
+    "dual-only": {
+      "n": 16,
+      "hits": {
+        "dual_hit": 16
+      },
+      "median_ms": {
+        "direct_ms": 0.098894,
+        "source_prep_ms": 0.0750535,
+        "dual_replay_ms": 0.021762999999999998
+      }
+    },
+    "modular-representation": {
+      "n": 16,
+      "hits": {
+        "bridge_hit": 16,
+        "key_hit": 8
+      },
+      "median_ms": {
+        "direct_ms": 0.2374135,
+        "source_prep_ms": 2.698441,
+        "bridge_ms": 0.6521395000000001,
+        "key_ms": 2.499615
+      }
+    },
+    "redundant-absorption": {
+      "n": 16,
+      "hits": {
+        "bridge_hit": 16,
+        "key_hit": 11
+      },
+      "median_ms": {
+        "direct_ms": 0.507737,
+        "source_prep_ms": 1.225862,
+        "bridge_ms": 0.862082,
+        "key_ms": 4.1129359999999995
+      }
+    }
+  }
+}

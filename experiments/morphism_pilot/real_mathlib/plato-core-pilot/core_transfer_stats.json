@@ -1,0 +1,106 @@
+[
+  {
+    "name": "core_duplicate_both",
+    "p": 3,
+    "source": [
+      2,
+      1
+    ],
+    "target": [
+      3,
+      1
+    ],
+    "source_checks": 1,
+    "target_checks": 1
+  },
+  {
+    "name": "core_modular_signed",
+    "p": 3,
+    "source": [
+      2
+    ],
+    "target": [
+      3
+    ],
+    "source_checks": 0,
+    "target_checks": 0
+  },
+  {
+    "name": "core_modular_duplicate_both",
+    "p": 5,
+    "source": [
+      4,
+      2
+    ],
+    "target": [
+      6,
+      3
+    ],
+    "source_checks": 1,
+    "target_checks": 1
+  },
+  {
+    "name": "core_absorption_both",
+    "p": 2,
+    "source": [
+      2,
+      1
+    ],
+    "target": [
+      3,
+      1
+    ],
+    "source_checks": 1,
+    "target_checks": 1
+  },
+  {
+    "name": "core_fano2",
+    "p": 2,
+    "source": [
+      3
+    ],
+    "target": [
+      6
+    ],
+    "source_checks": 0,
+    "target_checks": 0
+  },
+  {
+    "name": "core_dual_modular",
+    "p": 5,
+    "source": [
+      2
+    ],
+    "target": [
+      2
+    ],
+    "source_checks": 0,
+    "target_checks": 0
+  },
+  {
+    "name": "core_associative_commutative",
+    "p": 3,
+    "source": [
+      3
+    ],
+    "target": [
+      3
+    ],
+    "source_checks": 0,
+    "target_checks": 0
+  },
+  {
+    "name": "core_meet_duplicate",
+    "p": 2,
+    "source": [
+      3,
+      2
+    ],
+    "target": [
+      3,
+      2
+    ],
+    "source_checks": 1,
+    "target_checks": 1
+  }
+]
