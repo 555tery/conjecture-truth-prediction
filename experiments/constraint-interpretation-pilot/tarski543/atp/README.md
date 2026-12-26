@@ -17,8 +17,9 @@ No known Tarski proof, explanatory lemmas, source library, hints, or previous
 proof discovery is passed to E. Each goal runs separately under the same
 E `--auto --proof-object=1 --tstp-format --cpu-limit=10` budget. A positive
 external proof requires exit code zero and an SZS proof/refutation status.
-Timeout, failure, missing tools and unsupported replay are not evidence of
-falsity. An external proof-object status is not a Lean certificate.
+A genuine search timeout or unresolved search is UNKNOWN, while an execution
+error (for example unsupported CLI flags) is TOOL_ERROR. Neither is evidence
+of falsity. Unsupported replay is external-only when E proves the goal. An external proof-object status is not a Lean certificate.
 
 For the first 3 frozen candidates we separately reconstruct the positive
 unit equations reported by E, in their printed order, and invoke Lean
@@ -36,6 +37,25 @@ Only successful independently checked theorems are emitted into
 checker control and must fail its proof, not merely its file parse.
 
 ## Local result
+
+**Canonical rerun and provenance correction.** The exact frozen GitHub file
+(commit `5c5ba4645d79fcdc80c1c76bf013db8370af27cf`) has SHA256
+`a29764615b86c88f17cc3295d6270612fba2b63f84a517a12f54556ec12a2565`.
+The original local file (hash below) was a reserialized copy: comparing the
+parsed JSON proved equality of all 20 ordered objects, including candidate IDs,
+operation ASTs and all metadata. A rerun with exact canonical bytes and the
+axiom-free audit correction reproduced 200/200 E proofs, first-cohort 30/30 E
+proofs, 12/30 independent Lean reconstructions and 13/30 direct Lean proofs.
+All 12 aggregate declarations passed axiom audit; the corrupt control failed with
+`Tactic decide proved that the proposition 0 = 1 is false`. The full external
+rerun summed 0.9564 s E wall-time, maximum 0.0211 s. The subsequently added
+TOOL_ERROR classification was separately regression-tested; the namespace-aware
+audit was checked against all 12 actual aggregate lines. The original committed
+reports below are retained as historical artifacts, not represented as canonical
+rerun artifacts. The scratch computer went offline after the canonical rerun
+completed but before its JSON outputs could be committed. Fresh CI outputs
+should use the exact canonical byte hash above.
+
 
 E 3.2.5, Lean 4.37.0; candidate file SHA256
 `feff836e47fcf348a1035f49a756465389322ec8f215603d9dc9c0401c65624f`.
@@ -81,8 +101,9 @@ library package (observed SHA256
 `498b0a700d70ee5bdd28b28ce8a59c3753575670ba76d65dc62dc4d04029cd44`).
 E package SHA was checked against Debian's published download page;
 signed APT metadata was not independently checked. No system package
-installation was made. Ubuntu CI may use distribution E 3.0.03 and
-yield different proofs/replay counts.
+installation was made. The picosat package is `picosat_965-3_amd64.deb`. Pin both packages for reproducible
+proof status; the older E 3.0.03 Ubuntu package failed the CLI preflight and must
+not be interpreted as a scientific failure.
 
 `local-report.json`, `Generated.lean`, `GeneratedCorrupt.lean` and
 `trace_candidate*.json` are the recorded outputs of the first-cohort
