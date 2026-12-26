@@ -95,7 +95,7 @@ partial def conclusion (e : Expr) (n : Nat := 0) : Expr × Nat :=
 
 structure Premise where
   label : String
-  local : Bool
+  isLocal : Bool
   exactTy : Bool
   headMatch : Bool
   lhsHit : Bool
@@ -157,8 +157,8 @@ def candidateBank (fs : Array Int) : TacticM (Array Candidate) := do
     let ps := ((ls.qsort better).toList.take 8 ++ gs.toList.take 8)
     let mut out : Array Candidate := #[]
     for p in ps do
-      let xs := fs ++ #[bit p.local, bit p.exactTy, bit p.headMatch, bit p.lhsHit, Int.ofNat p.arity, bit p.rhsHit]
-      let origin := if p.local then "local" else "global"
+      let xs := fs ++ #[bit p.isLocal, bit p.exactTy, bit p.headMatch, bit p.lhsHit, Int.ofNat p.arity, bit p.rhsHit]
+      let origin := if p.isLocal then "local" else "global"
       let score := if p.exactTy then 110 else if p.headMatch then 45 else 30
       if p.headMatch || p.exactTy then
         out := out.push ⟨"exact " ++ p.label, "exact", origin,p.resultHead,xs,score,if p.exactTy then 1 else 0⟩
