@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pilot: [endomap, boolean, free-object]
+        pilot: [endomap, boolean, free-object, etp]
     env:
       PILOT_DIR: experiments/constraint-interpretation-pilot/${{ matrix.pilot }}
       EVIDENCE_DIR: /tmp/constraint-interpretation-${{ matrix.pilot }}
@@ -50,13 +50,14 @@ jobs:
         working-directory: ${{ env.PILOT_DIR }}
         run: |
           set -o pipefail
+          touch "$EVIDENCE_DIR/search-started"
           python3 run.py 2>&1 | tee "$EVIDENCE_DIR/search.log"
       - name: Verify fresh Lean evidence and audit axioms
         working-directory: ${{ env.PILOT_DIR }}
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess
+          import hashlib, json, os, re, subprocess
           from pathlib import Path
 
           out = Path(os.environ["EVIDENCE_DIR"])
@@ -70,17 +71,26 @@ jobs:
               if not Path(name).is_file() or Path(name).suffix != ".lean" or ".." in Path(name).parts or Path(name).is_absolute():
                   raise SystemExit(f"Invalid control path: {name}")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
+          started = (out / "search-started").stat().st_mtime_ns
           passed = 0
+          fresh = 0
           rejected = 0
           failures = []
           rows = []
-          pattern = re.compile(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", re.S)
+          pattern = re.compile(r"(?m)^\'(.+)\' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
           for path in paths:
               key = str(path)
               negative = key in explicit or bool(re.search(r"corrupt|invalid", path.stem, re.I))
-              src = re.sub(r"/-.*?-/|--[^\n]*", "", path.read_text(), flags=re.S)
+              raw = path.read_bytes()
+              src = re.sub(r"/-.*?-/|--[^\n]*", "", raw.decode(), flags=re.S)
+              changed = path.stat().st_mtime_ns >= started
+              digest = hashlib.sha256(raw).hexdigest()
               proc = subprocess.run(["lean", "+" + toolchain, key], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
               log = proc.stdout
+              extra = None
+              if not negative and "theorem left_projection_not_comm" in src and not re.search(r"#print\s+axioms\s+(?:FreeObjectPilot\.)?left_projection_not_comm\b", src):
+                  extra = subprocess.run(["lean", "+" + toolchain, "--stdin"], input=raw.decode() + "\n#print axioms FreeObjectPilot.left_projection_not_comm\n", text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                  log += "\nSupplemental independent axiom audit (same file, append #print axioms):\n" + extra.stdout
               logfile = out / (key.replace("/", "__") + ".log")
               logfile.write_text(log)
               print(f"{key}: {'expected rejection' if negative else 'certificate'}; Lean exit={proc.returncode}")
@@ -91,31 +101,74 @@ jobs:
                   if proc.returncode == 0:
                       errors.append("corrupt control unexpectedly accepted")
                   else:
-                      rejected += 1
+                      blocks = re.split(r"(?m)^[^\n]*\.lean:\d+:\d+: error(?:\([^)]*\))?:\s*", log)[1:]
+                      pil = Path(os.environ["PILOT_DIR"]).name
+                      false_proposition = r"Tactic `decide` proved that the proposition[\s\S]*?is false"
+                      rfl_failure = r"Tactic `rfl` failed:[\s\S]*?not definitionally equal"
+                      if pil in {"boolean", "etp"}:
+                          accepted = len(blocks) == 1 and bool(re.search(false_proposition, blocks[0]))
+                      elif pil == "endomap":
+                          accepted = len(blocks) == 1 and bool(re.search(rfl_failure, blocks[0]))
+                      else:
+                          expected = r"(?:Tactic `rewrite` failed: Did not find an occurrence|(?:'change'|Tactic `rfl`) tactic failed,[\s\S]*?not definitionally equal|Tactic `rfl` failed:[\s\S]*?not definitionally equal)"
+                          accepted = bool(blocks) and all(re.search(expected, b) or re.search(false_proposition, b) for b in blocks)
+                      if not accepted:
+                          errors.append("corrupt control failed outside expected proof-obligation diagnostics")
+                      else:
+                          rejected += 1
               else:
                   if proc.returncode:
                       errors.append("Lean compilation failed")
+                  if extra is not None and extra.returncode:
+                      errors.append("Supplemental axiom audit failed")
                   if re.search(r"\b(?:sorry|admit|sorryAx|native_decide)\b|(?m:^\s*(?:private\s+)?axiom\s+)", src):
                       errors.append("forbidden proof shortcut or axiom declaration")
                   if re.search(r"uses 'sorry'|\bsorryAx\b", log):
                       errors.append("Lean reported a sorry dependency")
-                  if not re.search(r"#print\s+axioms\b", src):
+                  requested = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", src)
+                  if not requested:
                       errors.append("missing #print axioms")
                   audit = pattern.findall(log)
                   if not audit:
                       errors.append("no parsed axiom audit")
                   else:
-                      for group in audit:
+                      for decl in requested:
+                          if not any(name == decl or name.endswith("." + decl) for name, _ in audit):
+                              errors.append("missing emitted audit for " + decl)
+                      for name, group in audit:
                           used = {x.strip() for x in group.split(",") if x.strip()}
                           if not used <= allowed:
-                              errors.append("forbidden axioms: " + ", ".join(sorted(used - allowed)))
+                              errors.append(name + ": forbidden axioms: " + ", ".join(sorted(used - allowed)))
                   if not errors:
                       passed += 1
-              rows.append({"file": key, "expected_rejection": negative, "exit": proc.returncode, "audit_count": len(audit), "errors": errors})
+                      fresh += int(changed)
+              rows.append({"file": key, "sha256": digest, "fresh_after_search_start": changed, "expected_rejection": negative, "exit": proc.returncode, "audit_count": len(set(audit)), "audit": [{"declaration": name, "axioms": [x.strip() for x in group.split(",") if x.strip()]} for name, group in sorted(set(audit))], "errors": errors})
               failures.extend(f"{key}: {e}" for e in errors)
+          audited = {a["declaration"].split(".")[-1] for row in rows if not row["expected_rejection"] for a in row["audit"]}
+          pil = Path(os.environ["PILOT_DIR"]).name
+          if pil == "endomap":
+              report = json.loads(Path("report.json").read_text())
+              required = {"pow_add"} | {f"model{i}" for i in range(report["frozen_models"])}
+              if not report["target_transport_candidates"]:
+                  failures.append("No target transport candidate emitted")
+              for i in report["target_transport_candidates"]:
+                  required |= {f"bridge{i}", f"transported{i}"}
+          elif pil == "boolean":
+              required = {"model", "bool_model_nontrivial", "held_compl_involutive", "held_de_morgan_join", "held_de_morgan_meet"}
+          elif pil == "free-object":
+              required = {"freeJoinBot", "universal", "left_projection_not_comm"}
+          elif pil == "etp":
+              required = {"certificate_4293", "certificate_4321", "certificate_4343", "counter_source", "counter_not_comm"}
+          else:
+              required = set()
+          failures.extend("Missing required audit for " + decl for decl in sorted(required - audited))
+          if rejected == 0:
+              failures.append("No corruption control rejected for its expected proof failure")
           if passed == 0:
               failures.append("No successfully audited positive Lean certificates")
-          result = {"pilot": os.environ["PILOT_DIR"], "commit": os.environ["GITHUB_SHA"], "positive_certificates": passed, "rejected_controls": rejected, "negative_control_status": "checked" if rejected else "none supplied", "files": rows, "failures": failures}
+          elif fresh == 0:
+              failures.append("No audited positive certificate emitted during search")
+          result = {"pilot": os.environ["PILOT_DIR"], "commit": os.environ["GITHUB_SHA"], "positive_certificates": passed, "fresh_positive_certificates": fresh, "rejected_controls": rejected, "negative_control_status": "checked" if rejected else "none supplied", "files": rows, "failures": failures}
           (out / "audit.json").write_text(json.dumps(result, indent=2))
           status = "FAIL" if failures else "PASS"
           with (out / "status.txt").open("a") as f:
