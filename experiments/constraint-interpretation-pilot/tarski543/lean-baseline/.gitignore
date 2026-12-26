@@ -1,4 +1,6 @@
 positive.lean
 corrupt.lean
 baseline_report.json
+closure.lean
+closure_report.json
 __pycache__/

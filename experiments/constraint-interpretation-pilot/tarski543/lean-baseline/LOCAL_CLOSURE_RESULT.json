@@ -1,0 +1,1073 @@
+{
+  "status": "PROVED",
+  "target_complete": true,
+  "full_candidates": [
+    6,
+    18
+  ],
+  "new_models": [
+    6,
+    18
+  ],
+  "raw_proved_obligations": 97,
+  "closure_proved_obligations": 108,
+  "raw_fixed_anchor_complete": [],
+  "closure_fixed_anchor_complete": [
+    6,
+    18
+  ],
+  "derived": [
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "zero_independent",
+      "from": [
+        "recovery",
+        "right_inverse"
+      ],
+      "generic_lemma": "generic_zero"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "neg_independent",
+      "from": [
+        "recovery",
+        "zero_independent",
+        "left_identity"
+      ],
+      "generic_lemma": "generic_neg"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "zero_independent",
+      "from": [
+        "recovery",
+        "right_inverse"
+      ],
+      "generic_lemma": "generic_zero"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "left_identity",
+      "from": [
+        "commutative",
+        "right_identity"
+      ],
+      "generic_lemma": "generic_left"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "zero_independent",
+      "from": [
+        "recovery",
+        "right_inverse"
+      ],
+      "generic_lemma": "generic_zero"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "neg_independent",
+      "from": [
+        "recovery",
+        "zero_independent",
+        "left_identity"
+      ],
+      "generic_lemma": "generic_neg"
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "right_identity",
+      "from": [
+        "commutative",
+        "left_identity"
+      ],
+      "generic_lemma": "generic_right"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "left_identity",
+      "from": [
+        "commutative",
+        "right_identity"
+      ],
+      "generic_lemma": "generic_left"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "left_inverse",
+      "from": [
+        "commutative",
+        "right_inverse"
+      ],
+      "generic_lemma": "generic_left_inverse"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "zero_independent",
+      "from": [
+        "recovery",
+        "right_inverse"
+      ],
+      "generic_lemma": "generic_zero"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "neg_independent",
+      "from": [
+        "recovery",
+        "zero_independent",
+        "left_identity"
+      ],
+      "generic_lemma": "generic_neg"
+    }
+  ],
+  "verified_declarations": [
+    "Tarski543Baseline.candidate_0_left_identity",
+    "Tarski543Baseline.candidate_0_left_inverse",
+    "Tarski543Baseline.candidate_0_right_identity",
+    "Tarski543Baseline.candidate_0_right_inverse",
+    "Tarski543Baseline.candidate_10_add_independent",
+    "Tarski543Baseline.candidate_10_commutative",
+    "Tarski543Baseline.candidate_10_left_identity",
+    "Tarski543Baseline.candidate_10_left_inverse",
+    "Tarski543Baseline.candidate_10_right_identity",
+    "Tarski543Baseline.candidate_10_right_inverse",
+    "Tarski543Baseline.candidate_11_add_independent",
+    "Tarski543Baseline.candidate_11_commutative",
+    "Tarski543Baseline.candidate_11_left_identity",
+    "Tarski543Baseline.candidate_11_left_inverse",
+    "Tarski543Baseline.candidate_11_right_identity",
+    "Tarski543Baseline.candidate_11_right_inverse",
+    "Tarski543Baseline.candidate_12_left_identity",
+    "Tarski543Baseline.candidate_12_left_inverse",
+    "Tarski543Baseline.candidate_12_right_identity",
+    "Tarski543Baseline.candidate_12_right_inverse",
+    "Tarski543Baseline.candidate_13_left_identity",
+    "Tarski543Baseline.candidate_13_left_inverse",
+    "Tarski543Baseline.candidate_13_right_identity",
+    "Tarski543Baseline.candidate_13_right_inverse",
+    "Tarski543Baseline.candidate_14_associative",
+    "Tarski543Baseline.candidate_14_left_identity",
+    "Tarski543Baseline.candidate_14_right_identity",
+    "Tarski543Baseline.candidate_14_right_inverse",
+    "Tarski543Baseline.candidate_15_left_inverse",
+    "Tarski543Baseline.candidate_15_right_identity",
+    "Tarski543Baseline.candidate_15_right_inverse",
+    "Tarski543Baseline.candidate_16_add_independent",
+    "Tarski543Baseline.candidate_16_commutative",
+    "Tarski543Baseline.candidate_16_left_identity",
+    "Tarski543Baseline.candidate_16_left_inverse",
+    "Tarski543Baseline.candidate_16_right_identity",
+    "Tarski543Baseline.candidate_16_right_inverse",
+    "Tarski543Baseline.candidate_17_add_independent",
+    "Tarski543Baseline.candidate_17_commutative",
+    "Tarski543Baseline.candidate_17_left_identity",
+    "Tarski543Baseline.candidate_17_left_inverse",
+    "Tarski543Baseline.candidate_17_right_identity",
+    "Tarski543Baseline.candidate_17_right_inverse",
+    "Tarski543Baseline.candidate_18_add_independent",
+    "Tarski543Baseline.candidate_18_associative",
+    "Tarski543Baseline.candidate_18_commutative",
+    "Tarski543Baseline.candidate_18_left_identity",
+    "Tarski543Baseline.candidate_18_left_inverse",
+    "Tarski543Baseline.candidate_18_neg_independent",
+    "Tarski543Baseline.candidate_18_recovery",
+    "Tarski543Baseline.candidate_18_right_identity",
+    "Tarski543Baseline.candidate_18_right_inverse",
+    "Tarski543Baseline.candidate_18_zero_independent",
+    "Tarski543Baseline.candidate_19_associative",
+    "Tarski543Baseline.candidate_19_left_identity",
+    "Tarski543Baseline.candidate_19_left_inverse",
+    "Tarski543Baseline.candidate_19_right_identity",
+    "Tarski543Baseline.candidate_1_left_identity",
+    "Tarski543Baseline.candidate_1_left_inverse",
+    "Tarski543Baseline.candidate_1_right_identity",
+    "Tarski543Baseline.candidate_1_right_inverse",
+    "Tarski543Baseline.candidate_2_associative",
+    "Tarski543Baseline.candidate_2_left_identity",
+    "Tarski543Baseline.candidate_2_neg_independent",
+    "Tarski543Baseline.candidate_2_recovery",
+    "Tarski543Baseline.candidate_2_right_identity",
+    "Tarski543Baseline.candidate_2_right_inverse",
+    "Tarski543Baseline.candidate_2_zero_independent",
+    "Tarski543Baseline.candidate_3_recovery",
+    "Tarski543Baseline.candidate_3_right_identity",
+    "Tarski543Baseline.candidate_3_right_inverse",
+    "Tarski543Baseline.candidate_3_zero_independent",
+    "Tarski543Baseline.candidate_4_add_independent",
+    "Tarski543Baseline.candidate_4_commutative",
+    "Tarski543Baseline.candidate_4_left_identity",
+    "Tarski543Baseline.candidate_4_left_inverse",
+    "Tarski543Baseline.candidate_4_right_identity",
+    "Tarski543Baseline.candidate_4_right_inverse",
+    "Tarski543Baseline.candidate_5_add_independent",
+    "Tarski543Baseline.candidate_5_commutative",
+    "Tarski543Baseline.candidate_5_left_identity",
+    "Tarski543Baseline.candidate_5_left_inverse",
+    "Tarski543Baseline.candidate_5_right_identity",
+    "Tarski543Baseline.candidate_5_right_inverse",
+    "Tarski543Baseline.candidate_6_add_independent",
+    "Tarski543Baseline.candidate_6_associative",
+    "Tarski543Baseline.candidate_6_commutative",
+    "Tarski543Baseline.candidate_6_left_identity",
+    "Tarski543Baseline.candidate_6_left_inverse",
+    "Tarski543Baseline.candidate_6_neg_independent",
+    "Tarski543Baseline.candidate_6_recovery",
+    "Tarski543Baseline.candidate_6_right_identity",
+    "Tarski543Baseline.candidate_6_right_inverse",
+    "Tarski543Baseline.candidate_6_zero_independent",
+    "Tarski543Baseline.candidate_7_associative",
+    "Tarski543Baseline.candidate_7_left_identity",
+    "Tarski543Baseline.candidate_7_left_inverse",
+    "Tarski543Baseline.candidate_7_right_identity",
+    "Tarski543Baseline.candidate_8_associative",
+    "Tarski543Baseline.candidate_8_left_identity",
+    "Tarski543Baseline.candidate_8_left_inverse",
+    "Tarski543Baseline.candidate_9_add_independent",
+    "Tarski543Baseline.candidate_9_associative",
+    "Tarski543Baseline.candidate_9_commutative",
+    "Tarski543Baseline.candidate_9_left_identity",
+    "Tarski543Baseline.candidate_9_left_inverse",
+    "Tarski543Baseline.candidate_9_right_identity",
+    "Tarski543Baseline.candidate_9_right_inverse",
+    "Tarski543Baseline.generic_add",
+    "Tarski543Baseline.generic_double_neg",
+    "Tarski543Baseline.generic_left",
+    "Tarski543Baseline.generic_left_inverse",
+    "Tarski543Baseline.generic_neg",
+    "Tarski543Baseline.generic_right",
+    "Tarski543Baseline.generic_right_inverse",
+    "Tarski543Baseline.generic_zero",
+    "Tarski543Baseline.model_18",
+    "Tarski543Baseline.model_6",
+    "Tarski543Baseline.source_sanity"
+  ],
+  "positive_axioms": {
+    "Tarski543Baseline.source_sanity": [],
+    "Tarski543Baseline.candidate_0_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_add_independent": [],
+    "Tarski543Baseline.candidate_4_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_add_independent": [],
+    "Tarski543Baseline.candidate_5_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_add_independent": [],
+    "Tarski543Baseline.candidate_6_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_add_independent": [],
+    "Tarski543Baseline.candidate_9_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_add_independent": [],
+    "Tarski543Baseline.candidate_10_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_add_independent": [],
+    "Tarski543Baseline.candidate_11_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_add_independent": [],
+    "Tarski543Baseline.candidate_16_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_add_independent": [],
+    "Tarski543Baseline.candidate_17_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_add_independent": [],
+    "Tarski543Baseline.candidate_18_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.generic_left": [],
+    "Tarski543Baseline.generic_right": [],
+    "Tarski543Baseline.generic_left_inverse": [],
+    "Tarski543Baseline.generic_right_inverse": [],
+    "Tarski543Baseline.generic_zero": [],
+    "Tarski543Baseline.generic_neg": [],
+    "Tarski543Baseline.generic_double_neg": [],
+    "Tarski543Baseline.generic_add": [],
+    "Tarski543Baseline.candidate_2_zero_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_neg_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_zero_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_zero_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_neg_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_zero_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_neg_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.model_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.model_18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "raw_laws_by_candidate": {
+    "0": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "1": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "2": [
+      "associative",
+      "left_identity",
+      "recovery",
+      "right_identity",
+      "right_inverse"
+    ],
+    "3": [
+      "recovery",
+      "right_identity",
+      "right_inverse"
+    ],
+    "4": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "5": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "6": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "left_inverse",
+      "recovery",
+      "right_identity",
+      "right_inverse"
+    ],
+    "7": [
+      "associative",
+      "left_identity",
+      "left_inverse",
+      "right_identity"
+    ],
+    "8": [
+      "associative",
+      "left_identity",
+      "left_inverse"
+    ],
+    "9": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_inverse"
+    ],
+    "10": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "11": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "12": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "13": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "14": [
+      "associative",
+      "left_identity",
+      "right_identity",
+      "right_inverse"
+    ],
+    "15": [
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "16": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "17": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "18": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "recovery",
+      "right_identity",
+      "right_inverse"
+    ],
+    "19": [
+      "associative",
+      "left_identity",
+      "left_inverse",
+      "right_identity"
+    ]
+  },
+  "closed_laws_by_candidate": {
+    "0": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "1": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "2": [
+      "associative",
+      "left_identity",
+      "neg_independent",
+      "recovery",
+      "right_identity",
+      "right_inverse",
+      "zero_independent"
+    ],
+    "3": [
+      "recovery",
+      "right_identity",
+      "right_inverse",
+      "zero_independent"
+    ],
+    "4": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "5": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "6": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "neg_independent",
+      "recovery",
+      "right_identity",
+      "right_inverse",
+      "zero_independent"
+    ],
+    "7": [
+      "associative",
+      "left_identity",
+      "left_inverse",
+      "right_identity"
+    ],
+    "8": [
+      "associative",
+      "left_identity",
+      "left_inverse"
+    ],
+    "9": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "10": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "11": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "12": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "13": [
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "14": [
+      "associative",
+      "left_identity",
+      "right_identity",
+      "right_inverse"
+    ],
+    "15": [
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "16": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "17": [
+      "add_independent",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "right_identity",
+      "right_inverse"
+    ],
+    "18": [
+      "add_independent",
+      "associative",
+      "commutative",
+      "left_identity",
+      "left_inverse",
+      "neg_independent",
+      "recovery",
+      "right_identity",
+      "right_inverse",
+      "zero_independent"
+    ],
+    "19": [
+      "associative",
+      "left_identity",
+      "left_inverse",
+      "right_identity"
+    ]
+  },
+  "scope": "generic algebraic logic closure using only independently audited laws; separate from initial tactic search",
+  "input_sha256": "a29764615b86c88f17cc3295d6270612fba2b63f84a517a12f54556ec12a2565",
+  "lean_version": "Lean 4.37.0 (commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d)",
+  "execution": "Local read-only workspace: reconstruct raw positive source from pinned candidate JSON and independently verified declarations; fresh Lean replay, then generic closure and whole model replay. No aggregate timing measured."
+}

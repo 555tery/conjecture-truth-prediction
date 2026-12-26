@@ -1,0 +1,3172 @@
+{
+  "status": "PARTIAL",
+  "target_complete": false,
+  "full_candidates": [],
+  "candidate_count": 20,
+  "obligation_count": 200,
+  "proved_obligations": 97,
+  "status_counts": {
+    "UNKNOWN_UNCLOSED": 103,
+    "PROVED": 97
+  },
+  "verified_declarations": [
+    "Tarski543Baseline.candidate_0_left_identity",
+    "Tarski543Baseline.candidate_0_left_inverse",
+    "Tarski543Baseline.candidate_0_right_identity",
+    "Tarski543Baseline.candidate_0_right_inverse",
+    "Tarski543Baseline.candidate_10_add_independent",
+    "Tarski543Baseline.candidate_10_commutative",
+    "Tarski543Baseline.candidate_10_left_identity",
+    "Tarski543Baseline.candidate_10_left_inverse",
+    "Tarski543Baseline.candidate_10_right_identity",
+    "Tarski543Baseline.candidate_10_right_inverse",
+    "Tarski543Baseline.candidate_11_add_independent",
+    "Tarski543Baseline.candidate_11_commutative",
+    "Tarski543Baseline.candidate_11_left_identity",
+    "Tarski543Baseline.candidate_11_left_inverse",
+    "Tarski543Baseline.candidate_11_right_identity",
+    "Tarski543Baseline.candidate_11_right_inverse",
+    "Tarski543Baseline.candidate_12_left_identity",
+    "Tarski543Baseline.candidate_12_left_inverse",
+    "Tarski543Baseline.candidate_12_right_identity",
+    "Tarski543Baseline.candidate_12_right_inverse",
+    "Tarski543Baseline.candidate_13_left_identity",
+    "Tarski543Baseline.candidate_13_left_inverse",
+    "Tarski543Baseline.candidate_13_right_identity",
+    "Tarski543Baseline.candidate_13_right_inverse",
+    "Tarski543Baseline.candidate_14_associative",
+    "Tarski543Baseline.candidate_14_left_identity",
+    "Tarski543Baseline.candidate_14_right_identity",
+    "Tarski543Baseline.candidate_14_right_inverse",
+    "Tarski543Baseline.candidate_15_left_inverse",
+    "Tarski543Baseline.candidate_15_right_identity",
+    "Tarski543Baseline.candidate_15_right_inverse",
+    "Tarski543Baseline.candidate_16_add_independent",
+    "Tarski543Baseline.candidate_16_commutative",
+    "Tarski543Baseline.candidate_16_left_identity",
+    "Tarski543Baseline.candidate_16_left_inverse",
+    "Tarski543Baseline.candidate_16_right_identity",
+    "Tarski543Baseline.candidate_16_right_inverse",
+    "Tarski543Baseline.candidate_17_add_independent",
+    "Tarski543Baseline.candidate_17_commutative",
+    "Tarski543Baseline.candidate_17_left_identity",
+    "Tarski543Baseline.candidate_17_left_inverse",
+    "Tarski543Baseline.candidate_17_right_identity",
+    "Tarski543Baseline.candidate_17_right_inverse",
+    "Tarski543Baseline.candidate_18_add_independent",
+    "Tarski543Baseline.candidate_18_associative",
+    "Tarski543Baseline.candidate_18_commutative",
+    "Tarski543Baseline.candidate_18_recovery",
+    "Tarski543Baseline.candidate_18_right_identity",
+    "Tarski543Baseline.candidate_18_right_inverse",
+    "Tarski543Baseline.candidate_19_associative",
+    "Tarski543Baseline.candidate_19_left_identity",
+    "Tarski543Baseline.candidate_19_left_inverse",
+    "Tarski543Baseline.candidate_19_right_identity",
+    "Tarski543Baseline.candidate_1_left_identity",
+    "Tarski543Baseline.candidate_1_left_inverse",
+    "Tarski543Baseline.candidate_1_right_identity",
+    "Tarski543Baseline.candidate_1_right_inverse",
+    "Tarski543Baseline.candidate_2_associative",
+    "Tarski543Baseline.candidate_2_left_identity",
+    "Tarski543Baseline.candidate_2_recovery",
+    "Tarski543Baseline.candidate_2_right_identity",
+    "Tarski543Baseline.candidate_2_right_inverse",
+    "Tarski543Baseline.candidate_3_recovery",
+    "Tarski543Baseline.candidate_3_right_identity",
+    "Tarski543Baseline.candidate_3_right_inverse",
+    "Tarski543Baseline.candidate_4_add_independent",
+    "Tarski543Baseline.candidate_4_commutative",
+    "Tarski543Baseline.candidate_4_left_identity",
+    "Tarski543Baseline.candidate_4_left_inverse",
+    "Tarski543Baseline.candidate_4_right_identity",
+    "Tarski543Baseline.candidate_4_right_inverse",
+    "Tarski543Baseline.candidate_5_add_independent",
+    "Tarski543Baseline.candidate_5_commutative",
+    "Tarski543Baseline.candidate_5_left_identity",
+    "Tarski543Baseline.candidate_5_left_inverse",
+    "Tarski543Baseline.candidate_5_right_identity",
+    "Tarski543Baseline.candidate_5_right_inverse",
+    "Tarski543Baseline.candidate_6_add_independent",
+    "Tarski543Baseline.candidate_6_associative",
+    "Tarski543Baseline.candidate_6_commutative",
+    "Tarski543Baseline.candidate_6_left_inverse",
+    "Tarski543Baseline.candidate_6_recovery",
+    "Tarski543Baseline.candidate_6_right_identity",
+    "Tarski543Baseline.candidate_6_right_inverse",
+    "Tarski543Baseline.candidate_7_associative",
+    "Tarski543Baseline.candidate_7_left_identity",
+    "Tarski543Baseline.candidate_7_left_inverse",
+    "Tarski543Baseline.candidate_7_right_identity",
+    "Tarski543Baseline.candidate_8_associative",
+    "Tarski543Baseline.candidate_8_left_identity",
+    "Tarski543Baseline.candidate_8_left_inverse",
+    "Tarski543Baseline.candidate_9_add_independent",
+    "Tarski543Baseline.candidate_9_associative",
+    "Tarski543Baseline.candidate_9_commutative",
+    "Tarski543Baseline.candidate_9_left_identity",
+    "Tarski543Baseline.candidate_9_left_inverse",
+    "Tarski543Baseline.candidate_9_right_inverse",
+    "Tarski543Baseline.source_sanity"
+  ],
+  "discovery_declarations": [
+    "Tarski543Baseline.candidate_0_left_identity",
+    "Tarski543Baseline.candidate_0_left_inverse",
+    "Tarski543Baseline.candidate_0_right_identity",
+    "Tarski543Baseline.candidate_0_right_inverse",
+    "Tarski543Baseline.candidate_10_add_independent",
+    "Tarski543Baseline.candidate_10_commutative",
+    "Tarski543Baseline.candidate_10_left_identity",
+    "Tarski543Baseline.candidate_10_left_inverse",
+    "Tarski543Baseline.candidate_10_right_identity",
+    "Tarski543Baseline.candidate_10_right_inverse",
+    "Tarski543Baseline.candidate_11_add_independent",
+    "Tarski543Baseline.candidate_11_commutative",
+    "Tarski543Baseline.candidate_11_left_identity",
+    "Tarski543Baseline.candidate_11_left_inverse",
+    "Tarski543Baseline.candidate_11_right_identity",
+    "Tarski543Baseline.candidate_11_right_inverse",
+    "Tarski543Baseline.candidate_12_left_identity",
+    "Tarski543Baseline.candidate_12_left_inverse",
+    "Tarski543Baseline.candidate_12_right_identity",
+    "Tarski543Baseline.candidate_12_right_inverse",
+    "Tarski543Baseline.candidate_13_left_identity",
+    "Tarski543Baseline.candidate_13_left_inverse",
+    "Tarski543Baseline.candidate_13_right_identity",
+    "Tarski543Baseline.candidate_13_right_inverse",
+    "Tarski543Baseline.candidate_14_associative",
+    "Tarski543Baseline.candidate_14_left_identity",
+    "Tarski543Baseline.candidate_14_right_identity",
+    "Tarski543Baseline.candidate_14_right_inverse",
+    "Tarski543Baseline.candidate_15_left_inverse",
+    "Tarski543Baseline.candidate_15_right_identity",
+    "Tarski543Baseline.candidate_15_right_inverse",
+    "Tarski543Baseline.candidate_16_add_independent",
+    "Tarski543Baseline.candidate_16_commutative",
+    "Tarski543Baseline.candidate_16_left_identity",
+    "Tarski543Baseline.candidate_16_left_inverse",
+    "Tarski543Baseline.candidate_16_right_identity",
+    "Tarski543Baseline.candidate_16_right_inverse",
+    "Tarski543Baseline.candidate_17_add_independent",
+    "Tarski543Baseline.candidate_17_commutative",
+    "Tarski543Baseline.candidate_17_left_identity",
+    "Tarski543Baseline.candidate_17_left_inverse",
+    "Tarski543Baseline.candidate_17_right_identity",
+    "Tarski543Baseline.candidate_17_right_inverse",
+    "Tarski543Baseline.candidate_18_add_independent",
+    "Tarski543Baseline.candidate_18_associative",
+    "Tarski543Baseline.candidate_18_commutative",
+    "Tarski543Baseline.candidate_18_recovery",
+    "Tarski543Baseline.candidate_18_right_identity",
+    "Tarski543Baseline.candidate_18_right_inverse",
+    "Tarski543Baseline.candidate_19_associative",
+    "Tarski543Baseline.candidate_19_left_identity",
+    "Tarski543Baseline.candidate_19_left_inverse",
+    "Tarski543Baseline.candidate_19_right_identity",
+    "Tarski543Baseline.candidate_1_left_identity",
+    "Tarski543Baseline.candidate_1_left_inverse",
+    "Tarski543Baseline.candidate_1_right_identity",
+    "Tarski543Baseline.candidate_1_right_inverse",
+    "Tarski543Baseline.candidate_2_associative",
+    "Tarski543Baseline.candidate_2_left_identity",
+    "Tarski543Baseline.candidate_2_recovery",
+    "Tarski543Baseline.candidate_2_right_identity",
+    "Tarski543Baseline.candidate_2_right_inverse",
+    "Tarski543Baseline.candidate_3_recovery",
+    "Tarski543Baseline.candidate_3_right_identity",
+    "Tarski543Baseline.candidate_3_right_inverse",
+    "Tarski543Baseline.candidate_4_add_independent",
+    "Tarski543Baseline.candidate_4_commutative",
+    "Tarski543Baseline.candidate_4_left_identity",
+    "Tarski543Baseline.candidate_4_left_inverse",
+    "Tarski543Baseline.candidate_4_right_identity",
+    "Tarski543Baseline.candidate_4_right_inverse",
+    "Tarski543Baseline.candidate_5_add_independent",
+    "Tarski543Baseline.candidate_5_commutative",
+    "Tarski543Baseline.candidate_5_left_identity",
+    "Tarski543Baseline.candidate_5_left_inverse",
+    "Tarski543Baseline.candidate_5_right_identity",
+    "Tarski543Baseline.candidate_5_right_inverse",
+    "Tarski543Baseline.candidate_6_add_independent",
+    "Tarski543Baseline.candidate_6_associative",
+    "Tarski543Baseline.candidate_6_commutative",
+    "Tarski543Baseline.candidate_6_left_inverse",
+    "Tarski543Baseline.candidate_6_recovery",
+    "Tarski543Baseline.candidate_6_right_identity",
+    "Tarski543Baseline.candidate_6_right_inverse",
+    "Tarski543Baseline.candidate_7_associative",
+    "Tarski543Baseline.candidate_7_left_identity",
+    "Tarski543Baseline.candidate_7_left_inverse",
+    "Tarski543Baseline.candidate_7_right_identity",
+    "Tarski543Baseline.candidate_8_associative",
+    "Tarski543Baseline.candidate_8_left_identity",
+    "Tarski543Baseline.candidate_8_left_inverse",
+    "Tarski543Baseline.candidate_9_add_independent",
+    "Tarski543Baseline.candidate_9_associative",
+    "Tarski543Baseline.candidate_9_commutative",
+    "Tarski543Baseline.candidate_9_left_identity",
+    "Tarski543Baseline.candidate_9_left_inverse",
+    "Tarski543Baseline.candidate_9_right_inverse"
+  ],
+  "positive_axioms": {
+    "Tarski543Baseline.source_sanity": [],
+    "Tarski543Baseline.candidate_0_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_0_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_1_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_2_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_3_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_add_independent": [],
+    "Tarski543Baseline.candidate_4_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_4_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_add_independent": [],
+    "Tarski543Baseline.candidate_5_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_5_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_add_independent": [],
+    "Tarski543Baseline.candidate_6_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_6_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_7_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_8_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_add_independent": [],
+    "Tarski543Baseline.candidate_9_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_9_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_add_independent": [],
+    "Tarski543Baseline.candidate_10_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_10_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_add_independent": [],
+    "Tarski543Baseline.candidate_11_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_11_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_12_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_13_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_14_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_15_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_add_independent": [],
+    "Tarski543Baseline.candidate_16_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_16_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_add_independent": [],
+    "Tarski543Baseline.candidate_17_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_17_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_add_independent": [],
+    "Tarski543Baseline.candidate_18_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_right_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_commutative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_18_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_left_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_right_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_left_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tarski543Baseline.candidate_19_associative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "input_only_control": "Tarski543Baseline.source_sanity",
+  "corrupt_control": {
+    "returncode": 1,
+    "diagnostic": "<stdin>:4:62: error: Tactic `decide` proved that the proposition\n  badAdd true false = true\nis false\n"
+  },
+  "max_heartbeats_per_obligation": 50000,
+  "wall_timeout_seconds_per_obligation": 10,
+  "tactics": [
+    "rfl",
+    "simp only [h]",
+    "grind"
+  ],
+  "anchor_parameter": "arbitrary a : A, no chosen global inhabitant",
+  "proof_scope": "independent obligations, no previously discovered lemmas; failure is unknown",
+  "details": [
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_0_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_0_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_0_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_0_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 0,
+      "id": "candidate001",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_0_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_1_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_1_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_1_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_1_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 1,
+      "id": "candidate002",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_1_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_2_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_2_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_2_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_2_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_2_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "left_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_2_left_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_2_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_2_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_2_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 2,
+      "id": "candidate003",
+      "obligation": "recovery",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_2_recovery",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "left_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_left_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_3_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "left_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_left_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_3_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_3_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 3,
+      "id": "candidate004",
+      "obligation": "recovery",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_3_recovery",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_4_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_4_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(instances := 1000)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_4_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_4_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "candidate005",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_4_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_5_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_5_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_5_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_5_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "candidate006",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_5_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_6_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_6_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "left_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_6_left_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "candidate007",
+      "obligation": "recovery",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_6_recovery",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_7_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_7_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_7_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "right_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_right_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_7_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 7,
+      "id": "candidate008",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_7_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_8_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "right_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_right_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_8_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "right_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_right_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_8_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 8,
+      "id": "candidate009",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_8_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_9_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_9_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "right_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_9_right_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_9_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "candidate010",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_9_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_10_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_10_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_10_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_10_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "candidate011",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_10_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_11_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_11_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(instances := 1000)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_11_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_11_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "candidate012",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_11_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_12_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_12_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_12_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_12_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 12,
+      "id": "candidate013",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_12_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_13_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_13_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_13_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_13_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 13,
+      "id": "candidate014",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_13_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_14_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_14_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "left_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_left_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_14_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_14_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 14,
+      "id": "candidate015",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_14_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "left_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_left_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_15_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_15_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_15_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 15,
+      "id": "candidate016",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_15_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_16_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_16_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(instances := 1000)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_16_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_16_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "candidate017",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_16_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_17_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_17_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "associative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the thresholds `(instances := 1000)` and `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_17_associative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_17_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "candidate018",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_17_recovery' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_18_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_18_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "add_independent",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_add_independent",
+      "axioms": []
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "left_identity",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_18_left_identity' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "left_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_18_left_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "right_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_right_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "commutative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_commutative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "candidate019",
+      "obligation": "recovery",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_18_recovery",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "zero_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_zero_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "neg_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_neg_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "add_independent",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_add_independent' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "left_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_19_left_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "right_identity",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_19_right_identity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "left_inverse",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_19_left_inverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "right_inverse",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_right_inverse' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "associative",
+      "status": "PROVED",
+      "returncode": 0,
+      "declaration": "Tarski543Baseline.candidate_19_associative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "commutative",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_commutative' depends on axioms: [sorryAx]\n"
+    },
+    {
+      "index": 19,
+      "id": "candidate020",
+      "obligation": "recovery",
+      "status": "UNKNOWN_UNCLOSED",
+      "returncode": 1,
+      "declaration": null,
+      "axioms": null,
+      "diagnostic": "<stdin>:10:4: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\n'Tarski543Baseline.candidate_19_recovery' depends on axioms: [sorryAx]\n"
+    }
+  ],
+  "input_sha256": "a29764615b86c88f17cc3295d6270612fba2b63f84a517a12f54556ec12a2565",
+  "summary_by_obligation": {
+    "zero_independent": 0,
+    "neg_independent": 0,
+    "add_independent": 9,
+    "left_identity": 16,
+    "right_identity": 18,
+    "left_inverse": 16,
+    "right_inverse": 17,
+    "associative": 8,
+    "commutative": 9,
+    "recovery": 4
+  },
+  "fixed_anchor_full_count": 0,
+  "fixed_anchor_best": 6,
+  "per_candidate_proved": {
+    "candidate001": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse"
+      ]
+    },
+    "candidate002": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse"
+      ]
+    },
+    "candidate003": {
+      "fixed_anchor": 5,
+      "total": 5,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "right_inverse",
+        "associative",
+        "recovery"
+      ]
+    },
+    "candidate004": {
+      "fixed_anchor": 3,
+      "total": 3,
+      "law_names": [
+        "right_identity",
+        "right_inverse",
+        "recovery"
+      ]
+    },
+    "candidate005": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate006": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate007": {
+      "fixed_anchor": 6,
+      "total": 7,
+      "law_names": [
+        "add_independent",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "associative",
+        "commutative",
+        "recovery"
+      ]
+    },
+    "candidate008": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "associative"
+      ]
+    },
+    "candidate009": {
+      "fixed_anchor": 3,
+      "total": 3,
+      "law_names": [
+        "left_identity",
+        "left_inverse",
+        "associative"
+      ]
+    },
+    "candidate010": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "left_inverse",
+        "right_inverse",
+        "associative",
+        "commutative"
+      ]
+    },
+    "candidate011": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate012": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate013": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse"
+      ]
+    },
+    "candidate014": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse"
+      ]
+    },
+    "candidate015": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "right_inverse",
+        "associative"
+      ]
+    },
+    "candidate016": {
+      "fixed_anchor": 3,
+      "total": 3,
+      "law_names": [
+        "right_identity",
+        "left_inverse",
+        "right_inverse"
+      ]
+    },
+    "candidate017": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate018": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "right_inverse",
+        "commutative"
+      ]
+    },
+    "candidate019": {
+      "fixed_anchor": 5,
+      "total": 6,
+      "law_names": [
+        "add_independent",
+        "right_identity",
+        "right_inverse",
+        "associative",
+        "commutative",
+        "recovery"
+      ]
+    },
+    "candidate020": {
+      "fixed_anchor": 4,
+      "total": 4,
+      "law_names": [
+        "left_identity",
+        "right_identity",
+        "left_inverse",
+        "associative"
+      ]
+    }
+  },
+  "lean_version": "Lean 4.37.0 (commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d)",
+  "execution": "Local read-only workspace: loaded committed cohort and run.py evaluate() in memory, used fresh Lean subprocess per obligation and combined fresh replay. Full filesystem-output CLI is exercised by CI. Aggregate wall time not measured.",
+  "input_commit": "5c5ba4645d79fcdc80c1c76bf013db8370af27cf",
+  "baseline_commit": "da93ae53f8484411f07b81be56873abcdb4cce39"
+}
