@@ -245,13 +245,32 @@ class Engine:
             cur=s.dst
         assert cur==b,(cur,b)
 
-    def prove(self,a,b,max_states,max_expand=False):
+    def direct_goal(self,a,b):
+        for i,r in enumerate(self.rules):
+            for rev,lhs,rhs in ((False,r.lhs,r.rhs),(True,r.rhs,r.lhs)):
+                d={}
+                if match(lhs,a,d) and match(rhs,b,d):
+                    return [Step(a,b,i,rev,(),tuple(d.get(v,a) for v in r.params))]
+        return None
+
+    def prove(self,a,b,max_states,max_expand=False,direct_match=False):
+        if direct_match:
+            tr=self.direct_goal(a,b)
+            if tr is not None:
+                self.verify_trace(a,b,tr)
+                return tr,0,"direct_goal_match"
         x,pa=self.normal(a)
         y,pb=self.normal(b)
         if x==y:
             trace=pa+[s.flipped() for s in reversed(pb)]
             self.verify_trace(a,b,trace)
             return trace,0,"normal_form"
+        if direct_match:
+            tr=self.direct_goal(x,y)
+            if tr is not None:
+                trace=pa+tr+[s.flipped() for s in reversed(pb)]
+                self.verify_trace(a,b,trace)
+                return trace,0,"normal_and_goal_match"
         q=deque([x])
         prev={x:None}
         visited=0
@@ -374,6 +393,7 @@ def main():
     parser.add_argument("--max-rewrite-steps",type=int,default=100)
     parser.add_argument("--max-states",type=int,default=1000)
     parser.add_argument("--expand",action="store_true")
+    parser.add_argument("--direct-goal-match",action="store_true")
     parser.add_argument("--out",type=Path,default=Path(__file__).parent/"out")
     parser.add_argument("--lean")
     a=parser.parse_args()
@@ -390,7 +410,7 @@ def main():
     print("completion",len(engine.rules),engine.pairs,"seconds",comp_seconds,flush=True)
     report={"source_pin":PIN,"candidates":len(selected),"parameters":{
         "max_ops":a.max_ops,"max_rules":a.max_rules,"max_pairs":a.max_pairs,
-        "max_rewrite_steps":a.max_rewrite_steps,"max_states":a.max_states,"expand":a.expand},
+        "max_rewrite_steps":a.max_rewrite_steps,"max_states":a.max_states,"expand":a.expand,"direct_goal_match":a.direct_goal_match},
         "completion":{"rules":len(engine.rules),"pairs":engine.pairs,"pending":len(engine.pending),
                       "dropped_large_overlaps":engine.dropped,"seconds":comp_seconds},
         "cases":[]}
@@ -401,7 +421,7 @@ def main():
             st={}
             for mode,e in [("source_only",baseline),("completion",engine)]:
                 t0=time.perf_counter()
-                tr,states,method=e.prove(lhs,rhs,a.max_states,a.expand)
+                tr,states,method=e.prove(lhs,rhs,a.max_states,a.expand,a.direct_goal_match)
                 st[mode]={"status":"trace" if tr is not None else "unknown","method":method,
                           "steps":len(tr) if tr is not None else None,"states":states,
                           "seconds":time.perf_counter()-t0}
