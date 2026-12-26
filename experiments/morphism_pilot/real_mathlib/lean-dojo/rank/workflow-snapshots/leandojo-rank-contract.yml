@@ -1,0 +1,13 @@
+name: LeanDojo offline rank contract
+on:
+  push:
+    branches: [research/dojo-counterfactual-ranking]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 -m unittest discover -s experiments/morphism_pilot/real_mathlib/leandojo/rank -p test_rank.py
