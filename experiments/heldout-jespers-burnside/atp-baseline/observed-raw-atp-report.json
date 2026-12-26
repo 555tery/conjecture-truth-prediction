@@ -1,0 +1,110 @@
+{
+  "status": "UNKNOWN",
+  "full_target_closed": false,
+  "source_scope": "group axioms, gap premise, direct YBE definitions; no interpretation witness or transfer lemma",
+  "e": {
+    "version": {
+      "exit": 0,
+      "seconds": 0.003,
+      "stdout": "E 3.2.5 Puttabong Moondrop (69a471a3f67fbd0e9686e497131291f452c2176c)\n",
+      "argv": [
+        "eprover",
+        "--version"
+      ]
+    },
+    "group_cancel.p": {
+      "exit": 0,
+      "seconds": 0.006,
+      "stdout": "# Preprocessing class: FSSSSMSSSSSNFFN.\n# Configuration: G-E--_302_C18_F1_URBAN_RG_S04BN\n# No SInE strategy applied\n# Search class: FUUPM-FFSF21-SFFFFFNN\n# Configuration: U----_102_C09_12_F1_SE_CS_SP_PS_S5PRR_RG_S04AN\n# Initializing proof state\n# Scanning for AC axioms\n# m is associative\n#\n#cnf(i_0_6, negated_conjecture, (esk2_0!=esk3_0)).\n#\n#cnf(i_0_3, plain, (m(X1,e)=X1)).\n#\n#cnf(i_0_2, plain, (m(e,X1)=X1)).\n#\n#cnf(i_0_5, plain, (m(X1,i(X1))=e)).\n#\n#cnf(i_0_4, plain, (m(i(X1),X1)=e)).\n#\n#cnf(i_0_7, negated_conjecture, (m(esk1_0,esk2_0)=m(esk1_0,esk3_0))).\n#\n#cnf(i_0_1, plain, (m(m(X1,X2),X3)=m(X1,m(X2,X3)))).\n# Presaturation interreduction done\n#\n#cnf(i_0_3, plain, (m(X1,e)=X1)).\n#\n#cnf(i_0_2, plain, (m(e,X1)=X1)).\n#\n#cnf(i_0_5, plain, (m(X1,i(X1))=e)).\n#\n#cnf(i_0_8, plain, (i(e)=e)).\n#\n#cnf(i_0_4, plain, (m(i(X1),X1)=e)).\n#\n#cnf(i_0_7, negated_conjecture, (m(esk1_0,esk2_0)=m(esk1_0,esk3_0))).\n#\n#cnf(i_0_1, plain, (m(m(X1,X2),X3)=m(X1,m(X2,X3)))).\n#\n#cnf(i_0_16, plain, (m(i(X1),m(X1,X2))=X2)).\n#\n#cnf(i_0_6, negated_conjecture, (esk2_0!=esk3_0)).\n#\n# Proof found!\n# SZS status Theorem\n",
+      "argv": [
+        "eprover",
+        "--auto",
+        "--cpu-limit=20",
+        "--tstp-format",
+        "/tmp/tmpikz6fnj4/group_cancel.p"
+      ],
+      "szs": "Theorem",
+      "scope": "local faithful control, not target"
+    },
+    "solution_injective.p": {
+      "exit": 0,
+      "seconds": 0.008,
+      "stdout": "# Preprocessing class: FSMSSMSSSSSNFFN.\n# Configuration: G-E--_208_C18_F1_SE_CS_SOS_SP_PS_S5PRR_RG_S04AN\n# No SInE strategy applied\n# Search class: FUHPM-FFSF22-MFFFFFNN\n# Configuration: H----_102_C18_F1_PI_AE_CS_SP_PS_S0Y\n# Initializing proof state\n# Scanning for AC axioms\n#\n#cnf(i_0_12, negated_conjecture, (esk1_0!=esk3_0|esk2_0!=esk4_0)).\n#\n#cnf(i_0_14, negated_conjecture, (l(esk1_0,esk2_0)=l(esk3_0,esk4_0))).\n#\n#cnf(i_0_13, negated_conjecture, (r(esk1_0,esk2_0)=r(esk3_0,esk4_0))).\n#\n#cnf(i_0_2, plain, (l(X1,li(X1,X2))=X2)).\n#\n#cnf(i_0_1, plain, (li(X1,l(X1,X2))=X2)).\n#\n#cnf(i_0_4, plain, (r(ri(X1,X2),X2)=X1)).\n#\n#cnf(i_0_3, plain, (ri(r(X1,X2),X2)=X1)).\n#\n#cnf(i_0_7, plain, (l(p(X1,X2),q(X1,X2))=X1)).\n#\n#cnf(i_0_8, plain, (r(p(X1,X2),q(X1,X2))=X2)).\n#\n#cnf(i_0_5, plain, (p(l(X1,X2),r(X1,X2))=X1)).\n#\n#cnf(i_0_6, plain, (q(l(X1,X2),r(X1,X2))=X2)).\n#\n#cnf(i_0_11, plain, (r(r(X1,l(X2,X3)),r(X2,X3))=r(r(X1,X2),X3))).\n#\n#cnf(i_0_9, plain, (l(l(X1,X2),l(r(X1,X2),X3))=l(X1,l(X2,X3)))).\n#\n#cnf(i_0_10, plain, (r(l(X1,X2),l(r(X1,X2),X3))=l(r(X1,l(X2,X3)),r(X2,X3)))).\n# Presaturation interreduction done\n#\n#cnf(i_0_2, plain, (l(X1,li(X1,X2))=X2)).\n#\n#cnf(i_0_1, plain, (li(X1,l(X1,X2))=X2)).\n#\n#cnf(i_0_4, plain, (r(ri(X1,X2),X2)=X1)).\n#\n#cnf(i_0_3, plain, (ri(r(X1,X2),X2)=X1)).\n#\n#cnf(i_0_14, negated_conjecture, (l(esk1_0,esk2_0)=l(esk3_0,esk4_0))).\n#\n#cnf(i_0_13, negated_conjecture, (r(esk1_0,esk2_0)=r(esk3_0,esk4_0))).\n#\n#cnf(i_0_12, negated_conjecture, (esk1_0!=esk3_0|esk2_0!=esk4_0)).\n#\n#cnf(i_0_7, plain, (l(p(X1,X2),q(X1,X2))=X1)).\n#\n#cnf(i_0_8, plain, (r(p(X1,X2),q(X1,X2))=X2)).\n#\n#cnf(i_0_5, plain, (p(l(X1,X2),r(X1,X2))=X1)).\n#\n#cnf(i_0_6, plain, (q(l(X1,X2),r(X1,X2))=X2)).\n#\n#cnf(i_0_11, plain, (r(r(X1,l(X2,X3)),r(X2,X3))=r(r(X1,X2),X3))).\n#\n#cnf(i_0_9, plain, (l(l(X1,X2),l(r(X1,X2),X3))=l(X1,l(X2,X3)))).\n#\n#cnf(i_0_10, plain, (r(l(X1,X2),l(r(X1,X2),X3))=l(r(X1,l(X2,X3)),r(X2,X3)))).\n#\n#cnf(i_0_21, negated_conjecture, (esk1_0=esk3_0)).\n#\n#cnf(i_0_12, negated_conjecture, (esk2_0!=esk4_0)).\n#\n#cnf(i_0_13, negated_conjecture, (r(esk3_0,esk2_0)=r(esk3_0,esk4_0))).\n#\n#cnf(i_0_14, negated_conjecture, (l(esk3_0,esk2_0)=l(esk3_0,esk4_0))).\n\n# Proof found!\n# SZS status Theorem\n",
+      "argv": [
+        "eprover",
+        "--auto",
+        "--cpu-limit=20",
+        "--tstp-format",
+        "/tmp/tmpikz6fnj4/solution_injective.p"
+      ],
+      "szs": "Theorem",
+      "scope": "local faithful control, not target"
+    },
+    "opaque_gap.p": {
+      "exit": 1,
+      "seconds": 0.004,
+      "stdout": "# Preprocessing class: FSSSSMSSSSSNFFN.\n# Configuration: G-E--_302_C18_F1_URBAN_RG_S04BN\n# No SInE strategy applied\n# Search class: FGUNF-FFSF22-SFFFFFNN\n# Configuration: SAT001_MinMin_p005000_rr_RG\n# Initializing proof state\n# Scanning for AC axioms\n#\n#cnf(i_0_4, plain, (group(esk3_0))).\n#\n#cnf(i_0_2, plain, (~g_holds(esk3_0,esk2_0))).\n#\n#cnf(i_0_3, plain, (exp_bound(esk3_0,esk1_0))).\n#\n#cnf(i_0_1, plain, (g_holds(X1,esk2_0)|~finite(X1)|~exp_bound(X1,esk1_0)|~group(X1))).\n#\n#cnf(i_0_5, negated_conjecture, (y_holds(X3,X2)|~y_holds(esk4_2(X1,X2),X2)|~member(X3,X1)|~solution(X3)|~equational(X1))).\n#\n#cnf(i_0_7, negated_conjecture, (y_holds(X3,X2)|finite(esk4_2(X1,X2))|~member(X3,X1)|~solution(X3)|~equational(X1))).\n#\n#cnf(i_0_8, negated_conjecture, (y_holds(X3,X2)|solution(esk4_2(X1,X2))|~member(X3,X1)|~solution(X3)|~equational(X1))).\n#\n#cnf(i_0_6, negated_conjecture, (y_holds(X3,X2)|member(esk4_2(X1,X2),X1)|~member(X3,X1)|~solution(X3)|~equational(X1))).\n# Presaturation interreduction done\n#\n#cnf(i_0_2, plain, (~g_holds(esk3_0,esk2_0))).\n#\n#cnf(i_0_4, plain, (group(esk3_0))).\n#\n#cnf(i_0_3, plain, (exp_bound(esk3_0,esk1_0))).\n#\n#cnf(i_0_1, plain, (g_holds(X1,esk2_0)|~finite(X1)|~exp_bound(X1,esk1_0)|~group(X1))).\n#\n#cnf(i_0_9, plain, (~finite(esk3_0))).\n#\n#cnf(i_0_5, negated_conjecture, (y_holds(X1,X2)|~y_holds(esk4_2(X3,X2),X2)|~member(X1,X3)|~solution(X1)|~equational(X3))).\n#\n#cnf(i_0_7, negated_conjecture, (y_holds(X1,X2)|finite(esk4_2(X3,X2))|~member(X1,X3)|~solution(X1)|~equational(X3))).\n#\n#cnf(i_0_8, negated_conjecture, (y_holds(X1,X2)|solution(esk4_2(X3,X2))|~member(X1,X3)|~solution(X1)|~equational(X3))).\n#\n#cnf(i_0_6, negated_conjecture, (y_holds(X1,X2)|member(esk4_2(X3,X2),X3)|~member(X1,X3)|~solution(X1)|~equational(X3))).\n\n# No proof found!\n# SZS status CounterSatisfiable\n",
+      "argv": [
+        "eprover",
+        "--auto",
+        "--cpu-limit=20",
+        "--tstp-format",
+        "/tmp/tmpikz6fnj4/opaque_gap.p"
+      ],
+      "szs": "CounterSatisfiable",
+      "scope": "opaque abstraction diagnostic, not a refutation"
+    },
+    "full_goal": "NOT_DIRECTLY_EXPRESSIBLE: arbitrary terms, equational classes, finiteness and model quantification require reified model semantics/set theory; no such interpretation or finite witness supplied"
+  },
+  "lean": {
+    "version": {
+      "exit": 0,
+      "seconds": 0.067,
+      "stdout": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)\n",
+      "argv": [
+        "lean",
+        "--version"
+      ]
+    },
+    "definitions": {
+      "exit": 0,
+      "seconds": 0.975,
+      "stdout": "GroupGap.{u} : Prop\nYGap.{u} : Prop\n",
+      "argv": [
+        "lean",
+        "/tmp/tmpikz6fnj4/Exact.lean"
+      ]
+    },
+    "elimination": {
+      "exit": 1,
+      "seconds": 0.685,
+      "stdout": "GroupGap.{u} : Prop\nYGap.{u} : Prop\n/tmp/tmpikz6fnj4/elimination.lean:117:2: error: failed\n'atp_attempt' depends on axioms: [sorryAx]\n",
+      "argv": [
+        "lean",
+        "/tmp/tmpikz6fnj4/elimination.lean"
+      ],
+      "proof_status": "UNRESOLVED"
+    },
+    "exact_search": {
+      "exit": 1,
+      "seconds": 2.59,
+      "stdout": "GroupGap.{u} : Prop\nYGap.{u} : Prop\n/tmp/tmpikz6fnj4/exact_search.lean:117:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.\n'atp_attempt' depends on axioms: [sorryAx]\n",
+      "argv": [
+        "lean",
+        "/tmp/tmpikz6fnj4/exact_search.lean"
+      ],
+      "proof_status": "UNRESOLVED"
+    },
+    "grind": {
+      "exit": 1,
+      "seconds": 0.694,
+      "stdout": "GroupGap.{u} : Prop\nYGap.{u} : Prop\n/tmp/tmpikz6fnj4/grind.lean:117:2: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n'atp_attempt' depends on axioms: [sorryAx]\n",
+      "argv": [
+        "lean",
+        "/tmp/tmpikz6fnj4/grind.lean"
+      ],
+      "proof_status": "UNRESOLVED"
+    }
+  },
+  "theorem_manifest": []
+}
