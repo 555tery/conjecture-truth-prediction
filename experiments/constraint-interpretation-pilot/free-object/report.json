@@ -1,0 +1,101 @@
+{
+  "brute_uniqueness": {
+    "generator_assignments": 225,
+    "homomorphisms": 225
+  },
+  "candidate_spaces": {
+    "collapsed": {
+      "bot_classes": 1,
+      "bot_raw": 14,
+      "fold_classes": 4,
+      "fold_raw": 12,
+      "gen_classes": 1,
+      "gen_raw": 18,
+      "op_classes": 1,
+      "op_raw": 48
+    },
+    "ordered": {
+      "bot_classes": 1,
+      "bot_raw": 14,
+      "fold_classes": 4,
+      "fold_raw": 12,
+      "gen_classes": 2,
+      "gen_raw": 18,
+      "op_classes": 21,
+      "op_raw": 48
+    },
+    "parity": {
+      "bot_classes": 1,
+      "bot_raw": 14,
+      "fold_classes": 4,
+      "fold_raw": 12,
+      "gen_classes": 2,
+      "gen_raw": 18,
+      "op_classes": 16,
+      "op_raw": 48
+    },
+    "support": {
+      "bot_classes": 1,
+      "bot_raw": 14,
+      "fold_classes": 4,
+      "fold_raw": 12,
+      "gen_classes": 2,
+      "gen_raw": 18,
+      "op_classes": 16,
+      "op_raw": 48
+    }
+  },
+  "exhaustive": {
+    "configurations": 428,
+    "extension_calls": 4,
+    "gen_calls": 12,
+    "law_calls": 428
+  },
+  "guided": {
+    "configurations": 4,
+    "extension_calls": 4,
+    "gen_calls": 3,
+    "law_calls": 54
+  },
+  "metric_note": "logical candidate configurations and constraint queries, not wall-clock speed; both algorithms use memoized tests; finite observation equivalence used to deduplicate grammar",
+  "scope": "finite quotient/word representations, source 0\u20133 generators, all 1\u20134 element pointed join-semilattices with prescribed bottom 0; membership quotient universally certified separately",
+  "solutions": [
+    {
+      "bot": [
+        "empty"
+      ],
+      "carrier": "support",
+      "finite_extension_tests": 864,
+      "fold": [
+        "join",
+        [
+          "val"
+        ],
+        [
+          "acc"
+        ]
+      ],
+      "gen": [
+        "single",
+        [
+          "atom"
+        ]
+      ],
+      "op": [
+        "append",
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ]
+    }
+  ],
+  "targets_by_size": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 9
+  }
+}
