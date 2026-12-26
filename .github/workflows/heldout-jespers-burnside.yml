@@ -3,13 +3,18 @@ on:
   push:
     branches: [research/heldout-jespers-burnside]
     paths:
-      - 'experiments/heldout-jespers-burnside/**'
+      - 'experiments/heldout-jespers-burnside/**/*.lean'
+      - 'experiments/heldout-jespers-burnside/**/*.py'
+      - 'experiments/heldout-jespers-burnside/**/*.cjs'
+      - 'experiments/heldout-jespers-burnside/**/*.sh'
+      - 'experiments/heldout-jespers-burnside/blind-goal/result.json'
+      - 'experiments/heldout-jespers-burnside/input/signature.json'
       - '.github/workflows/heldout-jespers-burnside.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: heldout-jespers-burnside-${{ github.ref }}
+  group: heldout-jespers-burnside-stable-${{ github.ref }}
   cancel-in-progress: false
 env:
   HELDOUT_ROOT: experiments/heldout-jespers-burnside
