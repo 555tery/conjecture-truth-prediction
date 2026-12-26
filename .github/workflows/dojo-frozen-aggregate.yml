@@ -1,0 +1,31 @@
+name: Aggregate frozen typed cohort control
+on:
+  push:
+    branches: [research/dojo-frozen-typed-v1]
+    paths: ['.github/workflows/dojo-frozen-aggregate.yml','experiments/morphism_pilot/real_mathlib/lean-dojo/frozen/aggregate.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/zips /tmp/results
+          until test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51907876954 --jq .status)" = completed; do sleep 20; done
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17896695654/zip > /tmp/zips/selection.zip
+          echo 'a4cb3915d89b72653479e81f4ee8684af9311124f6f6a773d4f2565dc9917b95  /tmp/zips/selection.zip' | sha256sum -c -
+          for d in Analysis Probability MeasureTheory Geometry Combinatorics NumberTheory Topology; do
+            id="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51907876954/artifacts --jq ".artifacts[] | select(.name == \"frozen-bank-$d\") | .id")"
+            if test -n "$id"; then gh api repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip > "/tmp/zips/$d.zip"; fi
+          done
+          python experiments/morphism_pilot/real_mathlib/lean-dojo/frozen/aggregate.py /tmp/zips /tmp/results
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frozen-bank-aggregate
+          path: /tmp/results/
