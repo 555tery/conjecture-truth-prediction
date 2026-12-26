@@ -208,9 +208,6 @@ example : decl_type% Option.some_ne_none := by
   collect_intro_path "option_1/Option.some_ne_none"
   exact Option.some_ne_none
 
-example : decl_type% Option.none_ne_some := by
-  collect_intro_path "option_2/Option.none_ne_some"
-  exact Option.none_ne_some
 
 example : decl_type% Option.map_none := by
   collect_intro_path "option_3/Option.map_none"
@@ -284,9 +281,6 @@ example : decl_type% lt_or_ge := by
   collect_intro_path "order_1/lt_or_ge"
   exact lt_or_ge
 
-example : decl_type% le_or_lt := by
-  collect_intro_path "order_2/le_or_lt"
-  exact le_or_lt
 
 example : decl_type% lt_trichotomy := by
   collect_intro_path "order_3/lt_trichotomy"
@@ -300,6 +294,3 @@ example : decl_type% Nat.eq_zero_or_pos := by
   collect_intro_path "order_5/Nat.eq_zero_or_pos"
   exact Nat.eq_zero_or_pos
 
-example : decl_type% Nat.zero_or_eq_succ := by
-  collect_intro_path "order_6/Nat.zero_or_eq_succ"
-  exact Nat.zero_or_eq_succ
