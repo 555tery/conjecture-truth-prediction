@@ -6,10 +6,13 @@ p.add_argument("output")
 p.add_argument("--modules",type=int,default=3)
 p.add_argument("--states",type=int,default=24)
 p.add_argument("--family-disjoint",action="store_true")
+p.add_argument("--frozen",action="store_true")
+p.add_argument("--domain",default="")
 args=p.parse_args()
 root=pathlib.Path(args.root).resolve()
 out=pathlib.Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
 data=json.loads(pathlib.Path(args.manifest).read_text())
+frozen=data if args.frozen else None
 if isinstance(data,dict): data=data.get("rows",data.get("samples",data.get("states",[])))
 byfile=collections.defaultdict(list)
 for row in data:
@@ -22,7 +25,7 @@ def pos(x):
     if isinstance(x,list): return int(x[0]),int(x[1])
     return 0,0
 selected=[]; misses=[]; modules=[]; completed_splits=set();used_domains=set();split_counts=collections.Counter()
-for path, rs in sorted(byfile.items(),key=lambda kv:(kv[1][0].get("split",""),-len(kv[1]),kv[0])):
+for path, rs in sorted(byfile.items() if not frozen else [],key=lambda kv:(kv[1][0].get("split",""),-len(kv[1]),kv[0])):
     if len(modules)>=args.modules or len(selected)>=args.states: break
     split=rs[0].get("split","train")
     domain=rs[0].get("domain",path.split("/")[1])
@@ -48,6 +51,9 @@ for path, rs in sorted(byfile.items(),key=lambda kv:(kv[1][0].get("split",""),-l
         found.append(dict(r,source_line=idx+1,state_id="s"+str(len(selected)+len(found))))
     if not found: continue
     selected.extend(found);modules.append(path);completed_splits.add(split);used_domains.add(domain);split_counts[split]+=1
+if frozen:
+    selected=[r for r in frozen["selected"] if not args.domain or r["file_path"].split("/")[1]==args.domain]
+    modules=sorted({r["file_path"] for r in selected})
 (out/"selection.json").write_text(json.dumps(dict(selected=selected,misses=misses,modules=modules),indent=2))
 if not selected: raise SystemExit("no replayable original source locations")
 rows=[]; status=[]

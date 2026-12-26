@@ -91,13 +91,14 @@ def withinBudget (x : TacticM Bool) : TacticM Bool :=
   Core.withCurrHeartbeats <| monadMap (m := CoreM)
     (withReader fun ctx => { ctx with maxHeartbeats := 50000000 }) x
 
-def stock (roots : List MVarId) : TacticM (Bool × Nat) := do
+def stock (roots : List MVarId) (count : IO.Ref Nat) : TacticM (Bool × Nat) := do
   let origin ← Tactic.saveState
   let mut attempts := 0
   for a in bank do
     Core.checkMaxHeartbeats "stock"
     origin.restore
     attempts := attempts + 1
+    count.set attempts
     if ← tryAction a then
       if ← allCertified roots then return (true, attempts)
       if !(← getUnsolvedGoals).isEmpty then
@@ -105,6 +106,7 @@ def stock (roots : List MVarId) : TacticM (Bool × Nat) := do
         for b in bank do
           child.restore
           attempts := attempts + 1
+          count.set attempts
           if (← tryAction b) && (← allCertified roots) then return (true, attempts)
   origin.restore
   return (false, attempts)
@@ -116,17 +118,19 @@ def exactSearch (roots : List MVarId) : TacticM Bool := do
     unless ← tryAction "exact?" do return false
   allCertified roots
 
-def indexedSearch (roots : List MVarId) : TacticM (Bool × Nat × Nat) := do
+def indexedSearch (roots : List MVarId) (count found : IO.Ref Nat) : TacticM (Bool × Nat × Nat) := do
   let goal ← getMainGoal
   let origin ← Tactic.saveState
   let candidates ← goal.withContext do
     Lean.Meta.LibrarySearch.libSearchFindDecls (← goal.getType)
+  found.set candidates.size
   let mut tried := 0
   for cand in candidates do
     Core.checkMaxHeartbeats "indexed"
     if tried >= 32 then break
     origin.restore
     tried := tried + 1
+    count.set tried
     try
       goal.withContext do
         let term ← Lean.Meta.LibrarySearch.mkLibrarySearchLemma cand.1 cand.2
@@ -159,14 +163,14 @@ elab "dojo_probe " id:str : tactic => do
     let ok ← try
       withinBudget do
         if m == 0 then
-          let (r,n) ← stock roots
+          let (r,n) ← stock roots count
           count.set n
           return r
         else if m == 1 then
           count.set roots.length
           exactSearch roots
         else
-          let (r,n,k) ← indexedSearch roots
+          let (r,n,k) ← indexedSearch roots count found
           count.set n
           found.set k
           return r
