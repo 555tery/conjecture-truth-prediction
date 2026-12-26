@@ -1,0 +1,136 @@
+name: Constraint interpretation proof pilot
+on:
+  push:
+    branches: [research/constraint-interpretation-pilot]
+    paths:
+      - 'experiments/constraint-interpretation-pilot/**'
+      - '.github/workflows/constraint-interpretation-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: constraint-interpretation-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Verify ${{ matrix.pilot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pilot: [endomap, boolean, free-object]
+    env:
+      PILOT_DIR: experiments/constraint-interpretation-pilot/${{ matrix.pilot }}
+      EVIDENCE_DIR: ${{ runner.temp }}/constraint-interpretation-${{ matrix.pilot }}
+      LEAN_TOOLCHAIN: leanprover/lean4:v4.37.0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Require implemented pilot
+        shell: bash
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          printf 'commit=%s\npilot=%s\n' "$GITHUB_SHA" "$PILOT_DIR" > "$EVIDENCE_DIR/status.txt"
+          if [[ ! -f "$PILOT_DIR/run.py" ]]; then
+            echo 'PENDING: run.py is not present at this commit' | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo 'IMPLEMENTED: run.py present' >> "$EVIDENCE_DIR/status.txt"
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$LEAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" +"$LEAN_TOOLCHAIN" --version | tee "$EVIDENCE_DIR/lean-version.txt"
+          grep -F 'version 4.37.0' "$EVIDENCE_DIR/lean-version.txt"
+      - name: Generate candidates and certificates
+        shell: bash
+        working-directory: ${{ env.PILOT_DIR }}
+        run: |
+          set -o pipefail
+          python3 run.py 2>&1 | tee "$EVIDENCE_DIR/search.log"
+      - name: Verify fresh Lean evidence and audit axioms
+        working-directory: ${{ env.PILOT_DIR }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          out = Path(os.environ["EVIDENCE_DIR"])
+          toolchain = os.environ["LEAN_TOOLCHAIN"]
+          paths = sorted(Path(".").rglob("*.lean"))
+          manifest = Path("negative_controls.txt")
+          explicit = set()
+          if manifest.exists():
+              explicit = {line.strip() for line in manifest.read_text().splitlines() if line.strip()}
+          for name in explicit:
+              if not Path(name).is_file() or Path(name).suffix != ".lean" or ".." in Path(name).parts or Path(name).is_absolute():
+                  raise SystemExit(f"Invalid control path: {name}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          passed = 0
+          rejected = 0
+          failures = []
+          rows = []
+          pattern = re.compile(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", re.S)
+          for path in paths:
+              key = str(path)
+              negative = key in explicit or bool(re.search(r"corrupt|invalid", path.stem, re.I))
+              src = path.read_text()
+              proc = subprocess.run(["lean", "+" + toolchain, key], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              log = proc.stdout
+              logfile = out / (key.replace("/", "__") + ".log")
+              logfile.write_text(log)
+              print(f"{key}: {'expected rejection' if negative else 'certificate'}; Lean exit={proc.returncode}")
+              print(log, end="" if log.endswith("\n") else "\n")
+              errors = []
+              audit = []
+              if negative:
+                  if proc.returncode == 0:
+                      errors.append("corrupt control unexpectedly accepted")
+                  else:
+                      rejected += 1
+              else:
+                  if proc.returncode:
+                      errors.append("Lean compilation failed")
+                  if re.search(r"\b(?:sorry|admit|sorryAx|native_decide)\b|(?m:^\s*(?:private\s+)?axiom\s+)", src):
+                      errors.append("forbidden proof shortcut or axiom declaration")
+                  if re.search(r"uses 'sorry'|\bsorryAx\b", log):
+                      errors.append("Lean reported a sorry dependency")
+                  if not re.search(r"#print\s+axioms\b", src):
+                      errors.append("missing #print axioms")
+                  audit = pattern.findall(log)
+                  if not audit:
+                      errors.append("no parsed axiom audit")
+                  else:
+                      for group in audit:
+                          used = {x.strip() for x in group.split(",") if x.strip()}
+                          if not used <= allowed:
+                              errors.append("forbidden axioms: " + ", ".join(sorted(used - allowed)))
+                  if not errors:
+                      passed += 1
+              rows.append({"file": key, "expected_rejection": negative, "exit": proc.returncode, "audit_count": len(audit), "errors": errors})
+              failures.extend(f"{key}: {e}" for e in errors)
+          if passed == 0:
+              failures.append("No successfully audited positive Lean certificates")
+          result = {"pilot": os.environ["PILOT_DIR"], "commit": os.environ["GITHUB_SHA"], "positive_certificates": passed, "rejected_controls": rejected, "negative_control_status": "checked" if rejected else "none supplied", "files": rows, "failures": failures}
+          (out / "audit.json").write_text(json.dumps(result, indent=2))
+          status = "FAIL" if failures else "PASS"
+          with (out / "status.txt").open("a") as f:
+              f.write(f"{status}: positive files={passed}; rejected controls={rejected}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### {result['pilot']}\n{status}: positive Lean files={passed}; rejected controls={rejected}\n")
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: constraint-interpretation-${{ matrix.pilot }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}
+            ${{ env.PILOT_DIR }}
+          if-no-files-found: warn
