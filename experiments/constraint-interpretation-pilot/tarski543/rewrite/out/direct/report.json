@@ -1,0 +1,3629 @@
+{
+  "source_pin": "e63be5c60c9150753d843d4ca6cfeda494f7f90f",
+  "candidates": 20,
+  "parameters": {
+    "max_ops": 10,
+    "max_rules": 50,
+    "max_pairs": 2500,
+    "max_rewrite_steps": 100,
+    "max_states": 1000,
+    "expand": false,
+    "direct_goal_match": true
+  },
+  "completion": {
+    "rules": 50,
+    "pairs": 2500,
+    "pending": 2154,
+    "dropped_large_overlaps": 732,
+    "seconds": 3.1395285380001496
+  },
+  "cases": [
+    {
+      "id": "candidate001",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.147799988160841e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.818799996224698e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.157399997799075e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 5.431199997474323e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.78220001191221e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.0001349330000266491
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.134700013011752e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.003718187999993461
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0001285149999148416
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 7,
+            "states": 0,
+            "seconds": 0.005960634999837566
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.582500006719783e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006912040000770503
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.521899990730162e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0005214180000621127
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.831900006749493e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0015224599999328348
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.004100004654902e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0014298500000222703
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.163300003616314e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0018122080000466667
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate002",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.9909999941301066e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 5.3280999964044895e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.9845000148707186e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00010778299997582508
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.798300000809832e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.213300002855249e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.608900002902374e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.004350452999915433
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0001296259999890026
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 10,
+            "states": 0,
+            "seconds": 0.007803571000067677
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.851399984952877e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.00048221800011560845
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.464200012283982e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0005381930000112334
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.431199992424808e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.001301286000170876
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.686599997214216e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0011999829998785572
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.407100002230436e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0011393409999982396
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate003",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.3515000066254288e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.321000008327246e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.8833999976995983e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.1351999976104707e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.021099994133692e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.452200007814099e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.831799995168694e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.77620001725154e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011753800004044024
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 9,
+            "states": 0,
+            "seconds": 0.005385847000070498
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.26999999187683e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.7546999970363686e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.988999987494026e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.577400007590768e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.448300016221765e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.912799984893354e-05
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.631499988747237e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013988729999709903
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.569999999963329e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0014437320000979526
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate004",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.348500010564749e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.95790000816487e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.031599994254066e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 9.691699983704893e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.994600016696495e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 5,
+            "states": 0,
+            "seconds": 0.0046074420001787075
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.609499994032376e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00012472799994611705
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00014442900010180892
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 13,
+            "states": 0,
+            "seconds": 0.007137514000078227
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.473300019635644e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.7681999881679076e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.567399989558908e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0005063250000603148
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.1978000101371435e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.8939000028694863e-05
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0001571779998812417
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 7.652000022062566e-06
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.561899982036266e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0010708579998208734
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate005",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.2513999965667608e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.1577999885048484e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.8352999834169168e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.144299992323795e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 3.986000001532375e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.328000002511544e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.878799998346949e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.00229156199998215
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0005826909998631891
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.010249966999936078
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.469299993725144e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006796969998958957
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.554900005539821e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006083089999719959
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00012363699988782173
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013642110000091634
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.246500010500313e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.001368086999946172
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.799700006216881e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0016923369998949056
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate006",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.6339999926203745e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.093099988087488e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.907399988951511e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.8469000173790846e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.383600003166066e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.2664000198346912e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.433799990190892e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.655099991803581e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.000184278999995513
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.01693934300010369
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.950999992724974e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00020719400004054478
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.516899993082916e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0010415839999495802
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00012640099998861842
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.919899995707965e-05
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.472800009760249e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.56090001029952e-05
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.428800015281013e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.002645768000093085
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate007",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00013789800004815334
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.0702000028904877e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.904399997940345e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.6034000004292466e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.531800004770048e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 5.013600002712337e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0011290150000604626
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0050054020000516175
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0005778730001111398
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 7,
+            "states": 0,
+            "seconds": 0.011771335000048566
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0001812340001379198
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00032243700002254627
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.311499982482928e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0006968530001358886
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.76169999880949e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.8241999871170265e-05
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011554399998203735
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 9.223999995811027e-06
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00025273100004596927
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.00164931099993737
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate008",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.301500007386494e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.8837999959941953e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.79630000427278e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.49719998666842e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.575899988092715e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 5.744700001741876e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.318500004454108e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.1181999954933417e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011301099993943353
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 9,
+            "states": 0,
+            "seconds": 0.005238094000105775
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.961600001886836e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.6544999880352407e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.700599990632327e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.4231000022846274e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0001353249999738182
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013189829999191716
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.724700003564067e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.0340999981272034e-05
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.185900017248059e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.5057999891942018e-05
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate009",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.588399999898684e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.731699990159541e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.505800006882055e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.413099989302282e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.392699992829876e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.003242229000079533
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.018599990260554e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.133300007604703e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011652600005618297
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 9,
+            "states": 0,
+            "seconds": 0.005820333999963623
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.357100002991501e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0007775349999974424
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.219400006557407e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.1567999940307345e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.316000005630485e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 9.284000043408014e-06
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.031599989204551e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.7020999823434977e-05
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.095699993442395e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.001758325999844601
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate010",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.140299984101148e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.8558000192570034e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.598999998961517e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.365100019436795e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.3044999983976595e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 4.659999990508368e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.226400000741705e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0031107899999369693
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0002207429999998567
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.006875729000057618
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00012244499998814717
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0006107630001679354
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.180400009725417e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.058599986616173e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011886899983437615
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 9.75500006461516e-06
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.969099983209162e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.6720000050772796e-05
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00014687099996990582
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0016530570001123124
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate011",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.72209998811013e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.857799998106202e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.4698000010612304e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.145799996673304e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.114199987270695e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.0371000118757365e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.555400002776878e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00010005100011767354
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00015426300001308846
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.011442708000004131
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.4757999957219e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0005190439999296359
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.99859999713226e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.491700001883146e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.398599998647114e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 7.732000085525215e-06
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00010954599997603509
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.723099987633759e-05
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00010623100001794228
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0012939549999373412
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate012",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.4926999913077452e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.1788000165324775e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.886299989768304e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.1421999917947687e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 2.727200012486719e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.336100007800269e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.8828000015200814e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.002180575000011231
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.935000002769812e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 11,
+            "states": 0,
+            "seconds": 0.007034507999833295
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.018599995310069e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.00048250899999402463
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.161800004316319e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0004511719998845365
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.76629999816214e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0009404909999375377
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.415299996362592e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013821590000588913
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.322999999814783e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0010859610001716646
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate013",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.700100003494299e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.3419999959296547e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.598900000019057e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.6630000093064154e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.027099998893391e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.239399999685702e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.892899985658005e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.002491985000006025
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.769800004098215e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 7,
+            "states": 0,
+            "seconds": 0.004065973000024314
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00014281499989010626
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0016011790000902693
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.155300007369078e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.00031183099986265006
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.766200004269194e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0012243099999977858
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.985600003237778e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0009909670000070037
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00012471900004129566
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.00085320900006991
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate014",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.2393999870473635e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.1978000202361727e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.8272999998080195e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.4606999886600534e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.894900004932424e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00023231099999065918
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.775200017727911e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.0022038590000192926
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.559499999842956e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 10,
+            "states": 0,
+            "seconds": 0.006292488000099183
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.913900003586605e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.000631213999895408
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.127799989983032e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006722250000166241
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011733799988178362
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0014033400000244
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.22040001366986e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0015340979998654802
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.20440000097733e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0015769920000821003
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate015",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.141299996263115e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.9629999997050618e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.7160999883999466e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.9789999846107094e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.45079999230802e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.000161975000082748
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.092700002431229e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.4707999955353444e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00014933600004951586
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 9,
+            "states": 0,
+            "seconds": 0.0064367349998519785
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.404200005112216e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.7948000049727852e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.0832000144728227e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00011887000005117443
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.527399998252804e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0015970630001902464
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.074200013652444e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0015518249999786349
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.76269998823409e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0014868369999021525
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate016",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.748099996097153e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.328999996985658e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 2.9995999966558884e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.610000001368462e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.986999990956974e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 5,
+            "states": 0,
+            "seconds": 0.003879421000192451
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.110699999022472e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 0.00016114300001390802
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.363199983956292e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 13,
+            "states": 0,
+            "seconds": 0.006946194999954969
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.166800014601904e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.33010000304057e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.903000010221149e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0007276799999544892
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00010765299998638511
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.1081999875605106e-05
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.482299997718656e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0015317140000661311
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.337600002050749e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0015450840000994503
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate017",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.108199982510996e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.871799986474798e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.023600005595654e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 8.561899994674604e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.47079999048583e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 5.4132000059325946e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.288500003392983e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0030889370000295457
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00038271799985523103
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.009300410999912856
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.301999989475007e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006134560001100908
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.700100016132637e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006604579998565896
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00011926999991374032
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0016600179999386455
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.361699997294636e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0016584659999807627
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.001356719999876077
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.0017018309999912162
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate018",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.831800017906062e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.021000000240747e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.485699992073933e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.8588000052186544e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 4.4205999984114897e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.1863000029043178e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.187400003909715e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 6.317599991234601e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.0005331750001005275
+          },
+          "completion": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.013257190999865998
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.247999992112454e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.947000004700385e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.027100016581244e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0006372430000283202
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00012256600007276575
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0016436240000530233
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.475300003534358e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013815679999424901
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 8.10019998880307e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0013223569999354368
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate019",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.1838000040806946e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.6063999964899267e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.9580000020578154e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.344099991409166e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 0,
+            "states": 0,
+            "seconds": 3.7746999851151486e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 4.0941999941424e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.414099996414734e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_and_goal_match",
+            "steps": 2,
+            "states": 0,
+            "seconds": 0.0028394500000104017
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00010597000004963775
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 7,
+            "states": 0,
+            "seconds": 0.005975077999892164
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 9.994100014409923e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.263000007791561e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 5.140700000083598e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0004309110001941008
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.8653000021658954e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0011475339999833523
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.780800001455646e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.001226233000124921
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 7.692599979236547e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.001232372000004034
+          }
+        }
+      }
+    },
+    {
+      "id": "candidate020",
+      "obligations": {
+        "zero_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.165800012538966e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.5612999959557783e-05
+          }
+        },
+        "neg_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.039100008412788e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 3.0255999945438816e-05
+          }
+        },
+        "add_independent": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 0.00017331100002593303
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 4.079199993611837e-05
+          }
+        },
+        "addition_commutative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.897900000993104e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.4162000070427894e-05
+          }
+        },
+        "addition_associative": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.935499982319016e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 9,
+            "states": 0,
+            "seconds": 0.003946482999936052
+          }
+        },
+        "left_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.5309000142879086e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 1.082600010704482e-05
+          }
+        },
+        "right_identity": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 3.532300002007105e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "direct_goal_match",
+            "steps": 1,
+            "states": 0,
+            "seconds": 2.937399995062151e-05
+          }
+        },
+        "left_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.5838999994884944e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 4,
+            "states": 0,
+            "seconds": 0.001042274999917936
+          }
+        },
+        "right_inverse": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 6.084200003897422e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0009392689999003778
+          }
+        },
+        "recover_source": {
+          "source_only": {
+            "status": "unknown",
+            "method": "unknown",
+            "steps": null,
+            "states": 1,
+            "seconds": 4.52079998467525e-05
+          },
+          "completion": {
+            "status": "trace",
+            "method": "normal_form",
+            "steps": 3,
+            "states": 0,
+            "seconds": 0.0010574670000096376
+          }
+        }
+      }
+    }
+  ],
+  "lemma_traces": [
+    {
+      "id": 0,
+      "lhs": "(v0,(v1,(v2,(v0,v1))))",
+      "rhs": "v2",
+      "steps": 0
+    },
+    {
+      "id": 1,
+      "lhs": "(v0,((v1,(v2,v0)),v1))",
+      "rhs": "v2",
+      "steps": 2
+    },
+    {
+      "id": 2,
+      "lhs": "((v0,(v1,v2)),(v0,v1))",
+      "rhs": "v2",
+      "steps": 2
+    },
+    {
+      "id": 3,
+      "lhs": "((v0,v1),(v2,v1))",
+      "rhs": "(v0,v2)",
+      "steps": 2
+    },
+    {
+      "id": 4,
+      "lhs": "(v0,(v1,(v2,v0)))",
+      "rhs": "(v2,v1)",
+      "steps": 2
+    },
+    {
+      "id": 5,
+      "lhs": "(v0,(v0,v1))",
+      "rhs": "v1",
+      "steps": 2
+    },
+    {
+      "id": 6,
+      "lhs": "(v0,(v1,v1))",
+      "rhs": "v0",
+      "steps": 2
+    },
+    {
+      "id": 7,
+      "lhs": "(v0,v0)",
+      "rhs": "(v1,v1)",
+      "steps": 2
+    },
+    {
+      "id": 8,
+      "lhs": "((v0,(v1,v2)),v0)",
+      "rhs": "(v2,v1)",
+      "steps": 2
+    },
+    {
+      "id": 9,
+      "lhs": "((v0,(v1,v2)),v2)",
+      "rhs": "(v0,v1)",
+      "steps": 2
+    },
+    {
+      "id": 10,
+      "lhs": "(v0,(v1,v2))",
+      "rhs": "(v2,(v1,v0))",
+      "steps": 2
+    },
+    {
+      "id": 11,
+      "lhs": "((v0,v1),(v0,v2))",
+      "rhs": "(v2,v1)",
+      "steps": 2
+    },
+    {
+      "id": 12,
+      "lhs": "((v0,v1),((v2,v1),v2))",
+      "rhs": "v0",
+      "steps": 3
+    },
+    {
+      "id": 13,
+      "lhs": "((v0,((v1,v2),v1)),v2)",
+      "rhs": "v0",
+      "steps": 3
+    },
+    {
+      "id": 14,
+      "lhs": "((v0,v0),((v1,v2),v1))",
+      "rhs": "v2",
+      "steps": 2
+    },
+    {
+      "id": 15,
+      "lhs": "((v0,v0),(v1,v2))",
+      "rhs": "(v2,v1)",
+      "steps": 3
+    },
+    {
+      "id": 16,
+      "lhs": "((v0,v1),v2)",
+      "rhs": "((v0,v2),v1)",
+      "steps": 2
+    },
+    {
+      "id": 17,
+      "lhs": "((v0,v0),v1)",
+      "rhs": "((v2,v2),v1)",
+      "steps": 4
+    },
+    {
+      "id": 18,
+      "lhs": "((v0,(v1,v2)),(v2,v1))",
+      "rhs": "v0",
+      "steps": 2
+    },
+    {
+      "id": 19,
+      "lhs": "((v0,v1),v0)",
+      "rhs": "((v2,v2),v1)",
+      "steps": 4
+    },
+    {
+      "id": 20,
+      "lhs": "((v0,v1),v0)",
+      "rhs": "((v2,v1),v2)",
+      "steps": 3
+    },
+    {
+      "id": 21,
+      "lhs": "((v0,((v0,v1),v2)),v1)",
+      "rhs": "v2",
+      "steps": 2
+    },
+    {
+      "id": 22,
+      "lhs": "(((v0,((v0,v1),v2)),(v2,v3)),v1)",
+      "rhs": "v3",
+      "steps": 8
+    },
+    {
+      "id": 23,
+      "lhs": "((v0,((v0,v1),v2)),v3)",
+      "rhs": "(v1,(v3,v2))",
+      "steps": 5
+    },
+    {
+      "id": 24,
+      "lhs": "(((v0,(v1,v2)),(v2,v3)),v0)",
+      "rhs": "(v3,v1)",
+      "steps": 7
+    },
+    {
+      "id": 25,
+      "lhs": "((v0,(v1,v2)),v3)",
+      "rhs": "((v0,(v3,v2)),v1)",
+      "steps": 4
+    },
+    {
+      "id": 26,
+      "lhs": "(((v0,(v1,v2)),v3),v2)",
+      "rhs": "((v0,v1),v3)",
+      "steps": 7
+    },
+    {
+      "id": 27,
+      "lhs": "((v0,((v1,v2),v1)),v3)",
+      "rhs": "(v0,(v3,v2))",
+      "steps": 4
+    },
+    {
+      "id": 28,
+      "lhs": "(v0,((v0,(v1,v2)),v3))",
+      "rhs": "(v1,(v2,v3))",
+      "steps": 4
+    },
+    {
+      "id": 29,
+      "lhs": "((v0,((v1,v2),v3)),v2)",
+      "rhs": "(v0,(v1,v3))",
+      "steps": 5
+    },
+    {
+      "id": 30,
+      "lhs": "(v0,((v1,v2),v1))",
+      "rhs": "(v0,((v3,v3),v2))",
+      "steps": 4
+    },
+    {
+      "id": 31,
+      "lhs": "(((v0,v1),v2),v0)",
+      "rhs": "(((v3,v1),v3),v2)",
+      "steps": 6
+    },
+    {
+      "id": 32,
+      "lhs": "(v0,((v1,v1),v2))",
+      "rhs": "(v3,((v3,v0),v2))",
+      "steps": 4
+    },
+    {
+      "id": 33,
+      "lhs": "(v0,((v1,v1),v2))",
+      "rhs": "(v0,((v3,v3),v2))",
+      "steps": 4
+    },
+    {
+      "id": 34,
+      "lhs": "(((v0,v1),v0),v2)",
+      "rhs": "(((v3,v1),v3),v2)",
+      "steps": 6
+    },
+    {
+      "id": 35,
+      "lhs": "((v0,((v1,v1),v2)),v3)",
+      "rhs": "(v0,(v3,v2))",
+      "steps": 4
+    },
+    {
+      "id": 36,
+      "lhs": "((v0,((v1,v2),v3)),(v2,(v1,v3)))",
+      "rhs": "v0",
+      "steps": 3
+    },
+    {
+      "id": 37,
+      "lhs": "(v0,((v0,v1),v2))",
+      "rhs": "(v3,((v3,v1),v2))",
+      "steps": 4
+    },
+    {
+      "id": 38,
+      "lhs": "(v0,((v1,v2),v1))",
+      "rhs": "(v3,((v3,v0),v2))",
+      "steps": 3
+    },
+    {
+      "id": 39,
+      "lhs": "(v0,((v1,v2),v3))",
+      "rhs": "(v2,((v1,v0),v3))",
+      "steps": 4
+    },
+    {
+      "id": 40,
+      "lhs": "(((v0,(((v1,v2),v1),v3)),v2),v0)",
+      "rhs": "v3",
+      "steps": 9
+    },
+    {
+      "id": 41,
+      "lhs": "(((v0,v0),v1),v2)",
+      "rhs": "(((v3,v3),v1),v2)",
+      "steps": 6
+    },
+    {
+      "id": 42,
+      "lhs": "(((v0,(((v0,v1),v2),v3)),v1),v2)",
+      "rhs": "v3",
+      "steps": 2
+    },
+    {
+      "id": 43,
+      "lhs": "(((v0,(v1,v2)),v3),v0)",
+      "rhs": "((v2,v1),v3)",
+      "steps": 7
+    },
+    {
+      "id": 44,
+      "lhs": "(((v0,v1),v0),v2)",
+      "rhs": "(((v3,v3),v1),v2)",
+      "steps": 8
+    },
+    {
+      "id": 45,
+      "lhs": "(((v0,v1),v2),v0)",
+      "rhs": "(((v3,v3),v1),v2)",
+      "steps": 8
+    },
+    {
+      "id": 46,
+      "lhs": "((v0,(((v0,v1),v2),v3)),v1)",
+      "rhs": "(v4,((v4,v2),v3))",
+      "steps": 3
+    },
+    {
+      "id": 47,
+      "lhs": "(((v0,((v1,v2),v3)),v4),v2)",
+      "rhs": "((v0,(v4,v3)),v1)",
+      "steps": 8
+    },
+    {
+      "id": 48,
+      "lhs": "(((v0,((v1,v2),v3)),(v2,(v4,v3))),v4)",
+      "rhs": "(v0,v1)",
+      "steps": 4
+    },
+    {
+      "id": 49,
+      "lhs": "((v0,((v1,v2),v3)),v4)",
+      "rhs": "((v0,((v4,v2),v3)),v1)",
+      "steps": 8
+    }
+  ],
+  "lean": {
+    "exit": 0,
+    "stdout": "'rule_0' does not depend on any axioms\n'candidate_0_zero_independent' does not depend on any axioms\n'candidate_0_neg_independent' does not depend on any axioms\n'candidate_0_add_independent' does not depend on any axioms\n'candidate_0_addition_commutative' does not depend on any axioms\n'candidate_0_addition_associative' does not depend on any axioms\n'candidate_0_left_identity' does not depend on any axioms\n'candidate_0_right_identity' does not depend on any axioms\n'candidate_0_left_inverse' does not depend on any axioms\n'candidate_0_right_inverse' does not depend on any axioms\n'candidate_0_recover_source' does not depend on any axioms\n'candidate_1_zero_independent' does not depend on any axioms\n'candidate_1_neg_independent' does not depend on any axioms\n'candidate_1_add_independent' does not depend on any axioms\n'candidate_1_addition_commutative' does not depend on any axioms\n'candidate_1_addition_associative' does not depend on any axioms\n'candidate_1_left_identity' does not depend on any axioms\n'candidate_1_right_identity' does not depend on any axioms\n'candidate_1_left_inverse' does not depend on any axioms\n'candidate_1_right_inverse' does not depend on any axioms\n'candidate_1_recover_source' does not depend on any axioms\n'candidate_2_zero_independent' does not depend on any axioms\n'candidate_2_neg_independent' does not depend on any axioms\n'candidate_2_add_independent' does not depend on any axioms\n'candidate_2_addition_commutative' does not depend on any axioms\n'candidate_2_addition_associative' does not depend on any axioms\n'candidate_2_left_identity' does not depend on any axioms\n'candidate_2_right_identity' does not depend on any axioms\n'candidate_2_left_inverse' does not depend on any axioms\n'candidate_2_right_inverse' does not depend on any axioms\n'candidate_2_recover_source' does not depend on any axioms\n'candidate_3_zero_independent' does not depend on any axioms\n'candidate_3_neg_independent' does not depend on any axioms\n'candidate_3_add_independent' does not depend on any axioms\n'candidate_3_addition_commutative' does not depend on any axioms\n'candidate_3_addition_associative' does not depend on any axioms\n'candidate_3_left_identity' does not depend on any axioms\n'candidate_3_right_identity' does not depend on any axioms\n'candidate_3_left_inverse' does not depend on any axioms\n'candidate_3_right_inverse' does not depend on any axioms\n'candidate_3_recover_source' does not depend on any axioms\n'candidate_4_zero_independent' does not depend on any axioms\n'candidate_4_neg_independent' does not depend on any axioms\n'candidate_4_add_independent' does not depend on any axioms\n'candidate_4_addition_commutative' does not depend on any axioms\n'candidate_4_left_identity' does not depend on any axioms\n'candidate_4_right_identity' does not depend on any axioms\n'candidate_4_left_inverse' does not depend on any axioms\n'candidate_4_right_inverse' does not depend on any axioms\n'candidate_4_recover_source' does not depend on any axioms\n'candidate_5_zero_independent' does not depend on any axioms\n'candidate_5_neg_independent' does not depend on any axioms\n'candidate_5_add_independent' does not depend on any axioms\n'candidate_5_addition_commutative' does not depend on any axioms\n'candidate_5_left_identity' does not depend on any axioms\n'candidate_5_right_identity' does not depend on any axioms\n'candidate_5_left_inverse' does not depend on any axioms\n'candidate_5_right_inverse' does not depend on any axioms\n'candidate_5_recover_source' does not depend on any axioms\n'candidate_6_zero_independent' does not depend on any axioms\n'candidate_6_neg_independent' does not depend on any axioms\n'candidate_6_add_independent' does not depend on any axioms\n'candidate_6_addition_commutative' does not depend on any axioms\n'candidate_6_addition_associative' does not depend on any axioms\n'candidate_6_left_identity' does not depend on any axioms\n'candidate_6_right_identity' does not depend on any axioms\n'candidate_6_left_inverse' does not depend on any axioms\n'candidate_6_right_inverse' does not depend on any axioms\n'candidate_6_recover_source' does not depend on any axioms\n'candidate_7_zero_independent' does not depend on any axioms\n'candidate_7_neg_independent' does not depend on any axioms\n'candidate_7_add_independent' does not depend on any axioms\n'candidate_7_addition_commutative' does not depend on any axioms\n'candidate_7_addition_associative' does not depend on any axioms\n'candidate_7_left_identity' does not depend on any axioms\n'candidate_7_right_identity' does not depend on any axioms\n'candidate_7_left_inverse' does not depend on any axioms\n'candidate_7_right_inverse' does not depend on any axioms\n'candidate_7_recover_source' does not depend on any axioms\n'candidate_8_zero_independent' does not depend on any axioms\n'candidate_8_neg_independent' does not depend on any axioms\n'candidate_8_add_independent' does not depend on any axioms\n'candidate_8_addition_commutative' does not depend on any axioms\n'candidate_8_addition_associative' does not depend on any axioms\n'candidate_8_left_identity' does not depend on any axioms\n'candidate_8_right_identity' does not depend on any axioms\n'candidate_8_left_inverse' does not depend on any axioms\n'candidate_8_right_inverse' does not depend on any axioms\n'candidate_8_recover_source' does not depend on any axioms\n'candidate_9_zero_independent' does not depend on any axioms\n'candidate_9_neg_independent' does not depend on any axioms\n'candidate_9_add_independent' does not depend on any axioms\n'candidate_9_addition_commutative' does not depend on any axioms\n'candidate_9_left_identity' does not depend on any axioms\n'candidate_9_right_identity' does not depend on any axioms\n'candidate_9_left_inverse' does not depend on any axioms\n'candidate_9_right_inverse' does not depend on any axioms\n'candidate_9_recover_source' does not depend on any axioms\n'candidate_10_zero_independent' does not depend on any axioms\n'candidate_10_neg_independent' does not depend on any axioms\n'candidate_10_add_independent' does not depend on any axioms\n'candidate_10_addition_commutative' does not depend on any axioms\n'candidate_10_left_identity' does not depend on any axioms\n'candidate_10_right_identity' does not depend on any axioms\n'candidate_10_left_inverse' does not depend on any axioms\n'candidate_10_right_inverse' does not depend on any axioms\n'candidate_10_recover_source' does not depend on any axioms\n'candidate_11_zero_independent' does not depend on any axioms\n'candidate_11_neg_independent' does not depend on any axioms\n'candidate_11_add_independent' does not depend on any axioms\n'candidate_11_addition_commutative' does not depend on any axioms\n'candidate_11_addition_associative' does not depend on any axioms\n'candidate_11_left_identity' does not depend on any axioms\n'candidate_11_right_identity' does not depend on any axioms\n'candidate_11_left_inverse' does not depend on any axioms\n'candidate_11_right_inverse' does not depend on any axioms\n'candidate_11_recover_source' does not depend on any axioms\n'candidate_12_zero_independent' does not depend on any axioms\n'candidate_12_neg_independent' does not depend on any axioms\n'candidate_12_add_independent' does not depend on any axioms\n'candidate_12_addition_commutative' does not depend on any axioms\n'candidate_12_addition_associative' does not depend on any axioms\n'candidate_12_left_identity' does not depend on any axioms\n'candidate_12_right_identity' does not depend on any axioms\n'candidate_12_left_inverse' does not depend on any axioms\n'candidate_12_right_inverse' does not depend on any axioms\n'candidate_12_recover_source' does not depend on any axioms\n'candidate_13_zero_independent' does not depend on any axioms\n'candidate_13_neg_independent' does not depend on any axioms\n'candidate_13_add_independent' does not depend on any axioms\n'candidate_13_addition_commutative' does not depend on any axioms\n'candidate_13_addition_associative' does not depend on any axioms\n'candidate_13_left_identity' does not depend on any axioms\n'candidate_13_right_identity' does not depend on any axioms\n'candidate_13_left_inverse' does not depend on any axioms\n'candidate_13_right_inverse' does not depend on any axioms\n'candidate_13_recover_source' does not depend on any axioms\n'candidate_14_zero_independent' does not depend on any axioms\n'candidate_14_neg_independent' does not depend on any axioms\n'candidate_14_add_independent' does not depend on any axioms\n'candidate_14_addition_commutative' does not depend on any axioms\n'candidate_14_addition_associative' does not depend on any axioms\n'candidate_14_left_identity' does not depend on any axioms\n'candidate_14_right_identity' does not depend on any axioms\n'candidate_14_left_inverse' does not depend on any axioms\n'candidate_14_right_inverse' does not depend on any axioms\n'candidate_14_recover_source' does not depend on any axioms\n'candidate_15_zero_independent' does not depend on any axioms\n'candidate_15_neg_independent' does not depend on any axioms\n'candidate_15_add_independent' does not depend on any axioms\n'candidate_15_addition_commutative' does not depend on any axioms\n'candidate_15_addition_associative' does not depend on any axioms\n'candidate_15_left_identity' does not depend on any axioms\n'candidate_15_right_identity' does not depend on any axioms\n'candidate_15_left_inverse' does not depend on any axioms\n'candidate_15_right_inverse' does not depend on any axioms\n'candidate_15_recover_source' does not depend on any axioms\n'candidate_16_zero_independent' does not depend on any axioms\n'candidate_16_neg_independent' does not depend on any axioms\n'candidate_16_add_independent' does not depend on any axioms\n'candidate_16_addition_commutative' does not depend on any axioms\n'candidate_16_left_identity' does not depend on any axioms\n'candidate_16_right_identity' does not depend on any axioms\n'candidate_16_left_inverse' does not depend on any axioms\n'candidate_16_right_inverse' does not depend on any axioms\n'candidate_16_recover_source' does not depend on any axioms\n'candidate_17_zero_independent' does not depend on any axioms\n'candidate_17_neg_independent' does not depend on any axioms\n'candidate_17_add_independent' does not depend on any axioms\n'candidate_17_addition_commutative' does not depend on any axioms\n'candidate_17_left_identity' does not depend on any axioms\n'candidate_17_right_identity' does not depend on any axioms\n'candidate_17_left_inverse' does not depend on any axioms\n'candidate_17_right_inverse' does not depend on any axioms\n'candidate_17_recover_source' does not depend on any axioms\n'candidate_18_zero_independent' does not depend on any axioms\n'candidate_18_neg_independent' does not depend on any axioms\n'candidate_18_add_independent' does not depend on any axioms\n'candidate_18_addition_commutative' does not depend on any axioms\n'candidate_18_addition_associative' does not depend on any axioms\n'candidate_18_left_identity' does not depend on any axioms\n'candidate_18_right_identity' does not depend on any axioms\n'candidate_18_left_inverse' does not depend on any axioms\n'candidate_18_right_inverse' does not depend on any axioms\n'candidate_18_recover_source' does not depend on any axioms\n'candidate_19_zero_independent' does not depend on any axioms\n'candidate_19_neg_independent' does not depend on any axioms\n'candidate_19_add_independent' does not depend on any axioms\n'candidate_19_addition_commutative' does not depend on any axioms\n'candidate_19_addition_associative' does not depend on any axioms\n'candidate_19_left_identity' does not depend on any axioms\n'candidate_19_right_identity' does not depend on any axioms\n'candidate_19_left_inverse' does not depend on any axioms\n'candidate_19_right_inverse' does not depend on any axioms\n'candidate_19_recover_source' does not depend on any axioms\n",
+    "stderr": ""
+  }
+}
