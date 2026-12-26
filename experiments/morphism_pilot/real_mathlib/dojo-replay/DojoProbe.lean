@@ -55,7 +55,7 @@ def features : TacticM (Array Int) := do
 def bank : Array String := #["intro", "constructor", "left", "right", "assumption",
     "rfl", "symm", "contradiction", "casesm _ ∧ _", "casesm _ ∨ _",
     "simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_compl_iff] at *",
-    "simp only [mul_assoc, mul_one, one_mul] at *"]
+    "simp only [mul_assoc, mul_one, one_mul] at *", "apply_assumption", "simp", "omega", "solve_by_elim"]
 
 def tryAction (action : String) : TacticM Bool := do
   match Parser.runParserCategory (← getEnv) `tactic action with
