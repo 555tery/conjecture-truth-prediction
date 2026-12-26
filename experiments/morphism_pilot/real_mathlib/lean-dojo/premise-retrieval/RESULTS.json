@@ -1,0 +1,33 @@
+{
+  "files": 5674,
+  "premises": 180973,
+  "stats": {
+    "selected": 256,
+    "unmapped_provenance": 26,
+    "mapped_gold": 429,
+    "inaccessible_gold": 0,
+    "evaluated": 183,
+    "gold": 429,
+    "hit@1": 15,
+    "any@1": 15,
+    "hit@8": 46,
+    "any@8": 42,
+    "hit@16": 55,
+    "any@16": 47,
+    "hit@32": 69,
+    "any@32": 57,
+    "hit@64": 88,
+    "any@64": 68,
+    "hit@100": 96,
+    "any@100": 72,
+    "no_annotated_premise": 71,
+    "no_accessible_gold": 2
+  },
+  "method": "Untrained BM25 on printed state vs corpus declaration code/name, global document idf; filter candidates by transitive imports and prior same-file end position; annotate positives by location as ReProver common.py; index excludes empty/mutual/ill-formed entries as ReProver. Deterministic 256 test rows, zero-label queries excluded and reported; recall of observed premises not actual proof utility. No training, no source proof or gold provenance in ranking features. Rank scored nonzero overlaps only.",
+  "run": 51908686424,
+  "artifact": 17896258993,
+  "sha256": "9c1b8e16b8e7394f570b0f22811af2cac1396a01aa02812fe17c6c33b1fe774e",
+  "source": "Zenodo 12740403 CC-BY 2.0 (MD5 pinned), test sample artifact17895710764 (SHA256 pinned), exact mathlib commit29dcec074de168ac2bf835a77ef68bbe069194c5",
+  "reference": "https://github.com/lean-dojo/ReProver/blob/main/common.py",
+  "limitations": "Code/name tokenization, no learned semantic embedding. This is a new untrained baseline for observed annotated premise retrieval, not an official ReProver leaderboard score, nor proof utility. Source provenance unresolved when no containing declaration located; queries with no mapped accessible positive reported separately. Ties deterministic. Full per-domain and per-query rows archived in CI artifact."
+}

@@ -1,0 +1,30 @@
+name: LeanDojo premise lexical baseline
+on:
+  push:
+    branches: [research/dojo-premise-retrieval-audit]
+    paths: ['.github/workflows/dojo-premise-retrieval.yml','experiments/morphism_pilot/real_mathlib/lean-dojo/premise-retrieval/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          D=/tmp/dojo-retrieval
+          mkdir -p "$D"
+          curl -fL --retry 2 --max-time 240 https://zenodo.org/records/12740403/files/leandojo_benchmark_4.tar.gz -o "$D/source.tar.gz"
+          echo '25e1ee60cd8925b9d2e8673ddcc34b4c  '$D/source.tar.gz | md5sum -c -
+          gh api /repos/$GITHUB_REPOSITORY/actions/artifacts/17895710764/zip > "$D/sample.zip"
+          echo '386fd43c665f995dacf998a1c5bce338eda2c1b4ec92d9ffaaa10e10bdaaceb8  '$D/sample.zip | sha256sum -c -
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/premise-retrieval/retrieve.py "$D/source.tar.gz" "$D/sample.zip" "$D/out"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: premise-retrieval-audit
+          path: /tmp/dojo-retrieval/out/
