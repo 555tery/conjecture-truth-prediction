@@ -1,0 +1,3 @@
+# Frozen tie and feature collision diagnostics
+
+Isolated, replayable snapshot from commit `d75ec855cb7f628a5a830567f136ddd88647a50a` (CI [51898224140](https://github.com/555tery/conjecture-truth-prediction/actions/runs/51898224140)). Preserve fixtures and original runner semantics; this mode 4 is deterministic side match, not the distinct learned typed tier mode. The workflow snapshot documents exact artifact inputs and run commands; it is not an automatically triggered workflow. Use this directory in place of runner to replay. The intentionally selected diagnostic probes are not representative of arbitrary Lean proofs.

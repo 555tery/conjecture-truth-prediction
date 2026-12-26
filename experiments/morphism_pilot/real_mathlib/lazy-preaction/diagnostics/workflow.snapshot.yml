@@ -1,0 +1,62 @@
+name: Tie diagnostic preaction search
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "Training artifact ID for weights; blank = zero residual smoke"
+        type: string
+        default: '17868458157'
+      sha256:
+        description: "Exact weights artifact ZIP SHA256"
+        type: string
+        default: '9f6e6b2d88bb1e0104ff1f2a991d8462c7ab3f0e781df9a2cbb0a6a567b2aa15'
+  push:
+    branches: [research/tie-diagnostic-20261226]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/lazy-preaction/runner/**'
+      - '.github/workflows/lazy-preaction.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lazy-preaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          lint: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '17868458157' }}
+          ARTIFACT_SHA: ${{ inputs.sha256 || '9f6e6b2d88bb1e0104ff1f2a991d8462c7ab3f0e781df9a2cbb0a6a567b2aa15' }}
+        run: |
+          set -euo pipefail
+          D=/tmp/lazy-preaction
+          mkdir -p "$D"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+          P=real_mathlib/lazy-preaction/runner
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > "$D/input.zip"
+          echo "$ARTIFACT_SHA  $D/input.zip" | sha256sum -c -
+          for label in weights applicability_weights; do
+            unzip -p "$D/input.zip" "$label.json" > "$D/$label.json"
+            for cohort in TieDiagnostic CollisionDiagnostic; do
+              python3 "$P/render.py" "$D/$label.json" "$P/$cohort.tail.lean" > "$D/Run.lean"
+              lake env lean "$D/Run.lean" | tee "$D/$cohort-$label.log"
+              true
+            done
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tie-diagnostic-search
+          path: /tmp/lazy-preaction/
