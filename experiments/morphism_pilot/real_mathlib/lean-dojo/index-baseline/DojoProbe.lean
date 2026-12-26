@@ -62,7 +62,7 @@ def tryAction (action : String) : TacticM Bool := do
   | .error _ => return false
   | .ok stx =>
     try
-      evalTactic stx
+      withoutRecover <| evalTactic stx
       return true
     catch _ => return false
 
@@ -87,9 +87,9 @@ def allCertified (roots : List MVarId) : TacticM Bool := do
   return true
 
 
-def withinBudget (x : TacticM Bool) : TacticM Bool :=
+def withinBudget (remaining : Nat) (x : TacticM Bool) : TacticM Bool :=
   Core.withCurrHeartbeats <| monadMap (m := CoreM)
-    (withReader fun ctx => { ctx with maxHeartbeats := 50000000 }) x
+    (withReader fun ctx => { ctx with maxHeartbeats := remaining }) x
 
 def stock (roots : List MVarId) (count : IO.Ref Nat) : TacticM (Bool × Nat) := do
   let origin ← Tactic.saveState
@@ -110,6 +110,18 @@ def stock (roots : List MVarId) (count : IO.Ref Nat) : TacticM (Bool × Nat) := 
           if (← tryAction b) && (← allCertified roots) then return (true, attempts)
   origin.restore
   return (false, attempts)
+
+def prepareIndex (roots : List MVarId) : TacticM Unit := do
+  let initial ← Tactic.saveState
+  for g in roots do
+    initial.restore
+    g.withContext do
+      discard <| Lean.Meta.LibrarySearch.librarySearchSymm Lean.Meta.LibrarySearch.libSearchFindDecls g
+    initial.restore
+    let (_,g') ← g.intros
+    g'.withContext do
+      discard <| Lean.Meta.LibrarySearch.librarySearchSymm Lean.Meta.LibrarySearch.libSearchFindDecls g'
+  initial.restore
 
 def exactSearch (roots : List MVarId) : TacticM Bool := do
   for _ in [:roots.length] do
@@ -153,6 +165,14 @@ elab "dojo_probe " id:str : tactic => do
   for g in roots do
     printed := printed ++ [toString (← ppGoal g)]
   IO.println s!"DOJO_STATE {id.getString} {(Json.str (String.intercalate "\n\n" printed)).compress}"
+  let prepH ← IO.getNumHeartbeats
+  let prepT ← IO.monoMsNow
+  let prepOk ← try
+    prepareIndex roots
+    pure true
+    catch _ => pure false
+  orig.restore
+  IO.println s!"DOJO_PREP {id.getString} {prepOk} {(← IO.getNumHeartbeats) - prepH} {(← IO.monoMsNow) - prepT}"
   for m in [0,1,2] do
     orig.restore
     let h ← IO.getNumHeartbeats
@@ -161,7 +181,7 @@ elab "dojo_probe " id:str : tactic => do
     let found ← IO.mkRef (0 : Nat)
     let timeout ← IO.mkRef false
     let ok ← try
-      withinBudget do
+      withinBudget 50000000 do
         if m == 0 then
           let (r,n) ← stock roots count
           count.set n

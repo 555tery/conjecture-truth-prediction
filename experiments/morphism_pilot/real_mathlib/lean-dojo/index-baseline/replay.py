@@ -77,10 +77,12 @@ for path in modules:
         if result.returncode:
             print(path, log[:12000], flush=True)
             status.append(dict(path=path,returncode=result.returncode));continue
-        states={}; emitted=collections.defaultdict(list)
+        states={}; preparation={}; emitted=collections.defaultdict(list)
         for l in result.stdout.splitlines():
             if l.startswith("DOJO_STATE "):
                 _,sid,s=l.split(" ",2);states[sid]=json.loads(s)
+            elif l.startswith("DOJO_PREP "):
+                _,sid,ok,hb,ms=l.split();preparation[sid]=dict(prep_ok=ok=="true",prep_hb=int(hb),prep_ms=int(ms))
             elif l.startswith("DOJO_INDEX "):
                 _,sid,m,ok,n,k,hb,ms,to=l.split()
                 emitted[sid].append(dict(mode=int(m),solved=ok=="true",attempts=int(n),retrieved=int(k),hb=int(hb),ms=int(ms),timeout=to=="true"))
@@ -92,7 +94,7 @@ for path in modules:
             norm=lambda s:" ".join(s.split())
             if norm(states[sid])!=norm(r.get("state_before","")): continue
             for row in emitted[sid]:
-                rows.append(dict(row,state_id=sid,theorem_id=r.get("full_name"),family=r.get("domain",path.split("/")[1]),split=r.get("split","train"),path=path))
+                rows.append(dict(row,**preparation.get(sid,{}),state_id=sid,theorem_id=r.get("full_name"),family=r.get("domain",path.split("/")[1]),split=r.get("split","train"),path=path))
         status.append(dict(path=path,returncode=0,probes=len(states),exact_matched=len({r["state_id"] for r in rows if r["path"]==path})))
     except subprocess.TimeoutExpired:status.append(dict(path=path,timeout=True))
     finally:f.write_text(original)
