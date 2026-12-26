@@ -208,4 +208,32 @@ theorem infinite_witness {k : ℕ} (w : Transfer.Word (Fin k)) (n : ℕ)
 #print axioms global_bijection
 #print axioms infinite_witness
 
+
+theorem conditional_end_to_end {k : ℕ} (w : Transfer.Word (Fin k)) (n : ℕ)
+    (burn : Transfer.FiniteGroupPremise.{u} w n)
+    (exponent : ∀ g : G, g ^ n = 1) (a : Fin k → G)
+    (bad : Transfer.eval a w ≠ 1) :
+    (∀ (X : Type u) [Finite X] (S : X → Equiv.Perm X),
+       Transfer.ExponentEquations S n → ∀ b : Fin k → X, ∀ x : X,
+       Transfer.eval (fun i => S (b i)) w x = x) ∧
+    (∀ x y z : G × G, F (F x y) z = F (F x z) (F y z)) ∧
+    Function.Bijective (fun p : (G × G) × (G × G) => r p.1 p.2) ∧
+    (∀ x y : G × G, F ((R y) x) y = x ∧ (R y) (F x y) = x) ∧
+    Transfer.ExponentEquations (R : G × G → Equiv.Perm (G × G)) n ∧
+    (∃ b : Fin k → G × G, ∃ x : G × G,
+       Transfer.eval (fun i => R (b i)) w x ≠ x) := by
+  refine ⟨?_, rack, global_bijection, inverse_right_translation, ?_, ?_⟩
+  · intro X inst S E b x
+    rw [Transfer.finite_transfer w n burn S E b]
+    rfl
+  · exact (infinite_witness w n exponent a bad).1
+  · obtain ⟨b,hb⟩ := (infinite_witness w n exponent a bad).2
+    refine ⟨b, ?_⟩
+    by_contra! h
+    apply hb
+    apply Equiv.ext
+    exact h
+
+#print axioms conditional_end_to_end
+
 end BlindSynth
