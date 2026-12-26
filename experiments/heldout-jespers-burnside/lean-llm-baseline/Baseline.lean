@@ -219,18 +219,57 @@ theorem witnessFailure {G : Type*} [Group G] (w : Word Nat) (f : Nat → G)
   change Sum.inr ((eval f w)*1) = Sum.inr 1 at hh
   exact bad (by simpa using hh)
 
+-- Fixed syntax (words in countably many variable names), independently of X.
+def EquationSchema {X : Type*} (n : Nat) (P : RackSolution X) : Prop :=
+  ∀ (w : Word Nat) (f : Nat → X) (x : X), powerTerm P f w n x = x
+
+theorem eval_relabel {I J H : Type*} [Group H] (g : I → H)
+    (f : J → I) (w : Word J) :
+    eval g (w.map (fun p => (f p.1, p.2))) = eval (fun i => g (f i)) w := by
+  induction w with
+  | nil => rfl
+  | cons p w ih => simp [eval, ih]
+
+-- Any signed tuple of actual elements is a valuation of a finite word in Nat labels.
+theorem realize {X : Type*} (l : Word X) (default : X) :
+    ∃ (f : Nat → X) (w : Word Nat), w.map (fun p => (f p.1, p.2)) = l := by
+  induction l with
+  | nil => exact ⟨fun _ => default, [], rfl⟩
+  | cons p l ih =>
+    obtain ⟨f, w, hw⟩ := ih
+    let f' : Nat → X := fun i => match i with
+      | 0 => p.1
+      | j+1 => f j
+    refine ⟨f', (0, p.2) :: w.map (fun q => (q.1+1, q.2)), ?_⟩
+    simp [f', List.map_map, Function.comp_def, hw]
+
+theorem class_iff_schema {X : Type*} (n : Nat) (P : RackSolution X) :
+    ClassLaw n P ↔ EquationSchema n P := by
+  constructor
+  · intro hc w f x
+    have h := hc (w.map (fun p => (f p.1, p.2))) x
+    rw [powerTerm_eq_eval, eval_relabel] at h
+    rw [powerTerm_eq_eval]
+    exact h
+  · intro hs l x
+    obtain ⟨f, w, hw⟩ := realize l x
+    have h := hs w f x
+    rw [powerTerm_eq_eval] at h
+    rw [powerTerm_eq_eval, ← hw, eval_relabel]
+    exact h
+
 theorem conditionalTransfer (n : Nat) (_hn : 0 < n) (w : Word Nat)
     (premise : ∀ (H : Type u) [Group H] [Finite H], (∀ h : H, h^n=1) →
       ∀ f : Nat → H, eval f w = 1)
     (G : Type u) [Group G] (hexp : ∀ g : G, g^n=1)
     (f : Nat → G) (bad : eval f w ≠ 1) :
-    (∀ (X : Type u) [Finite X] (P : RackSolution X), ClassLaw n P → TargetLaw P w)
+    (∀ (X : Type u) [Finite X] (P : RackSolution X), EquationSchema n P → TargetLaw P w)
     ∧ (∃ (X : Type u) (P : RackSolution X),
-      Nonempty X ∧ ClassLaw n P ∧ ¬ TargetLaw P w) := by
+      Nonempty X ∧ EquationSchema n P ∧ ¬ TargetLaw P w) := by
   constructor
   · intro X _ P hc
-    exact finiteTransfer n w premise P hc
-  · exact ⟨G ⊕ G, witnessRack G, ⟨Sum.inr 1⟩, witnessClass n hexp, witnessFailure w f bad⟩
+    exact finiteTransfer n w premise P ((class_iff_schema n P).mpr hc)
+  · exact ⟨G ⊕ G, witnessRack G, ⟨Sum.inr 1⟩, (class_iff_schema n _).mp (witnessClass n hexp), witnessFailure w f bad⟩
 
 #print axioms BlindBaseline.conditionalTransfer
 #print axioms BlindBaseline.braid
