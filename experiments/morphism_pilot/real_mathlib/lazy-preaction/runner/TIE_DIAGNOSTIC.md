@@ -1,0 +1,7 @@
+# Prospectively frozen exact-priority tie diagnostic (26 Dec 2026)
+
+These 12 new fixture statements were written after inspecting the original learned residual results, but before fitting the expanded models or testing the proposed safe ranker. They are a targeted diagnostic, not a random sample or a generalization benchmark. No fixture is taken from the two old cohorts or the 16 original training roots. The six domains (Finset, LinearMap, Polynomial, Matrix, OrderIso, products) should be embargoed from new training for this test. Do not revise statements based on performance. Technical compile errors in the gold proof may be corrected with explicit logs, never silently replace a statement.
+
+The bank is unchanged: some goals deliberately require Mathlib rules absent from it, generating bounded unknown controls. Iff has no positive constructor priority in the current symbolic score. Exact ties are otherwise almost all score-zero actions. This cohort probes whether learned ordering in those tied fallback strata has headroom. For each search, report kernel-certified solved count, attempts, rejections, heartbeat, actual tie selections, and which results were unchanged. Compare fixed baseline, old residual, and safe residual, with exact same budgets. Also report whether negated findings are caused by grammar limits or poor rank. These are authored fixtures using genuine Mathlib constructions, not independently selected Mathlib theorems and not the Jespers/Burnside benchmark.
+
+Initial compile/test status: NOT YET VERIFIED.
