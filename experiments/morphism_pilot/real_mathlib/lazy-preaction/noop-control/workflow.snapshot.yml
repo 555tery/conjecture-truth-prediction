@@ -1,0 +1,52 @@
+name: Lazy exact no-op control
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "Training artifact ID for weights; blank = zero residual smoke"
+        type: string
+        default: '17868458157'
+      sha256:
+        description: "Exact weights artifact ZIP SHA256"
+        type: string
+        default: '9f6e6b2d88bb1e0104ff1f2a991d8462c7ab3f0e781df9a2cbb0a6a567b2aa15'
+  push:
+    branches: [research/lazy-noop-control]
+    paths:
+      - '**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lazy-preaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          lint: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - run: |
+          set -euo pipefail
+          D=/tmp/lazy-preaction
+          mkdir -p "$D"
+          P=real_mathlib/lazy-preaction/runner
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+          for cohort in ExistingHard NewRoots; do
+            cat "$P/Features.lean" "$P/NoopSearch.tail.lean" "$P/$cohort.tail.lean" > "$D/Run.lean"
+            lake env lean "$D/Run.lean" | tee "$D/$cohort.log"
+            python3 "$P/evaluate_noop.py" "$D/$cohort.log" | tee "$D/$cohort.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lazy-preaction-search
+          path: /tmp/lazy-preaction/
