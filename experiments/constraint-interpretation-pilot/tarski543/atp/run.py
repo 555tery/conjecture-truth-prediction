@@ -209,8 +209,17 @@ def execute(cmd, timeout):
         return 127, str(e), round(time.monotonic() - st, 4)
 
 
+def e_proof_status(code, log):
+    match = re.search(r"SZS status (Unsatisfiable|Theorem)\b", log)
+    if code == 0 and match:
+        return "PROVED_EXTERNAL"
+    if "[TIMEOUT]" in log or re.search(r"SZS status (ResourceOut|Timeout|MemoryOut|GaveUp|Satisfiable|CounterSatisfiable|Unknown)\b", log):
+        return "UNKNOWN"
+    return "TOOL_ERROR"
+
+
 def axiom_audit(log, name):
-    lines = [l for l in log.splitlines() if name + "'" in l and "axioms:" in l]
+    lines = [l for l in log.splitlines() if ("'" + name + "'") in l and ("axioms:" in l or "does not depend on any axioms" in l)]
     if len(lines) != 1:
         return False
     m = re.search(r"axioms:\s*\[([^]]*)\]", lines[0])
@@ -237,7 +246,7 @@ def main():
     ver_code, version, _ = execute([args.eprover, "--version"], 5)
     lean_code, lean_version, _ = execute([args.lean, "--version"], 5)
     if ver_code:
-        print("ATP unavailable; all E attempts will be UNKNOWN")
+        print("ATP unavailable; execution failures will be TOOL_ERROR")
     if lean_code:
         print("Lean unavailable; external proofs cannot receive kernel status")
     results, traces, certified_bodies = [], {}, []
@@ -254,7 +263,7 @@ def main():
             code, transcript, elapsed = execute([args.eprover, "--auto", "--tstp-format",
                                                  "--proof-object=1", "--cpu-limit=" + str(args.budget),
                                                  str(pfile)], args.budget + 5)
-            entry = {"candidate": cid, "obligation": label, "status": "UNKNOWN",
+            entry = {"candidate": cid, "obligation": label, "status": e_proof_status(code, transcript),
                      "e_exit": code, "e_seconds": elapsed, "proof_units": None}
             trace = {"input": problem, "e_output": transcript}
             baseline = lean_file([proof_body(name + "_direct", eq, [], args.heartbeats)])
@@ -265,7 +274,7 @@ def main():
                                       else "UNKNOWN"), direct_lean_seconds=ltime)
             trace["direct_lean"] = llog
             tmp.unlink()
-            if code == 0 and re.search(r"SZS status (Unsatisfiable|Theorem)\b", transcript):
+            if entry["status"] == "PROVED_EXTERNAL":
                 entry["status"] = "PROVED_EXTERNAL"
                 try:
                     units = positive_units(transcript)
@@ -315,7 +324,7 @@ def main():
               "negative_control": {"expected_failure": ccode != 0, "log": clog},
               "results": results,
               "status_counts": {s: sum(r["status"] == s for r in results)
-                                for s in ("LEAN_CERTIFIED", "PROVED_EXTERNAL", "UNKNOWN")},
+                                for s in ("LEAN_CERTIFIED", "PROVED_EXTERNAL", "UNKNOWN", "TOOL_ERROR")},
               "direct_lean_certified": sum(r["direct_lean"] == "LEAN_CERTIFIED" for r in results)}
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     (out / "traces.json").write_text(json.dumps(traces, indent=2) + "\n")
