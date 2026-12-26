@@ -1,0 +1,163 @@
+{
+  "run": 51908482632,
+  "commit": "5e9043735f05b7726416aad03f0af1c3c80da44f",
+  "input_artifact": 17896806074,
+  "artifact": {
+    "id": 17896099932,
+    "sha256": "842b74b30837650944a141de43ee0b24dda28d4743766d3f11c8d59019e27ff7"
+  },
+  "results": {
+    "scope": "fixed-pool offline first-witness schedule evaluation only (not online proof search)",
+    "features": "anonymized structural goal/context and candidate features; fixed action category and origin; no declaration IDs",
+    "splits": {
+      "train": {
+        "states": 12,
+        "actions": 417,
+        "bounded": 5,
+        "applicable": 48,
+        "families": [
+          "MeasureTheory",
+          "Probability"
+        ],
+        "typed_rows": 417
+      },
+      "valid": {
+        "states": 12,
+        "actions": 380,
+        "bounded": 10,
+        "applicable": 75,
+        "families": [
+          "Combinatorics",
+          "Geometry"
+        ],
+        "typed_rows": 380
+      },
+      "test": {
+        "states": 6,
+        "actions": 205,
+        "bounded": 0,
+        "applicable": 34,
+        "families": [
+          "NumberTheory"
+        ],
+        "typed_rows": 205
+      }
+    },
+    "applicable": {
+      "train_pairs": 305,
+      "train_informative_states": 11,
+      "test": {
+        "NumberTheory": {
+          "states": 6,
+          "candidates": 205,
+          "generation_hb": 49217004,
+          "baseline": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101771048,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55726201,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 65020987,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 93903579,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101771048,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60580564
+          },
+          "learned": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101771048,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 56819923,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 65443035,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 100391633,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101771048,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60580564
+          },
+          "states_with_ties": 6,
+          "states_with_informative_bounded_tie": 0
+        }
+      }
+    },
+    "bounded": {
+      "train_pairs": 42,
+      "train_informative_states": 2,
+      "test": {
+        "NumberTheory": {
+          "states": 6,
+          "candidates": 205,
+          "generation_hb": 49217004,
+          "baseline": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101771048,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55726201,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 65020987,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 93903579,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101771048,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60580564
+          },
+          "learned": {
+            "attempts": 205,
+            "first_applicable": 2,
+            "first_bounded": 0,
+            "witness_in_pool": 0,
+            "offline_hb": 101771048,
+            "witness_at_8": 0,
+            "attempts_at_8": 48,
+            "offline_hb_at_8": 55755750,
+            "witness_at_16": 0,
+            "attempts_at_16": 96,
+            "offline_hb_at_16": 66616607,
+            "witness_at_32": 0,
+            "attempts_at_32": 177,
+            "offline_hb_at_32": 95756193,
+            "witness_at_64": 0,
+            "attempts_at_64": 205,
+            "offline_hb_at_64": 101771048,
+            "direct_witness_in_pool": 0,
+            "direct_attempts": 205,
+            "direct_cost": 60580564
+          },
+          "states_with_ties": 6,
+          "states_with_informative_bounded_tie": 0
+        }
+      }
+    },
+    "source_sha256": "c170d53493d1648c7dfeb5d5070d2955d209586331da3edb43952b591fce2bed"
+  },
+  "limitation": "Technical replay losses (30/42 accepted). Six retained test states have no bounded witness; no meaningful proof-ranking advantage measurable. Do not select hyperparameters on this diagnostic."
+}

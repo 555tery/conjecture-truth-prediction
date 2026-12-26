@@ -1,0 +1,31 @@
+name: Strict holdout prior rank confirmation
+on:
+  push:
+    branches: [research/typed-candidate-rank]
+    paths: [".github/workflows/typed-rank-strict.yml","experiments/morphism_pilot/real_mathlib/lean-dojo/rank/typed_rank.py","experiments/morphism_pilot/real_mathlib/lean-dojo/rank/test_typed_rank.py"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          D=/tmp/typed-rank
+          mkdir -p "$D"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17896295882/zip" > "$D/input.zip"
+          echo "7c9e6b4cd4ff904ed4b5679b10969fc878201e520eb1c1033909a59ddbd03f92  $D/input.zip" | sha256sum -c -
+          unzip -q "$D/input.zip" -d "$D"
+          cd experiments/morphism_pilot/real_mathlib/lean-dojo/rank
+          python3 -m unittest test_typed_rank
+          ROWS="$(find "$D" -name rows.jsonl | head -1)"
+          python3 rank.py "$ROWS" "$D/typed-rank-results.json"
+          cat "$D/typed-rank-results.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: strict-prior-rank-results
+          path: /tmp/typed-rank/typed-rank-results.json
