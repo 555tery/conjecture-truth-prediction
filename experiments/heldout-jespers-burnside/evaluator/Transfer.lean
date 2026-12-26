@@ -189,10 +189,7 @@ theorem model_failure {G : Type u} [Group G] (m : Representation G)
         exact congrArg m.action (m.anchor_label (f i))
       _ = m.action (wordEval f w.toWord) := wordEval_map m.action f w.toWord
       _ = m.action (w.eval v) := by
-        rw [GroupTerm.word_eval]
-        congr 2
-        funext i
-        exact hf i
+        rw [GroupTerm.word_eval, show (fun i : Fin 2 => f i.val) = v from funext hf]
   intro h
   apply bad
   apply m.faithful
