@@ -1,0 +1,35 @@
+name: LeanDojo actual counterfactual pilot ranking
+on:
+  push:
+    branches: [research/dojo-counterfactual-ranking]
+    paths: [".github/workflows/leandojo-counterfactual-evaluate.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: download verified replay
+        run: |
+          set -euo pipefail
+          gh api /repos/$GITHUB_REPOSITORY/actions/artifacts/17895217273/zip > /tmp/replay.zip
+          echo 'eda577b0600e479e0459696ca059f8552104c5fce5621a24b0415dc7ddb869fe  /tmp/replay.zip' | sha256sum -c -
+          mkdir /tmp/dojo-replay
+          unzip -q /tmp/replay.zip -d /tmp/dojo-replay
+          find /tmp/dojo-replay -type f
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: fit and evaluate
+        run: |
+          set -euo pipefail
+          P="$(find /tmp/dojo-replay -name rows.jsonl)"
+          test -f "$P"
+          python3 experiments/morphism_pilot/real_mathlib/leandojo/rank/rank.py "$P" /tmp/rank-results.json
+          cat /tmp/rank-results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-counterfactual-rank-pilot
+          path: /tmp/rank-results.json
