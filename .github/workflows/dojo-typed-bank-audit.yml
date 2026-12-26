@@ -12,11 +12,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17896343128/zip" > /tmp/a.zip
-          echo "050fda3aa176d9a4bb1bb7ff8b2923ec3bb29c3fdecebcd63812833de4c47375  /tmp/a.zip" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17895858886/zip" > /tmp/a.zip
+          echo "6ec4c73759501c4fb11a0fe55f741608eae569b0ee56bc1df14adee82b0c4148  /tmp/a.zip" | sha256sum -c -
           mkdir /tmp/a
           unzip -q /tmp/a.zip -d /tmp/a
-          grep -E -i 'error:|failed|heartbeat|recursion depth' /tmp/a/results/*Separation*log | head -n 60 || true
+          grep -E -i 'error:|failed|heartbeat|recursion depth' /tmp/a/results/*IsolatedZeros*log /tmp/a/results/*Topology_Basic*log | head -n 60 || true
           python experiments/morphism_pilot/real_mathlib/lean-dojo/typed-bank/summary.py /tmp/a/results
         env:
           GH_TOKEN: ${{ github.token }}
