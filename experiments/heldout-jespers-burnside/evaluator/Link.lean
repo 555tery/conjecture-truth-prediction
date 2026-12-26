@@ -41,12 +41,14 @@ def candidateLawful (G : Type u) [Group G] : IsYBE (candidateOps G) where
 def candidateAction (G : Type u) [Group G] : G →* Equiv.Perm (G × G) where
   toFun g := fiberPerm (candidateOps G) (candidateLawful G) (BlindSynth.sec g)
   map_one' := by
-    ext x
+    apply Equiv.ext
+    intro x
     change BlindSynth.F x (BlindSynth.sec (1 : G)⁻¹) = x
     rw [inv_one, BlindSynth.unit]
   map_mul' := by
     intro g h
-    ext x
+    apply Equiv.ext
+    intro x
     change BlindSynth.F x (BlindSynth.sec (g*h)⁻¹) =
       BlindSynth.F (BlindSynth.F x (BlindSynth.sec h⁻¹)) (BlindSynth.sec g⁻¹)
     rw [BlindSynth.action, mul_inv_rev]
@@ -61,7 +63,8 @@ def candidateRepresentation (G : Type u) [Group G] : Representation G where
   action := candidateAction G
   fiber_action := by
     intro a
-    ext x
+    apply Equiv.ext
+    intro x
     rfl
   faithful := by
     intro g h heq
