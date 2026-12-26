@@ -22,7 +22,7 @@ jobs:
         pilot: [endomap, boolean, free-object]
     env:
       PILOT_DIR: experiments/constraint-interpretation-pilot/${{ matrix.pilot }}
-      EVIDENCE_DIR: ${{ runner.temp }}/constraint-interpretation-${{ matrix.pilot }}
+      EVIDENCE_DIR: /tmp/constraint-interpretation-${{ matrix.pilot }}
       LEAN_TOOLCHAIN: leanprover/lean4:v4.37.0
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -78,7 +78,7 @@ jobs:
           for path in paths:
               key = str(path)
               negative = key in explicit or bool(re.search(r"corrupt|invalid", path.stem, re.I))
-              src = path.read_text()
+              src = re.sub(r"/-.*?-/|--[^\n]*", "", path.read_text(), flags=re.S)
               proc = subprocess.run(["lean", "+" + toolchain, key], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
               log = proc.stdout
               logfile = out / (key.replace("/", "__") + ".log")
