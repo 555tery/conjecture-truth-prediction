@@ -1,0 +1,165 @@
+{
+  "ci": 51905482919,
+  "artifact": 17895088739,
+  "artifact_sha256": "e62ad6a518cf2eea2a2a5dc64418fcb64b0d1bc14f1d49464bb5dfc647340a84",
+  "license_verified_from_zenodo_metadata": {
+    "v10": "CC BY 2.0",
+    "v3": "CC BY 4.0"
+  },
+  "results": {
+    "train->train": {
+      "names": {
+        "source_unique": 3395,
+        "target_unique": 3118,
+        "intersection": 561
+      },
+      "name_path": {
+        "source_unique": 3395,
+        "target_unique": 3118,
+        "intersection": 404
+      },
+      "state": {
+        "source_unique": 6140,
+        "target_unique": 5648,
+        "intersection": 142
+      }
+    },
+    "train->validation": {
+      "names": {
+        "source_unique": 3395,
+        "target_unique": 1026,
+        "intersection": 282
+      },
+      "name_path": {
+        "source_unique": 3395,
+        "target_unique": 1026,
+        "intersection": 228
+      },
+      "state": {
+        "source_unique": 6140,
+        "target_unique": 1738,
+        "intersection": 65
+      }
+    },
+    "train->test": {
+      "names": {
+        "source_unique": 3395,
+        "target_unique": 912,
+        "intersection": 241
+      },
+      "name_path": {
+        "source_unique": 3395,
+        "target_unique": 912,
+        "intersection": 223
+      },
+      "state": {
+        "source_unique": 6140,
+        "target_unique": 1749,
+        "intersection": 60
+      }
+    },
+    "validation->train": {
+      "names": {
+        "source_unique": 948,
+        "target_unique": 3118,
+        "intersection": 197
+      },
+      "name_path": {
+        "source_unique": 948,
+        "target_unique": 3118,
+        "intersection": 165
+      },
+      "state": {
+        "source_unique": 1741,
+        "target_unique": 5648,
+        "intersection": 47
+      }
+    },
+    "validation->validation": {
+      "names": {
+        "source_unique": 948,
+        "target_unique": 1026,
+        "intersection": 53
+      },
+      "name_path": {
+        "source_unique": 948,
+        "target_unique": 1026,
+        "intersection": 40
+      },
+      "state": {
+        "source_unique": 1741,
+        "target_unique": 1738,
+        "intersection": 23
+      }
+    },
+    "validation->test": {
+      "names": {
+        "source_unique": 948,
+        "target_unique": 912,
+        "intersection": 68
+      },
+      "name_path": {
+        "source_unique": 948,
+        "target_unique": 912,
+        "intersection": 50
+      },
+      "state": {
+        "source_unique": 1741,
+        "target_unique": 1749,
+        "intersection": 13
+      }
+    },
+    "test->train": {
+      "names": {
+        "source_unique": 626,
+        "target_unique": 3118,
+        "intersection": 176
+      },
+      "name_path": {
+        "source_unique": 626,
+        "target_unique": 3118,
+        "intersection": 153
+      },
+      "state": {
+        "source_unique": 1166,
+        "target_unique": 5648,
+        "intersection": 75
+      }
+    },
+    "test->validation": {
+      "names": {
+        "source_unique": 626,
+        "target_unique": 1026,
+        "intersection": 31
+      },
+      "name_path": {
+        "source_unique": 626,
+        "target_unique": 1026,
+        "intersection": 31
+      },
+      "state": {
+        "source_unique": 1166,
+        "target_unique": 1738,
+        "intersection": 24
+      }
+    },
+    "test->test": {
+      "names": {
+        "source_unique": 626,
+        "target_unique": 912,
+        "intersection": 44
+      },
+      "name_path": {
+        "source_unique": 626,
+        "target_unique": 912,
+        "intersection": 44
+      },
+      "state": {
+        "source_unique": 1166,
+        "target_unique": 1749,
+        "intersection": 27
+      }
+    }
+  },
+  "interpretation": "Overlap measured on exact full name, exact full name+path and whitespace-normalized state string sets; each is separate diagnostic, not semantic equivalence. V10 train overlaps v3 test 241 theorem names (223 name/path), 60 normalized states. Cross-version mixture must be grouped by theorem identity, related aliases and domains BEFORE splitting; exact dedup alone insufficient."
+}
