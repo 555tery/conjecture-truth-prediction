@@ -1,0 +1,30 @@
+name: LeanDojo cross-version leakage audit
+on:
+  push:
+    branches: [research/dojo-data-v3-20261226]
+    paths: ['experiments/morphism_pilot/real_mathlib/lean-dojo/overlap.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dojo
+          for id in 17895710764 17895507075; do
+            curl -fL --retry 2 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/555tery/conjecture-truth-prediction/actions/artifacts/$id/zip" -o "/tmp/dojo/$id.zip"
+          done
+          echo '386fd43c665f995dacf998a1c5bce338eda2c1b4ec92d9ffaaa10e10bdaaceb8  /tmp/dojo/17895710764.zip' | sha256sum -c -
+          echo 'f0781a2cc0eb43ffa33697cf901e570f90a351bd293355694bc2fa99db0e8fc0  /tmp/dojo/17895507075.zip' | sha256sum -c -
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/overlap.py /tmp/dojo/17895710764.zip /tmp/dojo/17895507075.zip /tmp/dojo/results.json
+          curl -fL --max-time 30 https://zenodo.org/api/records/12740403 | python3 -c 'import json,sys; m=json.load(sys.stdin)["metadata"]; print("V10_LICENSE_METADATA",json.dumps(m.get("rights",m.get("license"))))' || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-cross-version-overlap
+          path: /tmp/dojo/results.json
