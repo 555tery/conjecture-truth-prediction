@@ -1,0 +1,839 @@
+{
+  "status": "PARTIAL",
+  "full_target_closed": false,
+  "scope": "candidate-conditioned verification only; no search for witnesses",
+  "frozen_synth_commit": "a58126101688102cb3be0d2c8584fbc5684e8c1f",
+  "synth_sha256": "ffecc44746a7a4e7c44842be94b18461fb107610511b15c4e5b9da82b34f3367",
+  "synth_stats": [
+    {
+      "d": 1,
+      "words": 53,
+      "pool_sizes": [
+        13
+      ],
+      "tested": 13,
+      "rack": 3,
+      "action": 2,
+      "faithful": 0,
+      "winners": []
+    },
+    {
+      "d": 2,
+      "words": 457,
+      "pool_sizes": [
+        49,
+        49
+      ],
+      "tested": 2401,
+      "rack": 29,
+      "action": 10,
+      "faithful": 4,
+      "winners": [
+        {
+          "f": [
+            [
+              1,
+              4
+            ],
+            [
+              -4,
+              2,
+              4
+            ]
+          ],
+          "c": 1,
+          "obs": [
+            [
+              3
+            ],
+            []
+          ]
+        },
+        {
+          "f": [
+            [
+              -4,
+              1
+            ],
+            [
+              -4,
+              2,
+              4
+            ]
+          ],
+          "c": 1,
+          "obs": [
+            [
+              -3
+            ],
+            []
+          ]
+        },
+        {
+          "f": [
+            [
+              -3,
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "c": 0,
+          "obs": [
+            [],
+            [
+              3
+            ]
+          ]
+        },
+        {
+          "f": [
+            [
+              -3,
+              1,
+              3
+            ],
+            [
+              -3,
+              2
+            ]
+          ],
+          "c": 0,
+          "obs": [
+            [],
+            [
+              -3
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "synth_seconds": 0.037720548000038434,
+  "e_version": {
+    "exit": 0,
+    "seconds": 0.0026794240000072023,
+    "output": "E 3.2.5 Puttabong Moondrop (69a471a3f67fbd0e9686e497131291f452c2176c)\n",
+    "szs": "NO_STATUS"
+  },
+  "cpu_limit_seconds": 5,
+  "obligations": [
+    {
+      "candidate": 0,
+      "name": "rack",
+      "formula": "![A,B,C,D,E,F]:((m(m(A,D),F)=m(m(A,F),m(m(i(F),D),F))&m(m(i(F),m(m(i(D),B),D)),F)=m(m(i(m(m(i(F),D),F)),m(m(i(F),B),F)),m(m(i(F),D),F))))",
+      "normalization": true,
+      "normalization_seconds": 4.27669999680802e-05,
+      "exit": 0,
+      "seconds": 0.0054771900000787355,
+      "szs": "Theorem",
+      "proof_sha256": "14ba2fa7a24a64535d02ee8b63388bb12e0b777c0eadd107a3afc10581736d7b",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "unit",
+      "formula": "![A,B]:((m(A,e)=A&m(m(i(e),B),e)=B))",
+      "normalization": true,
+      "normalization_seconds": 1.5009999970061472e-05,
+      "exit": 0,
+      "seconds": 0.0037085899999738103,
+      "szs": "Theorem",
+      "proof_sha256": "bdc503112f5ce999c1d8b92b9744f389a3e8e0a3265bea90ff45e68ac69ccd09",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "label",
+      "formula": "![A,B,C,D]:((m(A,D)=m(A,D)&m(m(i(D),B),D)=m(m(i(D),B),D)))",
+      "normalization": true,
+      "normalization_seconds": 1.5676000089115405e-05,
+      "exit": 0,
+      "seconds": 0.002749507999965317,
+      "szs": "Theorem",
+      "proof_sha256": "d59e77195e778b4140c5df6939a574b8a3500cfc3a635a76166ac4a213db6a8d",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "sec_label",
+      "formula": "![G]:((G=G))",
+      "normalization": true,
+      "normalization_seconds": 4.4170000137455645e-06,
+      "exit": 0,
+      "seconds": 0.0037169789999325076,
+      "szs": "Theorem",
+      "proof_sha256": "a37e88f153804948c7e27f536ae232587907b0269ec1d011eb2d084c57a15aca",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "action",
+      "formula": "![A,B,G,H]:((m(m(A,G),H)=m(A,m(G,H))&m(m(i(H),m(m(i(G),B),G)),H)=m(m(i(m(G,H)),B),m(G,H))))",
+      "normalization": true,
+      "normalization_seconds": 2.7187999990019307e-05,
+      "exit": 0,
+      "seconds": 0.0028872860000319633,
+      "szs": "Theorem",
+      "proof_sha256": "b01a8020e1b1fde20fefec3a8af8f9619506aeb8eeb4a444c15e08a1af61ca5c",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "witness_observation",
+      "formula": "![G]:((m(e,G)=G))",
+      "normalization": true,
+      "normalization_seconds": 6.521000045722758e-06,
+      "exit": 0,
+      "seconds": 0.003157043000101112,
+      "szs": "Theorem",
+      "proof_sha256": "9a0806d128779ad0f3564497b4bd72b63053bd41a8911c1bcde2f6061507283e",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "inverse_action",
+      "formula": "![A,B,G]:((m(m(A,G),i(G))=A&m(m(i(i(G)),m(m(i(G),B),G)),i(G))=B))",
+      "normalization": true,
+      "normalization_seconds": 2.3965999957908934e-05,
+      "exit": 0,
+      "seconds": 0.003466978000005838,
+      "szs": "Theorem",
+      "proof_sha256": "5c0cd13da309255d25b3220ef13d3d97a87bc81dfc4b73dcc7437864c2349748",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "right_translation_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(A,D),i(D))=A&m(m(i(i(D)),m(m(i(D),B),D)),i(D))=B)&(m(m(A,i(D)),D)=A&m(m(i(D),m(m(i(i(D)),B),i(D))),D)=B))",
+      "normalization": true,
+      "normalization_seconds": 0.00013054500004727743,
+      "exit": 0,
+      "seconds": 0.003081141000052412,
+      "szs": "Theorem",
+      "proof_sha256": "42c23be268061918ada5f4efea4962532695b2b03a1d3d4de40862da3f5ad3d6",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "joint_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(A,D),i(D))=A&m(m(i(i(D)),m(m(i(D),B),D)),i(D))=B&C=C&D=D)&(A=A&B=B&m(m(C,i(B)),B)=C&m(m(i(B),m(m(i(i(B)),D),i(B))),B)=D))",
+      "normalization": true,
+      "normalization_seconds": 3.707999997004663e-05,
+      "exit": 0,
+      "seconds": 0.002870465000000877,
+      "szs": "Theorem",
+      "proof_sha256": "3ac98877ed37a1821ef21ebe2f3407d024c953ec868d34116f518f5337b462f6",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "faithful_action",
+      "formula": "![G,H]:((![A,B]:((m(A,G)=m(A,H)&m(m(i(G),B),G)=m(m(i(H),B),H)))=>G=H))",
+      "normalization": null,
+      "normalization_seconds": 8.409999736613827e-07,
+      "exit": 0,
+      "seconds": 0.0038056590000223878,
+      "szs": "Theorem",
+      "proof_sha256": "1223497d5c298381bcfda32e4e009add59c6323ab8f63f3b8eee30becfb1f375",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 0,
+      "name": "ybe",
+      "formula": "![A,B,C,D,E,F]:((E=E&F=F&m(C,F)=m(C,F)&m(m(i(F),D),F)=m(m(i(F),D),F)&m(m(A,D),F)=m(m(A,F),m(m(i(F),D),F))&m(m(i(F),m(m(i(D),B),D)),F)=m(m(i(m(m(i(F),D),F)),m(m(i(F),B),F)),m(m(i(F),D),F))))",
+      "normalization": true,
+      "normalization_seconds": 0.00025986599996485893,
+      "exit": 0,
+      "seconds": 0.002765305999901102,
+      "szs": "Theorem",
+      "proof_sha256": "5f62521117fabdad332474bca4b0614655d1a8013c0886a3579da9900d1e9085",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "rack",
+      "formula": "![A,B,C,D,E,F]:((m(i(F),m(i(D),A))=m(i(m(m(i(F),D),F)),m(i(F),A))&m(m(i(F),m(m(i(D),B),D)),F)=m(m(i(m(m(i(F),D),F)),m(m(i(F),B),F)),m(m(i(F),D),F))))",
+      "normalization": true,
+      "normalization_seconds": 3.71789999462635e-05,
+      "exit": 0,
+      "seconds": 0.003812751999930697,
+      "szs": "Theorem",
+      "proof_sha256": "0da312a38fb87ec155a7f218384bbd518de95c1380324cc8bc79d59e5ebf9fd0",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "unit",
+      "formula": "![A,B]:((m(i(e),A)=A&m(m(i(e),B),e)=B))",
+      "normalization": true,
+      "normalization_seconds": 1.705399995444168e-05,
+      "exit": 0,
+      "seconds": 0.003103837000026033,
+      "szs": "Theorem",
+      "proof_sha256": "89666c72ff1583eb9e5bbb75e3a97c16e3cc36c1ece158ce1a774c6ede47750c",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "label",
+      "formula": "![A,B,C,D]:((m(i(D),A)=m(i(D),A)&m(m(i(D),B),D)=m(m(i(D),B),D)))",
+      "normalization": true,
+      "normalization_seconds": 2.1457999991980614e-05,
+      "exit": 0,
+      "seconds": 0.002524031999996623,
+      "szs": "Theorem",
+      "proof_sha256": "759b986d9618191a80727cc89b2da387ffe7ce1da365bbced9c4036ab4e506e0",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "sec_label",
+      "formula": "![G]:((G=G))",
+      "normalization": true,
+      "normalization_seconds": 4.5169999793870375e-06,
+      "exit": 0,
+      "seconds": 0.006163660999959575,
+      "szs": "Theorem",
+      "proof_sha256": "ea2210da64ec797bcd98d2cf364424e04ef443d268fc05fcda390f2380487c6e",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "action",
+      "formula": "![A,B,G,H]:((m(i(H),m(i(G),A))=m(i(m(G,H)),A)&m(m(i(H),m(m(i(G),B),G)),H)=m(m(i(m(G,H)),B),m(G,H))))",
+      "normalization": true,
+      "normalization_seconds": 4.0902999899117276e-05,
+      "exit": 0,
+      "seconds": 0.002924281999980849,
+      "szs": "Theorem",
+      "proof_sha256": "284f16cf0612d2a4ead0d934189e25e41db6322262c8ab4f3d19ebf3c230ff21",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "witness_observation",
+      "formula": "![G]:((m(i(G),e)=i(G)))",
+      "normalization": true,
+      "normalization_seconds": 1.2262000041118881e-05,
+      "exit": 0,
+      "seconds": 0.002783286999942902,
+      "szs": "Theorem",
+      "proof_sha256": "779a3b701b910f365b2445b7c9f37729026e49d4bd6bc8d927940c867ee16022",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "inverse_action",
+      "formula": "![A,B,G]:((m(i(i(G)),m(i(G),A))=A&m(m(i(i(G)),m(m(i(G),B),G)),i(G))=B))",
+      "normalization": true,
+      "normalization_seconds": 2.7681000005941314e-05,
+      "exit": 0,
+      "seconds": 0.0025924650000206384,
+      "szs": "Theorem",
+      "proof_sha256": "e39f5c804f2ae1cb984ccb75070ca6902154823123523225819c998bd5f61c40",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "right_translation_inverse_both",
+      "formula": "![A,B,C,D]:((m(i(i(D)),m(i(D),A))=A&m(m(i(i(D)),m(m(i(D),B),D)),i(D))=B)&(m(i(D),m(i(i(D)),A))=A&m(m(i(D),m(m(i(i(D)),B),i(D))),D)=B))",
+      "normalization": true,
+      "normalization_seconds": 3.929700005755876e-05,
+      "exit": 0,
+      "seconds": 0.0028049310000142214,
+      "szs": "Theorem",
+      "proof_sha256": "c6ac099539805d8d1cd3450ac7b659930a3dfcc344bd7814d6e14517562de6a5",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "joint_inverse_both",
+      "formula": "![A,B,C,D]:((m(i(i(D)),m(i(D),A))=A&m(m(i(i(D)),m(m(i(D),B),D)),i(D))=B&C=C&D=D)&(A=A&B=B&m(i(B),m(i(i(B)),C))=C&m(m(i(B),m(m(i(i(B)),D),i(B))),B)=D))",
+      "normalization": true,
+      "normalization_seconds": 4.2746000076476776e-05,
+      "exit": 0,
+      "seconds": 0.0033670090000441633,
+      "szs": "Theorem",
+      "proof_sha256": "ff1a704129ccbc9195c8be6f0eabc0d183b7fd47e3c45f258cb4a431b374a71f",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "faithful_action",
+      "formula": "![G,H]:((![A,B]:((m(i(G),A)=m(i(H),A)&m(m(i(G),B),G)=m(m(i(H),B),H)))=>G=H))",
+      "normalization": null,
+      "normalization_seconds": 1.147000034507073e-06,
+      "exit": 0,
+      "seconds": 0.005127787999981592,
+      "szs": "Theorem",
+      "proof_sha256": "5ae04c3b0ffa598ada41808665258a2566688a8c5a8188ea8361c7a63784a5ce",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "ybe",
+      "formula": "![A,B,C,D,E,F]:((E=E&F=F&m(i(F),C)=m(i(F),C)&m(m(i(F),D),F)=m(m(i(F),D),F)&m(i(F),m(i(D),A))=m(i(m(m(i(F),D),F)),m(i(F),A))&m(m(i(F),m(m(i(D),B),D)),F)=m(m(i(m(m(i(F),D),F)),m(m(i(F),B),F)),m(m(i(F),D),F))))",
+      "normalization": true,
+      "normalization_seconds": 8.236300004682562e-05,
+      "exit": 0,
+      "seconds": 0.0035122509999609974,
+      "szs": "Theorem",
+      "proof_sha256": "f2aeca8f69a0c07dfbfa3c8072d2f8bbbf98e35b93c9d2c582684ba977fceaf3",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "rack",
+      "formula": "![A,B,C,D,E,F]:((m(m(i(E),m(m(i(C),A),C)),E)=m(m(i(m(m(i(E),C),E)),m(m(i(E),A),E)),m(m(i(E),C),E))&m(m(B,C),E)=m(m(B,E),m(m(i(E),C),E))))",
+      "normalization": true,
+      "normalization_seconds": 3.1613000032848504e-05,
+      "exit": 0,
+      "seconds": 0.0032098630000518824,
+      "szs": "Theorem",
+      "proof_sha256": "960d2dff171d95b77b98b77b864eea5b168a9f8b24be8c6c55359313f2e1296c",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "unit",
+      "formula": "![A,B]:((m(m(i(e),A),e)=A&m(B,e)=B))",
+      "normalization": true,
+      "normalization_seconds": 1.3016999901083182e-05,
+      "exit": 0,
+      "seconds": 0.004180237000014131,
+      "szs": "Theorem",
+      "proof_sha256": "d1cc6c7170469d29ae9c7e43b0217aa62ed33f2d8d0af9007006d4b3e933c64f",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "label",
+      "formula": "![A,B,C,D]:((m(m(i(C),A),C)=m(m(i(C),A),C)&m(B,C)=m(B,C)))",
+      "normalization": true,
+      "normalization_seconds": 0.00015936600004806678,
+      "exit": 0,
+      "seconds": 0.0024936550000802526,
+      "szs": "Theorem",
+      "proof_sha256": "f2ba9bb6e0c5ca9db06177214a70855a77feef0c6da3b991256de3e7be86d9c4",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "sec_label",
+      "formula": "![G]:((G=G))",
+      "normalization": true,
+      "normalization_seconds": 4.416000024320965e-06,
+      "exit": 0,
+      "seconds": 0.0025347490000058315,
+      "szs": "Theorem",
+      "proof_sha256": "364ebedada8c5ea55ab51fe62848216727d1c56d2cdbfb380558585743f8507d",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "action",
+      "formula": "![A,B,G,H]:((m(m(i(H),m(m(i(G),A),G)),H)=m(m(i(m(G,H)),A),m(G,H))&m(m(B,G),H)=m(B,m(G,H))))",
+      "normalization": true,
+      "normalization_seconds": 0.00012620000006791088,
+      "exit": 0,
+      "seconds": 0.002826467999966553,
+      "szs": "Theorem",
+      "proof_sha256": "67611f1e8ed4fdfd6a604bd897e1d5110fb2c1a28d2e9cbada8184ad3affebfa",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "witness_observation",
+      "formula": "![G]:((m(e,G)=G))",
+      "normalization": true,
+      "normalization_seconds": 9.196999940286332e-06,
+      "exit": 0,
+      "seconds": 0.004456415000049674,
+      "szs": "Theorem",
+      "proof_sha256": "f7c12ed1ed0eb1a76f9e97a1d9571c7b5a0818faec0289db24358659124cd6fb",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "inverse_action",
+      "formula": "![A,B,G]:((m(m(i(i(G)),m(m(i(G),A),G)),i(G))=A&m(m(B,G),i(G))=B))",
+      "normalization": true,
+      "normalization_seconds": 2.5368000024172943e-05,
+      "exit": 0,
+      "seconds": 0.0028273310000486163,
+      "szs": "Theorem",
+      "proof_sha256": "21ac7353a049bbb23bc70fed5f6b081706109816fba3dc02196678a0ed12daa6",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "right_translation_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(i(i(C)),m(m(i(C),A),C)),i(C))=A&m(m(B,C),i(C))=B)&(m(m(i(C),m(m(i(i(C)),A),i(C))),C)=A&m(m(B,i(C)),C)=B))",
+      "normalization": true,
+      "normalization_seconds": 3.724999999121792e-05,
+      "exit": 0,
+      "seconds": 0.003525513999989016,
+      "szs": "Theorem",
+      "proof_sha256": "81e40d040bc37367e4758df51a46d2eca8af29109b541e00302f293233ee3626",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "joint_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(i(i(C)),m(m(i(C),A),C)),i(C))=A&m(m(B,C),i(C))=B&C=C&D=D)&(A=A&B=B&m(m(i(A),m(m(i(i(A)),C),i(A))),A)=C&m(m(D,i(A)),A)=D))",
+      "normalization": true,
+      "normalization_seconds": 3.766899999391171e-05,
+      "exit": 0,
+      "seconds": 0.003265215000055832,
+      "szs": "Theorem",
+      "proof_sha256": "99cede5e8dbd24d3bca0ba9ce87a4d7e49250940439f5590cd9a19ccddd74b9e",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "faithful_action",
+      "formula": "![G,H]:((![A,B]:((m(m(i(G),A),G)=m(m(i(H),A),H)&m(B,G)=m(B,H)))=>G=H))",
+      "normalization": null,
+      "normalization_seconds": 1.151000105892308e-06,
+      "exit": 0,
+      "seconds": 0.0031574430000773646,
+      "szs": "Theorem",
+      "proof_sha256": "1a928cdaf9f8bbce89c6bed1181962d57566af6567b0007eb6ed2c3078fc0503",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "ybe",
+      "formula": "![A,B,C,D,E,F]:((E=E&F=F&m(m(i(E),C),E)=m(m(i(E),C),E)&m(D,E)=m(D,E)&m(m(i(E),m(m(i(C),A),C)),E)=m(m(i(m(m(i(E),C),E)),m(m(i(E),A),E)),m(m(i(E),C),E))&m(m(B,C),E)=m(m(B,E),m(m(i(E),C),E))))",
+      "normalization": true,
+      "normalization_seconds": 4.360100001576939e-05,
+      "exit": 0,
+      "seconds": 0.0031197700000120676,
+      "szs": "Theorem",
+      "proof_sha256": "aa670adf5c355bd7e481e224bf372477d5395d1a5a86a35337a108435b39152c",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "rack",
+      "formula": "![A,B,C,D,E,F]:((m(m(i(E),m(m(i(C),A),C)),E)=m(m(i(m(m(i(E),C),E)),m(m(i(E),A),E)),m(m(i(E),C),E))&m(i(E),m(i(C),B))=m(i(m(m(i(E),C),E)),m(i(E),B))))",
+      "normalization": true,
+      "normalization_seconds": 0.0001428159999932177,
+      "exit": 0,
+      "seconds": 0.0031095030000187762,
+      "szs": "Theorem",
+      "proof_sha256": "83d14b5b74745f59667ec14690c9ff0fa7dfab34bf4be1eba7860e9eb8dd0985",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "unit",
+      "formula": "![A,B]:((m(m(i(e),A),e)=A&m(i(e),B)=B))",
+      "normalization": true,
+      "normalization_seconds": 0.00010311999994883081,
+      "exit": 0,
+      "seconds": 0.003941410000038559,
+      "szs": "Theorem",
+      "proof_sha256": "182b6fdef4cc25750ad87a4580d7cbf76c15d615c692af1484a325bbf0300b0e",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "label",
+      "formula": "![A,B,C,D]:((m(m(i(C),A),C)=m(m(i(C),A),C)&m(i(C),B)=m(i(C),B)))",
+      "normalization": true,
+      "normalization_seconds": 0.0001810370000612238,
+      "exit": 0,
+      "seconds": 0.0031970210000054067,
+      "szs": "Theorem",
+      "proof_sha256": "f2d0de8737e34ad8fba785fb818046896e100fddb4f71371715e023412078f13",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "sec_label",
+      "formula": "![G]:((G=G))",
+      "normalization": true,
+      "normalization_seconds": 5.546000011236174e-06,
+      "exit": 0,
+      "seconds": 0.002821939000000384,
+      "szs": "Theorem",
+      "proof_sha256": "b37d9df565586741428207f9ac284111b39e30db7e1ca0a37f1ac3eaa3dfd40c",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "action",
+      "formula": "![A,B,G,H]:((m(m(i(H),m(m(i(G),A),G)),H)=m(m(i(m(G,H)),A),m(G,H))&m(i(H),m(i(G),B))=m(i(m(G,H)),B)))",
+      "normalization": true,
+      "normalization_seconds": 3.0848000051264535e-05,
+      "exit": 0,
+      "seconds": 0.004799678999916068,
+      "szs": "Theorem",
+      "proof_sha256": "10ecd8f5fda3a280dbe2b36ba5098d1b3e993ec0864838e4cb01b3a2a3ac7289",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "witness_observation",
+      "formula": "![G]:((m(i(G),e)=i(G)))",
+      "normalization": true,
+      "normalization_seconds": 1.1929000038435333e-05,
+      "exit": 0,
+      "seconds": 0.0031725480000659445,
+      "szs": "Theorem",
+      "proof_sha256": "b261be5f3822aa391231d23bdfc22c9244c008744840f528d6754ab8c242a246",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "inverse_action",
+      "formula": "![A,B,G]:((m(m(i(i(G)),m(m(i(G),A),G)),i(G))=A&m(i(i(G)),m(i(G),B))=B))",
+      "normalization": true,
+      "normalization_seconds": 2.899799994793284e-05,
+      "exit": 0,
+      "seconds": 0.0039830260000144335,
+      "szs": "Theorem",
+      "proof_sha256": "0498021b3df19a011bc1cd247764b136bbeaaadfeaa2d1174ee1301d09bf0a8d",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "right_translation_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(i(i(C)),m(m(i(C),A),C)),i(C))=A&m(i(i(C)),m(i(C),B))=B)&(m(m(i(C),m(m(i(i(C)),A),i(C))),C)=A&m(i(C),m(i(i(C)),B))=B))",
+      "normalization": true,
+      "normalization_seconds": 3.727099999650818e-05,
+      "exit": 0,
+      "seconds": 0.0031455109999569686,
+      "szs": "Theorem",
+      "proof_sha256": "625d87a76ace09cb89a4867632c7f094d979f7a342afa44ece530478ece80c0f",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "joint_inverse_both",
+      "formula": "![A,B,C,D]:((m(m(i(i(C)),m(m(i(C),A),C)),i(C))=A&m(i(i(C)),m(i(C),B))=B&C=C&D=D)&(A=A&B=B&m(m(i(A),m(m(i(i(A)),C),i(A))),A)=C&m(i(A),m(i(i(A)),D))=D))",
+      "normalization": true,
+      "normalization_seconds": 3.9169000046967994e-05,
+      "exit": 0,
+      "seconds": 0.002978601999984676,
+      "szs": "Theorem",
+      "proof_sha256": "d402a6c39c2d1c45c43acd97310bc102d21f3612364385397893c6be89859e4d",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "faithful_action",
+      "formula": "![G,H]:((![A,B]:((m(m(i(G),A),G)=m(m(i(H),A),H)&m(i(G),B)=m(i(H),B)))=>G=H))",
+      "normalization": null,
+      "normalization_seconds": 1.3549999948736513e-06,
+      "exit": 0,
+      "seconds": 0.003639897000084602,
+      "szs": "Theorem",
+      "proof_sha256": "44a075693a3bf5de4c6347809551c8b76a90001db9676d4c8a8ff6c02c4d0ffb",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    },
+    {
+      "candidate": 3,
+      "name": "ybe",
+      "formula": "![A,B,C,D,E,F]:((E=E&F=F&m(m(i(E),C),E)=m(m(i(E),C),E)&m(i(E),D)=m(i(E),D)&m(m(i(E),m(m(i(C),A),C)),E)=m(m(i(m(m(i(E),C),E)),m(m(i(E),A),E)),m(m(i(E),C),E))&m(i(E),m(i(C),B))=m(i(m(m(i(E),C),E)),m(i(E),B))))",
+      "normalization": true,
+      "normalization_seconds": 0.00017131900006006617,
+      "exit": 0,
+      "seconds": 0.003940204000059566,
+      "szs": "Theorem",
+      "proof_sha256": "d212e0ad085a837c6db4651d6e55efcc34f286ca55620ea196c6cc6283e864c1",
+      "proof_status_lines": [
+        "# SZS status Theorem",
+        "# SZS output start CNFRefutation",
+        "# SZS output end CNFRefutation"
+      ]
+    }
+  ],
+  "counts": {
+    "Theorem": 44
+  },
+  "total_e_seconds": 0.15072844000042096,
+  "matched_equality_comparison": {
+    "normalization_count": 40,
+    "normalization_seconds": 0.0021282460002112202,
+    "e_count": 40,
+    "e_seconds": 0.134997653000255
+  }
+}
