@@ -126,9 +126,23 @@ jobs:
         if: matrix.arm == 'atp'
         run: |
           set -o pipefail
-          sudo apt-get update
-          sudo apt-get install -y eprover=3.0.03+ds-1
+          base="/tmp/tarski-e-3.2.5"
+          mkdir -p "$base"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://deb.debian.org/debian/pool/main/e/eprover/eprover_3.2.5+ds-1_amd64.deb -o "$base/eprover.deb"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://deb.debian.org/debian/pool/main/p/picosat/picosat_965-3_amd64.deb -o "$base/picosat.deb"
+          printf '%s  %s\n' 3646f4ff5703b1755d2242b9d1599be2da89719329a45a758459424d6b94fbaf "$base/eprover.deb" 498b0a700d70ee5bdd28b28ce8a59c3753575670ba76d65dc62dc4d04029cd44 "$base/picosat.deb" > "$EVIDENCE_DIR/eprover-packages.sha256"
+          sha256sum -c "$EVIDENCE_DIR/eprover-packages.sha256"
+          dpkg-deb -x "$base/eprover.deb" "$base"
+          dpkg-deb -x "$base/picosat.deb" "$base"
+          export LD_LIBRARY_PATH="$base/usr/lib/x86_64-linux-gnu"
+          export PATH="$base/usr/bin:$PATH"
+          echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          echo "$base/usr/bin" >> "$GITHUB_PATH"
           eprover --version | tee "$EVIDENCE_DIR/eprover-version.txt"
+          grep -F 'E 3.2.5' "$EVIDENCE_DIR/eprover-version.txt"
+          printf 'cnf(source,axiom,op(Y,op(Z,op(X,op(Y,Z))))=X).\ncnf(check,negated_conjecture,op(a,op(b,op(c,op(a,b))))!=c).\n' > "$EVIDENCE_DIR/solver-smoke.p"
+          eprover --auto --tstp-format --proof-object=1 --cpu-limit=10 "$EVIDENCE_DIR/solver-smoke.p" | tee "$EVIDENCE_DIR/solver-smoke.log"
+          grep -E 'SZS status (Unsatisfiable|Theorem)' "$EVIDENCE_DIR/solver-smoke.log"
       - name: Execute bounded proof search
         working-directory: ${{ env.PILOT_ROOT }}/${{ matrix.arm }}
         run: |
@@ -266,7 +280,9 @@ jobs:
           elif arm == "atp":
               counts = report["status_counts"]
               assert sum(counts.values()) == len(report["results"]) == 30
-              assert set(counts) <= {"UNKNOWN", "PROVED_EXTERNAL", "LEAN_CERTIFIED"}
+              assert set(counts) <= {"UNKNOWN", "PROVED_EXTERNAL", "LEAN_CERTIFIED", "TOOL_ERROR"}
+              if counts.get("TOOL_ERROR", 0):
+                  failures.append("ATP tool error: " + str(counts["TOOL_ERROR"]))
               assert report["aggregate_lean"]["ok"]
               assert report["candidate_sha256"] == cohort_digest
               expected = {"TarskiATP." + name for name in report["verified_declarations"]}
@@ -283,6 +299,8 @@ jobs:
               assert external["candidate_sha256"] == cohort_digest
               assert len(external["rows"]) == 200 and sum(external["counts"].values()) == 200
               assert external["e_version_exit"] == 0
+              if external["counts"].get("TOOL_ERROR", 0):
+                  failures.append("Full ATP cohort tool error: " + str(external["counts"]["TOOL_ERROR"]))
               metrics["full_external_cohort_no_lean_claim"] = external["counts"]
               status = "PARTIAL" if discovered else ("PROVED_EXTERNAL" if counts.get("PROVED_EXTERNAL", 0) else "UNKNOWN")
               target_complete = False
