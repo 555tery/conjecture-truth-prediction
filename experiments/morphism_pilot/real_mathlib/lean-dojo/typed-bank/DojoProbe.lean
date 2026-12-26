@@ -62,7 +62,7 @@ def tryAction (action : String) : TacticM Bool := do
   | .error _ => return false
   | .ok stx =>
     try
-      evalTactic stx
+      withoutRecover (evalTactic stx)
       return true
     catch _ => return false
 
@@ -192,7 +192,7 @@ elab "dojo_probe " id:str : tactic => do
   let all := static ++ typed
   IO.println s!"DOJO_COUNT {id.getString} {all.size} {gen}"
   for i in [:all.size] do
-    orig.restore
+    orig.restore true
     let c := all[i]!
     let h ← IO.getNumHeartbeats
     let applicable ← boundedAction c.tactic
@@ -203,11 +203,11 @@ elab "dojo_probe " id:str : tactic => do
     if applicable && !closed && !(← getUnsolvedGoals).isEmpty then
       let child ← Tactic.saveState
       for j in [:bank.size] do
-        child.restore
+        child.restore true
         nContinuation := nContinuation + 1
         let ok ← boundedAction bank[j]!
         if ok && (← allCertified roots) then twoStep := true
     let cost := (← IO.getNumHeartbeats) - h
     IO.println s!"DOJO_ROW {id.getString} {i} {String.intercalate "," (c.fs.toList.map toString)} {applicable} {closed} {twoStep} {nContinuation} {cost} {directCost} {c.priority} {c.exactMatch} {(Json.str c.kind).compress} {(Json.str c.origin).compress} {(Json.str c.ty).compress} {(Json.str c.tactic).compress}"
-  orig.restore
+  orig.restore true
 end DojoReplay
