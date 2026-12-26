@@ -1,0 +1,14 @@
+{
+  "base": "c2fa80aa777e83a145054e9b62cbc09edbd430d8",
+  "roots": [
+    "Or.inl",
+    "Or.inr",
+    "Or.elim",
+    "Or.imp",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Or.symm",
+    "Or.assoc"
+  ],
+  "why": "Original source corpus yielded no informative left/right comparisons; add generic library constructors/theorem declarations independent of all held-out test declarations. No test rows used to train."
+}

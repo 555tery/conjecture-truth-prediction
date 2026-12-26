@@ -1,0 +1,79 @@
+{
+  "nat": [
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_left_comm",
+    "Nat.zero_add",
+    "Nat.mul_comm",
+    "Nat.mul_assoc",
+    "Nat.mul_one",
+    "Nat.one_mul",
+    "Nat.le_trans",
+    "Nat.succ.inj",
+    "Nat.succ_ne_zero",
+    "Nat.zero_ne_one",
+    "Nat.add_le_add_left"
+  ],
+  "int": [
+    "Int.add_assoc",
+    "Int.add_comm",
+    "Int.add_zero",
+    "Int.zero_add",
+    "Int.mul_comm",
+    "Int.mul_assoc",
+    "Int.mul_one",
+    "Int.one_mul",
+    "Int.neg_neg",
+    "Int.le_refl",
+    "Int.le_trans",
+    "Int.ofNat_inj"
+  ],
+  "list": [
+    "List.nil_append",
+    "List.append_nil",
+    "List.append_assoc",
+    "List.length_append",
+    "List.length_map",
+    "List.map_id",
+    "List.map_map",
+    "List.reverse_reverse",
+    "List.reverse_append",
+    "List.mem_append",
+    "List.mem_cons",
+    "List.cons.inj"
+  ],
+  "option": [
+    "Option.some.inj",
+    "Option.some_ne_none",
+    "Option.none_ne_some",
+    "Option.map_none",
+    "Option.map_some",
+    "Option.map_id",
+    "Option.map_map"
+  ],
+  "function": [
+    "Function.comp_assoc",
+    "Function.id_comp",
+    "Function.comp_id",
+    "Function.LeftInverse.injective",
+    "Function.RightInverse.surjective",
+    "Function.Injective.comp",
+    "Function.Surjective.comp"
+  ],
+  "sum": [
+    "Sum.inl.inj",
+    "Sum.inr.inj",
+    "Sum.inl_ne_inr",
+    "Sum.inr_ne_inl",
+    "Sum.swap_swap"
+  ],
+  "order": [
+    "le_total",
+    "lt_or_ge",
+    "le_or_lt",
+    "lt_trichotomy",
+    "eq_or_ne",
+    "Nat.eq_zero_or_pos",
+    "Nat.zero_or_eq_succ"
+  ]
+}
