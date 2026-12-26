@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: heldout-jespers-burnside-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 env:
   HELDOUT_ROOT: experiments/heldout-jespers-burnside
   LEAN_TOOLCHAIN: leanprover/lean4:v4.37.0
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [blind-synth, blind-goal, lean-llm-baseline, atp-baseline]
+        arm: [blind-synth, blind-goal, lean-llm-baseline, atp-baseline, evaluator]
     env:
       ARM: ${{ matrix.arm }}
       EVIDENCE_DIR: /tmp/heldout-evidence-${{ matrix.arm }}
@@ -42,12 +42,14 @@ jobs:
             blind-goal) file=search.cjs ;;
             lean-llm-baseline) file=Baseline.lean ;;
             atp-baseline) file=run.sh ;;
+            evaluator) file=Link.lean ;;
           esac
           if [[ ! -f "$HELDOUT_ROOT/$ARM/$file" ]]; then
             echo "PENDING: missing arm entrypoint $file" | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           cp -a "$HELDOUT_ROOT/$ARM/." "$WORK_DIR/"
+          if [[ "$ARM" == "evaluator" ]]; then cp "$HELDOUT_ROOT/blind-synth/"{run.py,Candidate.lean} "$WORK_DIR/"; fi
           cp "$HELDOUT_ROOT/input/Input.lean" "$WORK_DIR/Input.lean"
           cp experiments/morphism_pilot/{lean-toolchain,lakefile.toml,lake-manifest.json} "$WORK_DIR/"
           (cd "$WORK_DIR" && find . -maxdepth 1 -type f -print0 | sort -z | xargs -0 sha256sum) > "$EVIDENCE_DIR/frozen-files.sha256"
@@ -73,7 +75,7 @@ jobs:
               f.write("### blind-goal\nReproduced search. Conditional narrative only; no Lean certificate or end-to-end closure.\n")
           PY
       - name: Recompute blind-synth carrier
-        if: matrix.arm == 'blind-synth'
+        if: matrix.arm == 'blind-synth' || matrix.arm == 'evaluator'
         working-directory: ${{ env.WORK_DIR }}
         run: |
           python3 run.py > "$EVIDENCE_DIR/search.json"
@@ -89,7 +91,7 @@ jobs:
             cmp "$EVIDENCE_DIR/generated-candidate.lean" Candidate.lean
           fi
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
-        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline'
+        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline' || matrix.arm == 'evaluator'
         with:
           lake-package-directory: heldout-ci-lean
           auto-config: false
@@ -152,8 +154,29 @@ jobs:
           if status=="PROVED":
               raise SystemExit("A claimed complete proof requires persisted Lean certificate against Heldout.Input")
           PY
+      - name: Candidate-conditioned ATP comparison (separate from blind baseline)
+        if: matrix.arm == 'atp-baseline'
+        run: |
+          set -o pipefail
+          base="/tmp/heldout-controlled"
+          mkdir -p "$base"/{atp-baseline,blind-synth}
+          cp "$HELDOUT_ROOT/atp-baseline/candidate_e.py" "$base/atp-baseline/"
+          cp "$HELDOUT_ROOT/blind-synth/run.py" "$base/blind-synth/"
+          python3 "$base/atp-baseline/candidate_e.py" | tee "$EVIDENCE_DIR/candidate-e.log"
+          cp "$base/atp-baseline/candidate-e-report.json" "$EVIDENCE_DIR/"
+          python3 - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          out=Path(os.environ["EVIDENCE_DIR"])
+          r=json.loads((out/"candidate-e-report.json").read_text())
+          assert r["status"] in {"PARTIAL","UNKNOWN"} and not r["full_target_closed"]
+          assert len(r["obligations"])==sum(r["counts"].values())
+          assert r["synth_sha256"]==hashlib.sha256(Path("/tmp/heldout-controlled/blind-synth/run.py").read_bytes()).hexdigest()
+          assert "NO_STATUS" not in r["counts"]
+          print("Candidate-conditioned local obligations:",r["counts"],"; not a complete target proof")
+          PY
       - name: Replay submitted Lean certificates and check exact target
-        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline'
+        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline' || matrix.arm == 'evaluator'
         working-directory: ${{ env.WORK_DIR }}
         run: |
           lake env lean --version | tee "$EVIDENCE_DIR/lean-version.txt"
@@ -167,12 +190,12 @@ jobs:
           lib = Path(".lake/build/lib/lean")
           lib.mkdir(parents=True, exist_ok=True)
           allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
-          allow_import = {"Lean", "Std", "Init", "Mathlib", "Candidate", "Input"}
+          allow_import = {"Lean", "Std", "Init", "Mathlib", "Candidate", "Input", "Transfer"}
           pattern = re.compile(r"(?m)^'(.+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
           
           def invoke(args, log, timeout=180):
               try:
-                  proc = subprocess.run(["lake", "env", "lean", *args], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+                  proc = subprocess.run(["lake", "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"', "_", str(lib.resolve()), *args], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
                   code, stdout = proc.returncode, proc.stdout
               except subprocess.TimeoutExpired as e:
                   code = 124
@@ -218,6 +241,10 @@ jobs:
                   "Separation.lean": {"BlindSynth.Transfer.finite_transfer","BlindSynth.Transfer.exponent_transfer","BlindSynth.Transfer.failure_transfer","BlindSynth.inverse_right_translation","BlindSynth.global_bijection","BlindSynth.infinite_witness"}
               }
               scope = "Fresh candidate-search output plus separately authored transfer lemmas; exact Target requires independent type check"
+          elif arm == "evaluator":
+              paths = [Path("Candidate.lean"), Path("Transfer.lean"), Path("Link.lean")]
+              required = {"Candidate.lean": {"BlindSynth.rack","BlindSynth.action","BlindSynth.witness_observation","BlindSynth.ybe"}, "Transfer.lean": {"Heldout.conditional_transfer"}, "Link.lean": {"Heldout.completeConditional"}}
+              scope = "Independent evaluator-authored generic transfer/link assembled using frozen engine-generated Candidate; not wholly autonomous proof"
           else:
               paths = [Path("Baseline.lean")]
               required = {"Baseline.lean":{"BlindBaseline.conditionalTransfer","BlindBaseline.braid"}}
