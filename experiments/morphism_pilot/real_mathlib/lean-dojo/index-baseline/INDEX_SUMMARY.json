@@ -1,0 +1,1535 @@
+{
+  "source": "LeanDojo v10 exact original proof state",
+  "frozen": {
+    "artifact": 17896695654,
+    "sha256": "a4cb3915d89b72653479e81f4ee8684af9311124f6f6a773d4f2565dc9917b95"
+  },
+  "cold": {
+    "commit": "1be011d8a5ffe76fc4de856b5ba4d6a5751045a6",
+    "run": 51907887239,
+    "ledger": [
+      {
+        "job": 160486137865,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/Probability/Martingale/Convergence.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Probability/StrongLaw.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              }
+            ],
+            "rows": 36,
+            "states": 12,
+            "by_split": {
+              "train": 36
+            },
+            "families": [
+              [
+                "train",
+                "Probability/Martingale"
+              ],
+              [
+                "train",
+                "Probability/StrongLaw.lean"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 12,
+                "solved": 2,
+                "attempts": 716,
+                "retrieved": 0,
+                "hb": 127600254,
+                "ms": 7400,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 12,
+                "retrieved": 0,
+                "hb": 374996114,
+                "ms": 24057,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 334,
+                "retrieved": 10966,
+                "hb": 98462647,
+                "ms": 5483,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is 5e831d36870224cc24f28e362bbe3f1bd3c6002270d27ebf692f84652cd9f94d",
+          "Artifact dojo-index-Probability.zip successfully finalized. Artifact ID 17896416491",
+          "Artifact dojo-index-Probability has been successfully uploaded! Final size is 36991 bytes. Artifact ID is 17896416491"
+        ],
+        "errors": [
+          "Mathlib/Probability/Martingale/BorelCantelli.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160486138047,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/MeasureTheory/Integral/Lebesgue.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 18,
+            "states": 6,
+            "by_split": {
+              "train": 18
+            },
+            "families": [
+              [
+                "train",
+                "MeasureTheory/Constructions"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 384,
+                "retrieved": 0,
+                "hb": 23323725,
+                "ms": 1067,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 6,
+                "solved": 1,
+                "attempts": 6,
+                "retrieved": 0,
+                "hb": 68312665,
+                "ms": 4007,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 106,
+                "retrieved": 221,
+                "hb": 46099652,
+                "ms": 1979,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is 6b4e74c024a89863b5515d9adb621e44b5f437cb63fa828cd44498aae4176550",
+          "Artifact dojo-index-MeasureTheory.zip successfully finalized. Artifact ID 17895889599",
+          "Artifact dojo-index-MeasureTheory has been successfully uploaded! Final size is 28210 bytes. Artifact ID is 17895889599"
+        ],
+        "errors": [
+          "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/MeasureTheory/Integral/Lebesgue.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160486138061,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Combinatorics/Additive/Corner/Roth.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/Combinatorics/SetFamily/Compression/Down.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Combinatorics/SetFamily/FourFunctions.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 18,
+            "states": 6,
+            "by_split": {
+              "validation": 18
+            },
+            "families": [
+              [
+                "validation",
+                "Combinatorics/SetFamily"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 400,
+                "retrieved": 0,
+                "hb": 12208294,
+                "ms": 876,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 6,
+                "solved": 1,
+                "attempts": 6,
+                "retrieved": 0,
+                "hb": 17867808,
+                "ms": 1701,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 6,
+                "solved": 1,
+                "attempts": 150,
+                "retrieved": 7050,
+                "hb": 26345291,
+                "ms": 1761,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is 910c807fc12fd0462d5e91da8c46db10cc2a2cdad9eb10b3ebb0f5dab8539fbb",
+          "Artifact dojo-index-Combinatorics.zip successfully finalized. Artifact ID 17896278254",
+          "Artifact dojo-index-Combinatorics has been successfully uploaded! Final size is 27621 bytes. Artifact ID is 17896278254"
+        ],
+        "errors": [
+          "Mathlib/Combinatorics/Additive/Corner/Roth.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/Combinatorics/Additive/Corner/Roth.lean:165:0: error: invalid occurrence of universe level 'u_2' at 'roth_3ap_theorem_nat', it does not occur at the declaration type, nor it is explicit universe level provided by the user, occurring at expression",
+          "Mathlib/Combinatorics/SetFamily/FourFunctions.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160486138197,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Geometry/Euclidean/Circumcenter.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Geometry/Manifold/IntegralCurve.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              }
+            ],
+            "rows": 54,
+            "states": 18,
+            "by_split": {
+              "validation": 54
+            },
+            "families": [
+              [
+                "validation",
+                "Geometry/Euclidean"
+              ],
+              [
+                "validation",
+                "Geometry/Manifold"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 18,
+                "solved": 2,
+                "attempts": 1053,
+                "retrieved": 0,
+                "hb": 95195154,
+                "ms": 4042,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 18,
+                "solved": 2,
+                "attempts": 18,
+                "retrieved": 0,
+                "hb": 264952924,
+                "ms": 15363,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 18,
+                "solved": 1,
+                "attempts": 380,
+                "retrieved": 6079,
+                "hb": 149409799,
+                "ms": 6301,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is 123aba9528c9754874f8a2d62f88701adaaff6c5f5a15a57fe9352e13b8ad35e",
+          "Artifact dojo-index-Geometry.zip successfully finalized. Artifact ID 17896222340",
+          "Artifact dojo-index-Geometry has been successfully uploaded! Final size is 31582 bytes. Artifact ID is 17896222340"
+        ],
+        "errors": []
+      },
+      {
+        "job": 160486138225,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/Analysis/MellinTransform.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/Analysis/NormedSpace/lpSpace.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 0,
+            "states": 0,
+            "by_split": {},
+            "families": [],
+            "summary": {
+              "0": {
+                "states": 0,
+                "solved": 0,
+                "attempts": 0,
+                "retrieved": 0,
+                "hb": 0,
+                "ms": 0,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 0,
+                "solved": 0,
+                "attempts": 0,
+                "retrieved": 0,
+                "hb": 0,
+                "ms": 0,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 0,
+                "solved": 0,
+                "attempts": 0,
+                "retrieved": 0,
+                "hb": 0,
+                "ms": 0,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is ec740485dc50042e004c498f91d3de1f52ee80b5962bd70b7d0381caaf387d04",
+          "Artifact dojo-index-Analysis.zip successfully finalized. Artifact ID 17896238163",
+          "Artifact dojo-index-Analysis has been successfully uploaded! Final size is 30450 bytes. Artifact ID is 17896238163"
+        ],
+        "errors": [
+          "Mathlib/Analysis/Analytic/IsolatedZeros.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/Analysis/Analytic/IsolatedZeros.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/Analysis/MellinTransform.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/Analysis/MellinTransform.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/Analysis/NormedSpace/lpSpace.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160486138181,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Topology/Basic.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Topology/GDelta.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Topology/LocallyFinite.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 36,
+            "states": 12,
+            "by_split": {
+              "test": 36
+            },
+            "families": [
+              [
+                "test",
+                "Topology/Basic.lean"
+              ],
+              [
+                "test",
+                "Topology/GDelta.lean"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 651,
+                "retrieved": 0,
+                "hb": 39153849,
+                "ms": 1351,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 12,
+                "retrieved": 0,
+                "hb": 138391321,
+                "ms": 5217,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 12,
+                "solved": 2,
+                "attempts": 236,
+                "retrieved": 6150,
+                "hb": 47043009,
+                "ms": 1474,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is b1c97ef5a257414abd8cbe4a6d6732f6258045ba55d1dbc15d5ba039a96c0bad",
+          "Artifact dojo-index-Topology.zip successfully finalized. Artifact ID 17896114811",
+          "Artifact dojo-index-Topology has been successfully uploaded! Final size is 14720 bytes. Artifact ID is 17896114811"
+        ],
+        "errors": [
+          "Mathlib/Topology/LocallyFinite.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160486138212,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/NumberTheory/DiophantineApproximation.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 18,
+            "states": 6,
+            "by_split": {
+              "test": 18
+            },
+            "families": [
+              [
+                "test",
+                "NumberTheory/DiophantineApproximation.lean"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 416,
+                "retrieved": 0,
+                "hb": 53317685,
+                "ms": 2707,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 6,
+                "retrieved": 0,
+                "hb": 173155387,
+                "ms": 8973,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 192,
+                "retrieved": 3908,
+                "hb": 35616425,
+                "ms": 1682,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is df6b4dcb087e95c94e4607e736b4b387780c02ad6a3fe3a9c6105f6b112b1343",
+          "Artifact dojo-index-NumberTheory.zip successfully finalized. Artifact ID 17896114753",
+          "Artifact dojo-index-NumberTheory has been successfully uploaded! Final size is 33052 bytes. Artifact ID is 17896114753"
+        ],
+        "errors": [
+          "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached"
+        ]
+      }
+    ]
+  },
+  "warm": {
+    "commit": "2a31929ea0f3f81aa78551f3da6c33d36f649519",
+    "run": 51908243819,
+    "ledger_partial": [
+      {
+        "job": 160487272230,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/MeasureTheory/Constructions/Polish.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/MeasureTheory/Integral/Lebesgue.lean",
+                "returncode": 1
+              }
+            ],
+            "rows": 18,
+            "states": 6,
+            "by_split": {
+              "train": 18
+            },
+            "families": [
+              [
+                "train",
+                "MeasureTheory/Constructions"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 384,
+                "retrieved": 0,
+                "hb": 23332311,
+                "ms": 1049,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 6,
+                "solved": 1,
+                "attempts": 6,
+                "retrieved": 0,
+                "hb": 62154692,
+                "ms": 2699,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 6,
+                "solved": 0,
+                "attempts": 106,
+                "retrieved": 221,
+                "hb": 46090773,
+                "ms": 2007,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is 465fec26e12dcf16d754e5cf97daf56b8c1bce9e6fe87ea37baa90d46bd7dfdc",
+          "Artifact dojo-index-MeasureTheory.zip successfully finalized. Artifact ID 17896523028",
+          "Artifact dojo-index-MeasureTheory has been successfully uploaded! Final size is 28520 bytes. Artifact ID is 17896523028"
+        ],
+        "errors": [
+          "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean:1:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/MeasureTheory/Decomposition/RadonNikodym.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached",
+          "Mathlib/MeasureTheory/Integral/Lebesgue.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached"
+        ]
+      },
+      {
+        "job": 160487272398,
+        "out": [
+          {
+            "status": [
+              {
+                "path": "Mathlib/Probability/Martingale/BorelCantelli.lean",
+                "returncode": 1
+              },
+              {
+                "path": "Mathlib/Probability/Martingale/Convergence.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              },
+              {
+                "path": "Mathlib/Probability/StrongLaw.lean",
+                "returncode": 0,
+                "probes": 6,
+                "exact_matched": 6
+              }
+            ],
+            "rows": 36,
+            "states": 12,
+            "by_split": {
+              "train": 36
+            },
+            "families": [
+              [
+                "train",
+                "Probability/Martingale"
+              ],
+              [
+                "train",
+                "Probability/StrongLaw.lean"
+              ]
+            ],
+            "summary": {
+              "0": {
+                "states": 12,
+                "solved": 2,
+                "attempts": 716,
+                "retrieved": 0,
+                "hb": 127598857,
+                "ms": 8518,
+                "timeouts": 0
+              },
+              "1": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 12,
+                "retrieved": 0,
+                "hb": 361718469,
+                "ms": 23133,
+                "timeouts": 0
+              },
+              "2": {
+                "states": 12,
+                "solved": 1,
+                "attempts": 334,
+                "retrieved": 10966,
+                "hb": 98412617,
+                "ms": 6361,
+                "timeouts": 0
+              }
+            }
+          }
+        ],
+        "artifact": [
+          "SHA256 digest of uploaded artifact zip is b773f2d41944c7cea4db3d2e322db267704757f00cf6e8906d80077204986e7d",
+          "Artifact dojo-index-Probability.zip successfully finalized. Artifact ID 17896368107",
+          "Artifact dojo-index-Probability has been successfully uploaded! Final size is 37387 bytes. Artifact ID is 17896368107"
+        ],
+        "errors": [
+          "Mathlib/Probability/Martingale/BorelCantelli.lean:1:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached"
+        ]
+      }
+    ]
+  },
+  "aggregate": {
+    "commit": "89bc4bee533578f9124e8605a08fdda4915fd1ee",
+    "run": 51908620084,
+    "artifact": 17896368761,
+    "sha256": "2d5ede0677103aaf8543dd0082a3c5a65c182fabc27bbaebb0e01f038c8a31f7"
+  },
+  "summary": {
+    "cold": {
+      "accepted": 60,
+      "lex_accepted": 24,
+      "full": {
+        "all": {
+          "0": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 3620,
+            "hb": 350798961,
+            "ms": 17443,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 60,
+            "solved": 6,
+            "attempts": 60,
+            "hb": 1037676219,
+            "ms": 59318,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 1398,
+            "hb": 402976823,
+            "ms": 18680,
+            "retrieved": 34374,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "train": {
+          "0": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 1100,
+            "hb": 150923979,
+            "ms": 8467,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 18,
+            "hb": 443308779,
+            "ms": 28064,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 440,
+            "hb": 144562299,
+            "ms": 7462,
+            "retrieved": 11187,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 1453,
+            "hb": 107403448,
+            "ms": 4918,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 3,
+            "attempts": 24,
+            "hb": 282820732,
+            "ms": 17064,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 530,
+            "hb": 175755090,
+            "ms": 8062,
+            "retrieved": 13129,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "test": {
+          "0": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 1067,
+            "hb": 92471534,
+            "ms": 4058,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 18,
+            "hb": 311546708,
+            "ms": 14190,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 428,
+            "hb": 82659434,
+            "ms": 3156,
+            "retrieved": 10058,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        }
+      },
+      "lex": {
+        "all": {
+          "0": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 1563,
+            "hb": 114586920,
+            "ms": 5362,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 24,
+            "hb": 486578128,
+            "ms": 24026,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 598,
+            "hb": 219887118,
+            "ms": 9073,
+            "retrieved": 4924,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "train": {
+          "0": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 384,
+            "hb": 23323725,
+            "ms": 1067,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 6,
+            "solved": 1,
+            "attempts": 6,
+            "hb": 68312665,
+            "ms": 4007,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 106,
+            "hb": 46099652,
+            "ms": 1979,
+            "retrieved": 221,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 400,
+            "hb": 28148120,
+            "ms": 1224,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 6,
+            "hb": 136191898,
+            "ms": 7204,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 185,
+            "hb": 95498419,
+            "ms": 4084,
+            "retrieved": 282,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "test": {
+          "0": {
+            "states": 12,
+            "solved": 1,
+            "attempts": 779,
+            "hb": 63115075,
+            "ms": 3071,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 12,
+            "solved": 0,
+            "attempts": 12,
+            "hb": 282073565,
+            "ms": 12815,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 12,
+            "solved": 1,
+            "attempts": 307,
+            "hb": 78289047,
+            "ms": 3010,
+            "retrieved": 4421,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        }
+      },
+      "paired_cold_warm": {
+        "all": {
+          "0": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 3620,
+            "hb": 350798961,
+            "ms": 17443,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 60,
+            "solved": 6,
+            "attempts": 60,
+            "hb": 1037676219,
+            "ms": 59318,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 1398,
+            "hb": 402976823,
+            "ms": 18680,
+            "retrieved": 34374,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "train": {
+          "0": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 1100,
+            "hb": 150923979,
+            "ms": 8467,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 18,
+            "hb": 443308779,
+            "ms": 28064,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 440,
+            "hb": 144562299,
+            "ms": 7462,
+            "retrieved": 11187,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 1453,
+            "hb": 107403448,
+            "ms": 4918,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 3,
+            "attempts": 24,
+            "hb": 282820732,
+            "ms": 17064,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 530,
+            "hb": 175755090,
+            "ms": 8062,
+            "retrieved": 13129,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        },
+        "test": {
+          "0": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 1067,
+            "hb": 92471534,
+            "ms": 4058,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 18,
+            "hb": 311546708,
+            "ms": 14190,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 428,
+            "hb": 82659434,
+            "ms": 3156,
+            "retrieved": 10058,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 0,
+            "prep_ms": 0,
+            "prep_ok": 0
+          }
+        }
+      }
+    },
+    "warm": {
+      "accepted": 60,
+      "lex_accepted": 24,
+      "full": {
+        "all": {
+          "0": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 3620,
+            "hb": 350762061,
+            "ms": 22208,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 60,
+            "solved": 6,
+            "attempts": 60,
+            "hb": 979595148,
+            "ms": 57722,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 1398,
+            "hb": 402806882,
+            "ms": 23916,
+            "retrieved": 34374,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 71565692,
+            "prep_ms": 17358,
+            "prep_ok": 60
+          }
+        },
+        "train": {
+          "0": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 1100,
+            "hb": 150931168,
+            "ms": 9567,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 18,
+            "hb": 423873161,
+            "ms": 25832,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 440,
+            "hb": 144503390,
+            "ms": 8368,
+            "retrieved": 11187,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 28159083,
+            "prep_ms": 6400,
+            "prep_ok": 18
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 1453,
+            "hb": 107410326,
+            "ms": 7377,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 3,
+            "attempts": 24,
+            "hb": 256563994,
+            "ms": 16959,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 530,
+            "hb": 175668277,
+            "ms": 11639,
+            "retrieved": 13129,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 29123607,
+            "prep_ms": 8010,
+            "prep_ok": 24
+          }
+        },
+        "test": {
+          "0": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 1067,
+            "hb": 92420567,
+            "ms": 5264,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 18,
+            "hb": 299157993,
+            "ms": 14931,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 428,
+            "hb": 82635215,
+            "ms": 3909,
+            "retrieved": 10058,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 14283002,
+            "prep_ms": 2948,
+            "prep_ok": 18
+          }
+        }
+      },
+      "lex": {
+        "all": {
+          "0": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 1563,
+            "hb": 114538048,
+            "ms": 7378,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 24,
+            "hb": 463776292,
+            "ms": 25580,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 1,
+            "attempts": 598,
+            "hb": 219873684,
+            "ms": 12322,
+            "retrieved": 4924,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 26199025,
+            "prep_ms": 5918,
+            "prep_ok": 24
+          }
+        },
+        "train": {
+          "0": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 384,
+            "hb": 23332311,
+            "ms": 1049,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 6,
+            "solved": 1,
+            "attempts": 6,
+            "hb": 62154692,
+            "ms": 2699,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 106,
+            "hb": 46090773,
+            "ms": 2007,
+            "retrieved": 221,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 6430752,
+            "prep_ms": 1297,
+            "prep_ok": 6
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 400,
+            "hb": 28145588,
+            "ms": 1997,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 6,
+            "hb": 129650391,
+            "ms": 8835,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 6,
+            "solved": 0,
+            "attempts": 185,
+            "hb": 95509057,
+            "ms": 6540,
+            "retrieved": 282,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 7907934,
+            "prep_ms": 2149,
+            "prep_ok": 6
+          }
+        },
+        "test": {
+          "0": {
+            "states": 12,
+            "solved": 1,
+            "attempts": 779,
+            "hb": 63060149,
+            "ms": 4332,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 12,
+            "solved": 0,
+            "attempts": 12,
+            "hb": 271971209,
+            "ms": 14046,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 12,
+            "solved": 1,
+            "attempts": 307,
+            "hb": 78273854,
+            "ms": 3775,
+            "retrieved": 4421,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 11860339,
+            "prep_ms": 2472,
+            "prep_ok": 12
+          }
+        }
+      },
+      "paired_cold_warm": {
+        "all": {
+          "0": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 3620,
+            "hb": 350762061,
+            "ms": 22208,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 60,
+            "solved": 6,
+            "attempts": 60,
+            "hb": 979595148,
+            "ms": 57722,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 60,
+            "solved": 5,
+            "attempts": 1398,
+            "hb": 402806882,
+            "ms": 23916,
+            "retrieved": 34374,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 71565692,
+            "prep_ms": 17358,
+            "prep_ok": 60
+          }
+        },
+        "train": {
+          "0": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 1100,
+            "hb": 150931168,
+            "ms": 9567,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 18,
+            "hb": 423873161,
+            "ms": 25832,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 440,
+            "hb": 144503390,
+            "ms": 8368,
+            "retrieved": 11187,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 28159083,
+            "prep_ms": 6400,
+            "prep_ok": 18
+          }
+        },
+        "validation": {
+          "0": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 1453,
+            "hb": 107410326,
+            "ms": 7377,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 24,
+            "solved": 3,
+            "attempts": 24,
+            "hb": 256563994,
+            "ms": 16959,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 24,
+            "solved": 2,
+            "attempts": 530,
+            "hb": 175668277,
+            "ms": 11639,
+            "retrieved": 13129,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 29123607,
+            "prep_ms": 8010,
+            "prep_ok": 24
+          }
+        },
+        "test": {
+          "0": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 1067,
+            "hb": 92420567,
+            "ms": 5264,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "1": {
+            "states": 18,
+            "solved": 1,
+            "attempts": 18,
+            "hb": 299157993,
+            "ms": 14931,
+            "retrieved": 0,
+            "timeouts": 0
+          },
+          "2": {
+            "states": 18,
+            "solved": 2,
+            "attempts": 428,
+            "hb": 82635215,
+            "ms": 3909,
+            "retrieved": 10058,
+            "timeouts": 0
+          },
+          "prep": {
+            "prep_hb": 14283002,
+            "prep_ms": 2948,
+            "prep_ok": 18
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Native librarySearch's lazy background tasks can propagate scoped heartbeat errors to enclosing declaration; both runs accepted only 60/126 states in 10/21 modules. Failed modules and missing states are technical censoring, not mathematical negatives.",
+    "Fixed 16-bank up to two steps, native exact? internal solveByElim depth6, and index top32+solve_by_elim are not same grammar; coarse tactic calls do not expose native internal candidate attempts. Full raw heartbeat and wall time shown, prep separate.",
+    "Raw IO heartbeats may undercount parallel worker allocations; wall time includes native retrieval. Native index may be warmed by exact? due fixed schedule. Warm-prepared run does not prevent all lazy indexed task failures.",
+    "All solved states require kernel-approved proof with no sorry/metavariables; exact matched source replay, no future declarations or gold action input."
+  ]
+}

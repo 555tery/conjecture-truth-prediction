@@ -1,0 +1,61 @@
+name: LeanDojo frozen native index baseline
+on:
+  push:
+    branches: [research/dojo-index-baseline]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        domain: [Analysis, Probability, MeasureTheory, Geometry, Combinatorics, NumberTheory, Topology]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          set -euo pipefail
+          P="$PWD/experiments/morphism_pilot/real_mathlib/lean-dojo/index-baseline"
+          D=/tmp/dojo-replay
+          mkdir -p "$D"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.10.0-rc1
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          cd "$D"
+          cp "$P/DojoProbe.lean" .
+          lean -o DojoProbe.olean DojoProbe.lean
+          cat > Smoke.lean <<'EOF'
+          import DojoProbe
+          example (a b : Prop) (h : b) : a ∨ b := by
+            dojo_probe "smoke"
+            exact Or.inr h
+          EOF
+          LEAN_PATH="$PWD" lean Smoke.lean | tee smoke.log
+          grep -q 'DOJO_INDEX smoke 1 true' smoke.log
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$PWD/experiments/morphism_pilot/real_mathlib/lean-dojo/index-baseline"
+          D=/tmp/dojo-replay
+          export PATH="$HOME/.elan/bin:$PATH"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17896695654/zip" > "$D/input.zip"
+          echo "a4cb3915d89b72653479e81f4ee8684af9311124f6f6a773d4f2565dc9917b95  $D/input.zip" | sha256sum -c -
+          unzip -p "$D/input.zip" selection.json > "$D/manifest.json"
+          git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git "$D/mathlib4"
+          cd "$D/mathlib4"
+          git checkout 29dcec074de168ac2bf835a77ef68bbe069194c5
+          cat lean-toolchain
+          lake exe cache get
+          python "$P/replay.py" "$D/manifest.json" "$PWD" "$D/results" --frozen --domain "${{ matrix.domain }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dojo-index-${{ matrix.domain }}
+          path: |
+            /tmp/dojo-replay/*.log
+            /tmp/dojo-replay/results/

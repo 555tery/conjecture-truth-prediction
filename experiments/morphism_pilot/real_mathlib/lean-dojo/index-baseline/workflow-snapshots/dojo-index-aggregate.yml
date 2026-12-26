@@ -1,0 +1,25 @@
+name: Aggregate index baseline
+on:
+  push:
+    branches: [research/dojo-index-aggregate]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 51907887239 51908243819; do
+            while [ "$(gh run view "$run" --json status --jq .status)" != completed ]; do sleep 10; done
+          done
+          python3 experiments/morphism_pilot/real_mathlib/lean-dojo/index-baseline/aggregate.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dojo-index-results
+          path: INDEX_RESULTS.json
