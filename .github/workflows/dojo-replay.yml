@@ -34,17 +34,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17894668389/zip" > /tmp/prior.zip
-          unzip -l /tmp/prior.zip
-          python - <<'PY'
-          import zipfile
-          z=zipfile.ZipFile('/tmp/prior.zip')
-          for n in z.namelist():
-              if 'Mathlib' in n and n.endswith('.log'):print(n,z.read(n).decode()[-10000:])
-          PY
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
           set -euo pipefail
           P="$PWD/experiments/morphism_pilot/real_mathlib/dojo-replay"
           D=/tmp/dojo-replay
@@ -63,7 +52,7 @@ jobs:
           git checkout 29dcec074de168ac2bf835a77ef68bbe069194c5
           cat lean-toolchain
           lake exe cache get
-          python "$P/replay.py" "$D/manifest.json" "$PWD" "$D/results" --modules 3 --states 24
+          python "$P/replay.py" "$D/manifest.json" "$PWD" "$D/results" --modules 6 --states 72 --family-disjoint
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
