@@ -53,10 +53,12 @@ def tier(r):
 def baseline_key(r):
     return (-r["priority"],-r.get("exact_match",0),r.get("bank_index",0),r["action"])
 
-def feature(r):
-    return [float(x) for x in r["features"]]
+def feature(r,vocab):
+    x=[1.]+[float(x) for x in r["features"]]
+    key=str(r["action"])
+    return x+list(itertools.chain.from_iterable(x if key==a else [0.]*len(x) for a in vocab))
 
-def make_pairs(groups, label):
+def make_pairs(groups,label,vocab):
     out=[]
     for rs in groups.values():
         pairs = []
@@ -64,14 +66,15 @@ def make_pairs(groups, label):
             if tier(a) != tier(b) or a[label] == b[label]:
                 continue
             sign=1 if a[label]>b[label] else -1
-            pairs.append([sign*(x-y) for x,y in zip(feature(a),feature(b))])
+            pairs.append([sign*(x-y) for x,y in zip(feature(a,vocab),feature(b,vocab))])
         if pairs:
             out.append(pairs)
     return out
 
 def fit(groups,label,epochs=100,rate=.1,l2=.001):
-    pairs=make_pairs(groups,label)
-    n=len(next(iter(groups.values()))[0]["features"])
+    vocab=sorted({str(r['action']) for rs in groups.values() for r in rs})
+    pairs=make_pairs(groups,label,vocab)
+    n=(len(next(iter(groups.values()))[0]['features'])+1)*(1+len(vocab))
     w=[0.]*n
     for _ in range(epochs):
         g=[l2*x for x in w]
@@ -83,10 +86,10 @@ def fit(groups,label,epochs=100,rate=.1,l2=.001):
                 for j,d in enumerate(delta):
                     g[j]-=weight*loss_grad*d
         w=[v-rate*d for v,d in zip(w,g)]
-    return w,pairs
+    return {"weights":w,"vocab":vocab},pairs
 
-def score(r,w):
-    return sum(x*y for x,y in zip(feature(r),w))
+def score(r,model):
+    return sum(x*y for x,y in zip(feature(r,model['vocab']),model['weights']))
 
 def evaluate(groups,w):
     by_family=collections.defaultdict(list)
@@ -116,7 +119,7 @@ def run(groups):
     out={"scope":"offline counterfactual scheduling only, not end-to-end search claims","splits":{s:len(g) for s,g in split.items()}}
     for label in ("applicable","bounded"):
         w,pairs=fit(split["train"],label)
-        out[label]={"weights":w,"informative_training_states":len(pairs),"pairs":sum(map(len,pairs)),"test_by_family":aggregate(evaluate(split["test"],w))}
+        out[label]={"model":w,"informative_training_states":len(pairs),"pairs":sum(map(len,pairs)),"test_by_family":aggregate(evaluate(split["test"],w))}
     return out
 
 if __name__=="__main__":

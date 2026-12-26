@@ -17,7 +17,7 @@ class ContractTests(unittest.TestCase):
             validate(rows)
     def test_priority(self):
         rows=[row("test1","test","a",[0],1,1),row("test1","test","b",[10],0)]
-        result=evaluate(validate(rows),[100])
+        result=evaluate(validate(rows),{"vocab":[],"weights":[0,100]})
         self.assertEqual(result["test"][0]["learned"]["first_action_bounded"],1)
     def test_censor(self):
         r=row("test1","test","a",[0],0)
