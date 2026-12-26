@@ -1,0 +1,62 @@
+name: Lazy preaction candidate side ranking
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "Training artifact ID for weights; blank = zero residual smoke"
+        type: string
+        default: '17892931249'
+      sha256:
+        description: "Exact weights artifact ZIP SHA256"
+        type: string
+        default: 'f3d39df5ad58aa049356da43694a1a63367d17abbe213a9d9d04910e9734bcc0'
+  push:
+    branches: [main, research/lazy-preaction-safe-v1]
+    paths:
+      - 'experiments/morphism_pilot/real_mathlib/lazy-preaction/candidate/**'
+      - '.github/workflows/lazy-preaction-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lazy-preaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: experiments/morphism_pilot
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: experiments/morphism_pilot
+          auto-config: false
+          lint: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '17892931249' }}
+          ARTIFACT_SHA: ${{ inputs.sha256 || 'f3d39df5ad58aa049356da43694a1a63367d17abbe213a9d9d04910e9734bcc0' }}
+        run: |
+          set -euo pipefail
+          D=/tmp/lazy-preaction
+          mkdir -p "$D"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+          P=real_mathlib/lazy-preaction/runner
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > "$D/input.zip"
+          echo "$ARTIFACT_SHA  $D/input.zip" | sha256sum -c -
+          for label in sibling_weights; do
+            unzip -p "$D/input.zip" "$label.json" > "$D/$label.json"
+            for cohort in ExistingHard NewRoots TieDiagnostic CollisionDiagnostic; do
+              python3 "$P/../candidate/render.py" "$D/$label.json" "$P/$cohort.tail.lean" > "$D/Run.lean"
+              lake env lean "$D/Run.lean" | tee "$D/$cohort-$label.log"
+              python3 "$P/../candidate/evaluate.py" "$D/$cohort-$label.log" | tee "$D/$cohort-$label.json"
+            done
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lazy-preaction-candidate-search
+          path: /tmp/lazy-preaction/
