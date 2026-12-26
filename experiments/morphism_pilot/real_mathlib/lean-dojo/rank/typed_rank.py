@@ -70,9 +70,18 @@ def evaluation(groups,w):
         group["states"]+=1
         group["candidates"]+=len(rs)
         group["generation_hb"]+=gen
+        score_counts=collections.Counter(tier(r) for r in rs)
+        group["states_with_ties"]=group.get("states_with_ties",0)+int(any(n>1 for n in score_counts.values()))
+        group["states_with_informative_bounded_tie"]=group.get("states_with_informative_bounded_tie",0)+int(any(a["bounded"]!=b["bounded"] and tier(a)==tier(b) for a,b in itertools.combinations(rs,2)))
         for label,seq in (("baseline",symbol),("learned",learned)):
             length=next((i for i,r in enumerate(seq,1) if r["bounded"]),len(seq))
             group[label].update(dict(attempts=length, first_applicable=seq[0]["applicable"], first_bounded=seq[0]["bounded"], witness_in_pool=int(any(r["bounded"] for r in seq)), offline_hb=sum(r["cost"] for r in seq[:length])+gen))
+            for cap in (8,16,32,64):
+                upto=min(cap,length)
+                group[label].update({f"witness_at_{cap}":int(any(r["bounded"] for r in seq[:cap])), f"attempts_at_{cap}":upto, f"offline_hb_at_{cap}":sum(r["cost"] for r in seq[:upto])+gen})
+            if all("direct" in r for r in seq):
+                direct_length=next((i for i,r in enumerate(seq,1) if r["direct"]),len(seq))
+                group[label].update(dict(direct_witness_in_pool=int(any(r["direct"] for r in seq)),direct_attempts=direct_length,direct_cost=sum(r.get("direct_cost",r["cost"]) for r in seq[:direct_length])+gen))
     return out
 
 def run(groups):
