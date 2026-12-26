@@ -89,4 +89,23 @@ theorem ybe (x y z : G × G) :
 #print axioms action
 #print axioms witness_observation
 #print axioms ybe
+
+theorem inverse_right_translation (x y : G × G) :
+    F (F x (sec y.2⁻¹)) y = x ∧ F (F x y) (sec y.2⁻¹) = x := by
+  constructor
+  · rw [label (F x (sec y.2⁻¹)) y, action, inverse_left, unit]
+  · rw [label x y, action, inverse_right, unit]
+
+def invR (p : (G × G) × (G × G)) : (G × G) × (G × G) :=
+  (F p.2 (sec p.1.2⁻¹), p.1)
+
+theorem global_inverse (x y : G × G) :
+    invR (r x y) = (x,y) ∧ r (invR (x,y)).1 (invR (x,y)).2 = (x,y) := by
+  constructor
+  · exact Prod.ext (inverse_right_translation x y).2 rfl
+  · exact Prod.ext rfl (inverse_right_translation y x).1
+
+#print axioms inverse_right_translation
+#print axioms global_inverse
+
 end BlindSynthCore
