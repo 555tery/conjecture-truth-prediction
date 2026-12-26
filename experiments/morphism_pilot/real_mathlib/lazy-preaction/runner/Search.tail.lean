@@ -30,17 +30,21 @@ def residual (f : Array Int) (i : Nat) : Int := Id.run do
     z := z + w[j+1]! * f[j]!
   return max (-50) (min 50 z)
 
+def typedScore (f : Array Int) (i : Nat) : Int :=
+  if i == 3 then symbolicScore f 2 else symbolicScore f i
+
 def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
   let indices := List.range n
   let rank (learn : Bool) (i : Nat) := symbolicScore f i + (if learn then residual f i else 0)
   let sorted (learn : Bool) := indices.mergeSort fun a b =>
     rank learn a > rank learn b || (rank learn a == rank learn b && a ≤ b)
   if mode == 0 then return indices
+  let score := if mode == 4 then typedScore f else symbolicScore f
   let symbolic := sorted false
   if mode == 1 then return symbolic
-  let learned := if mode == 3 then indices.mergeSort (fun a b =>
-    let sa := 101 * symbolicScore f a + residual f a
-    let sb := 101 * symbolicScore f b + residual f b
+  let learned := if mode == 3 || mode == 4 then indices.mergeSort (fun a b =>
+    let sa := 101 * score a + residual f a
+    let sb := 101 * score b + residual f b
     sa > sb || (sa == sb && a ≤ b))
     else sorted true
   let mut out : List Nat := []
@@ -56,9 +60,13 @@ def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
     let f : Array Int := (List.range 10).toArray.map fun j => Int.ofNat ((mask / (2^j)) % 2)
     let symbolic := order 1 f 12
     let safe := order 3 f 12
+    let tier := order 4 f 12
     if safe.length != 12 || (List.range 12).any (fun i => !safe.contains i) ||
        safe.map (symbolicScore f) != symbolic.map (symbolicScore f) then
       throw (IO.userError s!"invalid symbolic stratum order at {mask}")
+    if tier.length != 12 || (List.range 12).any (fun i => !tier.contains i) ||
+       tier.map (typedScore f) != symbolic.map (typedScore f) then
+      throw (IO.userError s!"invalid typed tier order at {mask}")
   IO.println "LAZY_PREACTION_STRATUM_CHECK 1024 ok"
 
 structure Stats where
@@ -111,7 +119,7 @@ elab "compare_lazy_preaction " id:str : tactic => do
   let origin ← Tactic.saveState
   let tactics ← bank
   for budget in [104,260] do
-    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2,3] else [3,2,1,0]
+    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2,3,4] else [4,3,2,1,0]
     for mode in modes do
       origin.restore
       let stats ← IO.mkRef ({} : Stats)
