@@ -23,7 +23,7 @@ partial def mentions (e : Expr) (pred : Name → Bool) : Bool :=
 
 def features : TacticM (Array Int) := do
   let gs ← getUnsolvedGoals
-  if gs.isEmpty then return Array.replicate 12 0
+  if gs.isEmpty then return #[0,0,0,0,0,0,0,0,0,0,0,0]
   gs.head!.withContext do
     let t ← instantiateMVars (← gs.head!.getType)
     let args := t.getAppArgs
