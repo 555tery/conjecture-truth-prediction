@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as td:
                 path.write_text(sources["Exact.lean"]+"\nset_option maxHeartbeats 200000 in\ntheorem atp_attempt (premise : GroupGap.{0}) : YGap.{0} := by\n  "+tactic+"\n#print axioms atp_attempt\n")
                 result=run(["lean",str(path)],timeout=40)
                 msg=result["stdout"]
-                result["proof_status"]="PROVED" if result["exit"]==0 and "sorryAx" not in msg and ("depends on axioms" in msg or "does not depend on any axioms" in msg) else ("TIME_LIMIT" if result["exit"]==124 or "heartbeat" in msg else ("UNRESOLVED" if any(x in msg.lower() for x in ("unsolved goals", "failed to solve", "could not solve", "unable to solve", "failed to find", "exact? could not", "grind failed", "solve_by_elim failed", "no relevant lemmas")) else "ERROR"))
+                result["proof_status"]="PROVED" if result["exit"]==0 and "sorryAx" not in msg and ("depends on axioms" in msg or "does not depend on any axioms" in msg) else ("TIME_LIMIT" if result["exit"]==124 or "heartbeat" in msg else ("UNRESOLVED" if any(x in msg.lower() for x in ("unsolved goals", "failed to solve", "could not solve", "unable to solve", "failed to find", "`exact?` could not close the goal", "`grind` has failed", "error: failed\n", "grind failed", "solve_by_elim failed", "no relevant lemmas")) else "ERROR"))
                 report["lean"][label]=result
                 if result["proof_status"]=="PROVED":
                     report["status"]="PROVED"
