@@ -1,0 +1,249 @@
+{
+  "source_axiom": {
+    "vars": [
+      "x",
+      "y",
+      "z"
+    ],
+    "lhs": "x",
+    "rhs": [
+      "op",
+      "y",
+      [
+        "op",
+        "z",
+        [
+          "op",
+          "x",
+          [
+            "op",
+            "y",
+            "z"
+          ]
+        ]
+      ]
+    ]
+  },
+  "parameter": "a is an arbitrary element of a nonempty carrier; independence quantified explicitly",
+  "candidate_call_convention": {
+    "zero": [
+      "a"
+    ],
+    "neg": [
+      "a",
+      "x"
+    ],
+    "add": [
+      "a",
+      "x",
+      "y"
+    ]
+  },
+  "universal_equations": [
+    {
+      "name": "zero_independence",
+      "vars": [
+        "a",
+        "b"
+      ],
+      "lhs": [
+        "zero",
+        "a"
+      ],
+      "rhs": [
+        "zero",
+        "b"
+      ]
+    },
+    {
+      "name": "neg_independence",
+      "vars": [
+        "a",
+        "b",
+        "x"
+      ],
+      "lhs": [
+        "neg",
+        "a",
+        "x"
+      ],
+      "rhs": [
+        "neg",
+        "b",
+        "x"
+      ]
+    },
+    {
+      "name": "add_independence",
+      "vars": [
+        "a",
+        "b",
+        "x",
+        "y"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "add",
+        "b",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "name": "left_identity",
+      "vars": [
+        "a",
+        "x"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        [
+          "zero",
+          "a"
+        ],
+        "x"
+      ],
+      "rhs": "x"
+    },
+    {
+      "name": "right_identity",
+      "vars": [
+        "a",
+        "x"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        "x",
+        [
+          "zero",
+          "a"
+        ]
+      ],
+      "rhs": "x"
+    },
+    {
+      "name": "left_inverse",
+      "vars": [
+        "a",
+        "x"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        [
+          "neg",
+          "a",
+          "x"
+        ],
+        "x"
+      ],
+      "rhs": [
+        "zero",
+        "a"
+      ]
+    },
+    {
+      "name": "right_inverse",
+      "vars": [
+        "a",
+        "x"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        "x",
+        [
+          "neg",
+          "a",
+          "x"
+        ]
+      ],
+      "rhs": [
+        "zero",
+        "a"
+      ]
+    },
+    {
+      "name": "comm",
+      "vars": [
+        "a",
+        "x",
+        "y"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "add",
+        "a",
+        "y",
+        "x"
+      ]
+    },
+    {
+      "name": "assoc",
+      "vars": [
+        "a",
+        "x",
+        "y",
+        "z"
+      ],
+      "lhs": [
+        "add",
+        "a",
+        [
+          "add",
+          "a",
+          "x",
+          "y"
+        ],
+        "z"
+      ],
+      "rhs": [
+        "add",
+        "a",
+        "x",
+        [
+          "add",
+          "a",
+          "y",
+          "z"
+        ]
+      ]
+    },
+    {
+      "name": "recovery_extra",
+      "vars": [
+        "a",
+        "x",
+        "y"
+      ],
+      "lhs": [
+        "op",
+        "x",
+        "y"
+      ],
+      "rhs": [
+        "add",
+        "a",
+        "x",
+        [
+          "neg",
+          "a",
+          "y"
+        ]
+      ]
+    }
+  ],
+  "scope": "Equations are obligations only, never assumed universal by the finite-model generator."
+}

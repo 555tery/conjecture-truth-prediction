@@ -1,0 +1,104 @@
+{
+  "grammar": {
+    "max_op_nodes_per_term": 3,
+    "zero_vars": [
+      "a"
+    ],
+    "neg_vars": [
+      "a",
+      "x"
+    ],
+    "add_vars": [
+      "a",
+      "x",
+      "y"
+    ],
+    "candidate_order": "total op nodes then lexicographic minified AST JSON array [zero,neg,add]"
+  },
+  "model_generation": {
+    "2": {
+      "latin_squares": 2,
+      "axiom_satisfying_tables": 2,
+      "all_binary_tables_brute_checked": 16
+    },
+    "3": {
+      "latin_squares": 12,
+      "axiom_satisfying_tables": 3,
+      "all_binary_tables_brute_checked": 19683
+    },
+    "4": {
+      "latin_squares": 576,
+      "axiom_satisfying_tables": 16
+    },
+    "5": {
+      "latin_squares": 161280,
+      "axiom_satisfying_tables": 30
+    }
+  },
+  "total_labeled_models": 51,
+  "term_generation": {
+    "zero": {
+      "syntax_terms": 9,
+      "syntax_terms_by_size": [
+        1,
+        1,
+        2,
+        5
+      ],
+      "distinct_finite_signatures": 5,
+      "independent_signatures": 1,
+      "independent_syntax_terms": 4,
+      "distinct_signature_pairs_evaluated": 6
+    },
+    "neg": {
+      "syntax_terms": 102,
+      "syntax_terms_by_size": [
+        2,
+        4,
+        16,
+        80
+      ],
+      "distinct_finite_signatures": 23,
+      "independent_signatures": 5,
+      "independent_syntax_terms": 35,
+      "distinct_signature_pairs_evaluated": 49
+    },
+    "add": {
+      "syntax_terms": 471,
+      "syntax_terms_by_size": [
+        3,
+        9,
+        54,
+        405
+      ],
+      "distinct_finite_signatures": 79,
+      "independent_signatures": 23,
+      "independent_syntax_terms": 186,
+      "distinct_signature_pairs_evaluated": 226
+    }
+  },
+  "raw_syntax_cartesian_triples": 432378,
+  "parameter_independent_syntax_triples": 26040,
+  "parameter_independent_class_triples": 115,
+  "class_search": {
+    "group_candidate_checks": 115,
+    "group_equations_checked": 8570,
+    "recovery_equations_checked": 1041,
+    "group_classes_accept": 1
+  },
+  "syntactic_baseline_after_same_independence_filter": {
+    "group_candidate_checks": 26040,
+    "group_equations_checked": 1350800,
+    "recovery_equations_checked": 149904
+  },
+  "finite_group_survivor_syntax_count": 144,
+  "finite_recovery_survivor_syntax_count": 144,
+  "top_candidates": 20,
+  "minimal_total_ops": 6,
+  "degenerate_add_projection_rejected": true,
+  "scope": "bounded finite-model candidate generation only; no universal group law or recovery is established here",
+  "model_tables_sha256": "957f9aeb1ae08807c5e4cd9e345ca71c21bccd6d6983cebc937fabedfa07107f",
+  "survivors_sha256": "a887379734f136912a7629d42f061c2ba1da63fb38f65ba6159f28502a00a5dc",
+  "top_sha256": "a29764615b86c88f17cc3295d6270612fba2b63f84a517a12f54556ec12a2565",
+  "obligations_sha256": "75032ae4e9c5afbf2d7ae9374549c5a809d8f0dbcc15fbc284ae8892df6cf2a8"
+}
