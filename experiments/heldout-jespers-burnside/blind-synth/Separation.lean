@@ -146,8 +146,12 @@ variable {G : Type u} [Group G]
 def perm (g : G) : Equiv.Perm (G × G) where
   toFun x := F x (sec g⁻¹)
   invFun x := F x (sec g)
-  left_inv x := by rw [action, inv_mul_cancel, unit]
-  right_inv x := by rw [action, mul_inv_cancel, unit]
+  left_inv x := by
+    change F (F x (sec g⁻¹)) (sec g) = x
+    rw [action, inv_mul_cancel, unit]
+  right_inv x := by
+    change F (F x (sec g)) (sec g⁻¹) = x
+    rw [action, mul_inv_cancel, unit]
 
 def rep : G →* Equiv.Perm (G × G) where
   toFun := perm
