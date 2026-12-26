@@ -1,0 +1,1 @@
+Paired fixed symbolic order against no-op pruning, preserving original baseline. Pointer identity is a conservative sufficient test for immutable runtime logical state; false negatives retain branches. Never compare printed states. Exact kernel certificates remain required.
