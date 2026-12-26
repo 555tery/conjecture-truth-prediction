@@ -38,7 +38,11 @@ def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
   if mode == 0 then return indices
   let symbolic := sorted false
   if mode == 1 then return symbolic
-  let learned := sorted true
+  let learned := if mode == 3 then indices.mergeSort (fun a b =>
+    let sa := 101 * symbolicScore f a + residual f a
+    let sb := 101 * symbolicScore f b + residual f b
+    sa > sb || (sa == sb && a ≤ b))
+    else sorted true
   let mut out : List Nat := []
   for k in [:n] do
     let pool := if k % 4 == 3 then symbolic else learned
@@ -46,6 +50,16 @@ def order (mode : Nat) (f : Array Int) (n : Nat) : List Nat := Id.run do
     | some i => out := out ++ [i]
     | none => pure ()
   return out
+
+#eval do
+  for mask in [:1024] do
+    let f : Array Int := (List.range 10).toArray.map fun j => Int.ofNat ((mask / (2^j)) % 2)
+    let symbolic := order 1 f 12
+    let safe := order 3 f 12
+    if safe.length != 12 || (List.range 12).any (fun i => !safe.contains i) ||
+       safe.map (symbolicScore f) != symbolic.map (symbolicScore f) then
+      throw (IO.userError s!"invalid symbolic stratum order at {mask}")
+  IO.println "LAZY_PREACTION_STRATUM_CHECK 1024 ok"
 
 structure Stats where
   attempts : Nat := 0
@@ -97,7 +111,7 @@ elab "compare_lazy_preaction " id:str : tactic => do
   let origin ← Tactic.saveState
   let tactics ← bank
   for budget in [104,260] do
-    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2] else [2,1,0]
+    let modes := if (id.getString.length + budget / 104) % 2 == 0 then [0,1,2,3] else [3,2,1,0]
     for mode in modes do
       origin.restore
       let stats ← IO.mkRef ({} : Stats)

@@ -11,7 +11,7 @@ on:
         type: string
         default: '9f6e6b2d88bb1e0104ff1f2a991d8462c7ab3f0e781df9a2cbb0a6a567b2aa15'
   push:
-    branches: [main]
+    branches: [main, research/lazy-preaction-safe-v1]
     paths:
       - 'experiments/morphism_pilot/real_mathlib/lazy-preaction/runner/**'
       - '.github/workflows/lazy-preaction.yml'
