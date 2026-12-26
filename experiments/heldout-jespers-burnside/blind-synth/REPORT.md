@@ -50,3 +50,9 @@ Free object obligation: the equational class has a free algebra on the variables
 ## Certificate status
 
 Executable synthesis and finite tests passed locally; source-to-target separation is proved mathematically under supplied premise, not an unconditional Burnside theorem. Candidate.lean and Separation.lean are submitted for independent Lean CI. At time of freeze, no installed Mathlib environment had been verified locally. Treat Lean certificates as **unverified until CI reports green**. The generator covers the selected AST, not the entire space of possible proofs; the general transfer module and free-object argument are authored independently. The restricted grammar is not evidence of general theorem-search completeness.
+
+## Post-freeze validation
+
+`negative_controls.py` independently checked the rejected ASTs on deterministic finite model samples: S2 rejects 4/10 (d=1) and 1400/2372 (d=2) exact rack failures; S3 rejects 10/10 and 2364/2372. Concrete first counterexamples appear in negative_controls.json. The eight exact failures missed by the S3 sample illustrate why exact word checks are indispensable.
+
+`CoreCandidate.lean` was checked independently with Lean 4.37.0 (`lean --stdin`), exit 0. The selected AST definition was extracted from the generated certificate and the tactic proof translated to explicit group axioms. Rack, action, witness_observation and YBE each depend only on `propext`. This establishes kernel checking of these local universal obligations without Mathlib. It does not alone establish Lean-level verification of the generic source-to-target transfer, which remains separately tracked.
