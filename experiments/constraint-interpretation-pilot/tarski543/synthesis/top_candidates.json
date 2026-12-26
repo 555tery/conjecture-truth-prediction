@@ -1,0 +1,702 @@
+[
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "a",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "x"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate001"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "a",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "y"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate002"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "a"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate003"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "y"
+        ],
+        "a"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate004"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "x",
+          "x"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate005"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "x",
+          "y"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate006"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "y",
+          "y"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate007"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "a"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate008"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "x"
+        ],
+        "a"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate009"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "x",
+          "x"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate010"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "y",
+          "x"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate011"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "a"
+      ],
+      "x"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "y",
+          "y"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate012"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "a",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "x"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate013"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "a",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "y"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate014"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "a"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate015"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "y"
+        ],
+        "a"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate016"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "x",
+          "x"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate017"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "x",
+          "y"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate018"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "x",
+      [
+        "op",
+        [
+          "op",
+          "y",
+          "y"
+        ],
+        "y"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate019"
+  },
+  {
+    "zero": [
+      "op",
+      "a",
+      "a"
+    ],
+    "neg": [
+      "op",
+      [
+        "op",
+        "a",
+        "x"
+      ],
+      "a"
+    ],
+    "add": [
+      "op",
+      "y",
+      [
+        "op",
+        [
+          "op",
+          "a",
+          "a"
+        ],
+        "x"
+      ]
+    ],
+    "size": 6,
+    "zero_size": 1,
+    "neg_size": 2,
+    "add_size": 3,
+    "recovers": true,
+    "id": "candidate020"
+  }
+]
