@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.GroupTheory.Perm.Finite
+import Mathlib.Tactic.Group
 
 universe u v
 
