@@ -1,0 +1,371 @@
+{
+  "candidate_sha256": "feff836e47fcf348a1035f49a756465389322ec8f215603d9dc9c0401c65624f",
+  "candidate_limit": 3,
+  "e_version": "E 3.2.5 Puttabong Moondrop (69a471a3f67fbd0e9686e497131291f452c2176c)",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "e_cpu_limit": 10,
+  "lean_wallclock_limit": 15,
+  "lean_heartbeats": 1000000,
+  "source": "cnf(source,axiom,op(Y,op(Z,op(X,op(Y,Z))))=X).",
+  "verified_declarations": [
+    "candidate001_zero_left",
+    "candidate001_zero_right",
+    "candidate001_inv_right",
+    "candidate001_comm",
+    "candidate002_zero_left",
+    "candidate002_zero_right",
+    "candidate002_inv_left",
+    "candidate002_comm",
+    "candidate003_zero_left",
+    "candidate003_inv_left",
+    "candidate003_inv_right",
+    "candidate003_recovery"
+  ],
+  "aggregate_lean": {
+    "ok": true,
+    "log": "'TarskiATP.candidate001_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate001_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate001_inv_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate001_comm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate002_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate002_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate002_inv_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate002_comm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate003_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate003_inv_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate003_inv_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TarskiATP.candidate003_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "seconds": 1.7484
+  },
+  "negative_control": {
+    "expected_failure": true,
+    "log": "/tmp/tarski543-atp/out/GeneratedCorrupt.lean:2:30: error: Tactic `decide` proved that the proposition\n  0 = 1\nis false\n"
+  },
+  "results": [
+    {
+      "candidate": "candidate001",
+      "obligation": "zero_left",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0037,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.8446,
+      "replay_lean_seconds": 0.6525
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "zero_right",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0029,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.648,
+      "replay_lean_seconds": 0.7934
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "inv_left",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0039,
+      "proof_units": 8,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.7285,
+      "replay_lean_seconds": 0.8281
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "inv_right",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0037,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.6706,
+      "replay_lean_seconds": 0.7344
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "comm",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0046,
+      "proof_units": 7,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.8133,
+      "replay_lean_seconds": 1.0993
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "assoc",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0071,
+      "proof_units": 13,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.2638,
+      "replay_lean_seconds": 1.2251
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "recovery",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0082,
+      "proof_units": 7,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.0347,
+      "replay_lean_seconds": 0.8668
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "param_zero",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0032,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.5557,
+      "replay_lean_seconds": 0.8544
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "param_neg",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0044,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.5811,
+      "replay_lean_seconds": 0.8877
+    },
+    {
+      "candidate": "candidate001",
+      "obligation": "param_add",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0102,
+      "proof_units": 11,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.7278,
+      "replay_lean_seconds": 1.043
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "zero_left",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.004,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.6739,
+      "replay_lean_seconds": 0.6464
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "zero_right",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0028,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.6412,
+      "replay_lean_seconds": 0.6518
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "inv_left",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0028,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.5817,
+      "replay_lean_seconds": 0.7128
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "inv_right",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0031,
+      "proof_units": 8,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.7839,
+      "replay_lean_seconds": 0.8538
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "comm",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0042,
+      "proof_units": 7,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.8096,
+      "replay_lean_seconds": 0.9567
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "assoc",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0092,
+      "proof_units": 13,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.5707,
+      "replay_lean_seconds": 1.4979
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "recovery",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0033,
+      "proof_units": 7,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.3262,
+      "replay_lean_seconds": 0.9662
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "param_zero",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0031,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.6484,
+      "replay_lean_seconds": 0.8383
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "param_neg",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0039,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.5354,
+      "replay_lean_seconds": 0.9213
+    },
+    {
+      "candidate": "candidate002",
+      "obligation": "param_add",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0093,
+      "proof_units": 11,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.8459,
+      "replay_lean_seconds": 1.3258
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "zero_left",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0035,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.7491,
+      "replay_lean_seconds": 0.6739
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "zero_right",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0031,
+      "proof_units": 7,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.761,
+      "replay_lean_seconds": 1.0043
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "inv_left",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0045,
+      "proof_units": 3,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.5752,
+      "replay_lean_seconds": 0.6875
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "inv_right",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0542,
+      "proof_units": 4,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 1.0702,
+      "replay_lean_seconds": 0.8174
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "comm",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0046,
+      "proof_units": 9,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 1.3233,
+      "replay_lean_seconds": 1.0173
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "assoc",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0052,
+      "proof_units": 8,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.8145,
+      "replay_lean_seconds": 0.9629
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "recovery",
+      "status": "LEAN_CERTIFIED",
+      "e_exit": 0,
+      "e_seconds": 0.0044,
+      "proof_units": 5,
+      "direct_lean": "LEAN_CERTIFIED",
+      "direct_lean_seconds": 0.7386,
+      "replay_lean_seconds": 0.7019
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "param_zero",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0041,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.6577,
+      "replay_lean_seconds": 0.8959
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "param_neg",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.0031,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.6344,
+      "replay_lean_seconds": 0.8955
+    },
+    {
+      "candidate": "candidate003",
+      "obligation": "param_add",
+      "status": "PROVED_EXTERNAL",
+      "e_exit": 0,
+      "e_seconds": 0.007,
+      "proof_units": 6,
+      "direct_lean": "UNKNOWN",
+      "direct_lean_seconds": 0.8713,
+      "replay_lean_seconds": 0.8856
+    }
+  ],
+  "status_counts": {
+    "LEAN_CERTIFIED": 12,
+    "PROVED_EXTERNAL": 18,
+    "UNKNOWN": 0
+  },
+  "direct_lean_certified": 13
+}
