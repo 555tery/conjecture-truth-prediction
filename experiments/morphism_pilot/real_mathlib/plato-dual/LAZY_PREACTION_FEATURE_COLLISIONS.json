@@ -144,5 +144,82 @@
   "labels": {
     "app": "original action succeeded",
     "bounded": "action or one subsequent bank action closes all goals"
+  },
+  "feature_top1_oracle": {
+    "app": {
+      "oracle": 33,
+      "featureOracle": 31,
+      "positiveGroups": 10,
+      "conflicts": [
+        {
+          "features": "0,0,0,0,0,0,0,0,0,0",
+          "states": 4,
+          "oracle": 3,
+          "featureOracle": 1,
+          "actionTotals": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "bounded": {
+      "oracle": 16,
+      "featureOracle": 13,
+      "positiveGroups": 8,
+      "conflicts": [
+        {
+          "features": "0,0,0,0,0,0,0,0,0,0",
+          "states": 4,
+          "oracle": 3,
+          "featureOracle": 1,
+          "actionTotals": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "features": "0,0,1,0,0,0,0,0,0,0",
+          "states": 3,
+          "oracle": 2,
+          "featureOracle": 1,
+          "actionTotals": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "interpretation": "Over this sample, any deterministic one-action ranker on the ten binary features alone is bounded by 13/34 top-1 bounded closures, exactly matched by the fitted linear closure model; full-state empirical oracle 16/34. This is an empirical ceiling for this dataset, not a universal bound."
   }
 }
