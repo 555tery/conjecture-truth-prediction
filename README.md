@@ -17,6 +17,7 @@ Success requires reproducible gains in the number of distinct certified bridges 
 
 ## Plans and evidence
 
+- [Plato-transfer: exact certificate geometry, results and prior-art audit](experiments/morphism_pilot/real_mathlib/plato-dual/PLATO_TRANSFER_AUDIT_2026-12-27.md) — a restricted submodule certificate theorem, negative learned-transfer benchmarks, prior mathematical duality, and the next exact solver experiment.
 - [Flagship Burnside–brace–YBE benchmark](docs/BRACE_BURNSIDE_BENCHMARK.md) — blind reconstruction of our existing multi-theory transfer, with progressively harder obligations.
 - [Central research plan](docs/MORPHISM_RESEARCH_PLAN.md) — task definition, architecture, training data, bounded guarantees, and Lean proof-utility benchmark.
 - [Focused novelty audit](docs/MORPHISM_NOVELTY_AUDIT.md) — strong precedents that narrow the claim.
