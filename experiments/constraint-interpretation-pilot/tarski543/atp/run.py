@@ -219,7 +219,7 @@ def e_proof_status(code, log):
 
 
 def axiom_audit(log, name):
-    lines = [l for l in log.splitlines() if ("'" + name + "'") in l and ("axioms:" in l or "does not depend on any axioms" in l)]
+    lines = [l for l in log.splitlines() if re.search(r"'(?:TarskiATP\.)?" + re.escape(name) + r"'", l) and ("axioms:" in l or "does not depend on any axioms" in l)]
     if len(lines) != 1:
         return False
     m = re.search(r"axioms:\s*\[([^]]*)\]", lines[0])
