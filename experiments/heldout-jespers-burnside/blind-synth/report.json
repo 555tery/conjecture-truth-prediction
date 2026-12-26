@@ -1,0 +1,192 @@
+{
+  "status": "CONDITIONAL",
+  "dimensions": [
+    {
+      "d": 1,
+      "words": 53,
+      "pool_sizes": [
+        13
+      ],
+      "tested": 13,
+      "rack": 3,
+      "action": 2,
+      "faithful": 0,
+      "winners": []
+    },
+    {
+      "d": 2,
+      "words": 457,
+      "pool_sizes": [
+        49,
+        49
+      ],
+      "tested": 2401,
+      "rack": 29,
+      "action": 10,
+      "faithful": 4,
+      "winners": [
+        {
+          "f": [
+            [
+              1,
+              4
+            ],
+            [
+              -4,
+              2,
+              4
+            ]
+          ],
+          "c": 1,
+          "obs": [
+            [
+              3
+            ],
+            []
+          ]
+        },
+        {
+          "f": [
+            [
+              -4,
+              1
+            ],
+            [
+              -4,
+              2,
+              4
+            ]
+          ],
+          "c": 1,
+          "obs": [
+            [
+              -3
+            ],
+            []
+          ]
+        },
+        {
+          "f": [
+            [
+              -3,
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "c": 0,
+          "obs": [
+            [],
+            [
+              3
+            ]
+          ]
+        },
+        {
+          "f": [
+            [
+              -3,
+              1,
+              3
+            ],
+            [
+              -3,
+              2
+            ]
+          ],
+          "c": 0,
+          "obs": [
+            [],
+            [
+              -3
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "finite_checks": [
+    {
+      "winner": 0,
+      "models": [
+        {
+          "ok": true,
+          "group_size": 2,
+          "carrier_size": 4,
+          "translations": 2,
+          "rack_triples": 64
+        },
+        {
+          "ok": true,
+          "group_size": 6,
+          "carrier_size": 36,
+          "translations": 6,
+          "rack_triples": 46656
+        }
+      ]
+    },
+    {
+      "winner": 1,
+      "models": [
+        {
+          "ok": true,
+          "group_size": 2,
+          "carrier_size": 4,
+          "translations": 2,
+          "rack_triples": 64
+        },
+        {
+          "ok": true,
+          "group_size": 6,
+          "carrier_size": 36,
+          "translations": 6,
+          "rack_triples": 46656
+        }
+      ]
+    },
+    {
+      "winner": 2,
+      "models": [
+        {
+          "ok": true,
+          "group_size": 2,
+          "carrier_size": 4,
+          "translations": 2,
+          "rack_triples": 64
+        },
+        {
+          "ok": true,
+          "group_size": 6,
+          "carrier_size": 36,
+          "translations": 6,
+          "rack_triples": 46656
+        }
+      ]
+    },
+    {
+      "winner": 3,
+      "models": [
+        {
+          "ok": true,
+          "group_size": 2,
+          "carrier_size": 4,
+          "translations": 2,
+          "rack_triples": 64
+        },
+        {
+          "ok": true,
+          "group_size": 6,
+          "carrier_size": 36,
+          "translations": 6,
+          "rack_triples": 46656
+        }
+      ]
+    }
+  ],
+  "selection": 0,
+  "assumption": "opaque exponent-group identity premise",
+  "certificate": "exact free word reductions; Lean separate"
+}
