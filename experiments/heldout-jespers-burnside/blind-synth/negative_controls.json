@@ -1,0 +1,138 @@
+[
+  {
+    "d": 1,
+    "n": 2,
+    "sample_triples": 8,
+    "exact_rack_failures": 10,
+    "finite_counterexamples": 4,
+    "first": {
+      "ast": [
+        [
+          1,
+          2
+        ]
+      ],
+      "x": [
+        0
+      ],
+      "y": [
+        0
+      ],
+      "z": [
+        1
+      ],
+      "lhs": [
+        1
+      ],
+      "rhs": [
+        0
+      ]
+    }
+  },
+  {
+    "d": 1,
+    "n": 3,
+    "sample_triples": 216,
+    "exact_rack_failures": 10,
+    "finite_counterexamples": 10,
+    "first": {
+      "ast": [
+        [
+          1,
+          2
+        ]
+      ],
+      "x": [
+        0
+      ],
+      "y": [
+        0
+      ],
+      "z": [
+        1
+      ],
+      "lhs": [
+        1
+      ],
+      "rhs": [
+        0
+      ]
+    }
+  },
+  {
+    "d": 2,
+    "n": 2,
+    "sample_triples": 64,
+    "exact_rack_failures": 2372,
+    "finite_counterexamples": 1400,
+    "first": {
+      "ast": [
+        [
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        1,
+        1
+      ],
+      "lhs": [
+        0,
+        1
+      ],
+      "rhs": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "d": 2,
+    "n": 3,
+    "sample_triples": 512,
+    "exact_rack_failures": 2372,
+    "finite_counterexamples": 2364,
+    "first": {
+      "ast": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        1,
+        1
+      ],
+      "z": [
+        2,
+        2
+      ],
+      "lhs": [
+        0,
+        4
+      ],
+      "rhs": [
+        0,
+        3
+      ]
+    }
+  }
+]
