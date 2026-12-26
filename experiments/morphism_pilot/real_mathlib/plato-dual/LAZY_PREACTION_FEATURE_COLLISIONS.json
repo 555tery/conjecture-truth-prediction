@@ -1,0 +1,148 @@
+{
+  "source": {
+    "run": 51836690453,
+    "job": 160257777580,
+    "commit": "d04adf97e910b3b3b97f2bb4da9b846dd2dc380dce",
+    "rows": 408,
+    "features": 10
+  },
+  "feature_collision": {
+    "keys": 120,
+    "ambigApp": 9,
+    "ambigBounded": 15,
+    "minAppErrors": 15,
+    "minBoundedErrors": 24
+  },
+  "action_priority_audit": {
+    "states": 34,
+    "unique_feature_vectors": 10,
+    "zeroWithMixedApplicability": 10,
+    "zeroWithPositiveClosure": 7,
+    "positiveTies": 0,
+    "orStates": [
+      {
+        "name": "nat_dec/root",
+        "features": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lr": [
+          {
+            "action": 2,
+            "app": true,
+            "bounded": false,
+            "hb": 17669
+          },
+          {
+            "action": 3,
+            "app": true,
+            "bounded": false,
+            "hb": 16609
+          }
+        ]
+      },
+      {
+        "name": "nat_total/intro",
+        "features": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "lr": [
+          {
+            "action": 2,
+            "app": true,
+            "bounded": false,
+            "hb": 23630
+          },
+          {
+            "action": 3,
+            "app": true,
+            "bounded": false,
+            "hb": 23642
+          }
+        ]
+      },
+      {
+        "name": "nat_total/case1",
+        "features": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lr": [
+          {
+            "action": 2,
+            "app": true,
+            "bounded": false,
+            "hb": 28588
+          },
+          {
+            "action": 3,
+            "app": true,
+            "bounded": true,
+            "hb": 27378
+          }
+        ]
+      },
+      {
+        "name": "nat_total/case2",
+        "features": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lr": [
+          {
+            "action": 2,
+            "app": true,
+            "bounded": true,
+            "hb": 27433
+          },
+          {
+            "action": 3,
+            "app": true,
+            "bounded": false,
+            "hb": 28556
+          }
+        ]
+      }
+    ],
+    "topSymbolicApp": 23,
+    "topSymbolicBounded": 8
+  },
+  "interpretation": "Identical feature vectors with different labels imply irreducible classification error on these observed samples for any deterministic model with this input representation (not an estimate of out-of-sample Bayes error). 34 observed states collapse to 10 feature vectors; nat_total/case1 and case2 have equal features but opposite bounded-closure preferences for left/right. More training cannot recover discarded information. Add side-sensitive structural features and include strong deterministic matching controls. Strict positive symbolic-score ties do not occur in the observed states; exact-tie rankers operate only on zero-score fallback. Bounded closure failure is not a proof of infeasibility. Costs include collection continuations and cannot be used as online action latency.",
+  "labels": {
+    "app": "original action succeeded",
+    "bounded": "action or one subsequent bank action closes all goals"
+  }
+}
