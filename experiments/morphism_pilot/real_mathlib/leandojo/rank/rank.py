@@ -16,7 +16,10 @@ def validate(rows):
     theorem_splits = collections.defaultdict(set)
     family_splits = collections.defaultdict(set)
     dim = None
-    for r in rows:
+    for raw in rows:
+        r=dict(raw)
+        if r.get('split')=='validation':
+            r['split']='valid'
         for k in ("state_id","theorem_id","family","split","action","priority","features","applicable","bounded","cost","censored"):
             if k not in r:
                 raise ValueError(f"missing {k}")
@@ -116,7 +119,7 @@ def run(groups):
     split={s:{k:v for k,v in groups.items() if v[0]["split"]==s} for s in ("train","valid","test")}
     if not split["train"] or not split["test"]:
         raise ValueError("need train and test groups")
-    out={"scope":"offline counterfactual scheduling only, not end-to-end search claims","splits":{s:len(g) for s,g in split.items()}}
+    out={"scope":"offline counterfactual scheduling only, not end-to-end search claims","splits":{s:{"states":len(g),"actions":sum(len(v) for v in g.values()),"applicable":sum(r["applicable"] for v in g.values() for r in v),"bounded":sum(r["bounded"] for v in g.values() for r in v),"families":sorted({v[0]["family"] for v in g.values()})} for s,g in split.items()}}
     for label in ("applicable","bounded"):
         w,pairs=fit(split["train"],label)
         out[label]={"model":w,"informative_training_states":len(pairs),"pairs":sum(map(len,pairs)),"test_by_family":aggregate(evaluate(split["test"],w))}

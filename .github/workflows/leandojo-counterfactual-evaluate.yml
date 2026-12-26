@@ -2,7 +2,7 @@ name: LeanDojo actual counterfactual pilot ranking
 on:
   push:
     branches: [research/dojo-counterfactual-ranking]
-    paths: [".github/workflows/leandojo-counterfactual-evaluate.yml"]
+    paths: [".github/workflows/leandojo-counterfactual-evaluate.yml", "experiments/morphism_pilot/real_mathlib/leandojo/rank/rank.py"]
 permissions:
   contents: read
   actions: read
