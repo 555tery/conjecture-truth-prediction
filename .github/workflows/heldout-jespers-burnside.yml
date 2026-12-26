@@ -1,0 +1,288 @@
+name: Heldout Jespers Burnside evaluation
+on:
+  push:
+    branches: [research/heldout-jespers-burnside]
+    paths:
+      - 'experiments/heldout-jespers-burnside/**'
+      - '.github/workflows/heldout-jespers-burnside.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: heldout-jespers-burnside-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HELDOUT_ROOT: experiments/heldout-jespers-burnside
+  LEAN_TOOLCHAIN: leanprover/lean4:v4.37.0
+  PYTHONHASHSEED: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  evaluate:
+    name: Evaluate ${{ matrix.arm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [blind-synth, blind-goal, lean-llm-baseline, atp-baseline]
+    env:
+      ARM: ${{ matrix.arm }}
+      EVIDENCE_DIR: /tmp/heldout-evidence-${{ matrix.arm }}
+      WORK_DIR: heldout-ci-lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Freeze only submitted arm and evaluation input
+        run: |
+          mkdir -p "$EVIDENCE_DIR" "$WORK_DIR"
+          printf 'commit=%s\narm=%s\n' "$GITHUB_SHA" "$ARM" > "$EVIDENCE_DIR/status.txt"
+          case "$ARM" in
+            blind-synth) file=run.py ;;
+            blind-goal) file=search.cjs ;;
+            lean-llm-baseline) file=Baseline.lean ;;
+            atp-baseline) file=run.sh ;;
+          esac
+          if [[ ! -f "$HELDOUT_ROOT/$ARM/$file" ]]; then
+            echo "PENDING: missing arm entrypoint $file" | tee -a "$EVIDENCE_DIR/status.txt" "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cp -a "$HELDOUT_ROOT/$ARM/." "$WORK_DIR/"
+          cp "$HELDOUT_ROOT/input/Input.lean" "$WORK_DIR/Input.lean"
+          cp experiments/morphism_pilot/{lean-toolchain,lakefile.toml,lake-manifest.json} "$WORK_DIR/"
+          (cd "$WORK_DIR" && find . -maxdepth 1 -type f -print0 | sort -z | xargs -0 sha256sum) > "$EVIDENCE_DIR/frozen-files.sha256"
+      - name: Verify bounded engine search output
+        if: matrix.arm == 'blind-goal'
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          node --version | tee "$EVIDENCE_DIR/node-version.txt"
+          node search.cjs > "$EVIDENCE_DIR/search.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["EVIDENCE_DIR"])
+          a = json.loads((out/"search.json").read_text())
+          b = json.loads(Path("result.json").read_text())
+          assert a and all(k in b and v == b[k] for k,v in a.items())
+          assert b["status"] in {"UNKNOWN", "PARTIAL", "CONDITIONAL"}
+          assert not b["proofAssistantVerified"]
+          result = {"scientific_status": b["status"], "scope": "reproduced search and agent mathematical narrative; not kernel-certified", "source_assumption": b["sourceAssumption"], "full_target_closed": False, "search": a}
+          (out/"audit.json").write_text(json.dumps(result, indent=2))
+          print("Reproduced search; exact target not kernel-certified")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### blind-goal\nReproduced search. Conditional narrative only; no Lean certificate or end-to-end closure.\n")
+          PY
+      - name: Recompute blind-synth carrier
+        if: matrix.arm == 'blind-synth'
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          python3 run.py > "$EVIDENCE_DIR/search.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["EVIDENCE_DIR"])/"search.json").read_text())
+          assert r["status"] in {"UNKNOWN","PARTIAL","CONDITIONAL"}
+          print(json.dumps(r,indent=2))
+          PY
+          if python3 -c 'import json,os,sys; p=json.load(open(os.path.join(os.environ["EVIDENCE_DIR"],"search.json"))); sys.exit(p["status"]=="UNKNOWN")'; then
+            python3 run.py --emit-lean > "$EVIDENCE_DIR/generated-candidate.lean"
+            cmp "$EVIDENCE_DIR/generated-candidate.lean" Candidate.lean
+          fi
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline'
+        with:
+          lake-package-directory: heldout-ci-lean
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Install stock pinned Lean
+        if: matrix.arm == 'atp-baseline'
+        run: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$LEAN_TOOLCHAIN"
+          "$HOME/.elan/bin/elan" default "$LEAN_TOOLCHAIN"
+      - name: Install pinned E prover and verify source control
+        if: matrix.arm == 'atp-baseline'
+        run: |
+          set -o pipefail
+          base="/tmp/heldout-e-3.2.5"
+          mkdir -p "$base"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://deb.debian.org/debian/pool/main/e/eprover/eprover_3.2.5+ds-1_amd64.deb -o "$base/eprover.deb"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://deb.debian.org/debian/pool/main/p/picosat/picosat_965-3_amd64.deb -o "$base/picosat.deb"
+          printf '%s  %s\n' 3646f4ff5703b1755d2242b9d1599be2da89719329a45a758459424d6b94fbaf "$base/eprover.deb" 498b0a700d70ee5bdd28b28ce8a59c3753575670ba76d65dc62dc4d04029cd44 "$base/picosat.deb" > "$EVIDENCE_DIR/e-packages.sha256"
+          sha256sum -c "$EVIDENCE_DIR/e-packages.sha256"
+          dpkg-deb -x "$base/eprover.deb" "$base"
+          dpkg-deb -x "$base/picosat.deb" "$base"
+          export LD_LIBRARY_PATH="$base/usr/lib/x86_64-linux-gnu"
+          export PATH="$base/usr/bin:$PATH"
+          echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          echo "$base/usr/bin" >> "$GITHUB_PATH"
+          eprover --version | tee "$EVIDENCE_DIR/eprover-version.txt"
+          grep -F 'E 3.2.5' "$EVIDENCE_DIR/eprover-version.txt"
+          printf 'fof(a,axiom,p(a)).\nfof(c,conjecture,p(a)).\n' > "$EVIDENCE_DIR/e-smoke.p"
+          eprover --auto --tstp-format --cpu-limit=10 "$EVIDENCE_DIR/e-smoke.p" | tee "$EVIDENCE_DIR/e-smoke.log"
+          grep -E 'SZS status (Unsatisfiable|Theorem)' "$EVIDENCE_DIR/e-smoke.log"
+      - name: Reproduce bounded ATP and Lean baseline
+        if: matrix.arm == 'atp-baseline'
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          set -o pipefail
+          lean --version | tee "$EVIDENCE_DIR/lean-version.txt"
+          grep -F 'version 4.37.0' "$EVIDENCE_DIR/lean-version.txt"
+          code=0
+          bash run.sh 2>&1 | tee "$EVIDENCE_DIR/search.log" || code=$?
+          export ATP_EXIT=$code
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          out=Path(os.environ["EVIDENCE_DIR"])
+          r=json.loads(Path("atp-report.json").read_text())
+          status=r["status"]
+          assert status in {"UNKNOWN","PROVED","ERROR"}
+          assert r["full_target_closed"] == (status == "PROVED")
+          result={"scientific_status":status,"scope":r["source_scope"],"full_target_closed":False,"reported_theorems":r["theorem_manifest"],"exact_target_audit":"not available for temporary proofs against separate definitions"}
+          (out/"audit.json").write_text(json.dumps(result,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"### atp-baseline\nResearch status: {status}; no persisted exact target certificate.\n")
+          assert int(os.environ["ATP_EXIT"])==0 and status!="ERROR"
+          if status=="PROVED":
+              raise SystemExit("A claimed complete proof requires persisted Lean certificate against Heldout.Input")
+          PY
+      - name: Replay submitted Lean certificates and check exact target
+        if: matrix.arm == 'blind-synth' || matrix.arm == 'lean-llm-baseline'
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          lake env lean --version | tee "$EVIDENCE_DIR/lean-version.txt"
+          grep -F 'version 4.37.0' "$EVIDENCE_DIR/lean-version.txt"
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          
+          arm = os.environ["ARM"]
+          out = Path(os.environ["EVIDENCE_DIR"])
+          lib = Path(".lake/build/lib/lean")
+          lib.mkdir(parents=True, exist_ok=True)
+          allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+          allow_import = {"Lean", "Std", "Init", "Mathlib", "Candidate", "Input"}
+          pattern = re.compile(r"(?m)^'(.+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$")
+          
+          def invoke(args, log, timeout=180):
+              try:
+                  proc = subprocess.run(["lake", "env", "lean", *args], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+                  code, stdout = proc.returncode, proc.stdout
+              except subprocess.TimeoutExpired as e:
+                  code = 124
+                  stdout = e.stdout or ""
+                  if isinstance(stdout, bytes):
+                      stdout = stdout.decode(errors="replace")
+                  stdout += "\n[TIMEOUT]\n"
+              (out / log).write_text(stdout)
+              print(log, "Lean exit:", code)
+              print(stdout)
+              return code, stdout
+          
+          def audits(log):
+              return {name: sorted(x.strip() for x in group.split(",") if x.strip()) for name,group in pattern.findall(log)}
+          
+          def allowed(a):
+              return all(set(values) <= allowed_axioms for values in a.values())
+          
+          def source_errors(path):
+              src = re.sub(r"/-.*?-/|--[^\n]*", "", path.read_text(), flags=re.S)
+              bad = []
+              imports = []
+              for line in re.findall(r"(?m)^\s*(?:public\s+)?import\s+([^\n]+)", src):
+                  imports.extend(line.split())
+              if not all(name.split(".")[0] in allow_import for name in imports):
+                  bad.append("Unexpected module imports: " + repr(imports))
+              if re.search(r"\b(?:sorry|admit|sorryAx|native_decide|ofReduceBool|trustCompiler)\b|(?m:^\s*(?:private\s+)?axiom\s+)", src):
+                  bad.append("Forbidden proof shortcut or axiom declaration")
+              return src, bad
+          
+          failures = []
+          rows = []
+          input_code, input_log = invoke(["-o", str(lib/"Input.olean"), "Input.lean"], "Input.lean.log")
+          _, input_bad = source_errors(Path("Input.lean"))
+          if input_code != 0 or input_bad:
+              failures.append("Evaluator Input.lean failed to compile or violated source policy")
+          target_checks = []
+          if arm == "blind-synth":
+              report = json.loads((out/"search.json").read_text())
+              paths = [Path("Candidate.lean"), Path("Separation.lean")] if report["status"] != "UNKNOWN" else []
+              required = {
+                  "Candidate.lean": {"BlindSynth.rack","BlindSynth.action","BlindSynth.witness_observation","BlindSynth.ybe"},
+                  "Separation.lean": {"BlindSynth.Transfer.finite_transfer","BlindSynth.Transfer.exponent_transfer","BlindSynth.Transfer.failure_transfer","BlindSynth.inverse_right_translation","BlindSynth.global_bijection","BlindSynth.infinite_witness"}
+              }
+              scope = "Fresh candidate-search output plus separately authored transfer lemmas; exact Target requires independent type check"
+          else:
+              paths = [Path("Baseline.lean")]
+              required = {"Baseline.lean":{"BlindBaseline.conditionalTransfer","BlindBaseline.braid"}}
+              scope = "Agent-authored Lean baseline, not autonomous engine synthesis"
+          for path in paths:
+              if not path.is_file():
+                  rows.append({"file": str(path), "status": "NOT_SUBMITTED", "audits": {}, "errors": []})
+                  continue
+              src, errors = source_errors(path)
+              code, log = invoke(["-o", str(lib/(path.stem+".olean")), str(path)], path.name+".log")
+              a = audits(log)
+              if code != 0:
+                  errors.append("Lean compilation failed")
+              if not allowed(a) or "sorryAx" in log or "uses 'sorry'" in log:
+                  errors.append("Forbidden axiom in Lean proof audit")
+              if not required.get(path.name,set()) <= set(a):
+                  errors.append("Missing required axiom output: "+repr(sorted(required.get(path.name,set())-set(a))))
+              requested = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", src)
+              if not a or any(not any(n==d or n.endswith("."+d) for n in a) for d in requested):
+                  errors.append("Missing named axiom audit")
+              if not errors:
+                  typefile = Path("AuditTypes.lean")
+                  typefile.write_text("import " + path.stem + "\n" + "\n".join("#check " + n for n in sorted(a)) + "\n")
+                  types_code,_ = invoke([str(typefile)], path.name+".types.log")
+                  if types_code != 0:
+                      errors.append("Could not audit declaration types")
+                  if input_code == 0:
+                      for n in sorted(a):
+                          if not re.search(r"transfer|witness|separat|target|gap", n, re.I):
+                              continue
+                          targetfile = Path("AuditExactTarget.lean")
+                          targetfile.write_text("import Input\nimport " + path.stem + "\nuniverse u\nset_option autoImplicit false\ntheorem heldout_exact_audit (uDummy : Type u) : Heldout.BurnsideSeparation uDummy → Heldout.Target uDummy := by\n  first | exact " + n + " uDummy | exact " + n + "\n#print axioms heldout_exact_audit\n")
+                          exact_code, exact_log = invoke([str(targetfile)], path.name+"."+n+".exact.log")
+                          exact_a = audits(exact_log)
+                          proved = exact_code == 0 and "heldout_exact_audit" in exact_a and allowed(exact_a)
+                          target_checks.append({"name": n, "module": path.stem, "exact_target_closed": proved, "exit": exact_code, "axioms": exact_a if proved else {}})
+              rows.append({"file": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "exit": code,
+                           "status": "KERNEL_CHECKED" if not errors else "NOT_VERIFIED", "audits": a, "errors": errors})
+              failures.extend(f"{path}: {msg}" for msg in errors)
+          complete = any(row["exact_target_closed"] for row in target_checks) and not failures
+          checked = sum(row["status"] == "KERNEL_CHECKED" for row in rows)
+          status = "EXACT_TARGET_CERTIFIED" if complete else ("PARTIAL_CERTIFIED" if checked else "UNKNOWN")
+          if failures:
+              status = "INVALID_OR_UNVERIFIED"
+          result = {"scientific_status": status,"scope": scope, "full_target_closed": complete,
+                    "kernel_checked_files": checked,"certificate_files": rows,"exact_target_checks": target_checks,
+                    "input_sha256": hashlib.sha256(Path("Input.lean").read_bytes()).hexdigest(),"failures":failures}
+          (out/"audit.json").write_text(json.dumps(result,indent=2))
+          summary=f"{arm}: {status}; kernel-checked files={checked}; exact Heldout.Target implication={complete}."
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(summary+"\n")
+          with (out/"status.txt").open("a") as f:
+              f.write(summary+"\n")
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: heldout-jespers-burnside-${{ matrix.arm }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}
+            ${{ env.WORK_DIR }}/*.lean
+            ${{ env.WORK_DIR }}/*.json
+            ${{ env.WORK_DIR }}/*.md
+          if-no-files-found: warn
