@@ -1,0 +1,46 @@
+{
+  "pilot": {
+    "commit": "80eda4d5831a4bd09ad21e56e7577768582b5dd8",
+    "run": 51905636833,
+    "artifact": 17895217273,
+    "artifact_sha256": "eda577b0600e479e0459696ca059f8552104c5fce5621a24b0415dc7ddb869fe",
+    "states": 24,
+    "rows": 384,
+    "applicable": 68,
+    "bounded": 8,
+    "by_split": {
+      "train": {
+        "applicable": 26,
+        "bounded": 0
+      },
+      "validation": {
+        "applicable": 13,
+        "bounded": 2
+      },
+      "test": {
+        "applicable": 29,
+        "bounded": 6
+      }
+    },
+    "limitation": "Three modules; according to rank evaluator, train Topology, validation Pell and test PellMatiyasevic (validation/test NumberTheory overlap). Technical smoke only; no robust family-blind claim."
+  },
+  "expanded": {
+    "commit": "53b6b2a70ff8981859ced065382afa732ee3f603",
+    "run": 51905813352,
+    "artifact": 17895284587,
+    "artifact_sha256": "3dae48a2402bd7d77a557751f1c52fd55bcb2490541ade6683d99d13b2c93da3",
+    "states": 71,
+    "selected": 72,
+    "rows": 1136,
+    "applicable": 211,
+    "bounded": 47,
+    "limitation": "Subdomain field is two-component; test/validation NumberTheory overlap. Train/test highest domain disjoint, validation not."
+  },
+  "dataset": {
+    "artifact": 17895710764,
+    "sha256": "386fd43c665f995dacf998a1c5bce338eda2c1b4ec92d9ffaaa10e10bdaaceb8",
+    "mathlib_commit": "29dcec074de168ac2bf835a77ef68bbe069194c5",
+    "lean": "v4.10.0-rc1"
+  },
+  "protocol": "Exact source instrumentation; recompile complete module; accept only exact whitespace-normalized state match to benchmark; 16 first candidates each at most 16 future candidates; exact independent theorem declaration kernel check; failures not false; module cap240s; costs offline collection heartbeat not online latency."
+}
