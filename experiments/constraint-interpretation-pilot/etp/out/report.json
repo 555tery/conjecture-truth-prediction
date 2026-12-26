@@ -1,0 +1,223 @@
+{
+  "scope": "bounded binary term synthesis; no gold or ETP proofs imported",
+  "source_pin": "e63be5c60c9150753d843d4ca6cfeda494f7f90f",
+  "max_ops": 4,
+  "max_carrier": 3,
+  "max_states_per_proof": 20000,
+  "max_proof_ops": 5,
+  "grammar_size": 550,
+  "cases": {
+    "4293": {
+      "equation": "x ◇ (x ◇ y) = y ◇ (y ◇ x)",
+      "target": "x ◇ y = y ◇ x",
+      "models": 619,
+      "noncommutative_models": 568,
+      "grammar_both_variables": 504,
+      "eligible_terms": 504,
+      "finite_filter_survivors": 2,
+      "finite_signature_classes": 1,
+      "model_seconds": 0.048350954999989426,
+      "eligibility_seconds": 0.01912035800000922,
+      "observation_seconds": 0.04715217900002244,
+      "dedup_seconds": 1.0085000042181491e-05,
+      "methods": {
+        "baseline": {
+          "attempts": 504,
+          "rewrite_nodes": 614,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (x ◇ y))",
+            "attempt": 3,
+            "rewrite_nodes": 4,
+            "proof_steps": 1
+          },
+          "proof_seconds": 0.005452661999981956,
+          "inclusive_seconds": 0.0729239749999806
+        },
+        "finite_filter": {
+          "attempts": 2,
+          "rewrite_nodes": 4,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (x ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 1.972899997326749e-05,
+          "inclusive_seconds": 0.11464322099999436
+        },
+        "finite_filter_semantic_dedup": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (x ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 8.323000031396077e-06,
+          "inclusive_seconds": 0.11464190000009467
+        },
+        "direct_swap_pattern": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (x ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_and_eligibility_seconds": 2.5950000008378993e-05,
+          "inclusive_seconds": 0.048376904999997805
+        }
+      }
+    },
+    "4321": {
+      "equation": "x ◇ (y ◇ x) = y ◇ (x ◇ y)",
+      "target": "x ◇ y = y ◇ x",
+      "models": 718,
+      "noncommutative_models": 667,
+      "grammar_both_variables": 504,
+      "eligible_terms": 504,
+      "finite_filter_survivors": 2,
+      "finite_signature_classes": 1,
+      "model_seconds": 0.04567739800000936,
+      "eligibility_seconds": 0.012604124000006323,
+      "observation_seconds": 0.04438725599999316,
+      "dedup_seconds": 1.0255999995933962e-05,
+      "methods": {
+        "baseline": {
+          "attempts": 504,
+          "rewrite_nodes": 614,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (y ◇ x))",
+            "attempt": 4,
+            "rewrite_nodes": 5,
+            "proof_steps": 1
+          },
+          "proof_seconds": 0.005467194999994263,
+          "inclusive_seconds": 0.06374871700000995
+        },
+        "finite_filter": {
+          "attempts": 2,
+          "rewrite_nodes": 4,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (y ◇ x))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 2.3955999949976103e-05,
+          "inclusive_seconds": 0.10269273399995882
+        },
+        "finite_filter_semantic_dedup": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (y ◇ x))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 8.531999981187255e-06,
+          "inclusive_seconds": 0.10268756599998596
+        },
+        "direct_swap_pattern": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (y ◇ x))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_and_eligibility_seconds": 4.185300002745862e-05,
+          "inclusive_seconds": 0.04571925100003682
+        }
+      }
+    },
+    "4343": {
+      "equation": "x ◇ (y ◇ y) = y ◇ (x ◇ x)",
+      "target": "x ◇ y = y ◇ x",
+      "models": 654,
+      "noncommutative_models": 576,
+      "grammar_both_variables": 504,
+      "eligible_terms": 504,
+      "finite_filter_survivors": 2,
+      "finite_signature_classes": 1,
+      "model_seconds": 0.04100849799999651,
+      "eligibility_seconds": 0.011783347000005051,
+      "observation_seconds": 0.06001246099998525,
+      "dedup_seconds": 8.383000022149645e-06,
+      "methods": {
+        "baseline": {
+          "attempts": 504,
+          "rewrite_nodes": 604,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (y ◇ y))",
+            "attempt": 5,
+            "rewrite_nodes": 6,
+            "proof_steps": 1
+          },
+          "proof_seconds": 0.005652064000003065,
+          "inclusive_seconds": 0.058443909000004624
+        },
+        "finite_filter": {
+          "attempts": 2,
+          "rewrite_nodes": 4,
+          "rewrite_trace_successes": 2,
+          "first": {
+            "candidate": "(x ◇ (y ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 2.2164000029079034e-05,
+          "inclusive_seconds": 0.11282647000001589
+        },
+        "finite_filter_semantic_dedup": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (y ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_seconds": 8.66300001689524e-06,
+          "inclusive_seconds": 0.11282135200002585
+        },
+        "direct_swap_pattern": {
+          "attempts": 1,
+          "rewrite_nodes": 2,
+          "rewrite_trace_successes": 1,
+          "first": {
+            "candidate": "(x ◇ (y ◇ y))",
+            "attempt": 1,
+            "rewrite_nodes": 2,
+            "proof_steps": 1
+          },
+          "proof_and_eligibility_seconds": 3.896900000199821e-05,
+          "inclusive_seconds": 0.041047466999998505
+        }
+      }
+    }
+  },
+  "lean": {
+    "positive_exit": 0,
+    "positive_stdout": "'certificate_4293' does not depend on any axioms\n'counter_source' depends on axioms: [propext]\n'counter_not_comm' depends on axioms: [propext]\n'certificate_4321' does not depend on any axioms\n'certificate_4343' does not depend on any axioms\n",
+    "positive_stderr": "",
+    "corrupt_exit": 1,
+    "corrupt_stdout": "/workspace/shared/constraint-interpretation-pilot/etp/out/corrupt.lean:9:58: error: Tactic `decide` proved that the proposition\n  counterOp 0 1 = counterOp 1 0\nis false\n",
+    "corrupt_stderr": ""
+  }
+}
